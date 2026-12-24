@@ -112,7 +112,8 @@ Apple review typically takes 24–48 hours.
 ## Home-screen widget
 
 The widget is a separate extension that shares data with the app through an App Group.
-Apple requires both to be registered once; until then the builds leave the widget out.
+Apple requires both to be registered once. This is already done for this app; the steps are
+kept for a new account. With `ENABLE_IOS_WIDGET: "false"` the builds leave the widget out.
 
 1. Developer portal → **Identifiers** → **+** → **App Groups** →
    `group.com.sidduramisrael.app`.
@@ -122,8 +123,7 @@ Apple requires both to be registered once; until then the builds leave the widge
    `com.sidduramisrael.app.ZmanimWidget`, with **App Groups** on and the same group.
 4. **Profiles** → delete the App Store profile of `com.sidduramisrael.app`, so that
    Codemagic creates a new one that includes the group.
-5. Set `ENABLE_IOS_WIDGET: "true"` in the iOS workflows of `codemagic.yaml`, and try it
-   with `ios-testflight` first.
+5. Keep `ENABLE_IOS_WIDGET: "true"` in the iOS workflows of `codemagic.yaml`.
 
 ---
 

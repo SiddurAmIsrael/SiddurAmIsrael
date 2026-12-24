@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/prayers/prayer_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.dart';
@@ -349,6 +350,19 @@ void main() {
       expect(tester.widget<SwitchListTile>(row).value, isFalse);
       expect(find.textContaining('ההתראות חסומות'), findsOneWidget);
     });
+  });
+
+  testWidgets('the day of Purim is chosen beside the city', (tester) async {
+    await pumpApp(tester, now: thursday, size: const Size(390, 1900));
+    await tester.tap(tab('הגדרות'));
+    await settle(tester);
+    await shot(tester, 'settings_all');
+    await tester.tap(find.widgetWithText(ListTile, 'פורים'));
+    await settle(tester);
+    await tester.tap(find.text('ט״ו אדר (מוקפין — ירושלים)'));
+    await settle(tester);
+    expect(containerOf(tester).read(purimDateProvider), PurimDate.fifteenth);
+    expect(find.text('ט״ו אדר (מוקפין — ירושלים)'), findsOneWidget);
   });
 
   testWidgets('the home-screen widget gets the coming zmanim', (tester) async {

@@ -56,6 +56,7 @@ description**; its graphics are in [play-store/](play-store/).
 זמנים וכלים
 • ציר של זמני היום, ולוח שנה עברי עם זמני שבת ויום טוב
 • תזכורות לסוף זמן קריאת שמע, מנחה, הדלקת נרות, ספירת העומר וברכת הלבנה. התזכורות לא נשלחות בשבת ובחג
+• ווידג'ט למסך הבית עם הזמן הבא
 • מצפן להר הבית מכל מקום בעולם
 
 נוח לקריאה
@@ -81,7 +82,7 @@ description**; its graphics are in [play-store/](play-store/).
 • תהילים: כל הספר, תיקון הכללי, תהילים לפי שם ומעקב עד סיום הספר
 • הדלקת נרות, קידוש, הבדלה, בורא נפשות, קריאת שמע על המיטה וברכת הלבנה
 • שורה שאומרת מה מיוחד היום בתפילה, והדגשת ההוספות
-• תזכורות לזמני היום, שלא נשלחות בשבת ובחג
+• תזכורות לזמני היום, שלא נשלחות בשבת ובחג, וווידג'ט עם הזמן הבא
 • מצב לילה, גלילה אוטומטית, והמשך מהמקום שבו עצרתם
 • מצפן חדש ויציב יותר
 • תיקוני נוסח וניקוד
@@ -138,6 +139,7 @@ TEHILLIM
 TIMES AND TOOLS
 • A timeline of the day's zmanim, and a Hebrew calendar with Shabbat and Yom Tov times
 • Reminders for Shema, Mincha, candle lighting, Sefirat HaOmer and Kiddush Levana, never sent on Shabbat or Yom Tov
+• A home-screen widget with the next time
 • A compass towards Har HaBayit from anywhere in the world
 
 EASY TO READ
@@ -163,7 +165,7 @@ A new design, and much more:
 • Tehillim: the whole book, Tikkun HaKlali, Tehillim by name, and tracking until you finish
 • Candle lighting, Kiddush, Havdalah, Borei Nefashot, bedtime Shema and Kiddush Levana
 • A line that says what is special in today's prayer, with the additions highlighted
-• Reminders for the day's times, never sent on Shabbat or Yom Tov
+• Reminders for the day's times, never sent on Shabbat or Yom Tov, and a home-screen widget
 • Dark mode, automatic scrolling, and continuing where you stopped
 • A new, steadier compass
 • Corrections to texts and vowels
@@ -182,4 +184,6 @@ A new design, and much more:
 ## Screenshots
 
 Portrait, 1320×2868 (iPhone 6.9"), RGB without an alpha channel. The app is iPhone-only, so
-no iPad set is needed. Take new ones for every release that changes the design.
+no iPad set is needed. Make them with
+`STORE_SHOTS=build/store flutter test test/store_screenshots_test.dart`, again for every
+release that changes the design.

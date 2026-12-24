@@ -59,6 +59,42 @@ Future<void> _pickCity(
   if (id != null) ref.read(selectedCityIdProvider.notifier).set(id);
 }
 
+String _purimKey(PurimDate date) => switch (date) {
+      PurimDate.fourteenth => 'purim_14',
+      PurimDate.fifteenth => 'purim_15',
+      PurimDate.both => 'purim_both',
+    };
+
+/// Bottom sheet to choose the day of Purim.
+Future<void> _pickPurim(
+    BuildContext context, WidgetRef ref, PurimDate current) async {
+  final s = ref.read(appStringsProvider);
+  final chosen = await showModalBottomSheet<PurimDate>(
+    context: context,
+    showDragHandle: true,
+    backgroundColor: context.colors.background,
+    builder: (ctx) => Directionality(
+      textDirection: ref.read(appLanguageEnumProvider).direction,
+      child: SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final date in PurimDate.values)
+              ListTile(
+                title: Text(s.t(_purimKey(date))),
+                trailing: date == current
+                    ? Icon(Icons.check, color: context.colors.primary)
+                    : null,
+                onTap: () => Navigator.pop(ctx, date),
+              ),
+          ],
+        ),
+      ),
+    ),
+  );
+  if (chosen != null) ref.read(purimDateProvider.notifier).set(chosen);
+}
+
 /// User preferences screen. Every change writes through to
 /// SharedPreferences immediately via the persistent providers.
 class SettingsScreen extends ConsumerWidget {
@@ -129,6 +165,11 @@ class SettingsScreen extends ConsumerWidget {
                   .read(userGenderProvider.notifier)
                   .set(isFemale ? Gender.female : Gender.male),
             ),
+            SwitchListTile(
+              title: Text(s.t('with_minyan')),
+              value: withMinyan,
+              onChanged: (v) => ref.read(withMinyanProvider.notifier).set(v),
+            ),
             _SectionHeader(title: s.t('section_zmanim_location')),
             SwitchListTile(
               title: Text(s.t('use_gps')),
@@ -150,6 +191,16 @@ class SettingsScreen extends ConsumerWidget {
                     Icon(Icons.chevron_right, color: context.colors.primary),
                 onTap: () => _pickCity(context, ref, city.id),
               ),
+            // Which day is Purim depends on the city.
+            ListTile(
+              leading: Icon(Icons.celebration_outlined,
+                  color: context.colors.primary),
+              title: Text(s.t('section_purim')),
+              subtitle: Text(s.t(_purimKey(purimDate))),
+              trailing:
+                  Icon(Icons.chevron_right, color: context.colors.primary),
+              onTap: () => _pickPurim(context, ref, purimDate),
+            ),
             _SectionHeader(title: s.t('reminders')),
             ListTile(
               leading: Icon(Icons.notifications_outlined,
@@ -164,55 +215,7 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
             ),
-            _SectionHeader(title: s.t('section_prayer')),
-            SwitchListTile(
-              title: Text(s.t('with_minyan')),
-              value: withMinyan,
-              onChanged: (v) => ref.read(withMinyanProvider.notifier).set(v),
-            ),
-            _SectionHeader(title: s.t('section_purim')),
-            RadioListTile<PurimDate>(
-              value: PurimDate.fourteenth,
-              groupValue: purimDate,
-              title: Text(s.t('purim_14')),
-              onChanged: (v) => ref
-                  .read(purimDateProvider.notifier)
-                  .set(v ?? PurimDate.fourteenth),
-            ),
-            RadioListTile<PurimDate>(
-              value: PurimDate.fifteenth,
-              groupValue: purimDate,
-              title: Text(s.t('purim_15')),
-              onChanged: (v) => ref
-                  .read(purimDateProvider.notifier)
-                  .set(v ?? PurimDate.fifteenth),
-            ),
-            RadioListTile<PurimDate>(
-              value: PurimDate.both,
-              groupValue: purimDate,
-              title: Text(s.t('purim_both')),
-              onChanged: (v) =>
-                  ref.read(purimDateProvider.notifier).set(v ?? PurimDate.both),
-            ),
-            _SectionHeader(title: s.t('section_display')),
-            for (final mode in const [
-              ThemeMode.light,
-              ThemeMode.dark,
-              ThemeMode.system,
-            ])
-              RadioListTile<String>(
-                value: mode.name,
-                groupValue: ref.watch(themeModeProvider),
-                title: Text(s.t('theme_${mode.name}')),
-                onChanged: (v) =>
-                    ref.read(themeModeProvider.notifier).set(v ?? 'light'),
-              ),
-            SwitchListTile(
-              title: Text(s.t('show_labels')),
-              value: showLabels,
-              onChanged: (v) =>
-                  ref.read(showSegmentLabelsProvider.notifier).set(v),
-            ),
+            _SectionHeader(title: s.t('section_reading')),
             SwitchListTile(
               title: Text(s.t('keep_screen_on')),
               value: ref.watch(keepScreenOnProvider),
@@ -224,6 +227,12 @@ class SettingsScreen extends ConsumerWidget {
               value: ref.watch(autoScrollEnabledProvider),
               onChanged: (v) =>
                   ref.read(autoScrollEnabledProvider.notifier).set(v),
+            ),
+            SwitchListTile(
+              title: Text(s.t('show_labels')),
+              value: showLabels,
+              onChanged: (v) =>
+                  ref.read(showSegmentLabelsProvider.notifier).set(v),
             ),
             _SectionHeader(title: s.t('section_font')),
             Padding(
@@ -264,6 +273,19 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
             ),
+            _SectionHeader(title: s.t('section_display')),
+            for (final mode in const [
+              ThemeMode.light,
+              ThemeMode.dark,
+              ThemeMode.system,
+            ])
+              RadioListTile<String>(
+                value: mode.name,
+                groupValue: ref.watch(themeModeProvider),
+                title: Text(s.t('theme_${mode.name}')),
+                onChanged: (v) =>
+                    ref.read(themeModeProvider.notifier).set(v ?? 'light'),
+              ),
             const SizedBox(height: 8),
             _SectionHeader(title: s.t('section_language')),
             for (final l in AppLanguage.values)

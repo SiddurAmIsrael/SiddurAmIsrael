@@ -967,6 +967,12 @@ const Map<String, Map<String, String>> _table = {
     'ru': 'Часть благословений основана на сидуре Metsudah (1981) и других сидурах с сайта Sefaria, CC BY. Молитвы до и после Теилим — на Викитеке, CC BY-SA 4.0. Тексты и огласовки отредактированы.',
     'fr': 'Certaines bénédictions sont tirées du Metsudah Siddur (1981) et d\'autres siddourim de Sefaria, CC BY. Les prières avant et après les Tehilim viennent de Wikisource en hébreu, CC BY-SA 4.0. Textes et voyelles édités.',
   },
+  'section_reading': {
+    'he': 'קריאה',
+    'en': 'Reading',
+    'ru': 'Чтение',
+    'fr': 'Lecture',
+  },
 };
 
 /// Resolves framework-UI strings for the active interface language.

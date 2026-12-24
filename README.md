@@ -42,8 +42,7 @@ the person praying. All texts ship inside the app; nothing is collected or sent.
 - The day's zmanim, a Hebrew calendar, and a compass towards Har HaBayit.
 - Reminders for Shema, Mincha, candle lighting, Sefirat HaOmer and Kiddush Levana. All are
   off by default, and none is sent on Shabbat or Yom Tov.
-- A home-screen widget with the next zman (Android; iOS needs a
-  [one-time setup](docs/IOS_APP_STORE.md#home-screen-widget)).
+- A home-screen widget with the next zman.
 - Light and dark appearance, a screen that stays on, and an interface in Hebrew, English,
   Russian and French. Prayer texts are always Hebrew.
 

@@ -6,6 +6,9 @@ import 'package:kosher_dart/kosher_dart.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 
+/// Lets the store screenshots leave the button out.
+final showDevOverlayProvider = Provider<bool>((ref) => true);
+
 /// Wraps any widget tree with a floating dev button (debug builds only).
 ///
 /// **Gating**: The check `if (!kDebugMode) return child` is evaluated against
@@ -17,16 +20,17 @@ import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 /// Tap the 🛠 button to open the date/time control panel with quick presets
 /// for every testable scenario in the siddur (Chanukah, Purim, RC, CHM,
 /// fast days, Omer, etc.).
-class DevOverlay extends StatelessWidget {
+class DevOverlay extends ConsumerWidget {
   const DevOverlay({super.key, required this.child});
 
   final Widget child;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     // kDebugMode is a compile-time constant — the release compiler prunes
     // everything below this guard, including _DevFab and all preset logic.
     if (!kDebugMode) return child;
+    if (!ref.watch(showDevOverlayProvider)) return child;
     return Stack(
       children: [
         child,

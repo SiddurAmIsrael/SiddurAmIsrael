@@ -10,10 +10,10 @@ import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 String zmanLabelKey(ZmanKind kind) => 'zman_${kind.name}';
 
 IconData _serviceIcon(PrayerService service) => switch (service) {
-      PrayerService.shacharit => Icons.wb_sunny_outlined,
-      PrayerService.mincha => Icons.wb_twilight,
-      PrayerService.maariv => Icons.nightlight_outlined,
-    };
+  PrayerService.shacharit => Icons.wb_sunny_outlined,
+  PrayerService.mincha => Icons.wb_twilight,
+  PrayerService.maariv => Icons.nightlight_outlined,
+};
 
 /// The day as a vertical line: zmanim as dots, prayer services as cards.
 class DayTimelineView extends StatelessWidget {
@@ -50,22 +50,22 @@ class DayTimelineView extends StatelessWidget {
             for (final entry in timeline.entries)
               switch (entry) {
                 ZmanMark() => _ZmanRow(
-                    mark: entry,
-                    label: strings.t(zmanLabelKey(entry.kind)),
-                  ),
+                  mark: entry,
+                  label: strings.t(zmanLabelKey(entry.kind)),
+                ),
                 ServiceMark() => Padding(
-                    padding: const EdgeInsetsDirectional.only(
-                      start: _timeWidth + _railWidth,
-                      top: 6,
-                      bottom: 6,
-                    ),
-                    child: _ServiceCard(
-                      mark: entry,
-                      timeline: timeline,
-                      strings: strings,
-                      onTap: () => onOpenService(entry.service),
-                    ),
+                  padding: const EdgeInsetsDirectional.only(
+                    start: _timeWidth + _railWidth,
+                    top: 6,
+                    bottom: 6,
                   ),
+                  child: _ServiceCard(
+                    mark: entry,
+                    timeline: timeline,
+                    strings: strings,
+                    onTap: () => onOpenService(entry.service),
+                  ),
+                ),
               },
           ],
         ),
@@ -106,7 +106,9 @@ class _ZmanRow extends StatelessWidget {
                 height: 10,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: mark.isPast ? context.colors.primary : context.colors.background,
+                  color: mark.isPast
+                      ? context.colors.primary
+                      : context.colors.background,
                   border: Border.all(color: context.colors.primary, width: 2),
                 ),
               ),
@@ -135,8 +137,9 @@ class _ServiceCard extends StatelessWidget {
   String get _boundaryText {
     final time = mark.time;
     if (time == null) return '';
-    final key =
-        mark.service == PrayerService.maariv ? 'from_time' : 'until_time';
+    final key = mark.service == PrayerService.maariv
+        ? 'from_time'
+        : 'until_time';
     return strings.t(key).replaceFirst('{time}', TimeFormatter.hm(time));
   }
 
@@ -145,8 +148,10 @@ class _ServiceCard extends StatelessWidget {
     final hasHours = left.inHours > 0;
     return strings
         .t(hasHours ? 'left_hours' : 'left_minutes')
-        .replaceFirst('{duration}',
-            hasHours ? TimeFormatter.duration(left) : '${left.inMinutes}')
+        .replaceFirst(
+          '{duration}',
+          hasHours ? TimeFormatter.duration(left) : '${left.inMinutes}',
+        )
         .replaceFirst('{event}', strings.t(zmanLabelKey(window.endKind)));
   }
 
@@ -172,8 +177,11 @@ class _ServiceCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(_serviceIcon(mark.service),
-                      color: ink, size: isCurrent ? 30 : 24),
+                  Icon(
+                    _serviceIcon(mark.service),
+                    color: ink,
+                    size: isCurrent ? 30 : 24,
+                  ),
                   const SizedBox(width: 12),
                   Expanded(
                     // Large system text pushes the time below the name.
@@ -195,8 +203,13 @@ class _ServiceCard extends StatelessWidget {
                         if (isCurrent)
                           _NowBadge(strings.t('now_badge'))
                         else
-                          Text(_boundaryText,
-                              style: TextStyle(color: ink, fontSize: 16)),
+                          Text(
+                            _boundaryText,
+                            // The page is right-to-left in every language; the words are not.
+                            textDirection: strings.language.direction,
+                            textAlign: TextAlign.right,
+                            style: TextStyle(color: ink, fontSize: 16),
+                          ),
                       ],
                     ),
                   ),
@@ -214,8 +227,13 @@ class _ServiceCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                Text(_remainingText(window),
-                    style: TextStyle(color: ink, fontSize: 16)),
+                Text(
+                  _remainingText(window),
+                  // The page is right-to-left in every language; the words are not.
+                  textDirection: strings.language.direction,
+                  textAlign: TextAlign.right,
+                  style: TextStyle(color: ink, fontSize: 16),
+                ),
               ],
             ],
           ),
