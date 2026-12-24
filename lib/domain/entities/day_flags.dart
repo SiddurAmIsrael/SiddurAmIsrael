@@ -363,9 +363,13 @@ abstract final class DayFlag {
   static const beitAvel = 'beit_avel';
 
   // ── Motzaei Shabbat ──────────────────────────────────────────────────────
-  // Injected by maarivProvider when the calendar day is Shabbat.
-  // Gates: Atah Honantanu (in amidah_daat) + Vihi Noam section.
+  // Injected by maarivProvider all through the night after Shabbat.
+  // Gates: Vihi Noam section.
   static const motzaeiShabbat = 'motzaei_shabbat';
+
+  // Injected by maarivProvider after Shabbat and after Yom Tov.
+  // Gates: Atah Chonantanu (in amidah_daat).
+  static const atahChonantanu = 'atah_chonantanu';
 
   // yom_tov_next_week: a Yom Tov from the excluded list falls within the
   // next Mon–Fri after this Motzaei Shabbat (Ashkenaz/Sfard only).

@@ -8,11 +8,16 @@ import 'package:siddur_am_israel_chai/presentation/widgets/flag_badge.dart';
 
 /// The Hebrew date, nusach and special-day badges at the top of a prayer.
 class HalachicHeader extends ConsumerWidget {
-  const HalachicHeader({super.key});
+  const HalachicHeader({super.key, this.isMaariv = false});
+
+  /// Maariv shows the date it opens ("אור ל…"), matching its text.
+  final bool isMaariv;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final date = HebrewFormatter.formatFullDate(ref.watch(hebrewDateProvider));
+    final day = HebrewFormatter.formatFullDate(ref
+        .watch(isMaariv ? maarivHebrewDateProvider : hebrewDateProvider));
+    final date = isMaariv ? 'אור ל$day' : day;
     final nusach = HebrewFormatter.nusachName(ref.watch(nusachProvider));
 
     return Directionality(
@@ -29,7 +34,10 @@ class HalachicHeader extends ConsumerWidget {
                 fontSize: 16,
               ),
             ),
-            const DayBadges(padding: EdgeInsets.only(top: 8)),
+            DayBadges(
+              padding: const EdgeInsets.only(top: 8),
+              isMaariv: isMaariv,
+            ),
           ],
         ),
       ),
@@ -39,14 +47,19 @@ class HalachicHeader extends ConsumerWidget {
 
 /// Badges for the special days in effect; takes no space on an ordinary day.
 class DayBadges extends ConsumerWidget {
-  const DayBadges({super.key, this.padding = EdgeInsets.zero});
+  const DayBadges({
+    super.key,
+    this.padding = EdgeInsets.zero,
+    this.isMaariv = false,
+  });
 
   final EdgeInsets padding;
+  final bool isMaariv;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final flags = ref
-        .watch(userContextProvider)
+        .watch(isMaariv ? maarivContextProvider : userContextProvider)
         .activeFlags
         .where(FlagBadge.isDisplayWorthy);
     if (flags.isEmpty) return const SizedBox.shrink();

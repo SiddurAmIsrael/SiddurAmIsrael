@@ -286,7 +286,11 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> {
                           onSelected: (i) => _jumpTo(entries[i]),
                         ),
                 ),
-                const SliverToBoxAdapter(child: HalachicHeader()),
+                SliverToBoxAdapter(
+                  child: HalachicHeader(
+                    isMaariv: widget.service == PrayerService.maariv,
+                  ),
+                ),
                       prayerAsync.when(
                         // Inline toggles change a watched provider → the prayer
                         // FutureProvider RELOADS (dependency change), not just

@@ -15,7 +15,7 @@
         "חֲשׂוּכִים מִכָּל חֵטְא וּמְנֻקִּים מִכָּל עָוֹן וּמְדֻבָּקִים בְּיִרְאָתֶֽךָ:"
       ],
       "condition_flags": [
-        "motzaei_shabbat"
+        "atah_chonantanu"
       ],
       "exclude_flags": []
     },
@@ -23,13 +23,13 @@
       "text": "חָנֵּֽנוּ מֵאִתְּךָ חָכְמָה בִּינָה וָדָּֽעַת:",
       "condition_flags": [],
       "exclude_flags": [
-        "motzaei_shabbat"
+        "atah_chonantanu"
       ]
     },
     {
       "text": "וְחָנֵּֽנוּ מֵאִתְּךָ חָכְמָה בִּינָה וָדָּֽעַת:",
       "condition_flags": [
-        "motzaei_shabbat"
+        "atah_chonantanu"
       ],
       "exclude_flags": []
     },

@@ -31,6 +31,7 @@ import 'package:siddur_am_israel_chai/domain/repositories/i_sukkot_korbanot_repo
 import 'package:siddur_am_israel_chai/domain/services/halachic_calendar_service.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_calendar_flag_provider.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_prayer_assembler.dart';
+import 'package:siddur_am_israel_chai/domain/services/maariv_night.dart';
 import 'package:siddur_am_israel_chai/domain/services/prayer_assembler.dart';
 import 'package:siddur_am_israel_chai/domain/services/prayer_zmanim_service.dart';
 import 'package:siddur_am_israel_chai/domain/services/service_time_resolver.dart';
@@ -150,15 +151,16 @@ final shacharitZmanimProvider = Provider<PrayerZmanim>((ref) {
       );
 });
 
-/// Zmanim for the Maariv night (sunset / tzeit / chatzot). Between midnight and
-/// ~dawn the night still belongs to the previous civil day's sunset, so the
-/// date is shifted back one day in the small hours.
+/// The night the Maariv on screen belongs to.
+final maarivNightProvider = Provider<MaarivNight>(
+  (ref) => MaarivNight.at(ref.watch(effectiveNowProvider)),
+);
+
+/// Zmanim for the Maariv night (sunset / tzeit / chatzot).
 final maarivZmanimProvider = Provider<PrayerZmanim>((ref) {
-  final now = ref.watch(effectiveNowProvider);
-  final date = now.hour < 6 ? now.subtract(const Duration(days: 1)) : now;
   return ref.watch(prayerZmanimServiceProvider).compute(
         city: ref.watch(effectiveCityProvider),
-        date: date,
+        date: ref.watch(maarivNightProvider).evening,
       );
 });
 
@@ -390,7 +392,20 @@ final hebrewDateProvider = Provider<HebrewDate>(
   (ref) => HebrewDate.fromGregorian(_halachicNow(ref)),
 );
 
-final userContextProvider = Provider<UserContext>((ref) {
+final maarivHebrewDateProvider = Provider<HebrewDate>(
+  (ref) => HebrewDate.fromGregorian(ref.watch(maarivNightProvider).hebrewDay),
+);
+
+final userContextProvider =
+    Provider<UserContext>((ref) => _contextFor(ref, _halachicNow(ref)));
+
+/// The context of the day Maariv opens, which [userContextProvider] reaches
+/// only at nightfall.
+final maarivContextProvider = Provider<UserContext>(
+  (ref) => _contextFor(ref, ref.watch(maarivNightProvider).hebrewDay),
+);
+
+UserContext _contextFor(Ref ref, DateTime day) {
   final nusach = ref.watch(nusachProvider);
   final isInIsrael = ref.watch(isInIsraelProvider);
   final gender = ref.watch(userGenderProvider);
@@ -404,7 +419,7 @@ final userContextProvider = Provider<UserContext>((ref) {
     purimDate: purimDate,
     withMinyan: withMinyan,
   );
-  final dayFlags = service.flagsFor(_halachicNow(ref), baseCtx);
+  final dayFlags = service.flagsFor(day, baseCtx);
   final flags = <String>{
     ...dayFlags.flags,
     if (withMinyan) DayFlag.withMinyan,
@@ -423,12 +438,11 @@ final userContextProvider = Provider<UserContext>((ref) {
     chagYt1Weekday: dayFlags.chagYt1Weekday,
     upcomingParshah: dayFlags.upcomingParshah,
   );
-});
+}
 
-/// Resolves the current day's [OmerDay] entry, or null when not in the omer
-/// period.
+/// The [OmerDay] counted at Maariv, or null when not in the omer period.
 final currentOmerDayProvider = FutureProvider<OmerDay?>((ref) async {
-  final ctx = ref.watch(userContextProvider);
+  final ctx = ref.watch(maarivContextProvider);
   if (ctx.omerDay == null) return null;
   final repo = ref.watch(omerMappingRepositoryProvider);
   return repo.loadDay(ctx.omerDay!);
@@ -597,17 +611,17 @@ final minchaProvider = FutureProvider<List<AssembledSegment>>((ref) {
 
 final maarivProvider = FutureProvider<List<AssembledSegment>>((ref) {
   final assembler = ref.watch(prayerAssemblerProvider);
-  final baseCtx = ref.watch(userContextProvider);
-  final isShabbat = baseCtx.activeFlags.contains(DayFlag.shabbat);
-  final extra = <String>[];
-  if (isShabbat) {
+  final baseCtx = ref.watch(maarivContextProvider);
+  final night = ref.watch(maarivNightProvider);
+  final extra = <String>[
+    if (night.saysAtahChonantanu(inIsrael: baseCtx.isInIsrael))
+      DayFlag.atahChonantanu,
+  ];
+  if (night.isMotzaeiShabbat) {
     extra.add(DayFlag.motzaeiShabbat);
     // For A/S: check if a blocking Yom Tov falls in the next week.
     if (baseCtx.nusach == 'ashkenaz' || baseCtx.nusach == 'sfard') {
-      final now = kDebugMode
-          ? (ref.read(devDateTimeOverrideProvider) ?? DateTime.now())
-          : DateTime.now();
-      final check = _viHiNoamYomTovCheck(now, baseCtx.isInIsrael);
+      final check = _viHiNoamYomTovCheck(night.evening, baseCtx.isInIsrael);
       if (check.onWeekday) extra.add(DayFlag.yomTovNextWeek);
       if (check.onShabbat) extra.add('yom_tov_next_shabbat');
     }
