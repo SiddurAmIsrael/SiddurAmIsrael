@@ -1,0 +1,11 @@
+{
+  "id": "tikkun_haklali_closing",
+  "name": "תיקון הכללי",
+  "segments": [
+    {
+      "segment_id": "tehillim_after_verses",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

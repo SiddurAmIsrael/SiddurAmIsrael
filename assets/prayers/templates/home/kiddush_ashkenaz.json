@@ -1,0 +1,16 @@
+{
+  "id": "kiddush_ashkenaz",
+  "name": "קידוש ליל שבת",
+  "segments": [
+    {
+      "segment_id": "kiddush_vayechulu",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kiddush_bracha",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

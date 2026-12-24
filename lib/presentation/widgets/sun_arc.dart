@@ -40,6 +40,7 @@ class SunArc extends StatelessWidget {
             aspectRatio: 2.55,
             child: CustomPaint(
               painter: _ArcPainter(
+                colors: context.colors,
                 progress: progress,
                 // The day runs in reading direction.
                 isRtl: Directionality.of(context) == TextDirection.rtl,
@@ -56,19 +57,19 @@ class SunArc extends StatelessWidget {
                                 ? 'day_length'
                                 : 'until_sunset'),
                             textScaler: TextScaler.noScaling,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 15,
-                              color: AppColors.textSecondary,
+                              color: context.colors.textSecondary,
                             ),
                           ),
                           Text(
                             TimeFormatter.duration(shown),
                             textScaler: TextScaler.noScaling,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 34,
                               height: 1.1,
                               fontWeight: FontWeight.w800,
-                              color: AppColors.primary,
+                              color: context.colors.primary,
                             ),
                           ),
                         ],
@@ -81,34 +82,34 @@ class SunArc extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _time(ZmanKind.sunrise, sun.sunrise, CrossAxisAlignment.start),
-            _time(ZmanKind.chatzot, sun.chatzot, CrossAxisAlignment.center),
-            _time(ZmanKind.sunset, sun.sunset, CrossAxisAlignment.end),
+            _time(context, ZmanKind.sunrise, sun.sunrise, CrossAxisAlignment.start),
+            _time(context, ZmanKind.chatzot, sun.chatzot, CrossAxisAlignment.center),
+            _time(context, ZmanKind.sunset, sun.sunset, CrossAxisAlignment.end),
           ],
         ),
       ],
     );
   }
 
-  Widget _time(ZmanKind kind, DateTime? time, CrossAxisAlignment align) =>
+  Widget _time(BuildContext context, ZmanKind kind, DateTime? time, CrossAxisAlignment align) =>
       Expanded(
         child: Column(
           crossAxisAlignment: align,
           children: [
             Text(
               TimeFormatter.hm(time),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 22,
                 height: 1.2,
                 fontWeight: FontWeight.w800,
-                color: AppColors.primary,
+                color: context.colors.primary,
               ),
             ),
             Text(
               strings.t('zman_${kind.name}'),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 15,
-                color: AppColors.textSecondary,
+                color: context.colors.textSecondary,
               ),
             ),
           ],
@@ -117,8 +118,13 @@ class SunArc extends StatelessWidget {
 }
 
 class _ArcPainter extends CustomPainter {
-  const _ArcPainter({required this.progress, required this.isRtl});
+  const _ArcPainter({
+    required this.colors,
+    required this.progress,
+    required this.isRtl,
+  });
 
+  final AppColors colors;
   final double? progress;
   final bool isRtl;
 
@@ -142,26 +148,28 @@ class _ArcPainter extends CustomPainter {
       ..strokeWidth = width
       ..color = color;
 
-    canvas.drawArc(oval, math.pi, math.pi, false, stroke(AppColors.border, 4));
+    canvas.drawArc(oval, math.pi, math.pi, false, stroke(colors.border, 4));
     canvas.drawLine(Offset(0, horizon), Offset(size.width, horizon),
-        stroke(AppColors.border, 2));
+        stroke(colors.border, 2));
 
     final done = progress;
     if (done == null) return;
     // Canvas angles run clockwise from the right-hand end of the horizon.
     final start = isRtl ? 0.0 : math.pi;
     final sweep = (isRtl ? -math.pi : math.pi) * done;
-    canvas.drawArc(oval, start, sweep, false, stroke(AppColors.primary, 4));
+    canvas.drawArc(oval, start, sweep, false, stroke(colors.primary, 4));
 
     final sun = center +
         Offset(radiusX * math.cos(start + sweep),
             radiusY * math.sin(start + sweep));
     canvas
-      ..drawCircle(sun, 13, Paint()..color = AppColors.background)
-      ..drawCircle(sun, 9, Paint()..color = AppColors.primary);
+      ..drawCircle(sun, 13, Paint()..color = colors.background)
+      ..drawCircle(sun, 9, Paint()..color = colors.primary);
   }
 
   @override
   bool shouldRepaint(_ArcPainter old) =>
-      old.progress != progress || old.isRtl != isRtl;
+      old.colors != colors ||
+      old.progress != progress ||
+      old.isRtl != isRtl;
 }

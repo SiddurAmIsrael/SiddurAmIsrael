@@ -8,6 +8,9 @@
 # Registers:
 #   1. ios/Runner/PrivacyInfo.xcprivacy        — zero data collection / required-reason APIs
 #   2. ios/Runner/{en,he}.lproj/InfoPlist.strings — localized home-screen app name
+#   3. ios/ZmanimWidget — the home-screen widget, only when ENABLE_IOS_WIDGET=true.
+#      It needs an App Group and a second bundle id in the Apple Developer portal
+#      (see docs/IOS_APP_STORE.md); without them signing would fail.
 #
 # These files are committed in the repo; this script only wires them into the
 # Xcode project (.pbxproj), which is what makes Xcode copy them into the bundle.
@@ -56,6 +59,57 @@ else
 
   resources.add_file_reference(variant) unless already_in_resources?(resources, 'InfoPlist.strings')
   puts 'Registered localized InfoPlist.strings (en, he).'
+end
+
+# 3) Home-screen widget --------------------------------------------------------
+WIDGET = 'ZmanimWidget'
+
+if ENV['ENABLE_IOS_WIDGET'] != 'true'
+  puts 'Widget skipped (ENABLE_IOS_WIDGET is not true).'
+elsif project.targets.any? { |t| t.name == WIDGET }
+  puts 'Widget target already present.'
+else
+  widget = project.new_target(:app_extension, WIDGET, :ios, '14.0')
+  files  = project.main_group.new_group(WIDGET, WIDGET)
+  widget.add_file_references([files.new_reference('ZmanimWidget.swift')])
+  files.new_reference('Info.plist')
+  files.new_reference('AppGroup.entitlements')
+  widget.add_system_framework(%w[SwiftUI WidgetKit])
+
+  # Flutter's own xcconfig files carry the version and the build number.
+  flutter_config = lambda do |name|
+    file = name == 'Debug' ? 'Debug.xcconfig' : 'Release.xcconfig'
+    project.files.find { |f| f.path.to_s.end_with?(file) }
+  end
+  app_id = target.build_configurations.first.build_settings['PRODUCT_BUNDLE_IDENTIFIER']
+
+  widget.build_configurations.each do |config|
+    config.base_configuration_reference = flutter_config.call(config.name)
+    config.build_settings.merge!(
+      'PRODUCT_NAME'                => '$(TARGET_NAME)',
+      'PRODUCT_BUNDLE_IDENTIFIER'   => "#{app_id}.#{WIDGET}",
+      'INFOPLIST_FILE'              => "#{WIDGET}/Info.plist",
+      'GENERATE_INFOPLIST_FILE'     => 'NO',
+      'CODE_SIGN_ENTITLEMENTS'      => "#{WIDGET}/AppGroup.entitlements",
+      'SWIFT_VERSION'               => '5.0',
+      'TARGETED_DEVICE_FAMILY'      => '1',
+      'APPLICATION_EXTENSION_API_ONLY' => 'YES',
+      'SKIP_INSTALL'                => 'YES'
+    )
+  end
+  target.build_configurations.each do |config|
+    config.build_settings['CODE_SIGN_ENTITLEMENTS'] = "#{WIDGET}/AppGroup.entitlements"
+  end
+
+  target.add_dependency(widget)
+  embed = target.new_copy_files_build_phase('Embed Foundation Extensions')
+  embed.symbol_dst_subfolder_spec = :plug_ins
+  embed.add_file_reference(widget.product_reference)
+      .settings = { 'ATTRIBUTES' => ['RemoveHeadersOnCopy'] }
+  # Before Flutter's "Thin Binary" script; after it Xcode reports a cycle.
+  thin = target.build_phases.index { |p| p.display_name == 'Thin Binary' }
+  target.build_phases.move(embed, thin) if thin
+  puts 'Registered the ZmanimWidget extension.'
 end
 
 project.save

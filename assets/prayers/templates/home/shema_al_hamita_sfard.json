@@ -1,0 +1,46 @@
+{
+  "id": "shema_al_hamita_sfard",
+  "name": "קריאת שמע על המיטה",
+  "segments": [
+    {
+      "segment_id": "bed_ribono",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "bed_hamapil",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "bed_shema",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "bed_vihi_noam",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "bed_hashkiveinu",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "bed_verses",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "bed_shir_hamaalot",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "bed_adon_olam",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

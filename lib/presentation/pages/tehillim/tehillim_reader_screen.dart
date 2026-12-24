@@ -1,14 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:siddur_am_israel_chai/core/utils/hebrew_formatter.dart';
+import 'package:siddur_am_israel_chai/domain/entities/assembled_segment.dart';
+import 'package:siddur_am_israel_chai/domain/entities/reading_position.dart';
 import 'package:siddur_am_israel_chai/domain/entities/tehillim.dart';
+import 'package:siddur_am_israel_chai/domain/entities/tehillim_progress.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/pages/berachot/berachot_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/tehillim_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
-import 'package:siddur_am_israel_chai/presentation/widgets/font_size_control.dart';
+import 'package:siddur_am_israel_chai/presentation/theme/app_theme.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/prayer_text_widget.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/reader_controls.dart';
 
 /// Psalm 119 has eight verses for each letter of the alphabet.
 const _alphabeticPsalm = 119;
@@ -17,34 +25,48 @@ const _versesPerLetter = 8;
 String _letterOf(int verse) =>
     'אבגדהוזחטיכלמנסעפצקרשת'[(verse - 1) ~/ _versesPerLetter];
 
-/// "פרקים א׳–ט׳", "פרק כ״ג" or, within Psalm 119, "פרק קי״ט, א–ל".
+/// "פרק כ״ג" or, within Psalm 119, "פרק קי״ט, א–ל".
+String tehillimPassageLabel(TehillimPassage p) {
+  final chapter = 'פרק ${HebrewFormatter.toHebrewNumeral(p.chapter)}';
+  final isWhole = p.fromVerse == 1 && p.toVerse == null;
+  if (isWhole || p.chapter != _alphabeticPsalm) return chapter;
+  final from = _letterOf(p.fromVerse);
+  final to = p.toVerse == null ? 'ת' : _letterOf(p.toVerse!);
+  return from == to ? '$chapter, $from' : '$chapter, $from–$to';
+}
+
+/// "פרקים א׳–ט׳" for a run of chapters, else the label of its passage.
 String tehillimPortionLabel(TehillimPortion portion) {
   String n(int chapter) => HebrewFormatter.toHebrewNumeral(chapter);
   final first = portion.first;
   final last = portion.last;
-  if (first.chapter != last.chapter) {
-    return 'פרקים ${n(first.chapter)}–${n(last.chapter)}';
-  }
-  final isWhole = first.fromVerse == 1 && first.toVerse == null;
-  if (isWhole || first.chapter != _alphabeticPsalm) {
-    return 'פרק ${n(first.chapter)}';
-  }
-  final to = first.toVerse;
-  return 'פרק ${n(first.chapter)}, '
-      '${_letterOf(first.fromVerse)}–${to == null ? 'ת' : _letterOf(to)}';
+  return first.chapter == last.chapter
+      ? tehillimPassageLabel(first)
+      : 'פרקים ${n(first.chapter)}–${n(last.chapter)}';
 }
 
 /// Reads one [TehillimPortion]. A single chapter can be paged to its
-/// neighbours; a daily portion scrolls as a whole.
+/// neighbours; anything longer scrolls as a whole. The place is remembered,
+/// and the end of the portion marks its chapters as read.
 class TehillimReaderScreen extends ConsumerStatefulWidget {
   const TehillimReaderScreen({
     super.key,
     required this.title,
     required this.portion,
+    this.startAt = 0,
+    this.openingId,
+    this.closingId,
   });
 
   final String title;
   final TehillimPortion portion;
+
+  /// The passage to open on.
+  final int startAt;
+
+  /// Templates of prayers shown before and after the psalms.
+  final String? openingId;
+  final String? closingId;
 
   @override
   ConsumerState<TehillimReaderScreen> createState() =>
@@ -53,12 +75,103 @@ class TehillimReaderScreen extends ConsumerStatefulWidget {
 
 class _TehillimReaderScreenState extends ConsumerState<TehillimReaderScreen> {
   late TehillimPortion _portion = widget.portion;
+  late int _start = widget.startAt;
+  late int _shown = widget.startAt;
+  late List<GlobalKey> _keys;
+
+  /// Layout grows from here in both directions, so the list opens exactly on
+  /// [_start] while the passages before it stay reachable by scrolling up.
+  final _center = GlobalKey();
+  final _scroll = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    _resetKeys();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _bookmark());
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _resetKeys() =>
+      _keys = List.generate(_portion.passages.length, (_) => GlobalKey());
 
   bool get _isSingleChapter =>
       _portion == TehillimPortion([TehillimPassage(_portion.first.chapter)]);
 
-  void _go(int chapter) => setState(
-      () => _portion = TehillimPortion([TehillimPassage(chapter)]));
+  void _go(int chapter) {
+    setState(() {
+      _portion = TehillimPortion([TehillimPassage(chapter)]);
+      _start = _shown = 0;
+      _resetKeys();
+    });
+    _bookmark();
+  }
+
+  void _bookmark() {
+    if (!mounted) return;
+    ref.read(tehillimBookmarkProvider.notifier).set(TehillimBookmark(
+          title: widget.title,
+          portion: _portion,
+          index: _shown,
+          openingId: widget.openingId,
+          closingId: widget.closingId,
+        ));
+  }
+
+  /// Remembers the passage at the top of the screen.
+  bool _onScrollEnd(ScrollEndNotification n) {
+    // The passages reach their final place only in the coming layout.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _updateShown());
+    return false;
+  }
+
+  void _updateShown() {
+    if (!mounted) return;
+    for (final (i, key) in _keys.indexed) {
+      final box = key.currentContext?.findRenderObject();
+      if (box is! RenderBox || !box.attached) continue;
+      final viewport = RenderAbstractViewport.of(box);
+      final bottom = box
+          .localToGlobal(Offset(0, box.size.height), ancestor: viewport)
+          .dy;
+      if (bottom <= 40) continue;
+      if (i != _shown) {
+        _shown = i;
+        _bookmark();
+      }
+      break;
+    }
+  }
+
+  Future<void> _toggleRead(Set<int> chapters, bool isRead) async {
+    final progress = ref.read(tehillimProgressProvider.notifier);
+    if (isRead) {
+      progress.unmark(chapters);
+      return;
+    }
+    final finishedBook = progress.mark(chapters);
+    ref.read(tehillimBookmarkProvider.notifier).set(null);
+    if (!finishedBook) return;
+    final s = ref.read(appStringsProvider);
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(s.t('tehillim_finished_title')),
+        content: Text(s.t('tehillim_finished_body')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(s.t('close')),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -83,20 +196,16 @@ class _TehillimReaderScreenState extends ConsumerState<TehillimReaderScreen> {
             child: book.when(
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (_, _) => Center(child: Text(s.t('tehillim_error'))),
-              data: (b) => ListView.builder(
-                // A new chapter opens at its top.
-                key: ValueKey(_portion),
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
-                itemCount: _portion.passages.length,
-                itemBuilder: (_, i) =>
-                    _Passage(passage: _portion.passages[i], book: b),
+              data: (b) => NotificationListener<ScrollEndNotification>(
+                onNotification: _onScrollEnd,
+                child: _text(b, s),
               ),
             ),
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            decoration: const BoxDecoration(
-              border: Border(top: BorderSide(color: AppColors.border)),
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: context.colors.border)),
             ),
             child: Row(
               children: [
@@ -108,7 +217,7 @@ class _TehillimReaderScreenState extends ConsumerState<TehillimReaderScreen> {
                       chapter + 1),
                 ],
                 const Spacer(),
-                const FontSizeControl(),
+                ReaderControls(controller: _scroll),
               ],
             ),
           ),
@@ -116,13 +225,130 @@ class _TehillimReaderScreenState extends ConsumerState<TehillimReaderScreen> {
       ),
     );
   }
+
+  Widget _text(TehillimBook book, AppStrings s) {
+    final passages = _portion.passages;
+    Widget passage(int i) => Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: _Passage(
+            key: _keys[i],
+            passage: passages[i],
+            book: book,
+            showsChapter:
+                i == 0 || passages[i - 1].chapter != passages[i].chapter,
+          ),
+        );
+    final opening = widget.openingId;
+    final closing = widget.closingId;
+    final before = [
+      if (opening != null) _Prayer(opening),
+      for (var i = 0; i < _start; i++) passage(i),
+    ];
+    final opensOnPrayer = _start == 0;
+    final after = [
+      if (opensOnPrayer) ...before,
+      for (var i = _start; i < passages.length; i++) passage(i),
+      if (closing != null) _Prayer(closing),
+      _end(s),
+    ];
+
+    return CustomScrollView(
+      // A new chapter opens at its top.
+      key: ValueKey(_portion),
+      controller: _scroll,
+      center: _center,
+      slivers: [
+        // Slivers before the centre are laid out upwards.
+        if (!opensOnPrayer)
+          SliverList.builder(
+            itemCount: before.length,
+            itemBuilder: (_, i) => before[before.length - 1 - i],
+          ),
+        SliverList.builder(
+          key: _center,
+          itemCount: after.length,
+          itemBuilder: (_, i) => after[i],
+        ),
+      ],
+    );
+  }
+
+  Widget _end(AppStrings s) {
+    final colors = context.colors;
+    final chapters = TehillimProgress.chaptersOf(_portion);
+    final isRead = ref.watch(tehillimProgressProvider).hasRead(chapters);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (chapters.isNotEmpty)
+            FilledButton.icon(
+              style: FilledButton.styleFrom(
+                minimumSize: const Size(0, 52),
+                textStyle: const TextStyle(
+                    fontFamily: AppTheme.uiFont,
+                    fontSize: 18, fontWeight: FontWeight.w700),
+                backgroundColor: isRead ? colors.surface : colors.primary,
+                foregroundColor: isRead ? colors.primary : colors.onPrimary,
+              ),
+              icon: Icon(isRead ? Icons.check_circle : Icons.check),
+              label:
+                  Text(s.t(isRead ? 'tehillim_read' : 'tehillim_mark_read')),
+              onPressed: () => _toggleRead(chapters, isRead),
+            ),
+          if (widget.closingId == null)
+            TextButton(
+              style: TextButton.styleFrom(
+                minimumSize: const Size(0, 48),
+                textStyle: const TextStyle(
+                    fontFamily: AppTheme.uiFont,
+                    fontSize: 17, fontWeight: FontWeight.w700),
+              ),
+              onPressed: () => openPrayer(
+                context,
+                s.t('tehillim_after'),
+                commonPrayerProvider('tehillim_after'),
+              ),
+              child: Text(s.t('tehillim_after')),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A prayer said before or after the psalms.
+class _Prayer extends ConsumerWidget {
+  const _Prayer(this.templateId);
+
+  final String templateId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final segment
+              in ref.watch(commonPrayerProvider(templateId)).valueOrNull ??
+                  const <AssembledSegment>[])
+            PrayerTextWidget(segment: segment),
+        ],
+      );
 }
 
 class _Passage extends ConsumerWidget {
-  const _Passage({required this.passage, required this.book});
+  const _Passage({
+    super.key,
+    required this.passage,
+    required this.book,
+    required this.showsChapter,
+  });
 
   final TehillimPassage passage;
   final TehillimBook book;
+
+  /// False inside a run of stanzas of the same psalm.
+  final bool showsChapter;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -132,22 +358,25 @@ class _Passage extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Heading(
-          'פרק ${HebrewFormatter.toHebrewNumeral(passage.chapter)}',
-          size: 20 * factor,
-        ),
+        if (showsChapter)
+          _Heading(
+            'פרק ${HebrewFormatter.toHebrewNumeral(passage.chapter)}',
+            size: 20 * factor,
+          ),
         if (passage.chapter == _alphabeticPsalm)
           for (var i = 0; i < verses.length; i += _versesPerLetter) ...[
             _Heading(_letterOf(verses[i].$1), size: 18 * factor),
-            _verses(verses.skip(i).take(_versesPerLetter).toList(), factor),
+            _verses(
+                context, verses.skip(i).take(_versesPerLetter).toList(), factor),
           ]
         else
-          _verses(verses, factor),
+          _verses(context, verses, factor),
       ],
     );
   }
 
-  Widget _verses(List<(int, String)> verses, double factor) {
+  Widget _verses(
+      BuildContext context, List<(int, String)> verses, double factor) {
     return Text.rich(
       TextSpan(children: [
         for (final (i, (number, text)) in verses.indexed) ...[
@@ -155,7 +384,7 @@ class _Passage extends ConsumerWidget {
             text: '${HebrewFormatter.toHebrewNumeral(number)} ',
             style: TextStyle(
               fontSize: 14 * factor,
-              color: AppColors.textSecondary,
+              color: context.colors.textSecondary,
             ),
           ),
           TextSpan(text: i == verses.length - 1 ? text : '$text\n'),
@@ -165,7 +394,7 @@ class _Passage extends ConsumerWidget {
       style: GoogleFonts.notoSerifHebrew(
         fontSize: 22 * factor,
         height: 1.6,
-        color: AppColors.primaryDark,
+        color: context.colors.prayerText,
       ),
     );
   }
@@ -185,7 +414,7 @@ class _Heading extends StatelessWidget {
           style: TextStyle(
             fontSize: size,
             fontWeight: FontWeight.w800,
-            color: AppColors.primary,
+            color: context.colors.primary,
           ),
         ),
       );

@@ -8,7 +8,7 @@
 # privacy manifest are all configured in the repo (ios/ + ci/configure_ios.rb).
 #
 # ┌─ ONE-TIME SETUP IN THE CODEMAGIC UI (before the first build) ──────────────┐
-# │ 1. Connect this repo (github.com/IsraelCIL/SiddurAmIsrael).                 │
+# │ 1. Connect this repo (github.com/SiddurAmIsrael/SiddurAmIsrael).            │
 # │ 2. Add your App Store Connect API key:                                      │
 # │      Codemagic → Teams/User settings → Integrations → App Store Connect.    │
 # │    Name the integration EXACTLY:  SmartSiddur_ASC                           │
@@ -45,6 +45,7 @@ workflows:
         - ios_signing
       vars:
         BUNDLE_ID: "com.sidduramisrael.app"   # ← must match the committed ios/ project + App Store Connect
+        ENABLE_IOS_WIDGET: "false"            # "true" after the portal steps in docs/IOS_APP_STORE.md
       flutter: 3.50.4        # matches README.md; change to "stable" if this exact version is unavailable
       xcode: latest
       cocoapods: default
@@ -90,6 +91,12 @@ workflows:
             --type IOS_APP_STORE \
             --certificate-key "@env:CERTIFICATE_PRIVATE_KEY" \
             --create
+          if [ "$ENABLE_IOS_WIDGET" = "true" ]; then
+            app-store-connect fetch-signing-files "$BUNDLE_ID.ZmanimWidget" \
+              --type IOS_APP_STORE \
+              --certificate-key "@env:CERTIFICATE_PRIVATE_KEY" \
+              --create
+          fi
           keychain add-certificates
           xcode-project use-profiles
 
@@ -142,6 +149,7 @@ workflows:
         - ios_signing
       vars:
         BUNDLE_ID: "com.sidduramisrael.app"   # ← must match the committed ios/ project + App Store Connect
+        ENABLE_IOS_WIDGET: "false"            # "true" after the portal steps in docs/IOS_APP_STORE.md
       flutter: 3.50.4        # matches README.md; change to "stable" if this exact version is unavailable
       xcode: latest
       cocoapods: default
@@ -187,6 +195,12 @@ workflows:
             --type IOS_APP_STORE \
             --certificate-key "@env:CERTIFICATE_PRIVATE_KEY" \
             --create
+          if [ "$ENABLE_IOS_WIDGET" = "true" ]; then
+            app-store-connect fetch-signing-files "$BUNDLE_ID.ZmanimWidget" \
+              --type IOS_APP_STORE \
+              --certificate-key "@env:CERTIFICATE_PRIVATE_KEY" \
+              --create
+          fi
           keychain add-certificates
           xcode-project use-profiles
 

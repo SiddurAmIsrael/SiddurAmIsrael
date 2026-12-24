@@ -30,7 +30,7 @@ class FontSizeControl extends ConsumerWidget {
           text,
           textScaler: TextScaler.noScaling,
           style: TextStyle(
-            color: enabled ? Colors.white : AppColors.onPrimaryTrack,
+            color: enabled ? context.colors.onPrimary : context.colors.onPrimaryTrack,
             fontSize: size,
             height: 1,
             fontWeight: FontWeight.w800,
@@ -40,7 +40,7 @@ class FontSizeControl extends ConsumerWidget {
     }
 
     return Material(
-      color: AppColors.primary,
+      color: context.colors.primary,
       shape: const StadiumBorder(),
       child: Row(
         mainAxisSize: MainAxisSize.min,

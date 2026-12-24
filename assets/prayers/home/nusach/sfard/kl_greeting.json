@@ -1,0 +1,126 @@
+{
+  "id": "kl_greeting",
+  "sections": [
+    {
+      "text": [
+        "שלוש פעמים:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": [
+        "בָּרוּךְ יוֹצְרֵךְ בָּרוּךְ עוֹשֵׂךְ בָּרוּךְ קוֹנֵךְ בָּרוּךְ בּוֹרְאֵךְ:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": [
+        "שלוש פעמים:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": [
+        "כְּשֵׁם שֶׁאֲנִי רוֹקֵד כְּנֶגְדֵּךְ וְאֵינִי יָכוֹל לִנְגֽוֹעַ בָּךְ כָּךְ לֹא",
+        "יוּכְלוּ כָּל אוֹיְבַי לִנְגֽוֹעַ בִּי לְרָעָה:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": [
+        "שלוש פעמים:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": [
+        "תִּפֹּל עֲלֵיהֶם אֵימָֽתָה וָפַֽחַד בִּגְדֹל זְרוֹעֲךָ יִדְּמוּ כָּאָֽבֶן:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": [
+        "שלוש פעמים:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": [
+        "כָּאָֽבֶן יִדְּמוּ זְרוֹעֲךָ בִּגְדֹל וָפַֽחַד אֵימָֽתָה עֲלֵיהֶם תִּפֹּל:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": [
+        "שלוש פעמים:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": [
+        "דָּוִד מֶֽלֶךְ יִשְׂרָאֵל חַי וְקַיָּם:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": [
+        "אומר לשלושה מחבריו:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": [
+        "שָׁלוֹם עֲלֵיכֶם:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": [
+        "והם עונים:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": [
+        "עֲלֵיכֶם שָׁלוֹם:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": [
+        "שלוש פעמים:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": [
+        "סִמָּן טוֹב וּמַזָּל טוֹב יִהְיֶה לָֽנוּ וּלְכָל יִשְׂרָאֵל אָמֵן:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

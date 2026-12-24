@@ -145,8 +145,8 @@ class _Step extends StatelessWidget {
                         fontWeight:
                             isCurrent ? FontWeight.w800 : FontWeight.w600,
                         color: isReached
-                            ? AppColors.primary
-                            : AppColors.textSecondary,
+                            ? context.colors.primary
+                            : context.colors.textSecondary,
                       ),
                     ),
                   ),
@@ -179,11 +179,11 @@ class _Bar extends StatelessWidget {
           begin: AlignmentDirectional.centerStart,
           end: AlignmentDirectional.centerEnd,
           stops: [0, fill, fill, 1],
-          colors: const [
-            AppColors.primary,
-            AppColors.primary,
-            AppColors.border,
-            AppColors.border,
+          colors: [
+            context.colors.primary,
+            context.colors.primary,
+            context.colors.border,
+            context.colors.border,
           ],
         ),
       ),

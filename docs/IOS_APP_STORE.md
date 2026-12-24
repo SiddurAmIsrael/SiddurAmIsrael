@@ -11,8 +11,8 @@ The pipeline is defined in [`codemagic.yaml`](../codemagic.yaml).
 ## Prerequisites
 
 - [x] Apple Developer Program membership (paid, $99/yr) — you have this.
-- [x] Code hosted on GitHub (`github.com/IsraelCIL/SiddurAmIsrael`).
-- [x] App icon at `assets/icon/app_icon.png` (1024×1024, opaque PNG) — generated from `smart-siddur.svg`.
+- [x] Code hosted on GitHub (`github.com/SiddurAmIsrael/SiddurAmIsrael`).
+- [x] App icon at `assets/images/app_icon.png` (1024×1024, opaque PNG) — rendered from `assets/images/app_icon.svg`.
 - [ ] Screenshots (generated later from the running app — see the final section).
 
 ---
@@ -35,7 +35,7 @@ Apple Developer portal → <https://developer.apple.com/account> → **Certifica
 → **Identifiers** → **+** → **App IDs** → **App** →
 - Description: `Siddur Am Israel`
 - Bundle ID: **Explicit** → `com.sidduramisrael.app`
-- Capabilities: leave all **off** (the app needs none).
+- Capabilities: leave all **off**; only the [widget](#home-screen-widget) needs one.
 
 > Codemagic can also auto-create this for you (`--create` flag in the signing step),
 > but creating it manually first is clearer.
@@ -61,7 +61,7 @@ App Store Connect → **Apps** → **+** → **New App** →
 ### 5. Connect Codemagic
 
 1. Sign up at <https://codemagic.io> with your GitHub account.
-2. **Add application** → pick `IsraelCIL/SiddurAmIsrael` → framework **Flutter**.
+2. **Add application** → pick `SiddurAmIsrael/SiddurAmIsrael` → framework **Flutter**.
    Codemagic detects `codemagic.yaml` automatically.
 3. Codemagic → **Teams/User settings → Integrations → App Store Connect → Connect**:
    - Name the integration **exactly** `SmartSiddur_ASC` (the YAML references this name).
@@ -69,7 +69,7 @@ App Store Connect → **Apps** → **+** → **New App** →
 
 ### 6. Push the deployment config
 
-The icon (`assets/icon/app_icon.png`) and all CI config are already in the repo on the
+The icon (`assets/images/app_icon.png`) and all CI config are already in the repo on the
 `feature/ios-app-store-deployment` branch. Merge it to `main` (or your release branch)
 and push so Codemagic can build it:
 
@@ -106,6 +106,24 @@ In App Store Connect → your app → **App Store** tab:
 7. **Add for Review** → **Submit**.
 
 Apple review typically takes 24–48 hours.
+
+---
+
+## Home-screen widget
+
+The widget is a separate extension that shares data with the app through an App Group.
+Apple requires both to be registered once; until then the builds leave the widget out.
+
+1. Developer portal → **Identifiers** → **+** → **App Groups** →
+   `group.com.sidduramisrael.app`.
+2. **Identifiers** → `com.sidduramisrael.app` → turn on **App Groups** → **Configure** →
+   choose the group → **Save**.
+3. **Identifiers** → **+** → **App IDs** → **App** → bundle ID
+   `com.sidduramisrael.app.ZmanimWidget`, with **App Groups** on and the same group.
+4. **Profiles** → delete the App Store profile of `com.sidduramisrael.app`, so that
+   Codemagic creates a new one that includes the group.
+5. Set `ENABLE_IOS_WIDGET: "true"` in the iOS workflows of `codemagic.yaml`, and try it
+   with `ios-testflight` first.
 
 ---
 

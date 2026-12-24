@@ -2,22 +2,30 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:siddur_am_israel_chai/core/utils/hebrew_formatter.dart';
+import 'package:siddur_am_israel_chai/domain/entities/reading_position.dart';
 import 'package:siddur_am_israel_chai/domain/entities/tehillim.dart';
+import 'package:siddur_am_israel_chai/domain/entities/tehillim_progress.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/pages/berachot/berachot_screen.dart';
+import 'package:siddur_am_israel_chai/presentation/pages/tehillim/tehillim_names_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/tehillim/tehillim_reader_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/tehillim_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/menu_tile.dart';
 
-/// Today's portions of Tehillim, and every chapter by number.
+/// Today's portions of Tehillim, special selections, the round in progress and
+/// every chapter by number.
 class TehillimScreen extends ConsumerWidget {
   const TehillimScreen({super.key});
 
-  static void _open(BuildContext context, String title, TehillimPortion p) {
-    Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => TehillimReaderScreen(title: title, portion: p),
-    ));
-  }
+  static void _open(BuildContext context, String title, TehillimPortion p) =>
+      _push(context, TehillimReaderScreen(title: title, portion: p));
+
+  static void _push(BuildContext context, Widget screen) =>
+      Navigator.of(context)
+          .push(MaterialPageRoute<void>(builder: (_) => screen));
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -26,6 +34,8 @@ class TehillimScreen extends ConsumerWidget {
     final month = ref.watch(tehillimOfMonthDayProvider);
     final week = ref.watch(tehillimOfWeekdayProvider);
     final book = ref.watch(tehillimBookProvider).valueOrNull;
+    final bookmark = ref.watch(tehillimBookmarkProvider);
+    final progress = ref.watch(tehillimProgressProvider);
 
     final monthDay = '${HebrewFormatter.toHebrewNumeral(date.day)} '
         '${HebrewFormatter.monthName(date.month)}';
@@ -38,6 +48,24 @@ class TehillimScreen extends ConsumerWidget {
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
             sliver: SliverList.list(children: [
+              if (bookmark != null) ...[
+                MenuTile(
+                  title: s.t('tehillim_resume'),
+                  subtitle: _placeOf(bookmark),
+                  icon: Icons.bookmark,
+                  onTap: () => _push(
+                    context,
+                    TehillimReaderScreen(
+                      title: bookmark.title,
+                      portion: bookmark.portion,
+                      startAt: bookmark.index,
+                      openingId: bookmark.openingId,
+                      closingId: bookmark.closingId,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 7),
+              ],
               _PortionCard(
                 caption: s.t('tehillim_month'),
                 title: monthDay,
@@ -52,16 +80,41 @@ class TehillimScreen extends ConsumerWidget {
                 portion: week,
                 onTap: () => _open(context, weekday, week),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(0, 24, 0, 12),
-                child: Text(
-                  s.t('tehillim_chapters'),
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.textPrimary,
+              const SizedBox(height: 7),
+              MenuTile(
+                title: s.t('tehillim_names'),
+                subtitle: s.t('tehillim_names_sub'),
+                icon: Icons.favorite_outline,
+                onTap: () => _push(context, const TehillimNamesScreen()),
+              ),
+              MenuTile(
+                title: s.t('tikkun_haklali'),
+                subtitle: s.t('tikkun_haklali_sub'),
+                icon: Icons.auto_stories_outlined,
+                onTap: () => _push(
+                  context,
+                  TehillimReaderScreen(
+                    title: s.t('tikkun_haklali'),
+                    portion:
+                        ref.read(tehillimSelectionsProvider).tikkunHaklali,
+                    openingId: 'tikkun_haklali_opening',
+                    closingId: 'tikkun_haklali_closing',
                   ),
                 ),
+              ),
+              for (final id in const ['tehillim_before', 'tehillim_after'])
+                MenuTile(
+                  title: s.t(id),
+                  icon: Icons.menu_book_outlined,
+                  onTap: () =>
+                      openPrayer(context, s.t(id), commonPrayerProvider(id)),
+                ),
+              MenuHeading(s.t('tehillim_chapters')),
+              _Round(
+                progress: progress,
+                strings: s,
+                onRestart: () =>
+                    ref.read(tehillimProgressProvider.notifier).restart(),
               ),
             ]),
           ),
@@ -77,6 +130,7 @@ class TehillimScreen extends ConsumerWidget {
               itemCount: TehillimBook.chapterCount,
               itemBuilder: (context, i) => _ChapterCell(
                 chapter: i + 1,
+                isRead: progress.read.contains(i + 1),
                 onTap: () => _open(
                   context,
                   s.t('tab_tehillim'),
@@ -92,11 +146,82 @@ class TehillimScreen extends ConsumerWidget {
                 child: Text(
                   '${book.source} (${book.license}). ${book.changes}.',
                   textDirection: TextDirection.rtl,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
-                    color: AppColors.textSecondary,
+                    color: context.colors.textSecondary,
                   ),
                 ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// "כ״ג אייר · פרק ק״ח"; a single chapter needs no title.
+String _placeOf(TehillimBookmark bookmark) => [
+      if (bookmark.portion.passages.length > 1) bookmark.title,
+      tehillimPassageLabel(bookmark.passage),
+    ].join(' · ');
+
+/// How much of the book was read in this round.
+class _Round extends StatelessWidget {
+  const _Round({
+    required this.progress,
+    required this.strings,
+    required this.onRestart,
+  });
+
+  final TehillimProgress progress;
+  final AppStrings strings;
+  final VoidCallback onRestart;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final style = TextStyle(fontSize: 16, color: colors.textSecondary);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  strings
+                      .t('tehillim_progress')
+                      .replaceFirst('{read}', '${progress.read.length}')
+                      .replaceFirst('{all}', '${TehillimBook.chapterCount}'),
+                  style: style,
+                ),
+              ),
+              if (progress.read.isNotEmpty)
+                TextButton(
+                  onPressed: onRestart,
+                  child: Text(strings.t('tehillim_restart')),
+                ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: progress.fraction,
+              minHeight: 8,
+              color: colors.primary,
+              backgroundColor: colors.surface,
+            ),
+          ),
+          if (progress.completed > 0)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                strings
+                    .t('tehillim_completed')
+                    .replaceFirst('{count}', '${progress.completed}'),
+                style: style,
               ),
             ),
         ],
@@ -122,9 +247,9 @@ class _PortionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ink = isPrimary ? Colors.white : AppColors.primary;
+    final ink = isPrimary ? context.colors.onPrimary : context.colors.primary;
     return Material(
-      color: isPrimary ? AppColors.primary : AppColors.surface,
+      color: isPrimary ? context.colors.primary : context.colors.surface,
       borderRadius: BorderRadius.circular(14),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -158,15 +283,21 @@ class _PortionCard extends StatelessWidget {
 }
 
 class _ChapterCell extends StatelessWidget {
-  const _ChapterCell({required this.chapter, required this.onTap});
+  const _ChapterCell({
+    required this.chapter,
+    required this.isRead,
+    required this.onTap,
+  });
 
   final int chapter;
+  final bool isRead;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     return Material(
-      color: AppColors.surface,
+      color: isRead ? colors.primary : colors.surface,
       borderRadius: BorderRadius.circular(12),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -178,10 +309,10 @@ class _ChapterCell extends StatelessWidget {
               fit: BoxFit.scaleDown,
               child: Text(
                 HebrewFormatter.toHebrewNumeral(chapter),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 19,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.primary,
+                  color: isRead ? colors.onPrimary : colors.primary,
                 ),
               ),
             ),

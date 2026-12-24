@@ -71,11 +71,11 @@ class _PrayerInlineToggle extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Tallit toggle: segmented control (not a simple on/off switch)
     if (segmentId == 'inline_toggle_tallit_gadol') {
-      return _buildTallitSegmented(ref);
+      return _buildTallitSegmented(context, ref);
     }
     // Kohanim toggle: section title + switch with "יש כהנים" label
     if (segmentId == 'inline_toggle_kohanim') {
-      return _buildKohanumToggle(ref);
+      return _buildKohanumToggle(context, ref);
     }
     // Birkat HaMazon meal-type selector (שבע ברכות / ברית מילה).
     // "רגילה" is not shown — it is the implicit default when nothing is
@@ -87,6 +87,7 @@ class _PrayerInlineToggle extends ConsumerWidget {
         (MealType.britMilah, 'ברית מילה'),
       ];
       return _buildSegmentedChoice<MealType>(
+        context: context,
         current: value,
         options: options,
         onSelect: (v) {
@@ -98,7 +99,7 @@ class _PrayerInlineToggle extends ConsumerWidget {
     }
     // Me'ein Shalosh: multi-select food types + small Eretz-Yisrael toggles.
     if (segmentId == 'inline_toggle_meein') {
-      return _buildMeeinToggle(ref);
+      return _buildMeeinToggle(context, ref);
     }
     final (label, value, onChanged) = _resolve(ref);
     return _InlineCheckRow(
@@ -108,23 +109,23 @@ class _PrayerInlineToggle extends ConsumerWidget {
     );
   }
 
-  Widget _buildKohanumToggle(WidgetRef ref) {
+  Widget _buildKohanumToggle(BuildContext context, WidgetRef ref) {
     final einKohanim = ref.watch(einKohanimProvider);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
       child: Material(
-        color: AppColors.surface,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(10),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           child: Row(
             textDirection: TextDirection.rtl,
             children: [
-              const Text(
+              Text(
                 'ברכת כהנים',
                 style: TextStyle(
                   fontSize: 14,
-                  color: AppColors.primaryDarker,
+                  color: context.colors.primary,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -143,16 +144,16 @@ class _PrayerInlineToggle extends ConsumerWidget {
     );
   }
 
-  Widget _buildTallitSegmented(WidgetRef ref) {
+  Widget _buildTallitSegmented(BuildContext context, WidgetRef ref) {
     final isGadol = ref.watch(wearsTallitGadolProvider);
-    final activeStyle = const TextStyle(
+    final activeStyle = TextStyle(
       fontSize: 14,
       fontWeight: FontWeight.w700,
-      color: AppColors.primaryDarker,
+      color: context.colors.primary,
     );
     final inactiveStyle = TextStyle(
       fontSize: 13,
-      color: AppColors.primaryDarker.withValues(alpha: 0.45),
+      color: context.colors.primary.withValues(alpha: 0.45),
     );
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -173,7 +174,7 @@ class _PrayerInlineToggle extends ConsumerWidget {
               value: !isGadol, // RTL flips knob direction → invert value
               onChanged: (v) =>
                   ref.read(wearsTallitGadolProvider.notifier).set(!v),
-              activeColor: AppColors.primary,
+              activeColor: context.colors.primary,
             ),
             const SizedBox(width: 8),
             // Left label: ברכת ציצית
@@ -192,6 +193,7 @@ class _PrayerInlineToggle extends ConsumerWidget {
   /// Generic multi-option chip row for transient meal-context choices.
   /// Renders each option as a tappable pill; the selected one is filled.
   Widget _buildSegmentedChoice<T>({
+    required BuildContext context,
     required T current,
     required List<(T, String)> options,
     required void Function(T) onSelect,
@@ -212,13 +214,13 @@ class _PrayerInlineToggle extends ConsumerWidget {
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                 decoration: BoxDecoration(
                   color: value == current
-                      ? AppColors.primary
-                      : AppColors.surface,
+                      ? context.colors.primary
+                      : context.colors.surface,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
                     color: value == current
-                        ? AppColors.primary
-                        : AppColors.borderLight,
+                        ? context.colors.primary
+                        : context.colors.border,
                   ),
                 ),
                 child: Text(
@@ -229,8 +231,8 @@ class _PrayerInlineToggle extends ConsumerWidget {
                     fontWeight:
                         value == current ? FontWeight.w700 : FontWeight.w500,
                     color: value == current
-                        ? Colors.white
-                        : AppColors.primaryDarker,
+                        ? context.colors.onPrimary
+                        : context.colors.primary,
                   ),
                 ),
               ),
@@ -244,7 +246,7 @@ class _PrayerInlineToggle extends ConsumerWidget {
   /// gefen / perot) plus, beneath it, small unobtrusive Eretz-Yisrael
   /// provenance toggles that appear only for the selected types (the grain
   /// toggle only in Edot HaMizrach).
-  Widget _buildMeeinToggle(WidgetRef ref) {
+  Widget _buildMeeinToggle(BuildContext context, WidgetRef ref) {
     final types = ref.watch(meeinTypesProvider);
     final nusach = ref.watch(nusachProvider);
     final gefenEy = ref.watch(meeinGefenEyProvider);
@@ -265,10 +267,10 @@ class _PrayerInlineToggle extends ConsumerWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           decoration: BoxDecoration(
-            color: selected ? AppColors.primary : AppColors.surface,
+            color: selected ? context.colors.primary : context.colors.surface,
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: selected ? AppColors.primary : AppColors.borderLight,
+              color: selected ? context.colors.primary : context.colors.border,
             ),
           ),
           child: Text(
@@ -277,7 +279,7 @@ class _PrayerInlineToggle extends ConsumerWidget {
             style: TextStyle(
               fontSize: 15,
               fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-              color: selected ? Colors.white : AppColors.primaryDarker,
+              color: selected ? context.colors.onPrimary : context.colors.primary,
             ),
           ),
         ),
@@ -292,11 +294,11 @@ class _PrayerInlineToggle extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(
             color: value
-                ? AppColors.primary.withValues(alpha: 0.12)
+                ? context.colors.primary.withValues(alpha: 0.12)
                 : Colors.transparent,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: value ? AppColors.primary : AppColors.borderLight,
+              color: value ? context.colors.primary : context.colors.border,
             ),
           ),
           child: Row(
@@ -306,7 +308,7 @@ class _PrayerInlineToggle extends ConsumerWidget {
               Icon(
                 value ? Icons.check_circle : Icons.circle_outlined,
                 size: 13,
-                color: value ? AppColors.primary : AppColors.textSecondary,
+                color: value ? context.colors.primary : context.colors.textSecondary,
               ),
               const SizedBox(width: 4),
               Text(
@@ -314,7 +316,7 @@ class _PrayerInlineToggle extends ConsumerWidget {
                 textDirection: TextDirection.rtl,
                 style: TextStyle(
                   fontSize: 12,
-                  color: value ? AppColors.primary : AppColors.textSecondary,
+                  color: value ? context.colors.primary : context.colors.textSecondary,
                 ),
               ),
             ],
@@ -427,15 +429,15 @@ class _InlineCheckRow extends StatelessWidget {
               style: TextStyle(
                 fontSize: 14,
                 color: value
-                    ? AppColors.primaryDarker
-                    : AppColors.primaryDarker.withValues(alpha: 0.55),
+                    ? context.colors.primary
+                    : context.colors.primary.withValues(alpha: 0.55),
                 fontWeight: value ? FontWeight.w600 : FontWeight.normal,
               ),
             ),
             Checkbox(
               value: value,
               onChanged: (v) => onChanged(v ?? false),
-              activeColor: AppColors.primary,
+              activeColor: context.colors.primary,
               visualDensity: VisualDensity.compact,
               materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
@@ -464,7 +466,7 @@ class PrayerTextWidget extends ConsumerWidget {
     final bodyStyle = GoogleFonts.notoSerifHebrew(
       fontSize: 22 * factor,
       height: 1.5,
-      color: AppColors.primaryDark,
+      color: context.colors.prayerText,
     );
 
     if (segment.optional) {
@@ -493,9 +495,18 @@ class PrayerTextWidget extends ConsumerWidget {
 
     final noTrailing = _noTrailingSpace.contains(segment.id);
     final noTop = _noTopPadding.contains(segment.id);
+    // Said only because of today's date: a coloured line runs beside it.
+    final isToday = segment.isToday;
 
-    return Padding(
-      padding: EdgeInsets.fromLTRB(20, noTop ? 0 : 12, 20, 0),
+    return Container(
+      padding: EdgeInsets.fromLTRB(20, noTop ? 0 : 12, isToday ? 16 : 20, 0),
+      decoration: isToday
+          ? BoxDecoration(
+              border: Border(
+                right: BorderSide(color: context.colors.seasonal, width: 4),
+              ),
+            )
+          : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -506,7 +517,9 @@ class PrayerTextWidget extends ConsumerWidget {
               style: TextStyle(
                 fontSize: 14 * factor,
                 fontWeight: FontWeight.w700,
-                color: AppColors.primary,
+                color: isToday
+                    ? context.colors.seasonal
+                    : context.colors.primary,
                 letterSpacing: 0.5,
               ),
             ),
@@ -577,7 +590,9 @@ class _OptionalSegmentTileState extends ConsumerState<_OptionalSegmentTile> {
     final headerStyle = TextStyle(
       fontSize: 14 * widget.factor,
       fontWeight: FontWeight.w700,
-      color: AppColors.primary,
+      color: widget.segment.isToday
+          ? context.colors.seasonal
+          : context.colors.primary,
       letterSpacing: 0.5,
     );
 
@@ -604,7 +619,7 @@ class _OptionalSegmentTileState extends ConsumerState<_OptionalSegmentTile> {
                 Icon(
                   _expanded ? Icons.expand_less : Icons.expand_more,
                   size: 20 * widget.factor,
-                  color: AppColors.primary,
+                  color: context.colors.primary,
                 ),
                 const SizedBox(width: 6),
                 Flexible(
@@ -623,7 +638,7 @@ class _OptionalSegmentTileState extends ConsumerState<_OptionalSegmentTile> {
               style: widget.bodyStyle,
             ),
             const SizedBox(height: 8),
-            const Divider(height: 1, color: AppColors.borderLight),
+            Divider(height: 1, color: context.colors.border),
           ],
         ),
       ),
@@ -640,20 +655,20 @@ class _OmerSummary extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final async = ref.watch(currentOmerDayProvider);
     return async.when(
-      data: (day) => day == null ? const SizedBox.shrink() : _summary(day),
+      data: (day) => day == null ? const SizedBox.shrink() : _summary(context, day),
       loading: () => const SizedBox.shrink(),
       error: (_, __) => const SizedBox.shrink(),
     );
   }
 
-  Widget _summary(OmerDay day) {
+  Widget _summary(BuildContext context, OmerDay day) {
     final labelStyle = TextStyle(
       fontSize: 13 * factor,
-      color: AppColors.textSecondary,
+      color: context.colors.textSecondary,
     );
     final valueStyle = TextStyle(
       fontSize: 15 * factor,
-      color: AppColors.textPrimary,
+      color: context.colors.textPrimary,
       fontWeight: FontWeight.w600,
     );
     Widget pair(String label, String value) => Column(
@@ -670,9 +685,9 @@ class _OmerSummary extends ConsumerWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: context.colors.surface,
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: AppColors.borderLight),
+          border: Border.all(color: context.colors.border),
         ),
         child: Directionality(
           textDirection: TextDirection.rtl,

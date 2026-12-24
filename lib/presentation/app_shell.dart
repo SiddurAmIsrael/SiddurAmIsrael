@@ -2,16 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
 import 'package:siddur_am_israel_chai/domain/services/service_time_resolver.dart';
+import 'package:siddur_am_israel_chai/domain/services/widget_schedule.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/berachot/berachot_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/calendar/calendar_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/prayers/prayer_menu_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/settings/settings_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/tehillim/tehillim_screen.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/device_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
+import 'package:siddur_am_israel_chai/presentation/theme/app_icons.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_theme.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/reader_controls.dart';
 
 /// Top-level shell with 5 bottom tabs:
 ///   0 → Prayers   (Shacharit / Mincha / Maariv — opens on the current service)
@@ -32,6 +38,51 @@ class AppShell extends ConsumerStatefulWidget {
 }
 
 class _AppShellState extends ConsumerState<AppShell> {
+  /// A short absence must not rebuild a prayer that is being read.
+  static const _staleAfter = Duration(minutes: 10);
+
+  late final _lifecycle = AppLifecycleListener(
+    onResume: () {
+      _keepScreenOn(ref.read(keepScreenOnProvider));
+      _refreshDate();
+    },
+    onHide: _hideReader,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle; // starts listening
+    _keepScreenOn(ref.read(keepScreenOnProvider));
+    _schedule(ref.read(noticesProvider));
+    _updateWidget(ref.read(widgetZmanimProvider));
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  void _schedule(List<Notice> notices) =>
+      ref.read(notificationSchedulerProvider).replaceAll(notices);
+
+  void _updateWidget(List<WidgetZman> zmanim) => ref
+      .read(zmanimWidgetProvider)
+      .update(zmanim, place: ref.read(effectiveCityProvider).name);
+
+  void _keepScreenOn(bool isOn) => ref.read(screenAwakeProvider).keepOn(isOn);
+
+  /// The text on screen is no longer read.
+  void _hideReader() => ref.read(readerHiddenSignal.notifier).state++;
+
+  void _refreshDate() {
+    final now = DateTime.now();
+    final shown = ref.read(sessionNowProvider);
+    if (now.difference(shown) < _staleAfter) return;
+    ref.read(sessionNowProvider.notifier).state = now;
+  }
+
   int _currentIndex = 0;
   // Tab to return to when leaving Settings via its back arrow.
   int _previousIndex = 0;
@@ -47,6 +98,7 @@ class _AppShellState extends ConsumerState<AppShell> {
 
   void _goTo(int i) {
     if (i == _currentIndex) return;
+    _hideReader();
     setState(() {
       _previousIndex = _currentIndex;
       _currentIndex = i;
@@ -77,6 +129,9 @@ class _AppShellState extends ConsumerState<AppShell> {
   @override
   Widget build(BuildContext context) {
     final s = ref.watch(appStringsProvider);
+    ref.listen(noticesProvider, (_, notices) => _schedule(notices));
+    ref.listen(widgetZmanimProvider, (_, zmanim) => _updateWidget(zmanim));
+    ref.listen(keepScreenOnProvider, (_, isOn) => _keepScreenOn(isOn));
 
     final screens = <Widget>[
       _PrayersTab(navKey: _prayersNavKey, onOpenSettings: _openSettings),
@@ -87,44 +142,28 @@ class _AppShellState extends ConsumerState<AppShell> {
     ];
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: AppTheme.systemBars,
+      value: AppTheme.systemBars(Theme.of(context).brightness),
       child: Scaffold(
         body: SafeArea(
           bottom: false,
           child: IndexedStack(index: _currentIndex, children: screens),
         ),
         bottomNavigationBar: DecoratedBox(
-          decoration: const BoxDecoration(
-            border: Border(top: BorderSide(color: AppColors.border)),
+          decoration: BoxDecoration(
+            border: Border(top: BorderSide(color: context.colors.border)),
           ),
           child: NavigationBar(
             selectedIndex: _currentIndex,
             onDestinationSelected: _onTapTab,
             destinations: [
-              NavigationDestination(
-                icon: const Icon(Icons.auto_stories_outlined),
-                selectedIcon: const Icon(Icons.auto_stories),
-                label: s.t('tab_prayers'),
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.wine_bar_outlined),
-                selectedIcon: const Icon(Icons.wine_bar),
-                label: s.t('tab_berachot'),
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.menu_book_outlined),
-                selectedIcon: const Icon(Icons.menu_book),
-                label: s.t('tab_tehillim'),
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.calendar_today_outlined),
-                selectedIcon: const Icon(Icons.calendar_today),
-                label: s.t('tab_calendar'),
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.tune),
-                label: s.t('tab_settings'),
-              ),
+              for (final (icon, label) in [
+                (AppIcons.prayers, 'tab_prayers'),
+                (AppIcons.berachot, 'tab_berachot'),
+                (AppIcons.tehillim, 'tab_tehillim'),
+                (AppIcons.calendar, 'tab_calendar'),
+                (AppIcons.settings, 'tab_settings'),
+              ])
+                NavigationDestination(icon: Icon(icon), label: s.t(label)),
             ],
           ),
         ),

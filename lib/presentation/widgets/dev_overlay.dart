@@ -56,7 +56,7 @@ class _DevFab extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
           decoration: BoxDecoration(
             color: isActive
-                ? AppColors.primary.withValues(alpha: 0.92)
+                ? AppColors.light.primary.withValues(alpha: 0.92)
                 : Colors.black.withValues(alpha: 0.55),
             borderRadius: BorderRadius.circular(20),
             boxShadow: [
@@ -124,8 +124,8 @@ class _DevPanelState extends ConsumerState<_DevPanel> {
     final effective = override ?? DateTime.now();
 
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.background,
+      decoration: BoxDecoration(
+        color: AppColors.light.background,
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       padding: EdgeInsets.only(
@@ -142,12 +142,12 @@ class _DevPanelState extends ConsumerState<_DevPanel> {
             // ── Header ──────────────────────────────────────────────────────
             Row(
               children: [
-                const Icon(Icons.bug_report, color: AppColors.primary, size: 18),
+                Icon(Icons.bug_report, color: AppColors.light.primary, size: 18),
                 const SizedBox(width: 6),
-                const Text(
+                Text(
                   'כלי פיתוח — תאריך ושעה',
                   style: TextStyle(
-                    color: AppColors.primary,
+                    color: AppColors.light.primary,
                     fontWeight: FontWeight.w700,
                     fontSize: 15,
                   ),
@@ -156,9 +156,9 @@ class _DevPanelState extends ConsumerState<_DevPanel> {
                 if (override != null)
                   TextButton(
                     onPressed: _reset,
-                    child: const Text(
+                    child: Text(
                       'איפוס לזמן אמיתי',
-                      style: TextStyle(color: AppColors.primary),
+                      style: TextStyle(color: AppColors.light.primary),
                     ),
                   ),
                 IconButton(
@@ -175,12 +175,12 @@ class _DevPanelState extends ConsumerState<_DevPanel> {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               decoration: BoxDecoration(
                 color: override != null
-                    ? AppColors.primary.withValues(alpha: 0.08)
+                    ? AppColors.light.primary.withValues(alpha: 0.08)
                     : Colors.grey.shade100,
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(
                   color: override != null
-                      ? AppColors.primary.withValues(alpha: 0.3)
+                      ? AppColors.light.primary.withValues(alpha: 0.3)
                       : Colors.grey.shade300,
                 ),
               ),
@@ -191,7 +191,7 @@ class _DevPanelState extends ConsumerState<_DevPanel> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color:
-                      override != null ? AppColors.primary : Colors.grey,
+                      override != null ? AppColors.light.primary : Colors.grey,
                   fontWeight: FontWeight.w600,
                   fontSize: 13,
                 ),
@@ -333,8 +333,8 @@ class _SectionLabel extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: Text(
         text,
-        style: const TextStyle(
-          color: AppColors.primary,
+        style: TextStyle(
+          color: AppColors.light.primary,
           fontSize: 12,
           fontWeight: FontWeight.w700,
           letterSpacing: 0.4,
@@ -360,8 +360,8 @@ class _PickerButton extends StatelessWidget {
       icon: Icon(icon, size: 16),
       label: Text(label),
       style: OutlinedButton.styleFrom(
-        foregroundColor: AppColors.primary,
-        side: const BorderSide(color: AppColors.primary),
+        foregroundColor: AppColors.light.primary,
+        side: BorderSide(color: AppColors.light.primary),
         padding: const EdgeInsets.symmetric(vertical: 10),
       ),
       onPressed: onTap,
@@ -381,16 +381,16 @@ class _Preset extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: AppColors.light.surface,
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: AppColors.borderLight),
+          border: Border.all(color: AppColors.light.border),
         ),
         child: Text(
           label,
           textAlign: TextAlign.center,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 12,
-            color: AppColors.textPrimary,
+            color: AppColors.light.textPrimary,
             height: 1.4,
           ),
         ),

@@ -1,0 +1,381 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:siddur_am_israel_chai/presentation/pages/prayers/prayer_screen.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.dart';
+import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/menu_tile.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/prayer_text_widget.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/today_card.dart';
+
+import '../../support/app_harness.dart';
+
+void main() {
+  setUpAll(loadAppFonts);
+
+  final thursday = DateTime(2026, 12, 24, 13, 20);
+  final roshChodesh = DateTime(2027, 2, 8, 9); // 1 Adar I
+
+  ProviderContainer containerOf(WidgetTester tester) =>
+      ProviderScope.containerOf(tester.element(find.byType(NavigationBar)));
+
+  Future<void> openTile(WidgetTester tester, String title) async {
+    final tile = find.widgetWithText(MenuTile, title);
+    await scrollTo(tester, tile);
+    await tester.tap(tile);
+    await settle(tester);
+  }
+
+  group('blessings', () {
+    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+      testWidgets('$nusach: every entry opens with text', (tester) async {
+        await pumpApp(tester,
+            now: thursday, settings: {'v1.settings.nusach': nusach});
+        await tester.tap(tab('ברכות'));
+        await settle(tester);
+        for (final title in [
+          'בורא נפשות',
+          'הדלקת נרות',
+          'קידוש ליל שבת',
+          'קידוש יום שבת',
+          'הבדלה',
+          'קריאת שמע על המיטה',
+          'ברכת הלבנה',
+        ]) {
+          await openTile(tester, title);
+          expect(find.byType(PrayerTextWidget), findsWidgets, reason: title);
+          expect(find.textContaining('שגיאה'), findsNothing, reason: title);
+          expect(tester.takeException(), isNull, reason: title);
+          await shot(tester, 'home_${nusach}_$title');
+          await tester.tap(find.byType(BackButton));
+          await settle(tester);
+        }
+      });
+    }
+  });
+
+  testWidgets("today's additions are named at the top and marked in the text",
+      (tester) async {
+    await pumpApp(tester, now: roshChodesh);
+    final card = find.descendant(
+        of: find.byType(TodayCard), matching: find.byType(RichText));
+    final text = tester.widget<RichText>(card).text.toPlainText();
+    expect(text, startsWith('היום בתפילה: '));
+    expect(text, contains('אין אומרים תחנון'));
+    expect(text, contains('יעלה ויבוא'));
+    expect(text, contains('חצי הלל'));
+    expect(text, contains('מוסף'));
+    expect(text, isNot(contains('עשרת ימי תשובה')));
+    await shot(tester, 'today_rc');
+  });
+
+  testWidgets('an ordinary day has no line about today', (tester) async {
+    await pumpApp(tester, now: DateTime(2026, 12, 23, 13));
+    expect(
+        find.descendant(
+            of: find.byType(TodayCard), matching: find.byType(RichText)),
+        findsNothing);
+  });
+
+  testWidgets('a prayer continues where it was left', (tester) async {
+    await pumpApp(tester, now: thursday);
+    final view = find.descendant(
+        of: find.byType(PrayerScreen), matching: find.byType(CustomScrollView));
+    expect(find.textContaining('עצרת ב'), findsNothing);
+    await tester.drag(view, const Offset(0, -4000));
+    await settle(tester);
+    final controller = tester.widget<CustomScrollView>(view).controller!;
+    final left = controller.offset;
+    expect(left, greaterThan(1000));
+
+    // Leave and come back.
+    await tester.tap(find.byType(BackButton));
+    await settle(tester);
+    await tester.tap(find.text('מנחה').last);
+    await settle(tester);
+    final resume = find.textContaining('עצרת ב');
+    expect(resume, findsOneWidget);
+    await shot(tester, 'resume');
+    await tester.tap(resume);
+    await settle(tester);
+    expect(tester.widget<CustomScrollView>(view).controller!.offset,
+        closeTo(left, 2));
+    expect(resume, findsNothing);
+  });
+
+  testWidgets('tehillim: mark a chapter, see it on the grid, undo',
+      (tester) async {
+    await pumpApp(tester, now: thursday);
+    await tester.tap(tab('תהילים'));
+    await settle(tester);
+    await shot(tester, 'tehillim_new');
+    final grid = find.text('כ׳');
+    await scrollTo(tester, grid);
+    await tester.tap(grid);
+    await settle(tester);
+    await tester.ensureVisible(find.text('סימון כנקרא'));
+    await settle(tester);
+    await tester.tap(find.text('סימון כנקרא'));
+    await settle(tester);
+    expect(containerOf(tester).read(tehillimProgressProvider).read, {20});
+    expect(find.text('נקרא'), findsOneWidget);
+    await tester.tap(find.byType(BackButton));
+    await settle(tester);
+    final cell = tester.widget<Material>(
+        find.ancestor(of: grid, matching: find.byType(Material)).first);
+    expect(cell.color, AppColors.light.primary);
+    await shot(tester, 'tehillim_grid');
+    await tester.drag(
+        find.byType(CustomScrollView).hitTestable(), const Offset(0, 300));
+    await settle(tester);
+    expect(find.text('נקראו 1 מתוך 150 פרקים'), findsOneWidget);
+  });
+
+  testWidgets('tehillim: finishing the last chapter completes the book',
+      (tester) async {
+    await pumpApp(tester, now: thursday, settings: {
+      'v1.reading.tehillim_progress': jsonEncode({
+        'read': [for (var c = 1; c <= 150; c++) if (c != 23) c],
+        'completed': 0,
+      }),
+      'v1.reading.tehillim_bookmark': jsonEncode({
+        'title': 'תהילים',
+        'index': 0,
+        'passages': [
+          [23, 1, null],
+        ],
+      }),
+    });
+    await tester.tap(tab('תהילים'));
+    await settle(tester);
+    await tester.tap(find.text('המשך קריאה'));
+    await settle(tester);
+    await tester.ensureVisible(find.text('סימון כנקרא'));
+    await settle(tester);
+    await tester.tap(find.text('סימון כנקרא'));
+    await settle(tester);
+    expect(find.text('סיימת את ספר תהילים'), findsOneWidget);
+    await shot(tester, 'tehillim_finished');
+    final progress = containerOf(tester).read(tehillimProgressProvider);
+    expect((progress.completed, progress.read.length), (1, 0));
+    // Read to the end: nothing left to continue.
+    expect(containerOf(tester).read(tehillimBookmarkProvider), isNull);
+  });
+
+  testWidgets('tehillim: the bookmark follows and reopens at its psalm',
+      (tester) async {
+    await pumpApp(tester, now: thursday);
+    await tester.tap(tab('תהילים'));
+    await settle(tester);
+    await tester.tap(find.text('י״ד טבת'));
+    await settle(tester);
+    await tester.drag(
+        find.byType(CustomScrollView).hitTestable(), const Offset(0, -3500));
+    await settle(tester);
+    final bookmark = containerOf(tester).read(tehillimBookmarkProvider)!;
+    expect(bookmark.index, greaterThan(0));
+    await tester.tap(find.byType(BackButton));
+    await settle(tester);
+    await tester.tap(find.text('המשך קריאה'));
+    await settle(tester);
+    await shot(tester, 'tehillim_resumed');
+    final reopened = containerOf(tester).read(tehillimBookmarkProvider)!;
+    expect(reopened.index, bookmark.index);
+    // The bookmarked psalm opens the screen; earlier ones stay above it.
+    await tester.drag(
+        find.byType(CustomScrollView).hitTestable(), const Offset(0, 600));
+    await settle(tester);
+    expect(containerOf(tester).read(tehillimBookmarkProvider)!.index,
+        lessThan(bookmark.index));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('tehillim by name opens the psalms and keeps the name',
+      (tester) async {
+    await pumpApp(tester, now: thursday);
+    await tester.tap(tab('תהילים'));
+    await settle(tester);
+    await openTile(tester, 'תהילים לפי שם');
+    final open = find.widgetWithText(FilledButton, 'פתיחת הפרקים');
+    expect(tester.widget<FilledButton>(open).onPressed, isNull);
+    await tester.enterText(find.byType(TextField), 'משה בן שרה');
+    await tester.pump();
+    await tester.tap(open);
+    await settle(tester);
+    expect(find.text('פרק כ׳'), findsOneWidget);
+    await tester.tap(find.byType(BackButton));
+    await settle(tester);
+    expect(find.widgetWithText(MenuTile, 'משה בן שרה'), findsOneWidget);
+    await shot(tester, 'tehillim_names');
+    await tester.tap(find.byTooltip('הסרה'));
+    await settle(tester);
+    expect(find.widgetWithText(MenuTile, 'משה בן שרה'), findsNothing);
+  });
+
+  testWidgets('tikkun haklali has its prayers around the psalms',
+      (tester) async {
+    await pumpApp(tester, now: thursday);
+    await tester.tap(tab('תהילים'));
+    await settle(tester);
+    await openTile(tester, 'תיקון הכללי');
+    expect(find.byType(PrayerTextWidget), findsWidgets);
+    await shot(tester, 'tikkun');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('automatic scrolling is off until enabled in the settings',
+      (tester) async {
+    await pumpApp(tester, now: thursday);
+    expect(find.byTooltip('הפעלת גלילה'), findsNothing);
+  });
+
+  group('automatic scrolling', () {
+    double offset(WidgetTester tester) => tester
+        .widget<CustomScrollView>(find.descendant(
+            of: find.byType(PrayerScreen),
+            matching: find.byType(CustomScrollView)))
+        .controller!
+        .offset;
+
+    Future<void> start(WidgetTester tester) async {
+      await pumpApp(tester,
+          now: thursday, settings: {'v1.settings.auto_scroll': true});
+      await tester.tap(find.byTooltip('הפעלת גלילה'));
+      await tester.pump();
+    }
+
+    testWidgets('moves at a steady pace and goes faster on request',
+        (tester) async {
+      await start(tester);
+      await tester.pump(const Duration(seconds: 1));
+      final from = offset(tester);
+      await tester.pump(const Duration(seconds: 10));
+      final slow = offset(tester) - from;
+      expect(slow, closeTo(160, 5)); // level 3
+      await shot(tester, 'auto_scroll');
+
+      await tester.tap(find.byTooltip('מהר יותר'));
+      await tester.pump();
+      final then = offset(tester);
+      await tester.pump(const Duration(seconds: 10));
+      expect(offset(tester) - then, closeTo(200, 5)); // level 4
+      expect(containerOf(tester).read(autoScrollSpeedProvider), 4);
+      await tester.tap(find.byTooltip('עצירת גלילה'));
+      await settle(tester);
+      final stopped = offset(tester);
+      await tester.pump(const Duration(seconds: 5));
+      expect(offset(tester), stopped);
+    });
+
+    testWidgets('touching the text stops it', (tester) async {
+      await start(tester);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.drag(
+          find.byType(PrayerScreen), const Offset(0, -100));
+      await settle(tester);
+      expect(find.byTooltip('הפעלת גלילה'), findsOneWidget);
+      final stopped = offset(tester);
+      await tester.pump(const Duration(seconds: 5));
+      expect(offset(tester), stopped);
+    });
+
+    testWidgets('leaving the prayer stops it', (tester) async {
+      await start(tester);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.tap(tab('לוח'));
+      await settle(tester);
+      await tester.tap(tab('תפילות'));
+      await settle(tester);
+      expect(find.byTooltip('הפעלת גלילה'), findsOneWidget);
+    });
+  });
+
+  testWidgets('the screen is kept on, unless turned off in the settings',
+      (tester) async {
+    await pumpApp(tester, now: thursday);
+    expect(screenAwake.isOn, isTrue);
+    containerOf(tester).read(keepScreenOnProvider.notifier).set(false);
+    await tester.pump();
+    expect(screenAwake.isOn, isFalse);
+  });
+
+  group('reminders', () {
+    Future<void> openReminders(WidgetTester tester) async {
+      await pumpApp(tester, now: thursday);
+      await tester.tap(tab('הגדרות'));
+      await settle(tester);
+      final tile = find.widgetWithText(ListTile, 'תזכורות');
+      await tester.scrollUntilVisible(tile, 200,
+          scrollable: find
+              .ancestor(
+                  of: find.text('נוסח התפילה'),
+                  matching: find.byType(Scrollable))
+              .first);
+      await tester.ensureVisible(tile);
+      await settle(tester);
+      await tester.tap(tile);
+      await settle(tester);
+    }
+
+    testWidgets('turning one on schedules it, turning it off clears it',
+        (tester) async {
+      await openReminders(tester);
+      expect(notifications.notices, isEmpty);
+      final row = find.widgetWithText(SwitchListTile, 'הדלקת נרות');
+      await tester.tap(row);
+      await settle(tester);
+      expect(notifications.notices.first.title, 'הדלקת נרות');
+      expect(notifications.notices.first.at.day, 25);
+      expect(notifications.notices.first.body, 'הדלקת נרות ב־16:01');
+      final before = notifications.notices.first.at;
+      await tester.tap(find.text('60 דק׳'));
+      await settle(tester);
+      expect(before.difference(notifications.notices.first.at).inMinutes, 30);
+      await shot(tester, 'reminders');
+      await tester.tap(row);
+      await settle(tester);
+      expect(notifications.notices, isEmpty);
+    });
+
+    testWidgets('a blocked device leaves it off and says so', (tester) async {
+      await openReminders(tester);
+      notifications.isAllowed = false;
+      final row = find.widgetWithText(SwitchListTile, 'תפילת מנחה');
+      await tester.tap(row);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(tester.widget<SwitchListTile>(row).value, isFalse);
+      expect(find.textContaining('ההתראות חסומות'), findsOneWidget);
+    });
+  });
+
+  testWidgets('the home-screen widget gets the coming zmanim', (tester) async {
+    await pumpApp(tester, now: thursday);
+    expect(homeWidget.zmanim.first.label, 'שקיעת החמה');
+    expect(homeWidget.place, 'ירושלים');
+  });
+
+  testWidgets('dark mode covers every tab', (tester) async {
+    await pumpApp(tester,
+        now: roshChodesh, settings: {'v1.settings.theme_mode': 'dark'});
+    await shot(tester, 'dark_reader');
+    expect(
+      Theme.of(tester.element(find.byType(PrayerScreen))).brightness,
+      Brightness.dark,
+    );
+    for (final (label, name) in [
+      ('תפילות', 'home'),
+      ('ברכות', 'berachot'),
+      ('תהילים', 'tehillim'),
+      ('לוח', 'calendar'),
+      ('הגדרות', 'settings'),
+    ]) {
+      await tester.tap(tab(label));
+      await settle(tester);
+      await shot(tester, 'dark_$name');
+    }
+    expect(tester.takeException(), isNull);
+  });
+}

@@ -2,6 +2,8 @@
 
 Paste each field into App Store Connect under the matching **localization**
 (Hebrew = primary, English = secondary). Apple character limits noted per field.
+Google Play uses the same name and description, plus its own **short
+description**; its graphics are in [play-store/](play-store/).
 
 ---
 
@@ -19,38 +21,70 @@ Paste each field into App Store Connect under the matching **localization**
 
 **טקסט קידום (Promotional Text, ≤170):**
 ```
-סידור אורתודוקסי מלא שמציג אוטומטית את התפילה הנכונה להיום — לכל נוסח ולכל מועד, ללא צורך באינטרנט. בלי פרסומות ובלי איסוף מידע.
+חדש: תהילים, קידוש והבדלה, ברכת הלבנה, תזכורות, מצב לילה וגלילה אוטומטית. סידור לימות החול בשלושה נוסחים, ללא אינטרנט וללא פרסומות.
+```
+
+**תיאור קצר — Google Play (Short description, ≤80):**
+```
+סידור אורתודוקסי בשלושה נוסחים, מתאים את התפילה ליום ולשעה. ללא אינטרנט.
 ```
 
 **תיאור (Description, ≤4000):**
 ```
-סידור עם ישראל הוא סידור אורתודוקסי מלא הפועל ללא חיבור לאינטרנט, ומציג תמיד את התפילה הנכונה לרגע — התפילה, הנוסח וההוספות ההלכתיות המתאימות לתאריך ולשעה. בכל מקום בעולם, גם ללא קליטה.
+סידור עם ישראל הוא סידור אורתודוקסי לימות החול שפועל ללא אינטרנט ומתאים את עצמו לרגע: התפילה, הנוסח וההוספות לפי התאריך, השעה והמקום.
 
-עיקרי התכונות
+תפילות
+• שלושה נוסחים: אשכנז, ספרד ועדות המזרח
+• שחרית, מנחה וערבית. האפליקציה נפתחת ישר בתפילה של השעה
+• ראש חודש, חול המועד, חנוכה, פורים, צומות, ספירת העומר והושענות משתלבים בתאריכם
+• שורה בראש התפילה אומרת מה מיוחד היום, וההוספות מודגשות בצבע בתוך הטקסט
+• קריאת התורה לשני וחמישי ולימים המיוחדים של ימות החול
+• עצרתם באמצע? אפשר להמשיך מאותו מקום
+• גלילה אוטומטית במהירות שתבחרו, ומסך שנשאר דולק
 
-• שלושה נוסחים — אשכנז, ספרד ועדות המזרח
-• שלוש תפילות — שחרית, מנחה וערבית, נבחרות אוטומטית לפי זמני היום ההלכתיים
-• לוח שנה עברי מלא — שבת, יום טוב, חול המועד, ראש חודש, חנוכה, פורים, ימי צום, ספירת העומר, סוכות (הושענות וקרבן היום) ועוד
-• קריאת התורה — שני וחמישי, ראש חודש, חול המועד, חנוכה, פורים וימי צום
-• הוספות חכמות — האפליקציה משלבת אוטומטית את הנוסח הנכון (יעלה ויבוא, על הניסים, ספירת העומר, תחנון ועוד) לפי היום
-• הגדרות אישיות — נוסח, נוסח לגברים ולנשים על פי ההלכה, ארץ ישראל או חו"ל, תפילה במניין או ביחיד
-• ניווט נוח — קפיצה לכל קטע בתוך התפילה
-• גודל גופן מתכוונן — טקסט עברי ברור ומנוקד
-• 100% לא מקוון — ללא חשבון, ללא פרסומות, ללא מעקב וללא איסוף מידע
+ברכות
+• ברכת המזון, ברכה מעין שלוש, בורא נפשות ותפילת הדרך
+• הדלקת נרות, קידוש לליל שבת וליום השבת, והבדלה
+• קריאת שמע על המיטה וברכת הלבנה
 
-סידור עם ישראל נאמן להלכה האורתודוקסית לאורך כל הדרך.
+תהילים
+• כל הספר, לפי ימי החודש, ימי השבוע או פרקים
+• תיקון הכללי, ותפילות לפני ואחרי
+• תהילים לפי שם, לרפואה או לעילוי נשמה
+• סימון הפרקים שנקראו, עד סיום הספר
+
+זמנים וכלים
+• ציר של זמני היום, ולוח שנה עברי עם זמני שבת ויום טוב
+• תזכורות לסוף זמן קריאת שמע, מנחה, הדלקת נרות, ספירת העומר וברכת הלבנה. התזכורות לא נשלחות בשבת ובחג
+• מצפן להר הבית מכל מקום בעולם
+
+נוח לקריאה
+• טקסט מנוקד וברור בגודל שתבחרו
+• רקע לבן או מצב לילה
+• ממשק בעברית, אנגלית, רוסית וצרפתית
+
+ללא פרסומות, ללא חשבון, ללא מעקב וללא איסוף מידע.
+
+לתשומת לבכם: תפילות שבת ויום טוב אינן כלולות.
 
 ויהי רצון שיתקבלו תפילותיכם.
 ```
 
 **מילות מפתח (Keywords, ≤100, comma-separated):**
 ```
-תפילה,שחרית,מנחה,ערבית,נוסח,אשכנז,ספרד,עדות המזרח,זמנים,שבת,חנוכה,פורים,עומר,יהדות
+תפילה,שחרית,מנחה,ערבית,תהילים,קידוש,הבדלה,ברכת המזון,נוסח,אשכנז,ספרד,מזרח,זמני היום,עומר,תיקון
 ```
 
 **מה חדש (What's New):**
 ```
-גרסה ראשונה.
+עיצוב חדש, ותוספות רבות:
+• תהילים: כל הספר, תיקון הכללי, תהילים לפי שם ומעקב עד סיום הספר
+• הדלקת נרות, קידוש, הבדלה, בורא נפשות, קריאת שמע על המיטה וברכת הלבנה
+• שורה שאומרת מה מיוחד היום בתפילה, והדגשת ההוספות
+• תזכורות לזמני היום, שלא נשלחות בשבת ובחג
+• מצב לילה, גלילה אוטומטית, והמשך מהמקום שבו עצרתם
+• מצפן חדש ויציב יותר
+• תיקוני נוסח וניקוד
 ```
 
 ---
@@ -69,47 +103,83 @@ Offline Orthodox Siddur
 
 **Promotional Text (≤170):**
 ```
-A complete Orthodox siddur that automatically shows the right prayers for today — every nusach, every occasion, fully offline. No ads, no tracking.
+New: Tehillim, Kiddush, Havdalah, Kiddush Levana, reminders, dark mode and auto-scroll. A weekday siddur in three nusachim, offline and ad-free.
+```
+
+**Short description — Google Play (≤80):**
+```
+Orthodox siddur in three nusachim, adapted to the day and time. Fully offline.
 ```
 
 **Description (≤4000):**
 ```
-Siddur Am Israel is a complete, offline-first Orthodox siddur that always shows the correct prayer for the moment — the right service, nusach, and halachic additions for today's date and time. No internet connection needed, anywhere in the world.
+Siddur Am Israel is an Orthodox weekday siddur that works offline and adapts to the moment: the service, the nusach and the additions for today's date, time and place.
 
-KEY FEATURES
+PRAYERS
+• Three nusachim: Ashkenaz, Sfard and Edot HaMizrach
+• Shacharit, Mincha and Maariv. The app opens on the prayer of the hour
+• Rosh Chodesh, Chol HaMoed, Chanukah, Purim, fast days, Sefirat HaOmer and Hoshanot appear on their dates
+• A line at the top tells you what is special today, and the additions are coloured in the text
+• Torah readings for Mondays, Thursdays and special weekdays
+• Stopped in the middle? Continue from the same place
+• Automatic scrolling at your pace, and a screen that stays on
 
-• Three nusachim — Ashkenaz, Sfard, and Edot HaMizrach
-• Daily services — Shacharit, Mincha, and Maariv, selected automatically by the halachic times of day (zmanim)
-• Full Jewish calendar — Shabbat, Yom Tov, Chol HaMoed, Rosh Chodesh, Chanukah, Purim, fast days, Sefirat HaOmer, Sukkot (Hoshanot and the daily Korban), and more
-• Torah reading — Mondays & Thursdays, Rosh Chodesh, Chol HaMoed, Chanukah, Purim, and fast days
-• Smart additions — the app inserts the right text automatically (Ya'aleh VeYavo, Al HaNisim, the Omer count, Tachanun, and more) based on the day
-• Personal settings — nusach, men's and women's text per halacha, Israel or Diaspora, praying with a minyan or alone
-• Easy navigation — jump to any section within a service
-• Adjustable font size — clear, fully vowelized (nikud) Hebrew text
-• 100% offline — no account, no ads, no tracking, no data collected
+BLESSINGS
+• Birkat HaMazon, Me'ein Shalosh, Borei Nefashot and Tefilat HaDerech
+• Candle lighting, Shabbat Kiddush for night and day, and Havdalah
+• Bedtime Shema and Kiddush Levana
 
-Siddur Am Israel follows strictly Orthodox halachic practice throughout.
+TEHILLIM
+• The whole book, by day of the month, day of the week or chapter
+• Tikkun HaKlali, and the prayers before and after
+• Tehillim by name, for healing or in memory
+• Mark the chapters you have read until you finish the book
+
+TIMES AND TOOLS
+• A timeline of the day's zmanim, and a Hebrew calendar with Shabbat and Yom Tov times
+• Reminders for Shema, Mincha, candle lighting, Sefirat HaOmer and Kiddush Levana, never sent on Shabbat or Yom Tov
+• A compass towards Har HaBayit from anywhere in the world
+
+EASY TO READ
+• Clear, fully vowelized text in the size you choose
+• White background or dark mode
+• Interface in Hebrew, English, Russian and French
+
+No ads, no account, no tracking, no data collected.
+
+Please note: the Shabbat and Yom Tov services are not included.
 
 May your prayers be answered.
 ```
 
 **Keywords (≤100, comma-separated):**
 ```
-tefila,prayer,jewish,torah,shacharit,mincha,maariv,ashkenaz,sefard,nusach,zmanim,shabbat,davening
+tefila,tehillim,psalms,kiddush,havdalah,jewish,shacharit,mincha,maariv,ashkenaz,nusach,zmanim,omer
 ```
 
 **What's New:**
 ```
-Initial release.
+A new design, and much more:
+• Tehillim: the whole book, Tikkun HaKlali, Tehillim by name, and tracking until you finish
+• Candle lighting, Kiddush, Havdalah, Borei Nefashot, bedtime Shema and Kiddush Levana
+• A line that says what is special in today's prayer, with the additions highlighted
+• Reminders for the day's times, never sent on Shabbat or Yom Tov
+• Dark mode, automatic scrolling, and continuing where you stopped
+• A new, steadier compass
+• Corrections to texts and vowels
 ```
 
 ---
 
 ## Other listing fields
 
-- **Support URL (required):** your GitHub Pages site or a contact page, e.g.
-  `https://israelcil.github.io/SiddurAmIsrael/privacy-policy.html`
-- **Privacy Policy URL:** `https://israelcil.github.io/SiddurAmIsrael/privacy-policy.html`
+- **Support URL (required):** `https://github.com/SiddurAmIsrael/SiddurAmIsrael`
+- **Privacy Policy URL:** `https://sidduramisrael.github.io/SiddurAmIsrael/privacy-policy.html`
 - **Category:** Primary **Reference** (or **Lifestyle**); Secondary optional.
 - **Age rating:** answer the questionnaire → expect **4+** (no objectionable content).
 - **Price:** Free (suggested).
+
+## Screenshots
+
+Portrait, 1320×2868 (iPhone 6.9"), RGB without an alpha channel. The app is iPhone-only, so
+no iPad set is needed. Take new ones for every release that changes the design.

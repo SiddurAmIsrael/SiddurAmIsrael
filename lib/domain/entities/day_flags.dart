@@ -115,7 +115,7 @@ abstract final class DayFlag {
   // ── Tachanun ──────────────────────────────────────────────────────────────
   // skip_tachanun     → both Shacharit AND Mincha skip
   // skip_tachanun_mincha → only Mincha skips (Shacharit still says it)
-  // Note: 29 Elul and 13 Iyar get NO skip flag (explicit Halachic exception)
+  // Note: Mincha on 28 Elul and 13 Iyar gets NO skip flag (explicit Halachic exception)
   static const skipTachanun = 'skip_tachanun';
   static const skipTachanunMincha = 'skip_tachanun_mincha';
 

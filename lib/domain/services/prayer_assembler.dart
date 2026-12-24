@@ -10,6 +10,7 @@ import 'package:siddur_am_israel_chai/domain/repositories/i_sukkot_korbanot_repo
 import 'package:siddur_am_israel_chai/domain/services/i_prayer_assembler.dart';
 import 'package:siddur_am_israel_chai/domain/services/omer_post_processor.dart';
 import 'package:siddur_am_israel_chai/domain/services/sukkot_korbanot_post_processor.dart';
+import 'package:siddur_am_israel_chai/domain/services/today_marks.dart';
 
 class PrayerAssembler implements IPrayerAssembler {
   const PrayerAssembler(
@@ -20,6 +21,7 @@ class PrayerAssembler implements IPrayerAssembler {
     IKriahRepository? kriahRepository,
     OmerPostProcessor omerProcessor = const OmerPostProcessor(),
     SukkotKorbanotPostProcessor sukkotProcessor = const SukkotKorbanotPostProcessor(),
+    this.todayMarks = const TodayMarks(),
   })  : _omerRepository = omerRepository,
         _omerProcessor = omerProcessor,
         _sukkotRepository = sukkotRepository,
@@ -27,6 +29,7 @@ class PrayerAssembler implements IPrayerAssembler {
         _graSsyRepository = graSsyRepository,
         _kriahRepository = kriahRepository;
 
+  final TodayMarks todayMarks;
   final IPrayerRepository _repository;
   final IOmerMappingRepository? _omerRepository;
   final OmerPostProcessor _omerProcessor;
@@ -49,6 +52,7 @@ class PrayerAssembler implements IPrayerAssembler {
     String inheritedGroupId = '',
     // Like [inheritedGroupId] but for the nested sub-accordion id.
     String inheritedSubGroupId = '',
+    bool inheritedIsToday = false,
   }) async {
     final template = await _repository.loadTemplate(templateId);
     final contextKeys = _buildContextKeys(userContext);
@@ -65,12 +69,19 @@ class PrayerAssembler implements IPrayerAssembler {
       final effectiveSubGroup =
           inheritedSubGroupId.isNotEmpty ? inheritedSubGroupId : entry.subGroupId;
 
+      final isToday = inheritedIsToday ||
+          todayMarks.matches(
+            id: entry.segmentId + entry.subTemplateId,
+            conditionFlags: entry.conditionFlags,
+          );
+
       if (entry.subTemplateId.isNotEmpty) {
         final subSegments = await _assemble(
           templateId: entry.subTemplateId,
           userContext: userContext,
           inheritedGroupId: effectiveGroup,
           inheritedSubGroupId: effectiveSubGroup,
+          inheritedIsToday: isToday,
         );
         results.addAll(subSegments);
         continue;
@@ -83,10 +94,16 @@ class PrayerAssembler implements IPrayerAssembler {
 
       results.add(AssembledSegment(
         id: segment.id,
-        resolvedText: _assembleSections(segment.sections, contextKeys),
+        resolvedText: _assembleSections(
+          segment.id,
+          segment.sections,
+          contextKeys,
+          markToday: !isToday,
+        ),
         optional: entry.optional || segment.optional,
         groupId: effectiveGroup,
         subGroupId: effectiveSubGroup,
+        isToday: isToday,
       ));
     }
 
@@ -192,11 +209,26 @@ class PrayerAssembler implements IPrayerAssembler {
     return true;
   }
 
-  String _assembleSections(List<BlessingSection> sections, List<String> contextKeys) {
+  String _assembleSections(
+    String segmentId,
+    List<BlessingSection> sections,
+    List<String> contextKeys, {
+    required bool markToday,
+  }) {
+    String render(BlessingSection s) {
+      if (s.text.isEmpty) return '';
+      final text = s.isRubric ? '<rubric>${s.text}</rubric>' : s.text;
+      return markToday &&
+              todayMarks.matches(
+                  id: segmentId, conditionFlags: s.conditionFlags)
+          ? '<today>$text</today>'
+          : text;
+    }
+
     return sections
         .where((s) => s.conditionFlags.every(contextKeys.contains))
         .where((s) => !s.excludeFlags.any(contextKeys.contains))
-        .map((s) => s.isRubric ? '<rubric>${s.text}</rubric>' : s.text)
+        .map(render)
         .where((t) => t.isNotEmpty)
         .join('\n');
   }

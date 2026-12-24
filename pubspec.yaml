@@ -1,7 +1,7 @@
 name: siddur_am_israel_chai
 description: סידור עם ישראל — אפליקציית תפילה חכמה לאייפון
 publish_to: 'none'
-version: 1.0.6+7
+version: 1.1.0+8
 
 environment:
   sdk: ^3.8.0
@@ -44,6 +44,16 @@ dependencies:
   # Magnetometer heading for the Har HaBayit prayer-direction compass
   flutter_compass: ^0.8.0
 
+  # Keeps the screen on while praying
+  wakelock_plus: ^1.8.2
+
+  # Reminders, scheduled on the device. Version 23 needs Android Gradle Plugin 9.
+  flutter_local_notifications: ^22.3.3
+  timezone: ^0.11.2
+
+  # Home-screen widget with the next zman
+  home_widget: ^0.11.0
+
 # ─────────────────────────────────────────────────────────────────────────────
 # DEV / BUILD-TIME DEPENDENCIES
 # Code generation: dart run build_runner build --delete-conflicting-outputs
@@ -82,6 +92,10 @@ flutter:
           weight: 700
         - asset: assets/fonts/Assistant-ExtraBold.ttf
           weight: 800
+    # The filled icons of the bottom menu (see AppIcons).
+    - family: NavIcons
+      fonts:
+        - asset: assets/fonts/NavIcons.ttf
   assets:
     # google_fonts finds NotoSerifHebrew-*.ttf here instead of downloading it.
     - assets/fonts/
@@ -160,6 +174,13 @@ flutter:
     - assets/prayers/tefilat_haderech/nusach/sfard/
     - assets/prayers/tefilat_haderech/nusach/edot_mizrach/
 
+    # Home, night and Tehillim prayers
+    - assets/prayers/templates/home/
+    - assets/prayers/home/common/
+    - assets/prayers/home/nusach/ashkenaz/
+    - assets/prayers/home/nusach/sfard/
+    - assets/prayers/home/nusach/edot_mizrach/
+
     # Purim
     - assets/prayers/purim/common/
     - assets/prayers/purim/nusach/ashkenaz/
@@ -198,5 +219,5 @@ flutter:
 flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
-  image_path: "assets/images/app_icon.jpg"
+  image_path: "assets/images/app_icon.png"
   remove_alpha_ios: true

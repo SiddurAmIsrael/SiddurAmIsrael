@@ -50,10 +50,16 @@ final devDateTimeOverrideProvider = StateProvider<DateTime?>(
 // Convenience: resolves the effective "now" across all providers.
 DateTime _effectiveNow(Ref ref) {
   if (kDebugMode) {
-    return ref.watch(devDateTimeOverrideProvider) ?? DateTime.now();
+    final override = ref.watch(devDateTimeOverrideProvider);
+    if (override != null) return override;
   }
-  return DateTime.now();
+  return ref.watch(sessionNowProvider);
 }
+
+/// When the content on screen was last brought up to date. The app may stay in
+/// memory for days, so the shell refreshes this on return to the foreground;
+/// everything that depends on the date follows.
+final sessionNowProvider = StateProvider<DateTime>((ref) => DateTime.now());
 
 // Resolves the effective HEBREW-CALENDAR date. The halachic day rolls over at
 // nightfall (צאת הכוכבים), not civil midnight: once the current time is past
@@ -141,6 +147,12 @@ final prayerZmanimServiceProvider =
 
 /// The effective "now" (honours the dev override in debug builds).
 final effectiveNowProvider = Provider<DateTime>((ref) => _effectiveNow(ref));
+
+/// The exact time of an event, for stamping it. Unlike [effectiveNowProvider]
+/// it is read, never watched, so it is always fresh.
+final readClockProvider = Provider<DateTime Function()>(
+  (ref) => () => ref.read(devDateTimeOverrideProvider) ?? DateTime.now(),
+);
 
 /// Zmanim for the morning service — computed for the current civil date at the
 /// effective (GPS or selected) city. Used for the Sof-zman-Shema / Tefila notes.
@@ -267,6 +279,39 @@ final showSegmentLabelsProvider =
   () => _PersistentNotifier<bool>(
     read: (r) => r.getShowSegmentLabels(),
     write: (r, v) => r.setShowSegmentLabels(v),
+  ),
+);
+
+/// Appearance: 'light' (default), 'dark' or 'system'.
+final themeModeProvider =
+    NotifierProvider<_PersistentNotifier<String>, String>(
+  () => _PersistentNotifier<String>(
+    read: (r) => r.getThemeMode(),
+    write: (r, v) => r.setThemeMode(v),
+  ),
+);
+
+/// Whether the screen stays on while the app is open.
+final keepScreenOnProvider = NotifierProvider<_PersistentNotifier<bool>, bool>(
+  () => _PersistentNotifier<bool>(
+    read: (r) => r.getKeepScreenOn(),
+    write: (r, v) => r.setKeepScreenOn(v),
+  ),
+);
+
+/// Whether the readers offer automatic scrolling.
+final autoScrollEnabledProvider =
+    NotifierProvider<_PersistentNotifier<bool>, bool>(
+  () => _PersistentNotifier<bool>(
+    read: (r) => r.getAutoScrollEnabled(),
+    write: (r, v) => r.setAutoScrollEnabled(v),
+  ),
+);
+
+final autoScrollSpeedProvider = NotifierProvider<_PersistentNotifier<int>, int>(
+  () => _PersistentNotifier<int>(
+    read: (r) => r.getAutoScrollSpeed(),
+    write: (r, v) => r.setAutoScrollSpeed(v),
   ),
 );
 
@@ -568,20 +613,37 @@ final shacharitProvider = FutureProvider<List<AssembledSegment>>((ref) {
   );
 });
 
-final minchaProvider = FutureProvider<List<AssembledSegment>>((ref) {
-  final assembler = ref.watch(prayerAssemblerProvider);
+/// The day's context with what applies only at Mincha.
+final minchaContextProvider = Provider<UserContext>((ref) {
   final baseCtx = ref.watch(userContextProvider);
   // Inject Mincha-specific flags. tisha_beav is a whole-day flag, but Nachem
   // (and EM's Tisha B'Av chatima) only enter the bracha at Mincha.
-  final ctx = _ctxWithExtraFlags(
+  return _ctxWithExtraFlags(
     baseCtx,
     [
       DayFlag.serviceMincha,
+      if (baseCtx.activeFlags.contains(DayFlag.skipTachanunMincha))
+        DayFlag.skipTachanun,
       if (baseCtx.activeFlags.contains('tisha_beav')) 'tisha_beav_mincha',
     ],
   );
-  return assembler.assemble(templateId: 'mincha', userContext: ctx);
 });
+
+/// The context whose flags describe [service].
+final serviceContextProvider = Provider.family<UserContext, PrayerService?>(
+  (ref, service) => ref.watch(switch (service) {
+    PrayerService.mincha => minchaContextProvider,
+    PrayerService.maariv => maarivContextProvider,
+    _ => userContextProvider,
+  }),
+);
+
+final minchaProvider = FutureProvider<List<AssembledSegment>>(
+  (ref) => ref.watch(prayerAssemblerProvider).assemble(
+        templateId: 'mincha',
+        userContext: ref.watch(minchaContextProvider),
+      ),
+);
 
 /// Checks whether any of the Yom Tovim that block Vihi Noam for Ashkenaz/
 /// Sfard fall within the next 6 days (Sun–Fri) or on the next Shabbat
@@ -730,3 +792,23 @@ final tefilatHaderechProvider = FutureProvider<List<AssembledSegment>>((ref) {
     userContext: ctx,
   );
 });
+
+/// A prayer whose text depends only on the nusach, such as Kiddush or the
+/// bedtime Shema. The argument is the template name without the nusach.
+final nusachPrayerProvider =
+    FutureProvider.family<List<AssembledSegment>, String>((ref, name) {
+  final ctx = ref.watch(userContextProvider);
+  return ref.watch(prayerAssemblerProvider).assemble(
+        templateId: '${name}_${ctx.nusach}',
+        userContext: ctx,
+      );
+});
+
+/// A prayer that is the same in every nusach, by its template id.
+final commonPrayerProvider =
+    FutureProvider.family<List<AssembledSegment>, String>(
+  (ref, id) => ref.watch(prayerAssemblerProvider).assemble(
+        templateId: id,
+        userContext: ref.watch(userContextProvider),
+      ),
+);

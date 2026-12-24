@@ -29,8 +29,8 @@ class HalachicHeader extends ConsumerWidget {
           children: [
             Text(
               '$date · נוסח $nusach',
-              style: const TextStyle(
-                color: AppColors.textSecondary,
+              style: TextStyle(
+                color: context.colors.textSecondary,
                 fontSize: 16,
               ),
             ),

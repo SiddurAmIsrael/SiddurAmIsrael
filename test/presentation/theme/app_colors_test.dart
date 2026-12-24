@@ -5,7 +5,7 @@ import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 void main() {
   group('AppColors', () {
     test('scaffold background is pure opaque white', () {
-      expect(AppColors.background, const Color(0xFFFFFFFF));
+      expect(AppColors.light.background, const Color(0xFFFFFFFF));
     });
   });
 }

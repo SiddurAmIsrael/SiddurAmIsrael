@@ -1,0 +1,11 @@
+{
+  "id": "tehillim_before",
+  "name": "תפילה לפני אמירת תהילים",
+  "segments": [
+    {
+      "segment_id": "tehillim_before_prayer",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

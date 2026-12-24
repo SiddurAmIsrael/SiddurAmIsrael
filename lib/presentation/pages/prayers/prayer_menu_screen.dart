@@ -50,7 +50,7 @@ class PrayerMenuScreen extends ConsumerWidget {
     final s = ref.watch(appStringsProvider);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.colors.background,
       body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
         child: Column(
@@ -99,19 +99,19 @@ class _Header extends ConsumerWidget {
             children: [
               Text(
                 date,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 23,
                   height: 1.2,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.textPrimary,
+                  color: context.colors.textPrimary,
                 ),
               ),
               const SizedBox(height: 2),
               Text(
                 '$city · $nusach',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
-                  color: AppColors.textSecondary,
+                  color: context.colors.textSecondary,
                 ),
               ),
             ],
@@ -120,8 +120,8 @@ class _Header extends ConsumerWidget {
         const SizedBox(width: 12),
         IconButton.filled(
           style: IconButton.styleFrom(
-            backgroundColor: AppColors.surface,
-            foregroundColor: AppColors.primary,
+            backgroundColor: context.colors.surface,
+            foregroundColor: context.colors.primary,
             minimumSize: const Size(48, 48),
           ),
           icon: const Icon(Icons.explore_outlined),

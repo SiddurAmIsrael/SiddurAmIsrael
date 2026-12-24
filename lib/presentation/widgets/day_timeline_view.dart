@@ -35,13 +35,13 @@ class DayTimelineView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        const PositionedDirectional(
+        PositionedDirectional(
           start: _timeWidth + _railWidth / 2 - 1,
           top: 18,
           bottom: 36,
           child: SizedBox(
             width: 2,
-            child: ColoredBox(color: AppColors.border),
+            child: ColoredBox(color: context.colors.border),
           ),
         ),
         Column(
@@ -82,7 +82,7 @@ class _ZmanRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const style = TextStyle(fontSize: 16, color: AppColors.textSecondary);
+    final style = TextStyle(fontSize: 16, color: context.colors.textSecondary);
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 32),
       child: Row(
@@ -106,8 +106,8 @@ class _ZmanRow extends StatelessWidget {
                 height: 10,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: mark.isPast ? AppColors.primary : AppColors.background,
-                  border: Border.all(color: AppColors.primary, width: 2),
+                  color: mark.isPast ? context.colors.primary : context.colors.background,
+                  border: Border.all(color: context.colors.primary, width: 2),
                 ),
               ),
             ),
@@ -154,10 +154,10 @@ class _ServiceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isCurrent = mark.service == timeline.current;
     final window = isCurrent ? timeline.window : null;
-    final ink = isCurrent ? Colors.white : AppColors.primary;
+    final ink = isCurrent ? context.colors.onPrimary : context.colors.primary;
 
     return Material(
-      color: isCurrent ? AppColors.primary : AppColors.surface,
+      color: isCurrent ? context.colors.primary : context.colors.surface,
       borderRadius: BorderRadius.circular(14),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -208,8 +208,8 @@ class _ServiceCard extends StatelessWidget {
                   child: LinearProgressIndicator(
                     value: window.progress(timeline.now),
                     minHeight: 6,
-                    color: Colors.white,
-                    backgroundColor: AppColors.onPrimaryTrack,
+                    color: context.colors.onPrimary,
+                    backgroundColor: context.colors.onPrimaryTrack,
                     borderRadius: BorderRadius.circular(3),
                   ),
                 ),
@@ -235,13 +235,13 @@ class _NowBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.onPrimary,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Text(
         label,
-        style: const TextStyle(
-          color: AppColors.primary,
+        style: TextStyle(
+          color: context.colors.primary,
           fontSize: 15,
           fontWeight: FontWeight.w700,
         ),

@@ -14,6 +14,7 @@ import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 import 'package:siddur_am_israel_chai/presentation/constants/app_config.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_locale.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/pages/settings/reminders_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
@@ -26,7 +27,7 @@ Future<void> _pickCity(
   final id = await showModalBottomSheet<String>(
     context: context,
     showDragHandle: true,
-    backgroundColor: AppColors.background,
+    backgroundColor: context.colors.background,
     builder: (ctx) => Directionality(
       textDirection: TextDirection.rtl,
       child: SafeArea(
@@ -37,16 +38,16 @@ Future<void> _pickCity(
               padding: const EdgeInsets.symmetric(vertical: 10),
               child: Text(s.t('choose_city'),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 16,
-                      color: AppColors.primary)),
+                      color: context.colors.primary)),
             ),
             for (final c in kCities)
               ListTile(
                 title: Text(c.name),
                 trailing: c.id == currentId
-                    ? const Icon(Icons.check, color: AppColors.primary)
+                    ? Icon(Icons.check, color: context.colors.primary)
                     : null,
                 onTap: () => Navigator.pop(ctx, c.id),
               ),
@@ -85,7 +86,7 @@ class SettingsScreen extends ConsumerWidget {
     return Directionality(
       textDirection: lang.direction,
       child: Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.colors.background,
         appBar: AppBar(
           leading: onBack == null
               ? null
@@ -123,7 +124,7 @@ class SettingsScreen extends ConsumerWidget {
             SwitchListTile(
               title: Text(s.t('i_am_woman')),
               value: gender == Gender.female,
-              activeColor: AppColors.primary,
+              activeColor: context.colors.primary,
               onChanged: (isFemale) => ref
                   .read(userGenderProvider.notifier)
                   .set(isFemale ? Gender.female : Gender.male),
@@ -133,7 +134,7 @@ class SettingsScreen extends ConsumerWidget {
               title: Text(s.t('use_gps')),
               subtitle: Text(s.t('use_gps_sub')),
               value: locationMode == 'gps',
-              activeColor: AppColors.primary,
+              activeColor: context.colors.primary,
               onChanged: (v) {
                 ref.read(locationModeProvider.notifier).set(v ? 'gps' : 'city');
                 if (v) ref.invalidate(currentLocationProvider);
@@ -141,14 +142,28 @@ class SettingsScreen extends ConsumerWidget {
             ),
             if (locationMode != 'gps')
               ListTile(
-                leading: const Icon(Icons.location_city_outlined,
-                    color: AppColors.primary),
+                leading: Icon(Icons.location_city_outlined,
+                    color: context.colors.primary),
                 title: Text(s.t('city_for_times')),
                 subtitle: Text(city.name),
                 trailing:
-                    const Icon(Icons.chevron_right, color: AppColors.primary),
+                    Icon(Icons.chevron_right, color: context.colors.primary),
                 onTap: () => _pickCity(context, ref, city.id),
               ),
+            _SectionHeader(title: s.t('reminders')),
+            ListTile(
+              leading: Icon(Icons.notifications_outlined,
+                  color: context.colors.primary),
+              title: Text(s.t('reminders')),
+              subtitle: Text(s.t('reminders_sub')),
+              trailing:
+                  Icon(Icons.chevron_right, color: context.colors.primary),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const RemindersScreen(),
+                ),
+              ),
+            ),
             _SectionHeader(title: s.t('section_prayer')),
             SwitchListTile(
               title: Text(s.t('with_minyan')),
@@ -180,11 +195,35 @@ class SettingsScreen extends ConsumerWidget {
                   ref.read(purimDateProvider.notifier).set(v ?? PurimDate.both),
             ),
             _SectionHeader(title: s.t('section_display')),
+            for (final mode in const [
+              ThemeMode.light,
+              ThemeMode.dark,
+              ThemeMode.system,
+            ])
+              RadioListTile<String>(
+                value: mode.name,
+                groupValue: ref.watch(themeModeProvider),
+                title: Text(s.t('theme_${mode.name}')),
+                onChanged: (v) =>
+                    ref.read(themeModeProvider.notifier).set(v ?? 'light'),
+              ),
             SwitchListTile(
               title: Text(s.t('show_labels')),
               value: showLabels,
               onChanged: (v) =>
                   ref.read(showSegmentLabelsProvider.notifier).set(v),
+            ),
+            SwitchListTile(
+              title: Text(s.t('keep_screen_on')),
+              value: ref.watch(keepScreenOnProvider),
+              onChanged: (v) => ref.read(keepScreenOnProvider.notifier).set(v),
+            ),
+            SwitchListTile(
+              title: Text(s.t('auto_scroll')),
+              subtitle: Text(s.t('auto_scroll_sub')),
+              value: ref.watch(autoScrollEnabledProvider),
+              onChanged: (v) =>
+                  ref.read(autoScrollEnabledProvider.notifier).set(v),
             ),
             _SectionHeader(title: s.t('section_font')),
             Padding(
@@ -199,7 +238,7 @@ class SettingsScreen extends ConsumerWidget {
                       max: AppDimens.fontFactorMax,
                       divisions: AppDimens.fontFactorDivisions,
                       label: '${(fontFactor * 100).round()}%',
-                      activeColor: AppColors.primary,
+                      activeColor: context.colors.primary,
                       onChanged: (v) =>
                           ref.read(fontSizeFactorProvider.notifier).set(v),
                     ),
@@ -213,9 +252,9 @@ class SettingsScreen extends ConsumerWidget {
               child: Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  border: Border.all(color: AppColors.borderLight),
+                  border: Border.all(color: context.colors.border),
                   borderRadius: BorderRadius.circular(8),
-                  color: Colors.white,
+                  color: context.colors.background,
                 ),
                 child: Text(
                   'מוֹדֶה אֲנִי לְפָנֶיךָ מֶלֶךְ חַי וְקַיָּם שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי בְּחֶמְלָה רַבָּה אֱמוּנָתֶךָ:',
@@ -244,8 +283,8 @@ class SettingsScreen extends ConsumerWidget {
                 icon: const Icon(Icons.open_in_new),
                 label: Text(s.t('support')),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.primary,
-                  side: const BorderSide(color: AppColors.primary),
+                  foregroundColor: context.colors.primary,
+                  side: BorderSide(color: context.colors.primary),
                   alignment: AlignmentDirectional.centerEnd,
                   minimumSize: const Size.fromHeight(44),
                 ),
@@ -255,6 +294,14 @@ class SettingsScreen extends ConsumerWidget {
                     await launchUrl(uri, mode: LaunchMode.externalApplication);
                   }
                 },
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
+              child: Text(
+                s.t('text_credits'),
+                style: TextStyle(
+                    fontSize: 14, color: context.colors.textSecondary),
               ),
             ),
             const SizedBox(height: 24),
@@ -315,17 +362,17 @@ class _DevDateTimePanel extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Divider(height: 1, color: AppColors.borderLight),
+        Divider(height: 1, color: context.colors.border),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 6),
           child: Row(
-            children: const [
-              Icon(Icons.bug_report, size: 16, color: AppColors.primary),
+            children: [
+              Icon(Icons.bug_report, size: 16, color: context.colors.primary),
               SizedBox(width: 6),
               Text(
                 'כלי פיתוח — תאריך ושעה',
                 style: TextStyle(
-                  color: AppColors.primary,
+                  color: context.colors.primary,
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.5,
@@ -340,7 +387,7 @@ class _DevDateTimePanel extends ConsumerWidget {
             override == null ? 'זמן אמיתי (ללא דריסה)' : 'דריסה פעילה',
             style: TextStyle(
               fontSize: 12,
-              color: override == null ? Colors.grey : AppColors.primary,
+              color: override == null ? context.colors.textSecondary : context.colors.primary,
             ),
           ),
         ),
@@ -389,8 +436,8 @@ class _SectionHeader extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 24, 16, 6),
       child: Text(
         title,
-        style: const TextStyle(
-          color: AppColors.primary,
+        style: TextStyle(
+          color: context.colors.primary,
           fontSize: 20,
           fontWeight: FontWeight.w800,
         ),

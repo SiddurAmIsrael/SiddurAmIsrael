@@ -1,0 +1,11 @@
+{
+  "id": "tikkun_haklali_opening",
+  "name": "תיקון הכללי",
+  "segments": [
+    {
+      "segment_id": "tikkun_opening",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}
