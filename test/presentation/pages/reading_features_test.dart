@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/prayers/prayer_screen.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
@@ -363,6 +364,54 @@ void main() {
     await settle(tester);
     expect(containerOf(tester).read(purimDateProvider), PurimDate.fifteenth);
     expect(find.text('ט״ו אדר (מוקפין — ירושלים)'), findsOneWidget);
+  });
+
+  group('paging runs right to left in every language', () {
+    for (final (language, calendar, tehillim, previous, next) in [
+      ('he', 'לוח', 'תהילים', 'הפרק הקודם', 'הפרק הבא'),
+      ('en', 'Calendar', 'Tehillim', 'Previous chapter', 'Next chapter'),
+    ]) {
+      testWidgets(language, (tester) async {
+        await pumpApp(tester,
+            now: thursday, settings: {'v1.settings.app_language': language});
+
+        /// [back] is on the right and points right; [forward] is opposite.
+        void expectRtl(String back, String forward) {
+          final right = find.byTooltip(back);
+          final left = find.byTooltip(forward);
+          expect(tester.getCenter(right).dx,
+              greaterThan(tester.getCenter(left).dx));
+          for (final (button, icons) in [
+            (right, [Icons.chevron_left, Icons.arrow_back]),
+            (left, [Icons.chevron_right, Icons.arrow_forward]),
+          ]) {
+            final icon =
+                find.descendant(of: button, matching: find.byType(Icon));
+            expect(icons, contains(tester.widget<Icon>(icon).icon));
+            // These icons mirror, so in RTL each points outwards.
+            expect(Directionality.of(tester.element(icon)), TextDirection.rtl);
+          }
+        }
+
+        await tester.tap(tab(calendar));
+        await settle(tester);
+        expectRtl('החודש הקודם', 'החודש הבא');
+        final anchor = containerOf(tester).read(calendarAnchorProvider);
+        await tester.tap(find.byTooltip('החודש הבא'));
+        await settle(tester);
+        expect(
+            containerOf(tester).read(calendarAnchorProvider).isAfter(anchor),
+            isTrue);
+        await shot(tester, 'calendar_$language');
+
+        await tester.tap(tab(tehillim));
+        await settle(tester);
+        await scrollTo(tester, find.text('כ׳'));
+        await tester.tap(find.text('כ׳'));
+        await settle(tester);
+        expectRtl(previous, next);
+      });
+    }
   });
 
   testWidgets('the home-screen widget gets the coming zmanim', (tester) async {
