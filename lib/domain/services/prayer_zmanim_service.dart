@@ -9,6 +9,9 @@ import 'package:siddur_am_israel_chai/domain/entities/prayer_zmanim.dart';
 class PrayerZmanimService {
   const PrayerZmanimService();
 
+  /// צאת הכוכבים as shown across the app. Not for havdalah, which is later.
+  static const tzeitAfterSunset = Duration(minutes: 18);
+
   PrayerZmanim compute({required City city, required DateTime date}) {
     final geo = GeoLocation.setLocation(
       city.name,
@@ -25,7 +28,7 @@ class PrayerZmanimService {
       sofZmanShmaGra: zc.getSofZmanShmaGRA(),
       sofZmanTfilaGra: zc.getSofZmanTfilaGRA(),
       sunset: sunset,
-      tzeit: sunset?.add(const Duration(minutes: 18)),
+      tzeit: sunset?.add(tzeitAfterSunset),
       chatzotNight: chatzos?.add(const Duration(hours: 12)),
     );
   }

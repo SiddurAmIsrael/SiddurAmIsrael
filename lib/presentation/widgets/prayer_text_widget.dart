@@ -464,7 +464,7 @@ class PrayerTextWidget extends ConsumerWidget {
     final bodyStyle = GoogleFonts.notoSerifHebrew(
       fontSize: 22 * factor,
       height: 1.5,
-      color: Colors.black87,
+      color: AppColors.primaryDark,
     );
 
     if (segment.optional) {
@@ -586,6 +586,7 @@ class _OptionalSegmentTileState extends ConsumerState<_OptionalSegmentTile> {
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
+          showTrailingIcon: false,
           tilePadding: EdgeInsets.zero,
           childrenPadding: const EdgeInsets.only(top: 4, bottom: 12),
           initiallyExpanded: widget.initiallyExpanded,

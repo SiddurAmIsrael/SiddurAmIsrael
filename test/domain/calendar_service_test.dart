@@ -13,7 +13,7 @@ void main() {
 
       expect(day.hebrewDateLabel, isNotEmpty);
       expect(day.dayOfWeekLabel, isNotEmpty);
-      expect(day.gregorianLabel, '15 January 2025');
+      expect(day.gregorianLabel, '15 בינואר 2025');
       expect(day.zmanim.length, greaterThanOrEqualTo(14));
 
       bool present(String label) =>
@@ -28,6 +28,18 @@ void main() {
       final shma = day.zmanim.where((z) => z.label == 'סוף זמן ק״ש').toList();
       expect(shma.length, 2);
       expect(shma.map((z) => z.note), containsAll(['מג״א', 'גר״א']));
+    });
+
+    test('tzeit is 18 minutes after sunset, but havdalah is later', () {
+      final day = svc.dayFor(DateTime(2025, 1, 18), jerusalem); // Shabbat
+      final sunset =
+          day.zmanim.firstWhere((z) => z.label == 'שקיעת החמה').time!;
+      final tzeit =
+          day.zmanim.firstWhere((z) => z.label == 'צאת הכוכבים').time!;
+      expect(tzeit.difference(sunset), const Duration(minutes: 18));
+      for (final z in day.shabbatZmanim.where((z) => z.label == 'הבדלה')) {
+        expect(z.time!.difference(sunset).inMinutes, greaterThan(30));
+      }
     });
 
     test('a regular weekday has no candle-lighting / havdalah rows', () {

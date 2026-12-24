@@ -93,12 +93,7 @@ class SettingsScreen extends ConsumerWidget {
                   icon: const BackButtonIcon(),
                   onPressed: onBack,
                 ),
-          title: Text(s.t('tab_settings'),
-              style: const TextStyle(
-                  color: Colors.white, fontWeight: FontWeight.w700)),
-          backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
-          centerTitle: true,
+          title: Text(s.t('tab_settings')),
         ),
         body: ListView(
           children: [
@@ -391,14 +386,13 @@ class _SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 6),
+      padding: const EdgeInsets.fromLTRB(16, 24, 16, 6),
       child: Text(
         title,
         style: const TextStyle(
           color: AppColors.primary,
-          fontSize: 13,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 0.5,
+          fontSize: 20,
+          fontWeight: FontWeight.w800,
         ),
       ),
     );

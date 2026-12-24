@@ -19,12 +19,7 @@ class BerachotScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: Text(s.t('tab_berachot'),
-            style: const TextStyle(
-                color: Colors.white, fontWeight: FontWeight.w700)),
-        backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
-        centerTitle: true,
+        title: Text(s.t('tab_berachot')),
       ),
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: 8),
@@ -99,27 +94,29 @@ class _BerachaTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onTap != null;
-    return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      color: enabled ? Colors.white : AppColors.surface,
-      elevation: enabled ? 1 : 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: AppColors.borderLight),
-      ),
-      child: ListTile(
-        enabled: enabled,
-        leading: Icon(icon,
-            color: enabled ? AppColors.primary : AppColors.textSecondary),
-        title: Text(title,
-            style: const TextStyle(
-                fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
-        subtitle: Text(subtitle,
-            style: const TextStyle(color: AppColors.textSecondary)),
-        trailing: enabled
-            ? const Icon(Icons.chevron_right, color: AppColors.textSecondary)
-            : null,
-        onTap: onTap,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
+      child: Material(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(14),
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          enabled: enabled,
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+          leading: Icon(icon,
+              size: 28,
+              color: enabled ? AppColors.primary : AppColors.textSecondary),
+          title: Text(title,
+              style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.textPrimary)),
+          subtitle: Text(subtitle,
+              style: const TextStyle(
+                  fontSize: 16, color: AppColors.textSecondary)),
+          onTap: onTap,
+        ),
       ),
     );
   }

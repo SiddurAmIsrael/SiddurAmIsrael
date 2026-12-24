@@ -4,12 +4,14 @@ import 'package:kosher_dart/kosher_dart.dart';
 
 import 'package:siddur_am_israel_chai/core/calendar/hebrew_date.dart';
 import 'package:siddur_am_israel_chai/core/utils/hebrew_formatter.dart';
+import 'package:siddur_am_israel_chai/core/utils/time_formatter.dart';
 import 'package:siddur_am_israel_chai/domain/entities/calendar_day.dart';
+import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/day_timeline_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/sun_arc.dart';
 
-const _shabbatTint = Color(0xFFEEF6F3);
-const _holidayColor = Color(0xFFB23A48);
 const _gregMonthNames = [
   'ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני',
   'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר',
@@ -26,6 +28,7 @@ class CalendarScreen extends ConsumerWidget {
     final city = ref.watch(effectiveCityProvider);
     final anchor = ref.watch(calendarAnchorProvider);
     final selected = ref.watch(calendarSelectedDayProvider);
+    final now = ref.watch(displayNowProvider);
     final today = calendarToday();
 
     // ── Displayed Hebrew month derived from the anchor date ──
@@ -54,21 +57,8 @@ class CalendarScreen extends ConsumerWidget {
       textDirection: TextDirection.rtl,
       child: Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
-        centerTitle: true,
-        title: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text('לוח', style: TextStyle(fontWeight: FontWeight.bold)),
-            Text('זמני ${city.name}',
-                style: const TextStyle(fontSize: 12, color: Color(0xFFBDD7F0))),
-          ],
-        ),
-      ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 24),
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -86,8 +76,14 @@ class CalendarScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 10),
             _legend(),
-            const Divider(height: 28, color: AppColors.border),
-            _dayInfo(info),
+            const SizedBox(height: 20),
+            SunArc(
+              sun: ref.watch(sunTimesProvider(selected)),
+              now: _sameDay(selected, now) ? now : null,
+              strings: ref.watch(appStringsProvider),
+            ),
+            const SizedBox(height: 20),
+            _dayInfo(info, city.name),
           ],
         ),
       ),
@@ -102,40 +98,81 @@ class CalendarScreen extends ConsumerWidget {
   Widget _monthNav(BuildContext context, WidgetRef ref, String label,
       DateTime firstGreg, int daysInMonth, DateTime anchor) {
     void go(DateTime to) => ref.read(calendarAnchorProvider.notifier).state = to;
+    final lastGreg = firstGreg.add(Duration(days: daysInMonth - 1));
+
+    Widget arrow(IconData icon, String tooltip, DateTime to) =>
+        IconButton.filled(
+          style: IconButton.styleFrom(
+            backgroundColor: AppColors.surface,
+            foregroundColor: AppColors.primary,
+            minimumSize: const Size(48, 48),
+          ),
+          icon: Icon(icon),
+          tooltip: tooltip,
+          onPressed: () => go(to),
+        );
+
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Row(
         children: [
-          IconButton(
-            icon: const Icon(Icons.chevron_left, color: AppColors.primary),
-            onPressed: () => go(firstGreg.subtract(const Duration(days: 1))),
-          ),
+          arrow(Icons.chevron_left, 'החודש הקודם',
+              firstGreg.subtract(const Duration(days: 1))),
           Expanded(
             child: InkWell(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(14),
               onTap: () => _pickMonthYear(context, ref, anchor),
-              child: Container(
-                alignment: Alignment.center,
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                child: Text(
-                  '$label  ▾',
-                  textDirection: TextDirection.rtl,
-                  style: const TextStyle(
-                    color: AppColors.primary,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 18,
-                  ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Column(
+                  children: [
+                    Row(
+                      textDirection: TextDirection.rtl,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            label,
+                            textAlign: TextAlign.center,
+                            textDirection: TextDirection.rtl,
+                            style: const TextStyle(
+                              color: AppColors.primary,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 26,
+                              height: 1.2,
+                            ),
+                          ),
+                        ),
+                        const Icon(Icons.arrow_drop_down,
+                            color: AppColors.primary),
+                      ],
+                    ),
+                    Text(
+                      _gregorianSpan(firstGreg, lastGreg),
+                      textDirection: TextDirection.rtl,
+                      style: const TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 15,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
           ),
-          IconButton(
-            icon: const Icon(Icons.chevron_right, color: AppColors.primary),
-            onPressed: () => go(firstGreg.add(Duration(days: daysInMonth))),
-          ),
+          arrow(Icons.chevron_right, 'החודש הבא',
+              firstGreg.add(Duration(days: daysInMonth))),
         ],
       ),
     );
+  }
+
+  /// The civil months a Hebrew month covers, e.g. "דצמבר 2026 – ינואר 2027".
+  static String _gregorianSpan(DateTime first, DateTime last) {
+    String name(DateTime d) => '${_gregMonthNames[d.month - 1]} ${d.year}';
+    return first.month == last.month
+        ? name(first)
+        : '${name(first)} – ${name(last)}';
   }
 
   Future<void> _pickMonthYear(
@@ -225,56 +262,55 @@ class CalendarScreen extends ConsumerWidget {
 
     final bg = isToday
         ? AppColors.primary
-        : (isShabbat ? _shabbatTint : Colors.white);
+        : (isShabbat ? AppColors.surface : Colors.white);
     final fg = isToday ? Colors.white : AppColors.textPrimary;
 
     return InkWell(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(12),
       onTap: () => ref.read(calendarSelectedDayProvider.notifier).state =
           DateTime(greg.year, greg.month, greg.day, 12),
       child: Container(
         decoration: BoxDecoration(
           color: bg,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(
-            color: (isSelected && !isToday)
-                ? AppColors.primary
-                : AppColors.borderLight,
-            width: (isSelected && !isToday) ? 1.6 : 1,
-          ),
+          borderRadius: BorderRadius.circular(12),
+          border: isSelected && !isToday
+              ? Border.all(color: AppColors.primary, width: 2)
+              : null,
         ),
         child: Stack(
           children: [
-            Positioned(
-              top: 2,
-              left: 4,
-              child: Text('${greg.day}',
-                  style: TextStyle(
-                      fontSize: 9,
-                      fontWeight: FontWeight.w600,
-                      color: fg.withValues(alpha: isToday ? 0.7 : 0.32))),
-            ),
             Center(
-              child: Text(HebrewFormatter.toHebrewNumeral(hebDay),
-                  style: TextStyle(
-                      fontSize: 14,
-                      color: fg,
-                      fontWeight:
-                          isToday ? FontWeight.bold : FontWeight.normal)),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(HebrewFormatter.toHebrewNumeral(hebDay),
+                      textScaler: TextScaler.noScaling,
+                      style: TextStyle(
+                          fontSize: 18,
+                          height: 1.1,
+                          color: fg,
+                          fontWeight: FontWeight.w700)),
+                  Text('${greg.day}',
+                      textScaler: TextScaler.noScaling,
+                      style: TextStyle(
+                          fontSize: 12,
+                          height: 1.1,
+                          color: isToday
+                              ? Colors.white
+                              : AppColors.textSecondary)),
+                ],
+              ),
             ),
             if (isSpecial)
               Positioned(
-                bottom: 3,
-                left: 0,
-                right: 0,
-                child: Center(
-                  child: Container(
-                    width: 5,
-                    height: 5,
-                    decoration: BoxDecoration(
-                      color: isToday ? Colors.white : _holidayColor,
-                      shape: BoxShape.circle,
-                    ),
+                top: 5,
+                left: 5,
+                child: Container(
+                  width: 6,
+                  height: 6,
+                  decoration: BoxDecoration(
+                    color: isToday ? Colors.white : AppColors.primary,
+                    shape: BoxShape.circle,
                   ),
                 ),
               ),
@@ -285,69 +321,69 @@ class CalendarScreen extends ConsumerWidget {
   }
 
   Widget _legend() {
-    Widget item(Color c, String t, {bool border = false}) => Row(
+    Widget item(Color color, double width, String label) => Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 9,
-              height: 9,
+              width: width,
+              height: width,
               decoration: BoxDecoration(
-                color: c,
-                shape: BoxShape.circle,
-                border: border ? Border.all(color: const Color(0xFF1A6E5A)) : null,
+                color: color,
+                borderRadius: BorderRadius.circular(5),
+                border: Border.all(color: AppColors.border),
               ),
             ),
-            const SizedBox(width: 4),
-            Text(t,
+            const SizedBox(width: 6),
+            Text(label,
                 style: const TextStyle(
-                    fontSize: 11, color: AppColors.textSecondary)),
+                    fontSize: 14, color: AppColors.textSecondary)),
           ],
         );
     return Wrap(
       alignment: WrapAlignment.center,
-      spacing: 14,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 16,
       children: [
-        item(AppColors.primary, 'היום'),
-        item(_shabbatTint, 'שבת', border: true),
-        item(_holidayColor, 'חג / מועד'),
+        item(AppColors.primary, 14, 'היום'),
+        item(AppColors.surface, 14, 'שבת'),
+        item(AppColors.primary, 7, 'חג / מועד'),
       ],
     );
   }
 
   // ── Selected-day info ───────────────────────────────────────────────────────
-  Widget _dayInfo(CalendarDay info) {
+  Widget _dayInfo(CalendarDay info, String cityName) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
           decoration: BoxDecoration(
-            color: const Color(0xFFFFF6DE),
-            borderRadius: BorderRadius.circular(11),
-            border: Border.all(color: AppColors.border),
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(14),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(info.dayOfWeekLabel,
                   style: const TextStyle(
-                      fontSize: 12, color: AppColors.textSecondary)),
+                      fontSize: 14, color: AppColors.textSecondary)),
               Text(info.hebrewDateLabel,
                   style: const TextStyle(
-                      fontSize: 18,
+                      fontSize: 24,
                       fontWeight: FontWeight.w800,
                       color: AppColors.primary)),
               Text(info.gregorianLabel,
                   style: const TextStyle(
-                      fontSize: 12, color: AppColors.textSecondary)),
+                      fontSize: 14, color: AppColors.textSecondary)),
               if (info.parsha != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 2),
                   child: Text(info.parsha!,
                       style: const TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF1A6E5A))),
+                          color: AppColors.primary)),
                 ),
               if (info.tags.isNotEmpty || info.shabbatNotes.isNotEmpty)
                 Padding(
@@ -357,9 +393,9 @@ class CalendarScreen extends ConsumerWidget {
                     runSpacing: 6,
                     children: [
                       for (final t in info.tags)
-                        _chip(t, const Color(0xFFFBE9EB), _holidayColor),
+                        _chip(t),
                       for (final s in info.shabbatNotes)
-                        _chip(s, const Color(0xFFECE4F7), const Color(0xFF5B3A86)),
+                        _chip(s),
                     ],
                   ),
                 ),
@@ -368,47 +404,53 @@ class CalendarScreen extends ConsumerWidget {
         ),
         if (info.shabbatZmanim.isNotEmpty) ...[
           const SizedBox(height: 10),
-          _sectionHeader('🕯️ שבת / חג', const Color(0xFF1A6E5A)),
-          _zmanCard(info.shabbatZmanim, tint: const Color(0xFFF4FAF8)),
+          _sectionHeader('שבת / חג'),
+          _zmanCard(info.shabbatZmanim),
         ],
         const SizedBox(height: 10),
-        _sectionHeader('🕒 זמני היום', AppColors.primary),
+        _sectionHeader('זמני היום ב$cityName'),
         _zmanCard(info.zmanim),
         if (info.extraInfo.isNotEmpty) ...[
           const SizedBox(height: 10),
-          _sectionHeader('📖 מידע נוסף ליום', AppColors.primary),
+          _sectionHeader('מידע נוסף ליום'),
           _infoCard(info.extraInfo),
         ],
         if (info.upcoming.isNotEmpty) ...[
           const SizedBox(height: 10),
-          _sectionHeader('📅 מועדים קרובים', AppColors.primary),
+          _sectionHeader('מועדים קרובים'),
           _upcomingCard(info.upcoming),
         ],
       ],
     );
   }
 
-  Widget _chip(String text, Color bg, Color fg) => Container(
+  Widget _chip(String text) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
         decoration:
-            BoxDecoration(color: bg, borderRadius: BorderRadius.circular(7)),
+            BoxDecoration(
+                color: AppColors.primary,
+                borderRadius: BorderRadius.circular(10)),
         child: Text(text,
             style: TextStyle(
-                fontSize: 11.5, fontWeight: FontWeight.bold, color: fg)),
+                fontSize: 17,
+                fontWeight: FontWeight.bold,
+                color: Colors.white)),
       );
 
-  Widget _sectionHeader(String text, Color color) => Padding(
-        padding: const EdgeInsets.fromLTRB(4, 0, 4, 6),
+  Widget _sectionHeader(String text) => Padding(
+        padding: const EdgeInsets.fromLTRB(4, 14, 4, 6),
         child: Text(text,
-            style: TextStyle(
-                fontWeight: FontWeight.w800, fontSize: 14, color: color)),
+            style: const TextStyle(
+                fontWeight: FontWeight.w800,
+                fontSize: 20,
+                color: AppColors.primary)),
       );
 
-  Widget _zmanCard(List<ZmanEntry> rows, {Color? tint}) {
+  Widget _zmanCard(List<ZmanEntry> rows) {
     return Container(
       decoration: BoxDecoration(
-        color: tint ?? Colors.white,
-        borderRadius: BorderRadius.circular(11),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.borderLight),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -420,7 +462,7 @@ class CalendarScreen extends ConsumerWidget {
                 border: i == rows.length - 1
                     ? null
                     : const Border(
-                        bottom: BorderSide(color: Color(0xFFEEE5D5))),
+                        bottom: BorderSide(color: AppColors.divider)),
               ),
               padding: const EdgeInsets.symmetric(vertical: 9),
               child: Row(
@@ -429,24 +471,24 @@ class CalendarScreen extends ConsumerWidget {
                     child: RichText(
                       text: TextSpan(
                         style: const TextStyle(
-                            fontSize: 14, color: AppColors.textPrimary),
+                            fontSize: 17, color: AppColors.textPrimary),
                         children: [
                           TextSpan(text: rows[i].label),
                           if (rows[i].note != null)
                             TextSpan(
                                 text: '  (${rows[i].note})',
                                 style: const TextStyle(
-                                    fontSize: 11,
+                                    fontSize: 14,
                                     color: AppColors.textSecondary)),
                         ],
                       ),
                     ),
                   ),
-                  Text(_fmtTime(rows[i].time),
+                  Text(TimeFormatter.hm(rows[i].time),
                       style: const TextStyle(
-                          fontSize: 14.5,
+                          fontSize: 17,
                           fontWeight: FontWeight.bold,
-                          color: Colors.black87)),
+                          color: AppColors.primaryDark)),
                 ],
               ),
             ),
@@ -459,7 +501,7 @@ class CalendarScreen extends ConsumerWidget {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(11),
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.borderLight),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -471,7 +513,7 @@ class CalendarScreen extends ConsumerWidget {
                 border: i == rows.length - 1
                     ? null
                     : const Border(
-                        bottom: BorderSide(color: Color(0xFFEEE5D5))),
+                        bottom: BorderSide(color: AppColors.divider)),
               ),
               padding: const EdgeInsets.symmetric(vertical: 9),
               child: Row(
@@ -479,13 +521,13 @@ class CalendarScreen extends ConsumerWidget {
                   Expanded(
                     child: Text(rows[i].label,
                         style: const TextStyle(
-                            fontSize: 13.5, color: AppColors.textPrimary)),
+                            fontSize: 17, color: AppColors.textPrimary)),
                   ),
                   Text(rows[i].value,
                       style: const TextStyle(
-                          fontSize: 13.5,
+                          fontSize: 17,
                           fontWeight: FontWeight.bold,
-                          color: Colors.black87)),
+                          color: AppColors.primaryDark)),
                 ],
               ),
             ),
@@ -498,7 +540,7 @@ class CalendarScreen extends ConsumerWidget {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(11),
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.borderLight),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -510,7 +552,7 @@ class CalendarScreen extends ConsumerWidget {
                 border: i == rows.length - 1
                     ? null
                     : const Border(
-                        bottom: BorderSide(color: Color(0xFFEEE5D5))),
+                        bottom: BorderSide(color: AppColors.divider)),
               ),
               padding: const EdgeInsets.symmetric(vertical: 9),
               child: Row(
@@ -519,7 +561,7 @@ class CalendarScreen extends ConsumerWidget {
                     child: RichText(
                       text: TextSpan(
                         style: const TextStyle(
-                            fontSize: 13.5,
+                            fontSize: 17,
                             fontWeight: FontWeight.w700,
                             color: AppColors.textPrimary),
                         children: [
@@ -527,7 +569,7 @@ class CalendarScreen extends ConsumerWidget {
                           TextSpan(
                               text: '  · ${rows[i].hebrewDate}',
                               style: const TextStyle(
-                                  fontSize: 11,
+                                  fontSize: 14,
                                   fontWeight: FontWeight.normal,
                                   color: AppColors.textSecondary)),
                         ],
@@ -538,7 +580,7 @@ class CalendarScreen extends ConsumerWidget {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEEF0FB),
+                      color: AppColors.surface,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Text(_daysLabel(rows[i].daysUntil),
@@ -557,10 +599,6 @@ class CalendarScreen extends ConsumerWidget {
 
   static String _daysLabel(int n) =>
       n == 1 ? 'מחר' : (n == 2 ? 'מחרתיים' : 'עוד $n ימים');
-
-  static String _fmtTime(DateTime? t) => t == null
-      ? '—'
-      : '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
 
   static bool _sameDay(DateTime a, DateTime b) =>
       a.year == b.year && a.month == b.month && a.day == b.day;

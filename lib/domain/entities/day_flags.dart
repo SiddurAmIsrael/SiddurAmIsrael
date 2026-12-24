@@ -5,7 +5,7 @@ part 'day_flags.freezed.dart';
 /// The computed set of Halachic flags for a specific day + nusach combination.
 /// Produced by [ICalendarFlagProvider] and merged into [UserContext.activeFlags].
 @freezed
-class DayFlags with _$DayFlags {
+abstract class DayFlags with _$DayFlags {
   const DayFlags._();
 
   const factory DayFlags({

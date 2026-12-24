@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:siddur_am_israel_chai/domain/services/service_time_resolver.dart';
@@ -9,6 +10,7 @@ import 'package:siddur_am_israel_chai/presentation/pages/prayers/prayer_menu_scr
 import 'package:siddur_am_israel_chai/presentation/pages/settings/settings_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
+import 'package:siddur_am_israel_chai/presentation/theme/app_theme.dart';
 
 /// Top-level shell with 4 bottom tabs:
 ///   0 → Prayers   (Shacharit / Mincha / Maariv — opens on the current service)
@@ -75,57 +77,43 @@ class _AppShellState extends ConsumerState<AppShell> {
       SettingsScreen(onBack: () => _goTo(_previousIndex)),
     ];
 
-    return Scaffold(
-      body: Column(
-        children: [
-          // Paint the status-bar inset with the header colour so the system
-          // battery/clock icons stay visible on every tab (otherwise they
-          // vanish against the light page background). Stripping the top
-          // padding afterwards lets each tab's own AppBar sit flush below the
-          // inset instead of adding a second gap.
-          Container(
-            color: AppColors.primary,
-            height: MediaQuery.of(context).padding.top,
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: AppTheme.systemBars,
+      child: Scaffold(
+        body: SafeArea(
+          bottom: false,
+          child: IndexedStack(index: _currentIndex, children: screens),
+        ),
+        bottomNavigationBar: DecoratedBox(
+          decoration: const BoxDecoration(
+            border: Border(top: BorderSide(color: AppColors.border)),
           ),
-          Expanded(
-            child: MediaQuery.removePadding(
-              context: context,
-              removeTop: true,
-              child: IndexedStack(index: _currentIndex, children: screens),
-            ),
+          child: NavigationBar(
+            selectedIndex: _currentIndex,
+            onDestinationSelected: _onTapTab,
+            destinations: [
+              NavigationDestination(
+                icon: const Icon(Icons.auto_stories_outlined),
+                selectedIcon: const Icon(Icons.auto_stories),
+                label: s.t('tab_prayers'),
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.wine_bar_outlined),
+                selectedIcon: const Icon(Icons.wine_bar),
+                label: s.t('tab_berachot'),
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.calendar_today_outlined),
+                selectedIcon: const Icon(Icons.calendar_today),
+                label: s.t('tab_calendar'),
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.tune),
+                label: s.t('tab_settings'),
+              ),
+            ],
           ),
-        ],
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentIndex,
-        onTap: _onTapTab,
-        type: BottomNavigationBarType.fixed,
-        selectedItemColor: AppColors.primary,
-        unselectedItemColor: Colors.grey,
-        backgroundColor: AppColors.background,
-        showUnselectedLabels: true,
-        items: [
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.auto_stories_outlined),
-            activeIcon: const Icon(Icons.auto_stories),
-            label: s.t('tab_prayers'),
-          ),
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.menu_book_outlined),
-            activeIcon: const Icon(Icons.menu_book),
-            label: s.t('tab_berachot'),
-          ),
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.calendar_today_outlined),
-            activeIcon: const Icon(Icons.calendar_today),
-            label: s.t('tab_calendar'),
-          ),
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.settings_outlined),
-            activeIcon: const Icon(Icons.settings),
-            label: s.t('tab_settings'),
-          ),
-        ],
+        ),
       ),
     );
   }

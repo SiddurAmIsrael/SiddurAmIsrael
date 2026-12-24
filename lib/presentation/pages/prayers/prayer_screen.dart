@@ -8,9 +8,12 @@ import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/compass/compass_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
-import 'package:siddur_am_israel_chai/presentation/widgets/font_size_fab.dart';
+import 'package:siddur_am_israel_chai/presentation/theme/app_theme.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/font_size_control.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/halachic_header.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/prayer_text_widget.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/section_progress.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/section_stepper.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/settings_reminder_banner.dart';
 
 // ── Group accordion config ────────────────────────────────────────────────────
@@ -149,9 +152,21 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> {
   List<_NavEntry>? _cachedNavEntries;
   List<AssembledSegment>? _lastSegments;
 
+  /// Where the reader is, for the stepper. A notifier rather than setState so
+  /// scrolling never rebuilds the prayer text.
+  final ValueNotifier<SectionProgress> _progress =
+      ValueNotifier(SectionProgress.start);
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_updateProgress);
+  }
+
   @override
   void dispose() {
     _scrollController.dispose();
+    _progress.dispose();
     super.dispose();
   }
 
@@ -165,6 +180,9 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> {
     _lastSegments = segments;
     _cachedItems = _buildListItems(segments, widget.service);
     _cachedNavEntries = _buildNavEntries(_cachedItems!);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _updateProgress();
+    });
     // Restore scroll position after layout so inline toggles don't jump.
     if (savedOffset > 0) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -178,72 +196,97 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> {
     }
   }
 
-  void _showNavSheet() {
+  /// Scroll offset that brings [entry] right below the pinned header, or null
+  /// while it sits inside a collapsed accordion.
+  double? _offsetOf(_NavEntry entry) {
+    final box = entry.key.currentContext?.findRenderObject();
+    if (box is! RenderBox || !box.attached) return null;
+    return RenderAbstractViewport.of(box).getOffsetToReveal(box, 0.0).offset;
+  }
+
+  void _updateProgress() {
+    final entries = _cachedNavEntries;
+    if (entries == null || !_scrollController.hasClients) return;
+    final position = _scrollController.position;
+    if (!position.hasContentDimensions) return;
+    _progress.value = SectionProgress.resolve(
+      sectionOffsets: [for (final e in entries) _offsetOf(e)],
+      scrollOffset: position.pixels,
+      maxScroll: position.maxScrollExtent,
+    );
+  }
+
+  Future<void> _jumpTo(_NavEntry entry) async {
+    final expand = entry.onBeforeScroll;
+    if (expand != null) {
+      expand();
+      // Let the accordion finish opening so the target has its final offset.
+      await Future<void>.delayed(const Duration(milliseconds: 350));
+    }
+    if (!mounted) return;
+    final target = _offsetOf(entry);
+    if (target == null) return;
+    await _scrollController.animateTo(
+      target.clamp(0.0, _scrollController.position.maxScrollExtent),
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeInOut,
+    );
+  }
+
+  Future<void> _showNavSheet() async {
     final entries = _cachedNavEntries;
     if (entries == null || entries.isEmpty) return;
-    showModalBottomSheet<void>(
+    final chosen = await showModalBottomSheet<_NavEntry>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => _NavSheet(
         title: ref.read(appStringsProvider).t('jump_to_section'),
         entries: entries,
-        scrollController: _scrollController,
       ),
     );
+    if (chosen != null) await _jumpTo(chosen);
   }
 
   @override
   Widget build(BuildContext context) {
     final prayerAsync = ref.watch(widget.contentProvider);
-    final bannerSeen = ref.watch(hasSeenSettingsBannerProvider);
+    if (prayerAsync.valueOrNull case final segments?) _updateCache(segments);
+    final entries = _cachedNavEntries ?? const <_NavEntry>[];
+    final strings = ref.watch(appStringsProvider);
     return Scaffold(
       backgroundColor: AppColors.background,
-      // The AppShell paints the status-bar inset and strips the top padding,
-      // so this screen only needs to avoid the bottom inset.
-      body: SafeArea(
-        bottom: false,
-        child: Stack(
-          children: [
-            Column(
-              children: [
-                SettingsReminderBanner(onOpenSettings: widget.onOpenSettings),
-                Expanded(
-                  child: CustomScrollView(
-                    controller: _scrollController,
-                    slivers: [
-                      SliverAppBar(
-                        expandedHeight: 140,
-                        pinned: true,
-                        backgroundColor: AppColors.primary,
-                        foregroundColor: Colors.white,
-                        title: Text(
-                          widget.title,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        centerTitle: true,
-                        actions: [
-                          IconButton(
-                            icon: const Icon(Icons.explore),
-                            tooltip: ref
-                                .read(appStringsProvider)
-                                .t('compass_tooltip'),
-                            onPressed: () => Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) => const CompassScreen(),
-                              ),
-                            ),
-                          ),
-                        ],
-                        flexibleSpace: const FlexibleSpaceBar(
-                          background: HalachicHeader(),
-                          collapseMode: CollapseMode.pin,
+      // The AppShell already insets the status bar and the bottom navigation.
+      body: Column(
+        children: [
+          SettingsReminderBanner(onOpenSettings: widget.onOpenSettings),
+          Expanded(
+            child: CustomScrollView(
+              controller: _scrollController,
+              slivers: [
+                SliverAppBar(
+                  pinned: true,
+                  title: Text(widget.title),
+                  actions: [
+                    IconButton(
+                      icon: const Icon(Icons.explore_outlined),
+                      tooltip: strings.t('compass_tooltip'),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const CompassScreen(),
                         ),
                       ),
+                    ),
+                  ],
+                  bottom: entries.length < 2
+                      ? null
+                      : SectionStepper(
+                          labels: [for (final e in entries) e.label],
+                          progress: _progress,
+                          onSelected: (i) => _jumpTo(entries[i]),
+                        ),
+                ),
+                const SliverToBoxAdapter(child: HalachicHeader()),
                       prayerAsync.when(
                         // Inline toggles change a watched provider → the prayer
                         // FutureProvider RELOADS (dependency change), not just
@@ -271,8 +314,7 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> {
                             ),
                           ),
                         ),
-                        data: (segments) {
-                          _updateCache(segments);
+                        data: (_) {
                           final items = _cachedItems!;
                           // Truly eager: a Column inside SliverToBoxAdapter keeps
                           // EVERY child (and its nav GlobalKey) in the element
@@ -290,24 +332,59 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> {
                           );
                         },
                       ),
-                    ],
-                  ),
-                ),
               ],
             ),
-            FontSizeFab(scrollController: _scrollController),
-            if (prayerAsync.hasValue &&
-                (_cachedNavEntries?.isNotEmpty ?? false))
-              Positioned(
-                // Below the collapsed toolbar + clear of the title text.
-                // Add extra offset when the settings banner is still visible
-                // (~44 dp) so the button doesn't land on the banner row.
-                top: bannerSeen ? kToolbarHeight + 4 : kToolbarHeight + 48,
-                right: 12,
-                child: _NavFab(onTap: _showNavSheet),
-              ),
-          ],
-        ),
+          ),
+          _ReaderToolbar(
+            jumpLabel: strings.t('jump_to_section'),
+            onJump: entries.isEmpty ? null : _showNavSheet,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Bar under the text with the section list and the text-size buttons. It
+/// takes its own space so that no control ever covers the prayer.
+class _ReaderToolbar extends StatelessWidget {
+  const _ReaderToolbar({required this.jumpLabel, required this.onJump});
+
+  final String jumpLabel;
+  final VoidCallback? onJump;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      decoration: const BoxDecoration(
+        color: AppColors.background,
+        border: Border(top: BorderSide(color: AppColors.border)),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: onJump == null
+                ? const SizedBox.shrink()
+                : Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton.icon(
+                      onPressed: onJump,
+                      icon: const Icon(Icons.format_list_bulleted),
+                      label: Text(jumpLabel, overflow: TextOverflow.ellipsis),
+                      style: TextButton.styleFrom(
+                        minimumSize: const Size(0, 48),
+                        textStyle: const TextStyle(
+                          fontFamily: AppTheme.uiFont,
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+          ),
+          const FontSizeControl(),
+        ],
       ),
     );
   }
@@ -540,7 +617,7 @@ class _ZmanLine {
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w300,
-                    color: Colors.grey.shade600,
+                    color: AppColors.textSecondary,
                   ),
                 ),
             ],
@@ -666,6 +743,7 @@ class _GroupAccordionState extends ConsumerState<_GroupAccordion> {
         child: Theme(
           data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
           child: ExpansionTile(
+            showTrailingIcon: false,
             controller: widget.controller,
             tilePadding:
                 const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
@@ -780,6 +858,7 @@ class _SubGroupAccordionState extends ConsumerState<_SubGroupAccordion> {
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
+          showTrailingIcon: false,
           tilePadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
           childrenPadding: EdgeInsets.zero,
           initiallyExpanded: _expanded,
@@ -824,41 +903,6 @@ class _SubGroupAccordionState extends ConsumerState<_SubGroupAccordion> {
   }
 }
 
-// ── Nav FAB ───────────────────────────────────────────────────────────────────
-
-class _NavFab extends StatelessWidget {
-  const _NavFab({required this.onTap});
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 44,
-        height: 44,
-        decoration: BoxDecoration(
-          color: AppColors.background.withValues(alpha: 0.92),
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: AppColors.border),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.18),
-              blurRadius: 6,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
-        child: const Icon(
-          Icons.keyboard_arrow_down,
-          color: AppColors.primary,
-          size: 26,
-        ),
-      ),
-    );
-  }
-}
-
 // ── Navigation entry ──────────────────────────────────────────────────────────
 
 class _NavEntry {
@@ -889,45 +933,10 @@ class _NavSheet extends StatelessWidget {
   const _NavSheet({
     required this.title,
     required this.entries,
-    required this.scrollController,
   });
 
   final String title;
   final List<_NavEntry> entries;
-  final ScrollController scrollController;
-
-  Future<void> _jumpTo(BuildContext context, _NavEntry entry) async {
-    Navigator.pop(context);
-    await Future.delayed(const Duration(milliseconds: 200));
-
-    final beforeScroll = entry.onBeforeScroll;
-    if (beforeScroll != null) {
-      beforeScroll();
-      await Future.delayed(const Duration(milliseconds: 350));
-    }
-
-    final ctx = entry.key.currentContext;
-    if (ctx == null || !ctx.mounted) return;
-
-    // Compute the exact scroll offset that brings the target to the top of the
-    // viewport, then subtract the pinned app bar's collapsed height so the
-    // section lands just BELOW the app bar instead of behind it.
-    // Because the list is rendered eagerly (Column in SliverToBoxAdapter),
-    // every nav target's render object is always available — no estimation.
-    final box = ctx.findRenderObject();
-    if (box is! RenderBox) return;
-    final viewport = RenderAbstractViewport.of(box);
-    final revealOffset = viewport.getOffsetToReveal(box, 0.0).offset;
-    const pinnedAppBarHeight = kToolbarHeight;
-    final target = (revealOffset - pinnedAppBarHeight)
-        .clamp(0.0, scrollController.position.maxScrollExtent);
-
-    await scrollController.animateTo(
-      target,
-      duration: const Duration(milliseconds: 400),
-      curve: Curves.easeInOut,
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -964,14 +973,14 @@ class _NavSheet extends StatelessWidget {
                     style: const TextStyle(
                       color: AppColors.primary,
                       fontWeight: FontWeight.w700,
-                      fontSize: 15,
+                      fontSize: 20,
                     ),
                   ),
                   const Spacer(),
                   IconButton(
                     icon: const Icon(Icons.close),
                     onPressed: () => Navigator.pop(context),
-                    color: Colors.black54,
+                    color: AppColors.textSecondary,
                     iconSize: 20,
                   ),
                 ],
@@ -987,7 +996,7 @@ class _NavSheet extends StatelessWidget {
                 itemBuilder: (ctx, i) {
                   final entry = entries[i];
                   return InkWell(
-                    onTap: () => _jumpTo(context, entry),
+                    onTap: () => Navigator.pop(context, entry),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 20, vertical: 12),
@@ -1002,8 +1011,8 @@ class _NavSheet extends StatelessWidget {
                               textDirection: TextDirection.rtl,
                               style: const TextStyle(
                                 color: AppColors.textPrimary,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
+                                fontSize: 17,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           ),

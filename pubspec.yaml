@@ -1,10 +1,10 @@
 name: siddur_am_israel_chai
 description: סידור עם ישראל — אפליקציית תפילה חכמה לאייפון
 publish_to: 'none'
-version: 1.0.5+6
+version: 1.0.6+7
 
 environment:
-  sdk: '>=3.3.0 <4.0.0'
+  sdk: ^3.8.0
 
 # ─────────────────────────────────────────────────────────────────────────────
 # RUNTIME DEPENDENCIES
@@ -18,11 +18,10 @@ dependencies:
 
   # State management (Riverpod)
   flutter_riverpod: ^2.6.1
-  riverpod_annotation: ^2.6.1
 
   # Immutable models & JSON
-  freezed_annotation: ^2.4.4
-  json_annotation: ^4.9.0
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.12.0
 
   # Typography — Hebrew-optimised font with full nikud support
   google_fonts: ^6.2.0
@@ -57,15 +56,12 @@ dev_dependencies:
   # Launcher Icons Generator (Added for the logo)
   flutter_launcher_icons: ^0.13.1
 
-  # Riverpod code generation
-  riverpod_generator: ^2.6.2
-
   # Freezed + JSON code generation
-  freezed: ^2.5.7
-  json_serializable: ^6.8.0
+  freezed: ^4.0.3
+  json_serializable: ^6.15.2
 
   # Build runner (drives all code generation above)
-  build_runner: ^2.4.13
+  build_runner: ^2.17.2
 
   # Testing utilities
   mocktail: ^1.0.4
@@ -75,7 +71,20 @@ dev_dependencies:
 # ─────────────────────────────────────────────────────────────────────────────
 flutter:
   uses-material-design: true
+  # Interface typeface, bundled so the UI renders offline from first launch.
+  fonts:
+    - family: Assistant
+      fonts:
+        - asset: assets/fonts/Assistant-Regular.ttf
+        - asset: assets/fonts/Assistant-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Assistant-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Assistant-ExtraBold.ttf
+          weight: 800
   assets:
+    # google_fonts finds NotoSerifHebrew-*.ttf here instead of downloading it.
+    - assets/fonts/
     - assets/prayers/_manifest.json
     - assets/prayers/templates/
     - assets/prayers/templates/shacharit/

@@ -6,7 +6,7 @@ part 'prayer_segment.freezed.dart';
 part 'prayer_segment.g.dart';
 
 @freezed
-class PrayerSegment with _$PrayerSegment {
+abstract class PrayerSegment with _$PrayerSegment {
   const factory PrayerSegment({
     required String id,
     @Default([]) List<BlessingSection> sections,

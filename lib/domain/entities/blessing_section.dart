@@ -4,7 +4,7 @@ part 'blessing_section.freezed.dart';
 part 'blessing_section.g.dart';
 
 @freezed
-class BlessingSection with _$BlessingSection {
+abstract class BlessingSection with _$BlessingSection {
   const factory BlessingSection({
     required String text,
     @Default([]) @JsonKey(name: 'condition_flags') List<String> conditionFlags,

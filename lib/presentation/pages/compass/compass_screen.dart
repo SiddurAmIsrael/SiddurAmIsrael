@@ -28,9 +28,6 @@ class CompassScreen extends ConsumerWidget {
         backgroundColor: AppColors.background,
         appBar: AppBar(
           title: Text(s.t('compass_title')),
-          backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
-          centerTitle: true,
         ),
         body: locationAsync.when(
           loading: () => const _Spinner(),

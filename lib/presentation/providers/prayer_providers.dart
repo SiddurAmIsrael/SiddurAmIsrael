@@ -177,7 +177,14 @@ final calendarServiceProvider = Provider<ICalendarFlagProvider>(
 );
 
 final serviceTimeResolverProvider = Provider<ServiceTimeResolver>(
-  (ref) => const ServiceTimeResolver(),
+  (ref) {
+    final city = ref.watch(effectiveCityProvider);
+    return ServiceTimeResolver(
+      latitude: city.latitude,
+      longitude: city.longitude,
+      locationName: city.name,
+    );
+  },
 );
 
 // ── User preferences (persistent state) ──────────────────────────────────────

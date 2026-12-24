@@ -60,7 +60,7 @@ class CalendarDay {
   /// e.g. "י״ז תשרי תשפ״ו".
   final String hebrewDateLabel;
 
-  /// e.g. "9 October 2025".
+  /// e.g. "9 באוקטובר 2025".
   final String gregorianLabel;
 
   /// Holiday / Chol HaMoed / Rosh Chodesh / Omer labels (may be empty).
