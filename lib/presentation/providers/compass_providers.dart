@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:siddur_am_israel_chai/core/utils/heading_smoother.dart';
 import 'package:siddur_am_israel_chai/data/datasources/device/compass_datasource.dart';
 import 'package:siddur_am_israel_chai/domain/entities/city.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
@@ -14,7 +15,9 @@ final compassDatasourceProvider =
 /// instead of spinning forever on a loading state.
 final headingProvider = StreamProvider.autoDispose<double?>((ref) {
   final stream = ref.watch(compassDatasourceProvider).headingStream();
-  return stream ?? Stream<double?>.value(null);
+  return stream == null
+      ? Stream<double?>.value(null)
+      : dropDropouts(stream);
 });
 
 /// Location used for the compass.

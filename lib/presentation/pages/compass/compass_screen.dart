@@ -1,18 +1,20 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:siddur_am_israel_chai/core/utils/geo_bearing.dart';
+import 'package:siddur_am_israel_chai/core/utils/heading_smoother.dart';
 import 'package:siddur_am_israel_chai/domain/entities/city.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/compass_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/direction_ring.dart';
 
-/// A simple prayer-direction compass: a single arrow that always points toward
-/// Har HaBayit as the user turns the device. There is deliberately no north
-/// marker — only a faint fixed notch at the top showing the way the device
-/// points, so the user just rotates until the arrow lines up with it.
+/// The prayer-direction compass: a ring whose open part shows how far, and to
+/// which side, Har HaBayit still is. Turning toward it closes the ring. There
+/// is deliberately no north marker.
 class CompassScreen extends ConsumerWidget {
   const CompassScreen({super.key});
 
@@ -25,7 +27,7 @@ class CompassScreen extends ConsumerWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.colors.background,
         appBar: AppBar(
           title: Text(s.t('compass_title')),
         ),
@@ -53,7 +55,7 @@ class CompassScreen extends ConsumerWidget {
   }
 }
 
-class _CompassView extends StatelessWidget {
+class _CompassView extends StatefulWidget {
   const _CompassView({
     required this.heading,
     required this.bearing,
@@ -67,72 +69,163 @@ class _CompassView extends StatelessWidget {
   final AppStrings s;
 
   @override
+  State<_CompassView> createState() => _CompassViewState();
+}
+
+class _CompassViewState extends State<_CompassView>
+    with SingleTickerProviderStateMixin {
+  final _smoother = HeadingSmoother();
+  final _facing = FacingDetector();
+  late final Ticker _ticker;
+  Duration _last = Duration.zero;
+
+  /// Angle of Har HaBayit relative to the device's forward ("up") direction.
+  double get _target => widget.bearing - widget.heading;
+
+  @override
+  void initState() {
+    super.initState();
+    _smoother.advance(_target, Duration.zero);
+    _facing.update(_smoother.angle);
+    _ticker = createTicker((elapsed) {
+      final before = _smoother.angle;
+      _smoother.advance(_target, elapsed - _last);
+      _last = elapsed;
+      final flipped = _facing.update(_smoother.angle);
+      if (flipped || _smoother.angle != before) setState(() {});
+    })
+      ..start();
+  }
+
+  @override
+  void dispose() {
+    _ticker.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    // Angle of Har HaBayit relative to the device's forward ("up") direction.
-    final relative = bearing - heading;
-    final radians = relative * math.pi / 180.0;
+    final s = widget.s;
+    final city = widget.city;
+    final off = shortestTurn(0, _smoother.angle);
+    final km = distanceKmToHarHabayit(city.latitude, city.longitude);
 
-    // Normalise to [-180, 180] to detect when the user is on target.
-    var delta = relative % 360;
-    if (delta > 180) delta -= 360;
-    if (delta < -180) delta += 360;
-    final facing = delta.abs() <= 5;
-    final accent = facing ? Colors.green.shade600 : AppColors.primary;
-
-    final note = city.id == 'gps'
-        ? s.t('compass_note_gps')
-        : s.t('compass_note_city').replaceFirst('{city}', city.name);
-
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Text(
-          facing ? s.t('compass_facing') : s.t('compass_instruction'),
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-            color: facing ? Colors.green.shade700 : AppColors.textPrimary,
-          ),
-        ),
-        const SizedBox(height: 36),
-        SizedBox(
-          width: 260,
-          height: 260,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColors.surface,
-                  border: Border.all(color: accent, width: 3),
+    return LayoutBuilder(
+      builder: (context, box) {
+        final ring = math.min(
+            320.0, math.min(box.maxWidth - 56, box.maxHeight * 0.55));
+        return SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: box.maxHeight - 48),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                DirectionRing(
+                  size: ring,
+                  angle: off,
+                  facing: _facing.isFacing,
+                  degreesLabel: '${off.abs().round()}°',
+                  sideLabel: s.t(off < 0 ? 'compass_left' : 'compass_right'),
+                  facingLabel: s.t('compass_facing'),
                 ),
-              ),
-              // Faint fixed notch = the direction the device points.
-              Positioned(
-                top: 4,
-                child: Icon(Icons.arrow_drop_up,
-                    size: 30, color: Colors.grey.shade400),
-              ),
-              // The arrow that tracks Har HaBayit.
-              Transform.rotate(
-                angle: radians,
-                child: Icon(Icons.navigation, size: 124, color: accent),
-              ),
-            ],
+                const SizedBox(height: 28),
+                _SteadyMessage(
+                  facing: _facing.isFacing,
+                  facingText: s.t('compass_ready'),
+                  turningText: s.t('compass_instruction'),
+                ),
+                const SizedBox(height: 28),
+                _LocationCard(
+                  title: '${city.name} · '
+                      '${s.t('compass_distance').replaceFirst('{km}', km.toStringAsFixed(km < 10 ? 1 : 0))}',
+                  note: city.id == 'gps'
+                      ? s.t('compass_note_gps')
+                      : s
+                          .t('compass_note_city')
+                          .replaceFirst('{city}', city.name),
+                ),
+              ],
+            ),
           ),
-        ),
-        const SizedBox(height: 44),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 32),
-          child: Text(
+        );
+      },
+    );
+  }
+}
+
+/// The line under the ring. Both messages are laid out, so the longer one sets
+/// the height and nothing on the page moves when the message changes.
+class _SteadyMessage extends StatelessWidget {
+  const _SteadyMessage({
+    required this.facing,
+    required this.facingText,
+    required this.turningText,
+  });
+
+  final bool facing;
+  final String facingText;
+  final String turningText;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      alignment: Alignment.topCenter,
+      children: [
+        for (final forFacing in [false, true])
+          Visibility.maintain(
+            visible: forFacing == facing,
+            child: Text(
+              forFacing ? facingText : turningText,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 18,
+                height: 1.35,
+                fontWeight: forFacing ? FontWeight.w800 : FontWeight.w600,
+                color:
+                    forFacing ? context.colors.textPrimary : context.colors.textSecondary,
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _LocationCard extends StatelessWidget {
+  const _LocationCard({required this.title, required this.note});
+
+  final String title;
+  final String note;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      decoration: BoxDecoration(
+        color: context.colors.surface,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        children: [
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+              color: context.colors.textPrimary,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
             note,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 12, color: Colors.grey),
+            style: TextStyle(fontSize: 15, color: context.colors.textSecondary),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -141,8 +234,8 @@ class _Spinner extends StatelessWidget {
   const _Spinner();
 
   @override
-  Widget build(BuildContext context) => const Center(
-        child: CircularProgressIndicator(color: AppColors.primary),
+  Widget build(BuildContext context) => Center(
+        child: CircularProgressIndicator(color: context.colors.primary),
       );
 }
 
@@ -159,12 +252,12 @@ class _NoSensor extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.explore_off, size: 64, color: Colors.grey),
+            Icon(Icons.explore_off, size: 64, color: context.colors.textSecondary),
             const SizedBox(height: 16),
             Text(
               s.t('compass_no_sensor'),
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 16, color: Colors.grey),
+              style: TextStyle(fontSize: 16, color: context.colors.textSecondary),
             ),
           ],
         ),

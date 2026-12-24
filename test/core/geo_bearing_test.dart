@@ -40,4 +40,11 @@ void main() {
       );
     });
   });
+
+  test('distanceKmToHarHabayit', () {
+    expect(distanceKmToHarHabayit(kHarHabayitLat, kHarHabayitLng), 0);
+    // Tel Aviv–Jerusalem is about 54 km, New York–Jerusalem about 9,150 km.
+    expect(distanceKmToHarHabayit(32.0853, 34.7818), closeTo(54, 2));
+    expect(distanceKmToHarHabayit(40.7128, -74.0060), closeTo(9150, 60));
+  });
 }
