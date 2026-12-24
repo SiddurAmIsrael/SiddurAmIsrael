@@ -149,7 +149,7 @@ workflows:
         - ios_signing
       vars:
         BUNDLE_ID: "com.sidduramisrael.app"   # ← must match the committed ios/ project + App Store Connect
-        ENABLE_IOS_WIDGET: "false"            # "true" after the portal steps in docs/IOS_APP_STORE.md
+        ENABLE_IOS_WIDGET: "true"             # needs the portal steps in docs/IOS_APP_STORE.md
       flutter: 3.50.4        # matches README.md; change to "stable" if this exact version is unavailable
       xcode: latest
       cocoapods: default
