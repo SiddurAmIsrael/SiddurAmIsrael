@@ -50,7 +50,7 @@ the person praying. All texts ship inside the app; nothing is collected or sent.
 ## Getting started
 
 You need [Flutter](https://docs.flutter.dev/get-started/install) 3.50.4 (the version used
-for releases). iOS builds also need Xcode; the minimum versions are iOS 14 and Android 7
+for releases). iOS builds also need Xcode; the minimum versions are iOS 15 and Android 7
 (API 24).
 
 ```bash

@@ -69,7 +69,7 @@ if ENV['ENABLE_IOS_WIDGET'] != 'true'
 elsif project.targets.any? { |t| t.name == WIDGET }
   puts 'Widget target already present.'
 else
-  widget = project.new_target(:app_extension, WIDGET, :ios, '14.0')
+  widget = project.new_target(:app_extension, WIDGET, :ios, '15.0')
   files  = project.main_group.new_group(WIDGET, WIDGET)
   widget.add_file_references([files.new_reference('ZmanimWidget.swift')])
   files.new_reference('Info.plist')
