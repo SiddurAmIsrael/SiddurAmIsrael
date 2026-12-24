@@ -113,14 +113,14 @@ Apple review typically takes 24–48 hours.
 
 1. Bump the version in `pubspec.yaml` (e.g. `version: 1.0.1+2`).
 2. `git commit` + `git push`.
-3. Start a new Codemagic build. The build number auto-increments (`$BUILD_NUMBER`).
+3. Start a new Codemagic build. The build number auto-increments (`$PROJECT_BUILD_NUMBER`).
 4. In App Store Connect, create a new version, select the new build, submit.
 
 ---
 
 ## Notes / troubleshooting
 
-- **`flutter: 3.41.9` not found** → change it to `stable` in `codemagic.yaml`.
+- **`flutter: 3.50.4` not found** → change it to `stable` in `codemagic.yaml`.
 - **Bundle ID mismatch errors** → ensure `BUNDLE_ID` in `codemagic.yaml`, the
   `PRODUCT_BUNDLE_IDENTIFIER` in `ios/Runner.xcodeproj/project.pbxproj`, the App ID,
   and the App Store Connect record all match (`com.sidduramisrael.app`).

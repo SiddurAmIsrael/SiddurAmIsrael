@@ -285,7 +285,7 @@ smart_siddur/
 
 | Tool | Required Version |
 |---|---|
-| Flutter | 3.41.9 (stable) |
+| Flutter | 3.50.4 (stable) |
 | Dart | 3.11.5 |
 | Xcode | 16+ (for iOS builds) |
 | Android SDK | API 21+ (minSdkVersion) |
