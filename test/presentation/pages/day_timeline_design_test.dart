@@ -125,6 +125,11 @@ void main() {
     await tester.tap(tab('תפילות'));
     await settle(tester);
     await shot(tester, 'home_small');
+    await tester.tap(tab('תהילים'));
+    await settle(tester);
+    await shot(tester, 'tehillim_small');
+    await tester.tap(tab('תפילות'));
+    await settle(tester);
     expect(tester.getRect(find.text('שחרית')).height, greaterThan(24 * 1.5));
     expect(tester.takeException(), isNull);
   });
@@ -178,6 +183,32 @@ void main() {
     expect(find.byType(SunArc), findsOneWidget);
     expect(find.textContaining('זמני היום ב'), findsOneWidget);
     await shot(tester, 'calendar');
+  });
+
+  testWidgets('tehillim opens today, a chapter, and its neighbours',
+      (tester) async {
+    await pumpApp(tester, now: thursday); // 14 Tevet
+    await tester.tap(tab('תהילים'));
+    await settle(tester);
+    expect(find.text('פרקים ע״ב–ע״ו'), findsOneWidget); // day 14
+    expect(find.text('פרקים צ׳–ק״ו'), findsOneWidget); // Thursday
+    await shot(tester, 'tehillim');
+
+    await tester.tap(find.text('י״ד טבת'));
+    await settle(tester);
+    expect(find.text('פרק ע״ב'), findsOneWidget);
+    await shot(tester, 'tehillim_day');
+    await tester.tap(find.byType(BackButton));
+    await settle(tester);
+
+    await tester.tap(find.text('כ׳'));
+    await settle(tester);
+    expect(find.text('פרק כ׳'), findsOneWidget);
+    await shot(tester, 'tehillim_chapter');
+    await tester.tap(find.byTooltip('הפרק הבא'));
+    await settle(tester);
+    expect(find.text('פרק כ״א'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('blessings and settings render on the new theme',

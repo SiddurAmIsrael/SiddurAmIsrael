@@ -85,6 +85,7 @@ flutter:
   assets:
     # google_fonts finds NotoSerifHebrew-*.ttf here instead of downloading it.
     - assets/fonts/
+    - assets/tehillim/
     - assets/prayers/_manifest.json
     - assets/prayers/templates/
     - assets/prayers/templates/shacharit/

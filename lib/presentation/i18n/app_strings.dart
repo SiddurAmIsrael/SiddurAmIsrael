@@ -23,6 +23,48 @@ const Map<String, Map<String, String>> _table = {
     'ru': 'Благословения',
     'fr': 'Bénédictions',
   },
+  'tab_tehillim': {
+    'he': 'תהילים',
+    'en': 'Tehillim',
+    'ru': 'Теилим',
+    'fr': 'Tehilim',
+  },
+  'tehillim_month': {
+    'he': 'היום בחודש',
+    'en': 'By day of the month',
+    'ru': 'По дню месяца',
+    'fr': 'Selon le jour du mois',
+  },
+  'tehillim_week': {
+    'he': 'היום בשבוע',
+    'en': 'By day of the week',
+    'ru': 'По дню недели',
+    'fr': 'Selon le jour de la semaine',
+  },
+  'tehillim_chapters': {
+    'he': 'כל הפרקים',
+    'en': 'All chapters',
+    'ru': 'Все главы',
+    'fr': 'Tous les chapitres',
+  },
+  'tehillim_previous': {
+    'he': 'הפרק הקודם',
+    'en': 'Previous chapter',
+    'ru': 'Предыдущая глава',
+    'fr': 'Chapitre précédent',
+  },
+  'tehillim_next': {
+    'he': 'הפרק הבא',
+    'en': 'Next chapter',
+    'ru': 'Следующая глава',
+    'fr': 'Chapitre suivant',
+  },
+  'tehillim_error': {
+    'he': 'לא ניתן לטעון את התהילים',
+    'en': 'Could not load Tehillim',
+    'ru': 'Не удалось загрузить Теилим',
+    'fr': 'Impossible de charger les Tehilim',
+  },
   'tab_settings': {
     'he': 'הגדרות',
     'en': 'Settings',

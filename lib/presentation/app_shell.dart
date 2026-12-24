@@ -8,15 +8,17 @@ import 'package:siddur_am_israel_chai/presentation/pages/berachot/berachot_scree
 import 'package:siddur_am_israel_chai/presentation/pages/calendar/calendar_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/prayers/prayer_menu_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/settings/settings_screen.dart';
+import 'package:siddur_am_israel_chai/presentation/pages/tehillim/tehillim_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_theme.dart';
 
-/// Top-level shell with 4 bottom tabs:
+/// Top-level shell with 5 bottom tabs:
 ///   0 → Prayers   (Shacharit / Mincha / Maariv — opens on the current service)
 ///   1 → Berachot  (Birkat HaMazon, Me'ein Shalosh, …)
-///   2 → Calendar  (לוח)
-///   3 → Settings
+///   2 → Tehillim  (תהילים)
+///   3 → Calendar  (לוח)
+///   4 → Settings
 ///
 /// The Prayers tab is a nested [Navigator] whose initial stack is
 /// [menu, current-service], so the app opens directly onto the prayer that
@@ -36,10 +38,12 @@ class _AppShellState extends ConsumerState<AppShell> {
 
   static const int _prayersIdx = 0;
   static const int _berachotIdx = 1;
-  static const int _settingsIdx = 3;
+  static const int _tehillimIdx = 2;
+  static const int _settingsIdx = 4;
 
   final _prayersNavKey = GlobalKey<NavigatorState>();
   final _berachotNavKey = GlobalKey<NavigatorState>();
+  final _tehillimNavKey = GlobalKey<NavigatorState>();
 
   void _goTo(int i) {
     if (i == _currentIndex) return;
@@ -62,6 +66,10 @@ class _AppShellState extends ConsumerState<AppShell> {
         _berachotNavKey.currentState?.popUntil((r) => r.isFirst);
         return;
       }
+      if (i == _tehillimIdx) {
+        _tehillimNavKey.currentState?.popUntil((r) => r.isFirst);
+        return;
+      }
     }
     _goTo(i);
   }
@@ -72,7 +80,8 @@ class _AppShellState extends ConsumerState<AppShell> {
 
     final screens = <Widget>[
       _PrayersTab(navKey: _prayersNavKey, onOpenSettings: _openSettings),
-      _BerachotTab(navKey: _berachotNavKey),
+      _MenuTab(navKey: _berachotNavKey, root: const BerachotScreen()),
+      _MenuTab(navKey: _tehillimNavKey, root: const TehillimScreen()),
       const CalendarScreen(),
       SettingsScreen(onBack: () => _goTo(_previousIndex)),
     ];
@@ -101,6 +110,11 @@ class _AppShellState extends ConsumerState<AppShell> {
                 icon: const Icon(Icons.wine_bar_outlined),
                 selectedIcon: const Icon(Icons.wine_bar),
                 label: s.t('tab_berachot'),
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.menu_book_outlined),
+                selectedIcon: const Icon(Icons.menu_book),
+                label: s.t('tab_tehillim'),
               ),
               NavigationDestination(
                 icon: const Icon(Icons.calendar_today_outlined),
@@ -164,13 +178,14 @@ class _PrayersTab extends ConsumerWidget {
   }
 }
 
-/// The Berachot tab: a nested navigator rooted at the blessings menu, so that
-/// opening a blessing keeps the bottom navigation bar visible (the push stays
-/// inside the tab rather than covering the whole shell).
-class _BerachotTab extends StatelessWidget {
-  const _BerachotTab({required this.navKey});
+/// A tab with its own navigator rooted at a menu, so that opening an item keeps
+/// the bottom navigation bar visible (the push stays inside the tab rather than
+/// covering the whole shell).
+class _MenuTab extends StatelessWidget {
+  const _MenuTab({required this.navKey, required this.root});
 
   final GlobalKey<NavigatorState> navKey;
+  final Widget root;
 
   @override
   Widget build(BuildContext context) {
@@ -179,7 +194,7 @@ class _BerachotTab extends StatelessWidget {
       child: Navigator(
         key: navKey,
         onGenerateRoute: (settings) => MaterialPageRoute<void>(
-          builder: (_) => const BerachotScreen(),
+          builder: (_) => root,
         ),
       ),
     );
