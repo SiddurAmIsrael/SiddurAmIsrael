@@ -43,8 +43,8 @@ class HalachicCalendarService implements ICalendarFlagProvider {
 
     // Sukkot day (1..7): set only during 15–21 Tishrei.
     final int? sukkotDay = _computeSukkotDay(cal);
-    // Pesach day (1..7 EY): set only during 15-21 Nisan.
-    final int? pesachDay = _computePesachDay(cal);
+    // Pesach day (1..7 EY, 1..8 chu"l).
+    final int? pesachDay = _computePesachDay(cal, context.isInIsrael);
     // Chanukah day (1..8): kosher_dart returns -1 outside Chanukah.
     final int rawChan = cal.getDayOfChanukah();
     final int? chanukahDay = (rawChan >= 1 && rawChan <= 8) ? rawChan : null;
@@ -63,7 +63,10 @@ class HalachicCalendarService implements ICalendarFlagProvider {
         DayFlag.pesachDay4, DayFlag.pesachDay5, DayFlag.pesachDay6,
         DayFlag.pesachDay7,
       ];
-      flags.add(pesachDayFlags[pesachDay - 1]);
+      // The 8th day (chu"l) is Yom Tov Sheni and has no per-day flag.
+      if (pesachDay <= pesachDayFlags.length) {
+        flags.add(pesachDayFlags[pesachDay - 1]);
+      }
       // CHM Pesach reading shift when YT1 falls on Thursday (Dart=4):
       // Shabbat lands at pesachDay 3, so readings 3-5 shift down by one
       // (Psal Lecha goes to Shabbat, OOS for us).
@@ -263,11 +266,12 @@ class HalachicCalendarService implements ICalendarFlagProvider {
     return d - 14;
   }
 
-  // Pesach day-in-chag (1..7 EY, 1..8 chu"l). Null outside 15-22 Nisan.
-  int? _computePesachDay(JewishCalendar cal) {
+  // Pesach day-in-chag (1..7 EY, 1..8 chu"l). In EY 22 Nisan is already
+  // Isru Chag, so it is null.
+  int? _computePesachDay(JewishCalendar cal, bool inIsrael) {
     if (cal.getJewishMonth() != JewishDate.NISSAN) return null;
     final d = cal.getJewishDayOfMonth();
-    if (d < 15 || d > 22) return null;
+    if (d < 15 || d > (inIsrael ? 21 : 22)) return null;
     return d - 14;
   }
 

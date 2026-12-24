@@ -550,4 +550,28 @@ void main() {
       });
     });
   });
+
+  test('22 Nisan is Isru Chag in Israel and the 8th day abroad', () {
+    final service = HalachicCalendarService();
+    final day = DateTime(2027, 4, 29, 12);
+    final israel = service.flagsFor(
+        day, const UserContext(nusach: 'ashkenaz', isInIsrael: true));
+    final abroad = service.flagsFor(
+        day, const UserContext(nusach: 'ashkenaz', isInIsrael: false));
+    expect(israel.pesachDay, isNull);
+    expect(israel.flags, contains(DayFlag.isruChag));
+    expect(abroad.pesachDay, 8);
+  });
+
+  test('every day of 20 years resolves, in Israel and abroad', () {
+    final service = HalachicCalendarService();
+    for (final inIsrael in [true, false]) {
+      final ctx = UserContext(nusach: 'ashkenaz', isInIsrael: inIsrael);
+      for (var i = 0; i < 20 * 366; i++) {
+        final day = DateTime(2026, 1, 1 + i, 12);
+        expect(() => service.flagsFor(day, ctx), returnsNormally,
+            reason: '$day');
+      }
+    }
+  });
 }
