@@ -446,6 +446,10 @@ final mealTypeProvider =
   () => _TransientNotifier<MealType>(MealType.regular),
 );
 
+final zimmunProvider = NotifierProvider<_TransientNotifier<Zimmun>, Zimmun>(
+  () => _TransientNotifier<Zimmun>(Zimmun.individual),
+);
+
 // ── Berachah Me'ein Shalosh (transient — per-occasion) ───────────────────────
 // Which food type(s) are being blessed. Defaults to mezonot so the blessing
 // is complete on open.
@@ -730,6 +734,7 @@ final birkatHamazonProvider =
   final assembler = ref.watch(prayerAssemblerProvider);
   final baseCtx = ref.watch(userContextProvider);
   final mealType = ref.watch(mealTypeProvider);
+  final zimmun = ref.watch(zimmunProvider);
   final flags = baseCtx.activeFlags.toSet();
 
   final extra = <String>[];
@@ -741,15 +746,20 @@ final birkatHamazonProvider =
     extra.add(DayFlag.birkatFestivePsalm);
   }
 
-  // Only the meal type is user-selectable now (שבע ברכות / ברית מילה). The
-  // zimmun and dining-status variants are presented as full text with rubric
-  // instructions / parentheses, so no zimmun/dining flags are injected.
+  extra.addAll(switch (zimmun) {
+    Zimmun.individual => const [],
+    Zimmun.three => const [DayFlag.zimmunActive, DayFlag.zimmunThree],
+    Zimmun.ten => const [DayFlag.zimmunActive, DayFlag.zimmunTen],
+  });
+
   switch (mealType) {
     case MealType.regular:
     case MealType.seudatMitzvah:
       break;
     case MealType.shevaBrachot:
       extra.add(DayFlag.mealShevaBrachot);
+      // All seven need ten (שו״ע אה״ע ס״ב ד׳).
+      if (zimmun == Zimmun.ten) extra.add(DayFlag.shevaKos);
     case MealType.britMilah:
       extra.add(DayFlag.mealBritMilah);
   }

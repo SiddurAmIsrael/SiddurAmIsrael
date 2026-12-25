@@ -94,7 +94,24 @@ class _PrayerInlineToggle extends ConsumerWidget {
           // Tap selected chip → deselect (regular). Tap other → select.
           final next = v == value ? MealType.regular : v;
           ref.read(mealTypeProvider.notifier).set(next);
+          // These meals are held with ten; fewer can still be chosen below.
+          if (next != MealType.regular &&
+              ref.read(zimmunProvider) == Zimmun.individual) {
+            ref.read(zimmunProvider.notifier).set(Zimmun.ten);
+          }
         },
+      );
+    }
+    if (segmentId == 'inline_toggle_zimmun') {
+      return _buildSegmentedChoice<Zimmun>(
+        context: context,
+        current: ref.watch(zimmunProvider),
+        options: const [
+          (Zimmun.individual, 'ביחיד'),
+          (Zimmun.three, 'זימון בשלושה'),
+          (Zimmun.ten, 'זימון בעשרה'),
+        ],
+        onSelect: ref.read(zimmunProvider.notifier).set,
       );
     }
     // Me'ein Shalosh: multi-select food types + small Eretz-Yisrael toggles.
@@ -396,6 +413,7 @@ const _inlineToggleIds = {
   'inline_toggle_shaliach_tzibbur',
   'inline_toggle_kohanim',
   'inline_toggle_meal_type',
+  'inline_toggle_zimmun',
   'inline_toggle_meein',
 };
 
