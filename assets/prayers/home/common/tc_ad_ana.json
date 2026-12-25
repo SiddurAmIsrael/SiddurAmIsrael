@@ -1,0 +1,17 @@
+{
+  "id": "tc_ad_ana",
+  "sections": [
+    {
+      "text": "עַד אָנָה בִּכְיָה בְּצִיּוֹן וּמִסְפֵּד בִּירוּשָׁלָיִם:",
+      "condition_flags": [
+        "tikkun_vidui"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "text": "תָּקוּם תְּרַחֵם צִיּוֹן, תִּבְנֶה חוֹמוֹת יְרוּשָׁלָיִם:",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

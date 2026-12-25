@@ -4,6 +4,8 @@ import 'package:siddur_am_israel_chai/core/calendar/hebrew_date.dart';
 import 'package:siddur_am_israel_chai/core/utils/hebrew_formatter.dart';
 import 'package:siddur_am_israel_chai/domain/entities/calendar_day.dart';
 import 'package:siddur_am_israel_chai/domain/entities/city.dart';
+import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
+import 'package:siddur_am_israel_chai/domain/services/havdalah_calculator.dart';
 import 'package:siddur_am_israel_chai/domain/services/prayer_zmanim_service.dart';
 
 /// Builds a [CalendarDay] (Hebrew date, holidays, parsha, Daf Yomi, and all
@@ -13,8 +15,8 @@ import 'package:siddur_am_israel_chai/domain/services/prayer_zmanim_service.dart
 /// Zmanim shitot follow standard Orthodox opinions:
 ///   • סוף זמן ק״ש / תפילה shown for both מג״א and הגר״א.
 ///   • צאת הכוכבים: 18 minutes after sunset; רבינו תם shown as 72 minutes.
-///   • הבדלה: the stricter 8.5° nightfall, and רבינו תם.
-///   • הדלקת נרות: [City.candleLightingMinutes] before sunset (40 Jerusalem / 20 else).
+///   • הבדלה: [City.havdalah] (by default the stricter 8.5° nightfall), and רבינו תם.
+///   • הדלקת נרות: [City.candleLightingMinutes] before sunset (by default 40 Jerusalem / 20 else).
 class CalendarService {
   const CalendarService();
 
@@ -107,12 +109,17 @@ class CalendarService {
       ));
     }
     if (isShabbat || isYomTov) {
-      shabbatZmanim.add(
-        ZmanEntry('הבדלה', zc.getTzaisGeonim8Point5Degrees(), note: '8.5°'),
-      );
-      shabbatZmanim.add(
-        ZmanEntry('הבדלה', zc.getTzais72(), note: 'רבינו תם'),
-      );
+      for (final custom in {city.havdalah, HavdalahTime.minutes72}) {
+        shabbatZmanim.add(ZmanEntry(
+          'הבדלה',
+          custom.on(zc),
+          note: switch (custom) {
+            HavdalahTime.degrees8Point5 => '8.5°',
+            HavdalahTime.minutes72 => 'רבינו תם',
+            _ => '${custom.minutesAfterSunset} ד׳',
+          },
+        ));
+      }
     }
 
     // ── Special-Shabbat notes, extra info, upcoming events ──

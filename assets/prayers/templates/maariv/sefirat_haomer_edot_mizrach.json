@@ -31,7 +31,8 @@
       "segment_id": "sefirat_haomer_ana_bekoach"
     },
     {
-      "segment_id": "sefirat_haomer_ribono_shel_olam"
+      "segment_id": "sefirat_haomer_ribono_shel_olam",
+      "optional": true
     }
   ]
 }

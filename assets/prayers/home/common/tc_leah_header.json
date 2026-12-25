@@ -1,0 +1,10 @@
+{
+  "id": "tc_leah_header",
+  "sections": [
+    {
+      "text": "<label>תיקון לאה</label>",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

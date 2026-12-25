@@ -1,4 +1,6 @@
 import 'package:siddur_am_israel_chai/data/datasources/local/settings_local_datasource.dart';
+import 'package:siddur_am_israel_chai/domain/entities/city.dart';
+import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 import 'package:siddur_am_israel_chai/domain/repositories/i_settings_repository.dart';
@@ -120,6 +122,38 @@ class SettingsRepositoryImpl implements ISettingsRepository {
 
   @override
   Future<void> setLocationMode(String value) => _ds.writeLocationMode(value);
+
+  @override
+  int? getCandleLightingMinutes() {
+    final minutes = _ds.readCandleLighting();
+    return City.candleLightingChoices.contains(minutes) ? minutes : null;
+  }
+
+  @override
+  Future<void> setCandleLightingMinutes(int? value) =>
+      _ds.writeCandleLighting(value);
+
+  @override
+  HavdalahTime getHavdalahTime() =>
+      HavdalahTime.values.asNameMap()[_ds.readHavdalah()] ??
+      HavdalahTime.degrees8Point5;
+
+  @override
+  Future<void> setHavdalahTime(HavdalahTime value) =>
+      _ds.writeHavdalah(value.name);
+
+  @override
+  bool getPrayForSick() => _ds.readPrayForSick() ?? false;
+
+  @override
+  Future<void> setPrayForSick(bool value) => _ds.writePrayForSick(value);
+
+  @override
+  bool getPrayForOwnRecovery() => _ds.readPrayForOwnRecovery() ?? false;
+
+  @override
+  Future<void> setPrayForOwnRecovery(bool value) =>
+      _ds.writePrayForOwnRecovery(value);
 
   static const _themeModes = {'light', 'dark', 'system'};
 

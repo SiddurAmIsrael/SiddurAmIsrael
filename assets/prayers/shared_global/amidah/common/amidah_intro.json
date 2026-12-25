@@ -3,10 +3,10 @@
   "sections": [
     {
       "text": "(כִּי שֵׁם יְהֹוָה אֶקְרָא הָבוּ גֹֽדֶל לֵאלֹהֵֽינוּ:)",
-      "condition_flags": [],
-      "exclude_flags": [
-        "service_shacharit"
-      ]
+      "condition_flags": [
+        "service_mincha"
+      ],
+      "exclude_flags": []
     },
     {
       "text": "אֲדֹנָי שְׂפָתַי תִּפְתָּח וּפִי יַגִּיד תְּהִלָּתֶֽךָ:",

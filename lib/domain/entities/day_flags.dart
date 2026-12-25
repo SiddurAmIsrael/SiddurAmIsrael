@@ -117,6 +117,16 @@ abstract final class DayFlag {
   // skip_tachanun_mincha → only Mincha skips (Shacharit still says it)
   // Note: Mincha on 28 Elul and 13 Iyar gets NO skip flag (explicit Halachic exception)
   static const skipTachanun = 'skip_tachanun';
+  // The blessing of healing: names of the sick, and the reader's own recovery.
+  static const prayForSick = 'pray_for_sick';
+  static const prayForRecovery = 'pray_for_recovery';
+  // Set by the assembler inside the reader's repetition.
+  static const chazaratHashatz = 'chazarat_hashatz';
+  // Tikkun Chatzot, set by TikkunChatzot for the night.
+  static const tikkunRachel = 'tikkun_rachel';
+  static const tikkunLeah = 'tikkun_leah';
+  static const tikkunVidui = 'tikkun_vidui';
+  static const tikkunNone = 'tikkun_none';
   static const skipTachanunMincha = 'skip_tachanun_mincha';
 
   // ── Lamenatzeach ─────────────────────────────────────────────────────────

@@ -108,6 +108,7 @@ flutter:
 
     # Common (haftarah blessings, shared cross-service segments)
     - assets/prayers/common/haftarah/
+    - assets/prayers/common/haftarah/nusach/ashkenaz/
 
     # Shacharit
     - assets/prayers/shacharit/birkot_kriat_shema/common/
@@ -140,6 +141,8 @@ flutter:
     - assets/prayers/mincha/acharei_amidah/common/
     - assets/prayers/mincha/lifnei_mincha/common/
     - assets/prayers/mincha/lifnei_mincha/nusach/edot_mizrach/
+    - assets/prayers/mincha/lifnei_mincha/nusach/ashkenaz/
+    - assets/prayers/mincha/lifnei_mincha/nusach/sfard/
     - assets/prayers/mincha/acharei_amidah/nusach/ashkenaz/
     - assets/prayers/mincha/acharei_amidah/nusach/sfard/
     - assets/prayers/mincha/acharei_amidah/nusach/edot_mizrach/

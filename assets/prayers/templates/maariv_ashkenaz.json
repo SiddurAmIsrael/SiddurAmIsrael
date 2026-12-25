@@ -54,6 +54,17 @@
       "allowed_nusach": []
     },
     {
+      "segment_id": "baruch_hashem_leolam_arvit",
+      "condition_flags": [
+        "yiru_einenu"
+      ],
+      "exclude_flags": [
+        "in_israel"
+      ],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
       "segment_id": "yiru_einenu",
       "condition_flags": [
         "yiru_einenu"

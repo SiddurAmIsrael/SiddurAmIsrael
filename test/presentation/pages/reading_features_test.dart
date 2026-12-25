@@ -45,6 +45,7 @@ void main() {
           'קידוש יום שבת',
           'הבדלה',
           'קריאת שמע על המיטה',
+          'תיקון חצות',
           'ברכת הלבנה',
         ]) {
           await openTile(tester, title);
@@ -311,12 +312,9 @@ void main() {
       await settle(tester);
       final tile = find.widgetWithText(ListTile, 'תזכורות');
       await tester.scrollUntilVisible(tile, 200,
-          scrollable: find
-              .ancestor(
-                  of: find.text('נוסח התפילה'),
-                  matching: find.byType(Scrollable))
-              .first);
-      await tester.ensureVisible(tile);
+          scrollable: find.byType(Scrollable).first);
+      // The middle of the screen is clear of the menu below.
+      await Scrollable.ensureVisible(tester.element(tile), alignment: 0.5);
       await settle(tester);
       await tester.tap(tile);
       await settle(tester);

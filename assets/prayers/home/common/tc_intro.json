@@ -1,0 +1,52 @@
+{
+  "id": "tc_intro",
+  "sections": [
+    {
+      "text": "זמנו מחצות הלילה ועד עלות השחר.",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": [
+        "הלילה אומרים תיקון רחל ותיקון לאה.",
+        "תיקון רחל אומרים בישיבה על הארץ, בלי נעלי עור."
+      ],
+      "condition_flags": [
+        "tikkun_rachel",
+        "tikkun_leah"
+      ],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": "הלילה אומרים תיקון לאה בלבד.",
+      "condition_flags": [
+        "tikkun_leah"
+      ],
+      "exclude_flags": [
+        "tikkun_rachel"
+      ],
+      "is_rubric": true
+    },
+    {
+      "text": "הלילה אומרים תיקון רחל בלבד.",
+      "condition_flags": [
+        "tikkun_rachel"
+      ],
+      "exclude_flags": [
+        "tikkun_leah"
+      ],
+      "is_rubric": true
+    },
+    {
+      "text": "הלילה אין אומרים תיקון חצות.",
+      "condition_flags": [],
+      "exclude_flags": [
+        "tikkun_rachel",
+        "tikkun_leah"
+      ],
+      "is_rubric": true
+    }
+  ]
+}

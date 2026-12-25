@@ -28,7 +28,8 @@
         "הפיוט להלן נאמר כל בכל יום ולקוח מסידור רס\"ג:"
       ],
       "condition_flags": [],
-      "exclude_flags": []
+      "exclude_flags": [],
+      "is_rubric": true
     },
     {
       "text": [

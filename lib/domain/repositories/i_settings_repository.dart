@@ -1,3 +1,4 @@
+import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 
@@ -47,6 +48,21 @@ abstract class ISettingsRepository {
   /// Location mode: 'city' (fixed) or 'gps' (default 'city').
   String getLocationMode();
   Future<void> setLocationMode(String value);
+
+  /// Minutes from candle lighting to sunset; null (default) follows the place.
+  int? getCandleLightingMinutes();
+  Future<void> setCandleLightingMinutes(int? value);
+
+  HavdalahTime getHavdalahTime();
+  Future<void> setHavdalahTime(HavdalahTime value);
+
+  /// Whether the sick are named in the blessing of healing (default false).
+  bool getPrayForSick();
+  Future<void> setPrayForSick(bool value);
+
+  /// Whether the reader prays there for their own recovery (default false).
+  bool getPrayForOwnRecovery();
+  Future<void> setPrayForOwnRecovery(bool value);
 
   /// Appearance: 'light' (default), 'dark' or 'system'.
   String getThemeMode();

@@ -67,5 +67,8 @@ abstract class UserContext with _$UserContext {
     // which gates Kaddish / Chazarat HaShatz / Kriat HaTorah / Barchu /
     // Yud-Gimel Middot. Default true.
     @Default(true) bool withMinyan,
+    // The sick named in the blessing of healing when [DayFlag.prayForSick] is
+    // active, as the user wrote them.
+    @Default([]) List<String> sickNames,
   }) = _UserContext;
 }

@@ -137,7 +137,8 @@
         "קדיש שלם"
       ],
       "condition_flags": [],
-      "exclude_flags": []
+      "exclude_flags": [],
+      "is_rubric": true
     }
   ]
 }

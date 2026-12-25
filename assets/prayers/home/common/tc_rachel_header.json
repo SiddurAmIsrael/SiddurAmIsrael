@@ -1,0 +1,10 @@
+{
+  "id": "tc_rachel_header",
+  "sections": [
+    {
+      "text": "<label>תיקון רחל</label>",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

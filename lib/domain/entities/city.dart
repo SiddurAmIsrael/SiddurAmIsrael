@@ -1,3 +1,5 @@
+import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
+
 /// A location used for zmanim calculation.
 ///
 /// Immutable value object. The canonical offline list lives in
@@ -11,7 +13,11 @@ class City {
     required this.elevation,
     required this.candleLightingMinutes,
     required this.inIsrael,
+    this.havdalah = HavdalahTime.degrees8Point5,
   });
+
+  /// The customs offered besides that of the place, in minutes.
+  static const candleLightingChoices = [15, 18, 20, 22, 30, 40];
 
   /// Stable key persisted in settings, e.g. `'jerusalem'`.
   final String id;
@@ -26,10 +32,26 @@ class City {
   final double elevation;
 
   /// Minutes before sunset for candle lighting.
-  /// Halachic decision for this app: 40 in Jerusalem, 20 everywhere else.
+  /// By default 40 in Jerusalem and 20 everywhere else.
   final int candleLightingMinutes;
 
   /// Whether the city is in Eretz Yisrael — drives one-day vs two-day Yom Tov
   /// and Chol HaMoed length in the calendar.
   final bool inIsrael;
+
+  final HavdalahTime havdalah;
+
+  /// The same place with the user's own customs. A null [candleMinutes] keeps
+  /// that of the place.
+  City withCustoms({int? candleMinutes, required HavdalahTime havdalah}) =>
+      City(
+        id: id,
+        name: name,
+        latitude: latitude,
+        longitude: longitude,
+        elevation: elevation,
+        candleLightingMinutes: candleMinutes ?? candleLightingMinutes,
+        inIsrael: inIsrael,
+        havdalah: havdalah,
+      );
 }

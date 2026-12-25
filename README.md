@@ -23,6 +23,7 @@ the person praying. All texts ship inside the app; nothing is collected or sent.
 - Weekday Shacharit, Mincha and Maariv in three nusachim: Ashkenaz, Sfard, Edot HaMizrach.
 - Rosh Chodesh, Chol HaMoed, Chanukah, Purim, fast days, Sefirat HaOmer, Hoshanot and
   weekday Torah readings are added on their dates.
+- Names of the sick, kept on the device, can be added to the blessing of healing.
 - A line at the top names what is different today, and those parts are coloured in the text.
 - Sections to jump to, adjustable text size, optional automatic scrolling, and an offer to
   continue from where you stopped.
@@ -30,7 +31,7 @@ the person praying. All texts ship inside the app; nothing is collected or sent.
 **Blessings**
 - Birkat HaMazon, Me'ein Shalosh, Borei Nefashot, Tefilat HaDerech.
 - Candle lighting, Shabbat Kiddush (night and day), Havdalah.
-- Bedtime Shema, Kiddush Levana.
+- Bedtime Shema, Kiddush Levana, and Tikkun Chatzot with the parts said on that night.
 
 **Tehillim**
 - The whole book, by day of the month, by day of the week or by chapter.
@@ -39,6 +40,7 @@ the person praying. All texts ship inside the app; nothing is collected or sent.
 - A bookmark, and a record of the chapters read until the book is finished.
 
 **Times and tools**
+- Candle lighting and the end of Shabbat by the custom of your place.
 - The day's zmanim, a Hebrew calendar, and a compass towards Har HaBayit.
 - Reminders for Shema, Mincha, candle lighting, Sefirat HaOmer and Kiddush Levana. All are
   off by default, and none is sent on Shabbat or Yom Tov.
@@ -207,7 +209,10 @@ Shabbat ends at 8.5°. Candles are lit 40 minutes before sunset in Jerusalem and
 - Candle lighting, Kiddush, Havdalah, bedtime Shema and Kiddush Levana: based on the
   *Metsudah Siddur* (1981) and other siddurim digitised by [Sefaria](https://www.sefaria.org),
   CC BY. Vocalisation and layout were edited.
-- Prayers before and after Tehillim: based on Hebrew
+- Weekday prayers were checked, and in many places corrected, against siddurim of each nusach
+  from Sefaria: the *Metsudah Siddur* (1981), CC BY, for Ashkenaz and Sfard, and the
+  *Shaliehsaboo Edition*, CC0, for Edot HaMizrach.
+- Prayers before and after Tehillim, and the order of Tikkun Chatzot in Ashkenaz and Sfard: based on Hebrew
   [Wikisource](https://he.wikisource.org), CC BY-SA 4.0. Edited.
 - Fonts: Assistant and Noto Serif Hebrew. Menu icons: see
   [the licence](assets/fonts/NavIcons-LICENSE.txt).
