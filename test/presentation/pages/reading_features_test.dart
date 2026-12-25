@@ -100,7 +100,19 @@ void main() {
     await openTile(tester, 'ברכת המזון');
     expect(containerOf(tester).read(zimmunProvider), Zimmun.individual);
     await shot(tester, 'bhm_individual');
-    await tester.tap(find.text('שבע ברכות').first);
+    // The choices stand by the zimmun, after the psalm.
+    final segments = await containerOf(
+      tester,
+    ).read(birkatHamazonProvider.future);
+    final ids = [for (final s in segments) s.id];
+    expect(
+      ids.indexOf('inline_toggle_meal_type'),
+      ids.indexOf('bhm_em_lamnatzeach') + 1,
+    );
+    final wedding = find.text('שבע ברכות').first;
+    await Scrollable.ensureVisible(tester.element(wedding), alignment: 0.4);
+    await settle(tester);
+    await tester.tap(wedding);
     await settle(tester);
     expect(containerOf(tester).read(zimmunProvider), Zimmun.ten);
     await shot(tester, 'bhm_sheva');

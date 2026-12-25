@@ -1,0 +1,11 @@
+{
+  "id": "nesiat_kapayim_mincha",
+  "sections": [
+    {
+      "text": "במנחה של תענית ציבור הכהנים נושאים כפיים כשמתפללים סמוך לשקיעה.",
+      "is_rubric": true,
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

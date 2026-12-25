@@ -21,9 +21,7 @@
       "condition_flags": [
         "pray_for_sick"
       ],
-      "exclude_flags": [
-        "chazarat_hashatz"
-      ]
+      "exclude_flags": []
     },
     {
       "text": [
@@ -35,9 +33,7 @@
       "condition_flags": [
         "pray_for_recovery"
       ],
-      "exclude_flags": [
-        "chazarat_hashatz"
-      ]
+      "exclude_flags": []
     },
     {
       "text": [

@@ -1231,6 +1231,84 @@ const Map<String, Map<String, String>> _table = {
     'ru': 'Перед трапезой в суке',
     'fr': 'Avant un repas dans la soucca',
   },
+  'musaf': {
+    'he': 'מוסף',
+    'en': 'Musaf',
+    'ru': 'Мусаф',
+    'fr': 'Moussaf',
+  },
+  'search': {
+    'he': 'חיפוש',
+    'en': 'Search',
+    'ru': 'Поиск',
+    'fr': 'Recherche',
+  },
+  'search_hint': {
+    'he': 'חיפוש תפילה, ברכה או פרק',
+    'en': 'Search a prayer, blessing or psalm',
+    'ru': 'Молитва, благословение или псалом',
+    'fr': 'Prière, bénédiction ou psaume',
+  },
+  'search_clear': {
+    'he': 'ניקוי החיפוש',
+    'en': 'Clear the search',
+    'ru': 'Очистить поиск',
+    'fr': 'Effacer la recherche',
+  },
+  'search_suggestions': {
+    'he': 'הצעות',
+    'en': 'Suggestions',
+    'ru': 'Подсказки',
+    'fr': 'Suggestions',
+  },
+  'search_names': {
+    'he': 'תפילות וברכות',
+    'en': 'Prayers and blessings',
+    'ru': 'Молитвы и благословения',
+    'fr': 'Prières et bénédictions',
+  },
+  'search_passages': {
+    'he': 'קטעים בתפילות',
+    'en': 'Passages in the prayers',
+    'ru': 'Отрывки в молитвах',
+    'fr': 'Passages dans les prières',
+  },
+  'search_show_all': {
+    'he': 'הצגת כל התוצאות',
+    'en': 'Show all results',
+    'ru': 'Показать все результаты',
+    'fr': 'Afficher tous les résultats',
+  },
+  'search_none': {
+    'he': 'לא נמצאו תוצאות',
+    'en': 'No results',
+    'ru': 'Ничего не найдено',
+    'fr': 'Aucun résultat',
+  },
+  'search_none_sub': {
+    'he': 'אפשר לחפש מילים מתוך התפילה, גם בלי ניקוד. החיפוש הוא בנוסח שבחרתם.',
+    'en': 'Try words from the prayer, in Hebrew. The search covers the nusach you chose.',
+    'ru': 'Попробуйте слова из молитвы на иврите. Поиск идёт в выбранном нусахе.',
+    'fr': 'Essayez des mots de la prière, en hébreu. La recherche porte sur le rite choisi.',
+  },
+  'search_not_today': {
+    'he': 'לא נאמר היום',
+    'en': 'Not said today',
+    'ru': 'Сегодня не читается',
+    'fr': 'Non récité aujourd\'hui',
+  },
+  'search_with_minyan': {
+    'he': 'נאמר במניין',
+    'en': 'Said with a minyan',
+    'ru': 'Читается в миньяне',
+    'fr': 'Récité avec un minyan',
+  },
+  'search_by_choice': {
+    'he': 'מופיע לפי הבחירה בתפילה',
+    'en': 'Appears by a choice in the prayer',
+    'ru': 'Появляется по выбору в молитве',
+    'fr': 'Apparaît selon un choix dans la prière',
+  },
 };
 
 /// Resolves framework-UI strings for the active interface language.

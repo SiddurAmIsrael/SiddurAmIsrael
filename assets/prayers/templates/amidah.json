@@ -24,6 +24,27 @@
       "allowed_nusach": []
     },
     {
+      "segment_id": "kedushah",
+      "condition_flags": [
+        "with_minyan",
+        "chazarat_hashatz"
+      ],
+      "exclude_flags": [],
+      "group_id": "kedushah"
+    },
+    {
+      "segment_id": "kedushah_ledorvador",
+      "condition_flags": [
+        "with_minyan",
+        "chazarat_hashatz"
+      ],
+      "exclude_flags": [],
+      "allowed_nusach": [
+        "ashkenaz"
+      ],
+      "group_id": "kedushah"
+    },
+    {
       "segment_id": "amidah_kedushah_hashem",
       "condition_flags": [],
       "exclude_flags": [],
@@ -57,6 +78,16 @@
       "exclude_flags": [],
       "optional": false,
       "allowed_nusach": []
+    },
+    {
+      "segment_id": "anenu_shliach_tzibur",
+      "condition_flags": [
+        "fast_day",
+        "with_minyan",
+        "chazarat_hashatz"
+      ],
+      "exclude_flags": [],
+      "group_id": "anenu_shliach_tzibur"
     },
     {
       "segment_id": "amidah_refuah",
@@ -129,11 +160,82 @@
       "allowed_nusach": []
     },
     {
+      "segment_id": "modim_derabanan",
+      "condition_flags": [
+        "with_minyan",
+        "chazarat_hashatz"
+      ],
+      "exclude_flags": [],
+      "group_id": "modim_derabanan"
+    },
+    {
       "segment_id": "amidah_modim",
       "condition_flags": [],
       "exclude_flags": [],
       "optional": false,
       "allowed_nusach": []
+    },
+    {
+      "sub_template_id": "nesiat_kapayim",
+      "condition_flags": [
+        "service_shacharit",
+        "with_minyan",
+        "chazarat_hashatz"
+      ],
+      "exclude_flags": [],
+      "group_id": "nesiat_kapayim"
+    },
+    {
+      "segment_id": "nesiat_kapayim_mincha",
+      "condition_flags": [
+        "fast_day",
+        "service_mincha",
+        "with_minyan",
+        "chazarat_hashatz"
+      ],
+      "exclude_flags": [
+        "no_nesiat_kapayim"
+      ],
+      "group_id": "nesiat_kapayim"
+    },
+    {
+      "sub_template_id": "nesiat_kapayim",
+      "condition_flags": [
+        "fast_day",
+        "service_mincha",
+        "with_minyan",
+        "chazarat_hashatz"
+      ],
+      "exclude_flags": [],
+      "group_id": "nesiat_kapayim"
+    },
+    {
+      "segment_id": "sim_shalom_shatz",
+      "condition_flags": [
+        "fast_day",
+        "service_mincha",
+        "with_minyan",
+        "chazarat_hashatz"
+      ],
+      "exclude_flags": [],
+      "allowed_nusach": [
+        "ashkenaz"
+      ],
+      "group_id": "nesiat_kapayim"
+    },
+    {
+      "segment_id": "amidah_shalom",
+      "condition_flags": [
+        "fast_day",
+        "service_mincha",
+        "with_minyan",
+        "chazarat_hashatz"
+      ],
+      "exclude_flags": [],
+      "allowed_nusach": [
+        "ashkenaz"
+      ],
+      "group_id": "nesiat_kapayim"
     },
     {
       "segment_id": "amidah_shalom",

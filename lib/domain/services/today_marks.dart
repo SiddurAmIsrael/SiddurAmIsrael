@@ -58,7 +58,7 @@ class TodayMarks {
     'beit_yaakov',
     'psalm_030',
     'kriat_hatorah_hachnasah',
-    'birkat_kohanim',
+    'nesiat_kapayim',
   };
 
   bool matches({required String id, required List<String> conditionFlags}) =>

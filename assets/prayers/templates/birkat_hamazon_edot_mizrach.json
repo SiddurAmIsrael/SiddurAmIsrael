@@ -3,17 +3,17 @@
   "name": "ברכת המזון",
   "segments": [
     {
+      "segment_id": "bhm_em_lamnatzeach",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
       "segment_id": "inline_toggle_meal_type",
       "condition_flags": [],
       "exclude_flags": []
     },
     {
       "segment_id": "inline_toggle_zimmun",
-      "condition_flags": [],
-      "exclude_flags": []
-    },
-    {
-      "segment_id": "bhm_em_lamnatzeach",
       "condition_flags": [],
       "exclude_flags": []
     },

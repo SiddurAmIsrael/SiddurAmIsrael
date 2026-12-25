@@ -40,6 +40,7 @@ description**; its graphics are in [play-store/](play-store/).
 • שורה בראש התפילה אומרת מה מיוחד היום, וההוספות מודגשות בצבע בתוך הטקסט
 • קריאת התורה לשני וחמישי ולימים המיוחדים של ימות החול
 • שמות החולים שתרשמו משתלבים בברכת רפאנו. השמות נשמרים במכשיר בלבד
+• חיפוש מילים בתפילות, בברכות ובתהילים, גם בלי ניקוד
 • עצרתם באמצע? אפשר להמשיך מאותו מקום
 • גלילה אוטומטית במהירות שתבחרו, ומסך שנשאר דולק
 
@@ -82,6 +83,8 @@ description**; its graphics are in [play-store/](play-store/).
 **מה חדש (What's New):**
 ```
 עיצוב חדש, ותוספות רבות:
+• חיפוש מילים בתפילות, בברכות ובתהילים
+• קדושה, מודים דרבנן וברכת כהנים נפתחים במקומם בתוך תפילת העמידה
 • תהילים: כל הספר, תיקון הכללי, תהילים לפי שם ומעקב עד סיום הספר
 • הדלקת נרות, קידוש, הבדלה, בורא נפשות, קריאת שמע על המיטה וברכת הלבנה
 • שורה שאומרת מה מיוחד היום בתפילה, והדגשת ההוספות
@@ -129,6 +132,7 @@ PRAYERS
 • A line at the top tells you what is special today, and the additions are coloured in the text
 • Torah readings for Mondays, Thursdays and special weekdays
 • Names of the sick you enter are added to the blessing of healing. They stay on your device
+• Search for words in the prayers, blessings and Tehillim, without vowels
 • Stopped in the middle? Continue from the same place
 • Automatic scrolling at your pace, and a screen that stays on
 
@@ -171,6 +175,8 @@ tefila,tehillim,psalms,kiddush,havdalah,jewish,shacharit,mincha,maariv,ashkenaz,
 **What's New:**
 ```
 A new design, and much more:
+• Search for words in the prayers, blessings and Tehillim
+• Kedushah, Modim DeRabbanan and Birkat Kohanim open in their place inside the Amidah
 • Tehillim: the whole book, Tikkun HaKlali, Tehillim by name, and tracking until you finish
 • Candle lighting, Kiddush, Havdalah, Borei Nefashot, bedtime Shema and Kiddush Levana
 • A line that says what is special in today's prayer, with the additions highlighted

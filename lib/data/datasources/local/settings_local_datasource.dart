@@ -56,11 +56,6 @@ class SettingsLocalDatasource {
   Future<void> writeWearsTallitGadol(bool v) =>
       _prefs.setBool(_kWearsTallitGadol, v);
 
-  static const _kIsShaliachTzibbur = 'v1.settings.is_shaliach_tzibbur';
-  bool readIsShaliachTzibbur() => _prefs.getBool(_kIsShaliachTzibbur) ?? false;
-  Future<void> writeIsShaliachTzibbur(bool v) =>
-      _prefs.setBool(_kIsShaliachTzibbur, v);
-
   // Selected city id for zmanim (see lib/core/data/cities.dart). Default handled
   // in the repository.
   static const _kLocationCity = 'v1.settings.location_city';

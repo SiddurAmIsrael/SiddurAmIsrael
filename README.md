@@ -27,6 +27,10 @@ the person praying. All texts ship inside the app; nothing is collected or sent.
 - A line at the top names what is different today, and those parts are coloured in the text.
 - Sections to jump to, adjustable text size, optional automatic scrolling, and an offer to
   continue from where you stopped.
+- What is said only in the reader's repetition (Kedushah, Modim DeRabbanan, Birkat Kohanim,
+  Anenu) is folded in its place inside the Amidah.
+- Search by words in the prayers, the blessings and Tehillim, without vowels and in full or
+  defective spelling. A passage that is not said today is shown with a note.
 
 **Blessings**
 - After eating: Birkat HaMazon (with zimmun, and for Sheva Berachot and Brit Milah), Me'ein Shalosh, Borei Nefashot.

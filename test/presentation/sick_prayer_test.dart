@@ -12,9 +12,8 @@ import '../support/app_harness.dart';
 void main() {
   setUpAll(loadAppFonts);
 
-  /// The blessing of healing at Mincha: in the silent prayer and in the
-  /// reader's repetition.
-  Future<(String silent, String repetition)> refuah(
+  /// The blessing of healing at Mincha.
+  Future<String> refuah(
     String nusach, {
     bool isOn = true,
     bool isForSelf = false,
@@ -42,19 +41,12 @@ void main() {
     container.read(prayForSickProvider.notifier).set(isOn);
     container.read(prayForOwnRecoveryProvider.notifier).set(isForSelf);
     final segments = await container.read(minchaProvider.future);
-    String text({required bool isRepetition}) => segments
-        .singleWhere(
-          (s) =>
-              s.id == 'amidah_refuah' &&
-              (s.groupId == 'chazarat_hashatz') == isRepetition,
-        )
-        .resolvedText;
-    return (text(isRepetition: false), text(isRepetition: true));
+    return segments.singleWhere((s) => s.id == 'amidah_refuah').resolvedText;
   }
 
   for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
-    test('$nusach: the sick are named in the silent prayer only', () async {
-      final (silent, repetition) = await refuah(nusach);
+    test('$nusach: the sick are named in the blessing of healing', () async {
+      final silent = await refuah(nusach);
       expect(
         silent,
         contains('לַחוֹלָה רחל בת לאה, לַחוֹלֶה משה בן שרה, בְּתוֹךְ שְׁאָר'),
@@ -62,26 +54,23 @@ void main() {
       expect(silent, isNot(contains('דוד')));
       expect(silent, isNot(contains('{{')));
       expect(silent.trim(), endsWith('יִשְׂרָאֵל:'));
-      expect(repetition, isNot(contains('משה')));
-      expect(repetition, isNot(contains('{{')));
     });
   }
 
   test('nothing is added while it is off', () async {
-    final (silent, _) = await refuah('ashkenaz', isOn: false);
+    final silent = await refuah('ashkenaz', isOn: false);
     expect(silent, isNot(contains('יְהִי רָצוֹן')));
   });
 
   test("one's own recovery is prayed for in Edot HaMizrach", () async {
     const own = 'שֶׁתִּרְפָּאֵֽנִי';
-    final (silent, repetition) = await refuah(
+    final silent = await refuah(
       'edot_mizrach',
       isOn: false,
       isForSelf: true,
     );
     expect(silent, contains(own));
-    expect(repetition, isNot(contains(own)));
-    expect((await refuah('sfard', isForSelf: true)).$1, isNot(contains(own)));
+    expect(await refuah('sfard', isForSelf: true), isNot(contains(own)));
   });
 
   Future<void> openSetting(WidgetTester tester, String title) async {

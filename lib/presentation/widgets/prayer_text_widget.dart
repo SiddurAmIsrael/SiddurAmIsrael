@@ -12,7 +12,6 @@ import 'package:siddur_am_israel_chai/presentation/widgets/rich_prayer_text.dart
 
 // Optional segments that should start EXPANDED (open accordion by default).
 const _initiallyExpanded = <String>{
-  'birkat_kohanim_bracha',
   // Mon/Thu "יהי רצון" before the 2nd Ashrei (Ashkenaz + Sfard).
   'yehi_ratzon_mon_thu',
   // "למנצח" in Edot Mizrach Shacharit (optional only on the EM template).
@@ -73,10 +72,6 @@ class _PrayerInlineToggle extends ConsumerWidget {
     if (segmentId == 'inline_toggle_tallit_gadol') {
       return _buildTallitSegmented(context, ref);
     }
-    // Kohanim toggle: section title + switch with "יש כהנים" label
-    if (segmentId == 'inline_toggle_kohanim') {
-      return _buildKohanumToggle(context, ref);
-    }
     // Birkat HaMazon meal-type selector (שבע ברכות / ברית מילה).
     // "רגילה" is not shown — it is the implicit default when nothing is
     // selected. Tapping the active chip deselects it (resets to regular).
@@ -123,41 +118,6 @@ class _PrayerInlineToggle extends ConsumerWidget {
       label: label,
       value: value,
       onChanged: onChanged,
-    );
-  }
-
-  Widget _buildKohanumToggle(BuildContext context, WidgetRef ref) {
-    final einKohanim = ref.watch(einKohanimProvider);
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-      child: Material(
-        color: context.colors.surface,
-        borderRadius: BorderRadius.circular(10),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-          child: Row(
-            textDirection: TextDirection.rtl,
-            children: [
-              Text(
-                'ברכת כהנים',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: context.colors.primary,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const Spacer(),
-              _InlineCheckRow(
-                label: 'אין כהנים',
-                value: einKohanim,
-                onChanged: (v) {
-                  ref.read(einKohanimProvider.notifier).state = v;
-                },
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 
@@ -390,12 +350,6 @@ class _PrayerInlineToggle extends ConsumerWidget {
       case 'inline_toggle_tallit_gadol':
         // Rendered as segmented control (see _buildInlineToggle override below)
         return ('', false, (_) {});
-      case 'inline_toggle_shaliach_tzibbur':
-        return (
-          'אני שליח ציבור',
-          ref.watch(isShaliachTzibburProvider),
-          (v) => ref.read(isShaliachTzibburProvider.notifier).set(v),
-        );
       case 'inline_toggle_kohanim':
         return (
           'אין כהנים',
@@ -410,7 +364,6 @@ class _PrayerInlineToggle extends ConsumerWidget {
 
 const _inlineToggleIds = {
   'inline_toggle_tallit_gadol',
-  'inline_toggle_shaliach_tzibbur',
   'inline_toggle_kohanim',
   'inline_toggle_meal_type',
   'inline_toggle_zimmun',
@@ -467,9 +420,16 @@ class _InlineCheckRow extends StatelessWidget {
 }
 
 class PrayerTextWidget extends ConsumerWidget {
-  const PrayerTextWidget({super.key, required this.segment});
+  const PrayerTextWidget({
+    super.key,
+    required this.segment,
+    this.startsOpen = false,
+  });
 
   final AssembledSegment segment;
+
+  /// Shows an optional segment unfolded.
+  final bool startsOpen;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -493,7 +453,8 @@ class PrayerTextWidget extends ConsumerWidget {
         factor: factor,
         bodyStyle: bodyStyle,
         segment: segment,
-        initiallyExpanded: _initiallyExpanded.contains(segment.id),
+        initiallyExpanded:
+            startsOpen || _initiallyExpanded.contains(segment.id),
       );
       if (_extraBottomPadding.contains(segment.id)) {
         return Padding(
@@ -622,7 +583,7 @@ class _OptionalSegmentTileState extends ConsumerState<_OptionalSegmentTile> {
           showTrailingIcon: false,
           tilePadding: EdgeInsets.zero,
           childrenPadding: const EdgeInsets.only(top: 4, bottom: 12),
-          initiallyExpanded: widget.initiallyExpanded,
+          initiallyExpanded: _expanded,
           shape: const Border(),
           collapsedShape: const Border(),
           onExpansionChanged: (v) {

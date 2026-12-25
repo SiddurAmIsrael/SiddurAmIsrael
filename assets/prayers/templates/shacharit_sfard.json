@@ -31,16 +31,6 @@
       "allowed_nusach": []
     },
     {
-      "sub_template_id": "chazarat_hashatz",
-      "condition_flags": [
-        "with_minyan"
-      ],
-      "exclude_flags": [],
-      "optional": false,
-      "allowed_nusach": [],
-      "group_id": "chazarat_hashatz"
-    },
-    {
       "sub_template_id": "shacharit_acharei_amidah_sfard",
       "condition_flags": [],
       "exclude_flags": [],

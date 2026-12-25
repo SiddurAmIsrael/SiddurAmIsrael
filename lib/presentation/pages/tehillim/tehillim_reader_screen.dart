@@ -17,6 +17,7 @@ import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_theme.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/prayer_text_widget.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/reader_controls.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/words_finder.dart';
 
 /// Psalm 119 has eight verses for each letter of the alphabet.
 const _alphabeticPsalm = 119;
@@ -56,7 +57,11 @@ class TehillimReaderScreen extends ConsumerStatefulWidget {
     this.startAt = 0,
     this.openingId,
     this.closingId,
+    this.openAtWords = '',
   });
+
+  /// Opens where these words stand in the first passage.
+  final String openAtWords;
 
   final String title;
   final TehillimPortion portion;
@@ -88,13 +93,30 @@ class _TehillimReaderScreenState extends ConsumerState<TehillimReaderScreen> {
   void initState() {
     super.initState();
     _resetKeys();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _bookmark());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _bookmark();
+      if (widget.openAtWords.isNotEmpty) _openAtWords();
+    });
   }
 
   @override
   void dispose() {
     _scroll.dispose();
     super.dispose();
+  }
+
+  Future<void> _openAtWords() async {
+    await ref.read(tehillimBookProvider.future);
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted || !_scroll.hasClients) return;
+    final box = _keys.first.currentContext?.findRenderObject();
+    if (box is! RenderBox || !box.attached) return;
+    _scroll.jumpTo(
+      offsetOfWords(
+        box,
+        widget.openAtWords,
+      ).clamp(0.0, _scroll.position.maxScrollExtent),
+    );
   }
 
   void _resetKeys() =>
