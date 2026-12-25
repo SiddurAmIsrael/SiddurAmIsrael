@@ -79,6 +79,16 @@ workflows:
           flutter analyze --no-fatal-infos --no-fatal-warnings || true
           flutter test || true
 
+      - name: Validate the bundled fonts as the App Store does
+        script: |
+          # Apple rejects the whole build over one bad font (ITMS-90853, TN3214).
+          # 255 = a font failed. Other codes mean an older validator: not blocking.
+          V=/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Support/FontValidator
+          CODE=0
+          "$V" -platform iOS -level minimum -reportType full assets/fonts/*.ttf || CODE=$?
+          echo "FontValidator exit code: $CODE"
+          [ "$CODE" -ne 255 ]
+
       - name: Set up iOS code signing (automatic, via API key)
         script: |
           set -e
@@ -185,6 +195,16 @@ workflows:
           # Clean up the lints separately with: dart fix --apply
           flutter analyze --no-fatal-infos --no-fatal-warnings || true
           flutter test || true
+
+      - name: Validate the bundled fonts as the App Store does
+        script: |
+          # Apple rejects the whole build over one bad font (ITMS-90853, TN3214).
+          # 255 = a font failed. Other codes mean an older validator: not blocking.
+          V=/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Support/FontValidator
+          CODE=0
+          "$V" -platform iOS -level minimum -reportType full assets/fonts/*.ttf || CODE=$?
+          echo "FontValidator exit code: $CODE"
+          [ "$CODE" -ne 255 ]
 
       - name: Set up iOS code signing (automatic, via API key)
         script: |
