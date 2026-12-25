@@ -71,7 +71,8 @@ elsif project.targets.any? { |t| t.name == WIDGET }
 else
   widget = project.new_target(:app_extension, WIDGET, :ios, '15.0')
   files  = project.main_group.new_group(WIDGET, WIDGET)
-  widget.add_file_references([files.new_reference('ZmanimWidget.swift')])
+  sources = Dir[File.join(__dir__, '..', 'ios', WIDGET, '*.swift')].map { |f| File.basename(f) }.sort
+  widget.add_file_references(sources.map { |name| files.new_reference(name) })
   files.new_reference('Info.plist')
   files.new_reference('AppGroup.entitlements')
   widget.add_system_framework(%w[SwiftUI WidgetKit])

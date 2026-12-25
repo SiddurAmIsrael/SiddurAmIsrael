@@ -48,7 +48,8 @@ the person praying. All texts ship inside the app; nothing is collected or sent.
 - The day's zmanim, a Hebrew calendar, and a compass towards Har HaBayit.
 - Reminders for Shema, Mincha, candle lighting, Sefirat HaOmer and Kiddush Levana. All are
   off by default, and none is sent on Shabbat or Yom Tov.
-- A home-screen widget with the next zman.
+- Widgets: the next zman, Shabbat and Yom Tov, and today in the calendar on the iPhone home
+  screen; the next zman on the lock screen (iOS 16). Android has the next zman only.
 - Light and dark appearance, a screen that stays on, and an interface in Hebrew, English,
   Russian and French. Prayer texts are always Hebrew.
 
@@ -116,7 +117,7 @@ lib/
     providers/              Riverpod providers
     constants/ i18n/        Hebrew labels and interface translations
     theme/ widgets/
-ios/ZmanimWidget/           the iOS home-screen widget
+ios/ZmanimWidget/           the iOS widgets
 ci/  codemagic.yaml         release builds
 docs/                       store guides, store texts, privacy policy
 scripts/  tools/            one-off scripts that produced parts of the texts

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -9,10 +10,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
+import 'package:siddur_am_israel_chai/domain/entities/widget_content.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_notification_scheduler.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_screen_awake.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_zmanim_widget.dart';
-import 'package:siddur_am_israel_chai/domain/services/widget_schedule.dart';
 import 'package:siddur_am_israel_chai/presentation/app.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/device_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
@@ -55,14 +56,16 @@ class FakeNotifications implements INotificationScheduler {
 var notifications = FakeNotifications();
 
 class FakeZmanimWidget implements IZmanimWidget {
-  List<WidgetZman> zmanim = const [];
-  String place = '';
+  WidgetContent? content;
+
+  /// Put a target in to tap a widget.
+  final tapped = StreamController<WidgetTarget>.broadcast();
 
   @override
-  Future<void> update(List<WidgetZman> zmanim, {required String place}) async {
-    this.zmanim = zmanim;
-    this.place = place;
-  }
+  Future<void> update(WidgetContent content) async => this.content = content;
+
+  @override
+  Stream<WidgetTarget> get taps => tapped.stream;
 }
 
 final homeWidget = FakeZmanimWidget();

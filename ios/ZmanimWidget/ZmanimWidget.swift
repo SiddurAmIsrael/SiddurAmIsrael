@@ -1,57 +1,53 @@
 import SwiftUI
 import WidgetKit
 
-// The next halachic time, and the one after it. The app writes the times of
-// the coming two weeks into the shared storage (see zmanim_widget.dart).
-
-private let appGroup = "group.com.sidduramisrael.app"
-
-struct Zman: Decodable {
-  let label: String
-  /// Milliseconds since 1970.
-  let time: Double
-
-  var date: Date { Date(timeIntervalSince1970: time / 1000) }
-}
+// The next halachic time and those after it, on the home and lock screens.
 
 struct ZmanimEntry: TimelineEntry {
   let date: Date
-  let next: Zman?
-  let after: Zman?
+  let place: String
+  /// The next time first; empty when nothing is left.
+  let coming: [Zman]
 }
 
 struct ZmanimProvider: TimelineProvider {
+  /// The next one and the five after it, which fill the wide widget.
+  private static let shown = 6
+
   private func entries(from now: Date) -> [ZmanimEntry] {
-    let stored = UserDefaults(suiteName: appGroup)?.string(forKey: "zmanim") ?? "[]"
-    let all = (try? JSONDecoder().decode([Zman].self, from: Data(stored.utf8))) ?? []
+    let all: [Zman] = SharedContent.list("zmanim")
     let coming = all.filter { $0.date > now }
+    let place = SharedContent.place
     guard !coming.isEmpty else {
-      return [ZmanimEntry(date: now, next: nil, after: nil)]
+      return [ZmanimEntry(date: now, place: place, coming: [])]
     }
     // Each entry starts when the time before it has passed.
     var result = coming.indices.prefix(60).map { i in
       ZmanimEntry(
         date: i == 0 ? now : coming[i - 1].date,
-        next: coming[i],
-        after: i + 1 < coming.count ? coming[i + 1] : nil)
+        place: place,
+        coming: Array(coming[i...].prefix(Self.shown)))
     }
     if coming.count <= 60, let last = coming.last {
-      result.append(ZmanimEntry(date: last.date, next: nil, after: nil))
+      result.append(ZmanimEntry(date: last.date, place: place, coming: []))
     }
     return result
   }
 
   func placeholder(in context: Context) -> ZmanimEntry {
     let now = Date().timeIntervalSince1970 * 1000
+    let names = ["סוף זמן ק״ש", "סוף זמן תפילה", "חצות היום", "מנחה גדולה", "שקיעת החמה", "צאת הכוכבים"]
     return ZmanimEntry(
       date: Date(),
-      next: Zman(label: "שקיעת החמה", time: now + 3_600_000),
-      after: Zman(label: "צאת הכוכבים", time: now + 4_680_000))
+      place: "ירושלים",
+      coming: names.enumerated().map { i, name in
+        Zman(label: name, time: now + Double(i + 1) * 3_600_000)
+      })
   }
 
   func getSnapshot(in context: Context, completion: @escaping (ZmanimEntry) -> Void) {
     let entry = entries(from: Date())[0]
-    completion(entry.next == nil && context.isPreview ? placeholder(in: context) : entry)
+    completion(entry.coming.isEmpty && context.isPreview ? placeholder(in: context) : entry)
   }
 
   func getTimeline(in context: Context, completion: @escaping (Timeline<ZmanimEntry>) -> Void) {
@@ -61,77 +57,136 @@ struct ZmanimProvider: TimelineProvider {
 
 struct ZmanimWidgetView: View {
   let entry: ZmanimEntry
-  @Environment(\.colorScheme) private var colorScheme
+  @Environment(\.widgetFamily) private var family
 
-  private var isDark: Bool { colorScheme == .dark }
-  private var background: Color {
-    isDark ? Color(red: 11 / 255, green: 17 / 255, blue: 32 / 255) : .white
-  }
-  private var primary: Color {
-    isDark
-      ? Color(red: 169 / 255, green: 193 / 255, blue: 247 / 255)
-      : Color(red: 16 / 255, green: 42 / 255, blue: 99 / 255)
-  }
-  private var secondary: Color {
-    isDark
-      ? Color(red: 163 / 255, green: 177 / 255, blue: 207 / 255)
-      : Color(red: 79 / 255, green: 97 / 255, blue: 140 / 255)
-  }
-
-  private func clock(_ date: Date) -> String {
-    let formatter = DateFormatter()
-    formatter.locale = Locale(identifier: "en_GB")
-    formatter.dateFormat = "HH:mm"
-    return formatter.string(from: date)
-  }
-
-  private var content: some View {
-    VStack(spacing: 2) {
-      if let next = entry.next {
-        Text(next.label)
-          .font(.system(size: 16, weight: .bold))
-          .multilineTextAlignment(.center)
-          .lineLimit(2)
-          .minimumScaleFactor(0.8)
-        Text(clock(next.date))
-          .font(.system(size: 34, weight: .heavy))
-        if let after = entry.after {
-          Text("\(after.label) \(clock(after.date))")
-            .font(.system(size: 13))
-            .foregroundColor(secondary)
-            .lineLimit(1)
-            .minimumScaleFactor(0.7)
+  var body: some View {
+    if #available(iOS 16.0, *), let lockScreen = LockScreenZman(family: family, coming: entry.coming) {
+      lockScreen
+    } else {
+      Board { palette in
+        if let next = entry.coming.first {
+          if family == .systemMedium {
+            WideBoard(palette: palette) {
+              headline(next, palette)
+              caption(entry.place, palette)
+            } details: {
+              ForEach(entry.coming.dropFirst(), id: \.self) { ZmanRow(zman: $0) }
+            }
+          } else {
+            VStack(spacing: 2) {
+              headline(next, palette)
+              if entry.coming.count > 1 {
+                caption("\(entry.coming[1].label) \(entry.coming[1].clock)", palette)
+              }
+              caption(entry.place, palette).padding(.top, 5)
+            }
+          }
+        } else {
+          OpenTheApp()
         }
-      } else {
-        Text("פתחו את הסידור לעדכון הזמנים")
-          .font(.system(size: 15, weight: .semibold))
-          .multilineTextAlignment(.center)
       }
     }
-    .foregroundColor(primary)
-    .environment(\.layoutDirection, .rightToLeft)
+  }
+
+  @ViewBuilder
+  private func headline(_ next: Zman, _ palette: Palette) -> some View {
+    Text(next.label)
+      .font(.system(size: 16, weight: .bold))
+      .multilineTextAlignment(.center)
+      .lineLimit(2)
+      .minimumScaleFactor(0.8)
+    Text(next.clock)
+      .font(.system(size: 34, weight: .heavy))
+      .monospacedDigit()
+  }
+
+  private func caption(_ text: String, _ palette: Palette) -> some View {
+    Text(text)
+      .font(.system(size: 12))
+      .foregroundColor(palette.secondary)
+      .lineLimit(1)
+      .minimumScaleFactor(0.7)
+  }
+}
+
+/// The next time on the lock screen. Nil for the home-screen sizes.
+@available(iOS 16.0, *)
+struct LockScreenZman: View {
+  let family: WidgetFamily
+  let coming: [Zman]
+
+  init?(family: WidgetFamily, coming: [Zman]) {
+    guard [.accessoryInline, .accessoryCircular, .accessoryRectangular].contains(family) else {
+      return nil
+    }
+    self.family = family
+    self.coming = coming
   }
 
   var body: some View {
     if #available(iOS 17.0, *) {
-      content.containerBackground(background, for: .widget)
+      content.containerBackground(.clear, for: .widget)
     } else {
       content
-        .padding(12)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(background)
+    }
+  }
+
+  @ViewBuilder
+  private var content: some View {
+    if let next = coming.first {
+      switch family {
+      case .accessoryInline:
+        Text("\(next.label) \(next.clock)")
+      case .accessoryCircular:
+        ZStack {
+          AccessoryWidgetBackground()
+          VStack(spacing: 0) {
+            Text(next.label)
+              .font(.system(size: 10, weight: .semibold))
+              .multilineTextAlignment(.center)
+              .lineLimit(2)
+              .minimumScaleFactor(0.6)
+            Text(next.clock)
+              .font(.system(size: 17, weight: .bold))
+              .monospacedDigit()
+              .minimumScaleFactor(0.8)
+          }
+          .padding(5)
+        }
+      default:
+        VStack(alignment: .leading, spacing: 0) {
+          Text(next.label).font(.system(size: 14, weight: .semibold)).lineLimit(1)
+          Text(next.clock).font(.system(size: 22, weight: .heavy)).monospacedDigit()
+          if coming.count > 1 {
+            Text("\(coming[1].label) \(coming[1].clock)")
+              .font(.system(size: 12))
+              .lineLimit(1)
+              .minimumScaleFactor(0.8)
+          }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .environment(\.layoutDirection, .rightToLeft)
+      }
+    } else {
+      Text("פתחו את הסידור")
     }
   }
 }
 
-@main
 struct ZmanimWidget: Widget {
+  private var families: [WidgetFamily] {
+    if #available(iOS 16.0, *) {
+      return [.systemSmall, .systemMedium, .accessoryInline, .accessoryCircular, .accessoryRectangular]
+    }
+    return [.systemSmall, .systemMedium]
+  }
+
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: "ZmanimWidget", provider: ZmanimProvider()) { entry in
-      ZmanimWidgetView(entry: entry)
+      ZmanimWidgetView(entry: entry).widgetURL(AppLink.zmanim)
     }
     .configurationDisplayName("הזמן הבא")
     .description("הזמן ההלכתי הבא לפי המיקום שבחרתם")
-    .supportedFamilies([.systemSmall, .systemMedium])
+    .supportedFamilies(families)
   }
 }

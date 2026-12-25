@@ -8,12 +8,14 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
+import 'package:siddur_am_israel_chai/domain/entities/widget_content.dart';
 import 'package:siddur_am_israel_chai/presentation/constants/app_config.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/prayers/prayer_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/day_timeline_view.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/menu_tile.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/prayer_text_widget.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/today_card.dart';
@@ -396,6 +398,20 @@ void main() {
     });
   });
 
+  testWidgets('a widget opens the screen it belongs to', (tester) async {
+    await pumpApp(tester, now: thursday);
+    int shown() =>
+        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex;
+    homeWidget.tapped.add(WidgetTarget.calendar);
+    await settle(tester);
+    expect(shown(), 3);
+    homeWidget.tapped.add(WidgetTarget.zmanim);
+    await settle(tester);
+    expect(shown(), 0);
+    expect(find.byType(DayTimelineView), findsOneWidget);
+    expect(find.byType(PrayerScreen), findsNothing);
+  });
+
   testWidgets('without a mail app the address is copied', (tester) async {
     String? copied;
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
@@ -525,8 +541,8 @@ void main() {
 
   testWidgets('the home-screen widget gets the coming zmanim', (tester) async {
     await pumpApp(tester, now: thursday);
-    expect(homeWidget.zmanim.first.label, 'שקיעת החמה');
-    expect(homeWidget.place, 'ירושלים');
+    expect(homeWidget.content!.zmanim.first.label, 'שקיעת החמה');
+    expect(homeWidget.content!.place, 'ירושלים');
   });
 
   testWidgets('dark mode covers every tab', (tester) async {

@@ -5,11 +5,14 @@ import 'package:siddur_am_israel_chai/data/datasources/device/notification_sched
 import 'package:siddur_am_israel_chai/data/datasources/device/screen_awake.dart';
 import 'package:siddur_am_israel_chai/data/datasources/device/zmanim_widget.dart';
 import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
+import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
+import 'package:siddur_am_israel_chai/domain/entities/widget_content.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_app_info.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_notification_scheduler.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_screen_awake.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_zmanim_widget.dart';
 import 'package:siddur_am_israel_chai/domain/services/reminder_planner.dart';
+import 'package:siddur_am_israel_chai/domain/services/widget_calendar.dart';
 import 'package:siddur_am_israel_chai/domain/services/widget_schedule.dart';
 import 'package:siddur_am_israel_chai/presentation/constants/reminder_texts.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
@@ -82,12 +85,28 @@ final noticesProvider = Provider<List<Notice>>((ref) {
 final zmanimWidgetProvider =
     Provider<IZmanimWidget>((ref) => const ZmanimWidget());
 
-/// The coming zmanim, for the home-screen widget.
-final widgetZmanimProvider = Provider<List<WidgetZman>>((ref) {
+/// The coming days, for the home-screen widgets.
+final widgetContentProvider = Provider<WidgetContent>((ref) {
   final strings = ref.watch(appStringsProvider);
-  return const WidgetSchedule().build(
-    city: ref.watch(effectiveCityProvider),
-    now: ref.watch(effectiveNowProvider),
-    labelOf: (kind) => strings.t('zman_${kind.name}'),
+  final city = ref.watch(effectiveCityProvider);
+  final now = ref.watch(effectiveNowProvider);
+  final calendar = WidgetCalendar(flags: ref.watch(calendarServiceProvider));
+  return WidgetContent(
+    place: city.name,
+    zmanim: const WidgetSchedule().build(
+      city: city,
+      now: now,
+      labelOf: (kind) => strings.t('zman_${kind.name}'),
+    ),
+    holyDays: calendar.holyDaysFrom(now, city),
+    days: calendar.daysFrom(
+      now,
+      city,
+      UserContext(
+        nusach: ref.watch(nusachProvider),
+        isInIsrael: city.inIsrael,
+        purimDate: ref.watch(purimDateProvider),
+      ),
+    ),
   );
 });
