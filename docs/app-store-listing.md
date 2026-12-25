@@ -39,13 +39,14 @@ description**; its graphics are in [play-store/](play-store/).
 • ראש חודש, חול המועד, חנוכה, פורים, צומות, ספירת העומר והושענות משתלבים בתאריכם
 • שורה בראש התפילה אומרת מה מיוחד היום, וההוספות מודגשות בצבע בתוך הטקסט
 • קריאת התורה לשני וחמישי ולימים המיוחדים של ימות החול
+• שמות החולים שתרשמו משתלבים בברכת רפאנו. השמות נשמרים במכשיר בלבד
 • עצרתם באמצע? אפשר להמשיך מאותו מקום
 • גלילה אוטומטית במהירות שתבחרו, ומסך שנשאר דולק
 
 ברכות
 • ברכת המזון, ברכה מעין שלוש, בורא נפשות ותפילת הדרך
 • הדלקת נרות, קידוש לליל שבת וליום השבת, והבדלה
-• קריאת שמע על המיטה וברכת הלבנה
+• קריאת שמע על המיטה, תיקון חצות וברכת הלבנה
 
 תהילים
 • כל הספר, לפי ימי החודש, ימי השבוע או פרקים
@@ -54,7 +55,7 @@ description**; its graphics are in [play-store/](play-store/).
 • סימון הפרקים שנקראו, עד סיום הספר
 
 זמנים וכלים
-• ציר של זמני היום, ולוח שנה עברי עם זמני שבת ויום טוב
+• ציר של זמני היום, ולוח שנה עברי עם זמני שבת ויום טוב לפי מנהג המקום
 • תזכורות לסוף זמן קריאת שמע, מנחה, הדלקת נרות, ספירת העומר וברכת הלבנה. התזכורות לא נשלחות בשבת ובחג
 • ווידג'ט למסך הבית עם הזמן הבא
 • מצפן להר הבית מכל מקום בעולם
@@ -84,8 +85,9 @@ description**; its graphics are in [play-store/](play-store/).
 • שורה שאומרת מה מיוחד היום בתפילה, והדגשת ההוספות
 • תזכורות לזמני היום, שלא נשלחות בשבת ובחג, וווידג'ט עם הזמן הבא
 • מצב לילה, גלילה אוטומטית, והמשך מהמקום שבו עצרתם
+• תיקון חצות, תפילה לחולים, וזמני הדלקת נרות והבדלה לפי מנהגכם
 • מצפן חדש ויציב יותר
-• תיקוני נוסח וניקוד
+• בדיקה מחודשת של נוסח התפילות ותיקונים רבים, בעיקר בעדות המזרח ובספרד
 ```
 
 ---
@@ -122,13 +124,14 @@ PRAYERS
 • Rosh Chodesh, Chol HaMoed, Chanukah, Purim, fast days, Sefirat HaOmer and Hoshanot appear on their dates
 • A line at the top tells you what is special today, and the additions are coloured in the text
 • Torah readings for Mondays, Thursdays and special weekdays
+• Names of the sick you enter are added to the blessing of healing. They stay on your device
 • Stopped in the middle? Continue from the same place
 • Automatic scrolling at your pace, and a screen that stays on
 
 BLESSINGS
 • Birkat HaMazon, Me'ein Shalosh, Borei Nefashot and Tefilat HaDerech
 • Candle lighting, Shabbat Kiddush for night and day, and Havdalah
-• Bedtime Shema and Kiddush Levana
+• Bedtime Shema, Tikkun Chatzot and Kiddush Levana
 
 TEHILLIM
 • The whole book, by day of the month, day of the week or chapter
@@ -137,7 +140,7 @@ TEHILLIM
 • Mark the chapters you have read until you finish the book
 
 TIMES AND TOOLS
-• A timeline of the day's zmanim, and a Hebrew calendar with Shabbat and Yom Tov times
+• A timeline of the day's zmanim, and a Hebrew calendar with Shabbat and Yom Tov times by your custom
 • Reminders for Shema, Mincha, candle lighting, Sefirat HaOmer and Kiddush Levana, never sent on Shabbat or Yom Tov
 • A home-screen widget with the next time
 • A compass towards Har HaBayit from anywhere in the world
@@ -167,8 +170,9 @@ A new design, and much more:
 • A line that says what is special in today's prayer, with the additions highlighted
 • Reminders for the day's times, never sent on Shabbat or Yom Tov, and a home-screen widget
 • Dark mode, automatic scrolling, and continuing where you stopped
+• Tikkun Chatzot, a prayer for the sick, and candle lighting and Havdalah by your custom
 • A new, steadier compass
-• Corrections to texts and vowels
+• The prayer texts were checked again, with many corrections, mostly in Edot HaMizrach and Sfard
 ```
 
 ---

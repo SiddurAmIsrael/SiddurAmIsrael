@@ -19,8 +19,10 @@ import 'package:siddur_am_israel_chai/data/repositories/settings_repository_impl
 import 'package:siddur_am_israel_chai/data/repositories/sukkot_korbanot_repository_impl.dart';
 import 'package:siddur_am_israel_chai/domain/entities/assembled_segment.dart';
 import 'package:siddur_am_israel_chai/domain/entities/day_flags.dart';
+import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/entities/omer_day.dart';
 import 'package:siddur_am_israel_chai/domain/entities/prayer_zmanim.dart';
+import 'package:siddur_am_israel_chai/domain/entities/tehillim_dedication.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 import 'package:siddur_am_israel_chai/domain/repositories/i_gra_ssy_repository.dart';
 import 'package:siddur_am_israel_chai/domain/repositories/i_kriah_repository.dart';
@@ -35,7 +37,9 @@ import 'package:siddur_am_israel_chai/domain/services/maariv_night.dart';
 import 'package:siddur_am_israel_chai/domain/services/prayer_assembler.dart';
 import 'package:siddur_am_israel_chai/domain/services/prayer_zmanim_service.dart';
 import 'package:siddur_am_israel_chai/domain/services/service_time_resolver.dart';
+import 'package:siddur_am_israel_chai/domain/services/tikkun_chatzot.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.dart';
 
 // ── Dev date/time override (debug builds only) ───────────────────────────────
 
@@ -282,6 +286,40 @@ final showSegmentLabelsProvider =
   ),
 );
 
+/// The user's candle-lighting custom in minutes before sunset; null follows the
+/// place.
+final candleLightingMinutesProvider =
+    NotifierProvider<_PersistentNotifier<int?>, int?>(
+  () => _PersistentNotifier<int?>(
+    read: (r) => r.getCandleLightingMinutes(),
+    write: (r, v) => r.setCandleLightingMinutes(v),
+  ),
+);
+
+final havdalahTimeProvider =
+    NotifierProvider<_PersistentNotifier<HavdalahTime>, HavdalahTime>(
+  () => _PersistentNotifier<HavdalahTime>(
+    read: (r) => r.getHavdalahTime(),
+    write: (r, v) => r.setHavdalahTime(v),
+  ),
+);
+
+/// Whether the saved names of the sick are said in the blessing of healing.
+final prayForSickProvider = NotifierProvider<_PersistentNotifier<bool>, bool>(
+  () => _PersistentNotifier<bool>(
+    read: (r) => r.getPrayForSick(),
+    write: (r, v) => r.setPrayForSick(v),
+  ),
+);
+
+final prayForOwnRecoveryProvider =
+    NotifierProvider<_PersistentNotifier<bool>, bool>(
+  () => _PersistentNotifier<bool>(
+    read: (r) => r.getPrayForOwnRecovery(),
+    write: (r, v) => r.setPrayForOwnRecovery(v),
+  ),
+);
+
 /// Appearance: 'light' (default), 'dark' or 'system'.
 final themeModeProvider =
     NotifierProvider<_PersistentNotifier<String>, String>(
@@ -465,16 +503,22 @@ UserContext _contextFor(Ref ref, DateTime day) {
     withMinyan: withMinyan,
   );
   final dayFlags = service.flagsFor(day, baseCtx);
+  final sickNames = [
+    if (ref.watch(prayForSickProvider))
+      for (final d in ref.watch(dedicationsProvider))
+        if (d.kind == DedicationKind.refua) d.name,
+  ];
+  // The text for one's own recovery is known to us only in Edot HaMizrach.
+  final praysForRecovery =
+      nusach == 'edot_mizrach' && ref.watch(prayForOwnRecoveryProvider);
   final flags = <String>{
     ...dayFlags.flags,
     if (withMinyan) DayFlag.withMinyan,
+    if (sickNames.isNotEmpty) DayFlag.prayForSick,
+    if (praysForRecovery) DayFlag.prayForRecovery,
   }.toList();
-  return UserContext(
-    nusach: nusach,
-    isInIsrael: isInIsrael,
-    gender: gender,
-    purimDate: purimDate,
-    withMinyan: withMinyan,
+  return baseCtx.copyWith(
+    sickNames: sickNames,
     activeFlags: flags,
     omerDay: dayFlags.omerDay,
     sukkotDay: dayFlags.sukkotDay,
@@ -503,21 +547,8 @@ final currentServiceProvider = Provider<PrayerService>((ref) {
 // ── Prayer content ───────────────────────────────────────────────────────────
 
 UserContext _ctxWithExtraFlags(UserContext base, Iterable<String> extra) {
-  final merged = <String>{...base.activeFlags, ...extra}.toList();
-  return UserContext(
-    nusach: base.nusach,
-    isInIsrael: base.isInIsrael,
-    gender: base.gender,
-    purimDate: base.purimDate,
-    withMinyan: base.withMinyan,
-    activeFlags: merged,
-    omerDay: base.omerDay,
-    sukkotDay: base.sukkotDay,
-    pesachDay: base.pesachDay,
-    chanukahDay: base.chanukahDay,
-    chagYt1Weekday: base.chagYt1Weekday,
-    upcomingParshah: base.upcomingParshah,
-  );
+  return base.copyWith(
+      activeFlags: <String>{...base.activeFlags, ...extra}.toList());
 }
 
 // ── Flow groups (continuous-paragraph merging) ───────────────────────────────
@@ -801,6 +832,19 @@ final nusachPrayerProvider =
   return ref.watch(prayerAssemblerProvider).assemble(
         templateId: '${name}_${ctx.nusach}',
         userContext: ctx,
+      );
+});
+
+/// Tikkun Chatzot of the night at hand; by day, of the coming night.
+final tikkunChatzotProvider = FutureProvider<List<AssembledSegment>>((ref) {
+  final night = ref.watch(maarivNightProvider);
+  final day = ref.watch(maarivContextProvider);
+  return ref.watch(prayerAssemblerProvider).assemble(
+        templateId: 'tikkun_chatzot_${day.nusach}',
+        userContext: _ctxWithExtraFlags(
+          day,
+          const TikkunChatzot().flagsFor(night.hebrewDay, day),
+        ),
       );
 });
 

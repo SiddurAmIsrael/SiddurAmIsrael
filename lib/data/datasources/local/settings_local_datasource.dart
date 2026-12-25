@@ -74,6 +74,25 @@ class SettingsLocalDatasource {
   Future<void> writeLocationMode(String v) =>
       _prefs.setString(_kLocationMode, v);
 
+  static const _kCandleLighting = 'v1.settings.candle_lighting';
+  int? readCandleLighting() => _prefs.getInt(_kCandleLighting);
+  Future<void> writeCandleLighting(int? v) => v == null
+      ? _prefs.remove(_kCandleLighting)
+      : _prefs.setInt(_kCandleLighting, v);
+
+  static const _kHavdalah = 'v1.settings.havdalah';
+  String? readHavdalah() => _prefs.getString(_kHavdalah);
+  Future<void> writeHavdalah(String v) => _prefs.setString(_kHavdalah, v);
+
+  static const _kPrayForSick = 'v1.settings.pray_for_sick';
+  bool? readPrayForSick() => _prefs.getBool(_kPrayForSick);
+  Future<void> writePrayForSick(bool v) => _prefs.setBool(_kPrayForSick, v);
+
+  static const _kOwnRecovery = 'v1.settings.pray_for_own_recovery';
+  bool? readPrayForOwnRecovery() => _prefs.getBool(_kOwnRecovery);
+  Future<void> writePrayForOwnRecovery(bool v) =>
+      _prefs.setBool(_kOwnRecovery, v);
+
   /// Appearance: 'light', 'dark' or 'system'.
   static const _kThemeMode = 'v1.settings.theme_mode';
   String? readThemeMode() => _prefs.getString(_kThemeMode);

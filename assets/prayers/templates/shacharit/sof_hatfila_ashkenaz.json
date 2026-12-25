@@ -36,6 +36,13 @@
       "allowed_nusach": []
     },
     {
+      "segment_id": "barchi_nafshi",
+      "condition_flags": [
+        "rosh_chodesh"
+      ],
+      "exclude_flags": []
+    },
+    {
       "segment_id": "psalm_030",
       "condition_flags": [
         "chanukah"

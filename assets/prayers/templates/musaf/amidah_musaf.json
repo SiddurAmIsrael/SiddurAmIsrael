@@ -3,6 +3,15 @@
   "name": "תפילת מוסף",
   "segments": [
     {
+      "segment_id": "amidah_ki_shem",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "allowed_nusach": [
+        "ashkenaz",
+        "sfard"
+      ]
+    },
+    {
       "segment_id": "amidah_intro",
       "condition_flags": [],
       "exclude_flags": []

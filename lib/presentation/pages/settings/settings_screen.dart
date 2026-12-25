@@ -10,11 +10,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:siddur_am_israel_chai/core/data/cities.dart';
+import 'package:siddur_am_israel_chai/domain/entities/city.dart';
+import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 import 'package:siddur_am_israel_chai/presentation/constants/app_config.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_locale.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/settings/reminders_screen.dart';
+import 'package:siddur_am_israel_chai/presentation/pages/settings/sick_prayer_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
@@ -65,35 +68,56 @@ String _purimKey(PurimDate date) => switch (date) {
       PurimDate.both => 'purim_both',
     };
 
-/// Bottom sheet to choose the day of Purim.
-Future<void> _pickPurim(
-    BuildContext context, WidgetRef ref, PurimDate current) async {
-  final s = ref.read(appStringsProvider);
-  final chosen = await showModalBottomSheet<PurimDate>(
+/// Bottom sheet to choose one of [options].
+Future<void> _pickOne<T>(
+  BuildContext context,
+  WidgetRef ref, {
+  required List<T> options,
+  required T current,
+  required String Function(T) label,
+  required void Function(T) onChosen,
+}) async {
+  // Wrapped, so that a null option differs from closing the sheet.
+  final chosen = await showModalBottomSheet<(T,)>(
     context: context,
     showDragHandle: true,
+    isScrollControlled: true,
     backgroundColor: context.colors.background,
     builder: (ctx) => Directionality(
       textDirection: ref.read(appLanguageEnumProvider).direction,
       child: SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final date in PurimDate.values)
-              ListTile(
-                title: Text(s.t(_purimKey(date))),
-                trailing: date == current
-                    ? Icon(Icons.check, color: context.colors.primary)
-                    : null,
-                onTap: () => Navigator.pop(ctx, date),
-              ),
-          ],
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final option in options)
+                ListTile(
+                  title: Text(label(option)),
+                  trailing: option == current
+                      ? Icon(Icons.check, color: context.colors.primary)
+                      : null,
+                  onTap: () => Navigator.pop(ctx, (option,)),
+                ),
+            ],
+          ),
         ),
       ),
     ),
   );
-  if (chosen != null) ref.read(purimDateProvider.notifier).set(chosen);
+  if (chosen != null) onChosen(chosen.$1);
 }
+
+String _candlesLabel(AppStrings s, int? minutes) => minutes == null
+    ? s.t('candles_by_place')
+    : s.t('candles_minutes').replaceFirst('{count}', '$minutes');
+
+String _havdalahLabel(AppStrings s, HavdalahTime time) => switch (time) {
+      HavdalahTime.degrees8Point5 => s.t('havdalah_stars'),
+      HavdalahTime.minutes72 => s.t('havdalah_rabbeinu_tam'),
+      _ => s
+          .t('havdalah_minutes')
+          .replaceFirst('{count}', '${time.minutesAfterSunset}'),
+    };
 
 /// User preferences screen. Every change writes through to
 /// SharedPreferences immediately via the persistent providers.
@@ -110,6 +134,8 @@ class SettingsScreen extends ConsumerWidget {
     final gender = ref.watch(userGenderProvider);
     final withMinyan = ref.watch(withMinyanProvider);
     final purimDate = ref.watch(purimDateProvider);
+    final candleMinutes = ref.watch(candleLightingMinutesProvider);
+    final havdalahTime = ref.watch(havdalahTimeProvider);
     final fontFactor = ref.watch(fontSizeFactorProvider);
     final showLabels = ref.watch(showSegmentLabelsProvider);
     final city = ref.watch(selectedCityProvider);
@@ -170,6 +196,19 @@ class SettingsScreen extends ConsumerWidget {
               value: withMinyan,
               onChanged: (v) => ref.read(withMinyanProvider.notifier).set(v),
             ),
+            ListTile(
+              leading: Icon(Icons.healing_outlined,
+                  color: context.colors.primary),
+              title: Text(s.t('sick_prayer')),
+              subtitle: Text(s.t('sick_prayer_sub')),
+              trailing:
+                  Icon(Icons.chevron_right, color: context.colors.primary),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const SickPrayerScreen(),
+                ),
+              ),
+            ),
             _SectionHeader(title: s.t('section_zmanim_location')),
             SwitchListTile(
               title: Text(s.t('use_gps')),
@@ -199,7 +238,47 @@ class SettingsScreen extends ConsumerWidget {
               subtitle: Text(s.t(_purimKey(purimDate))),
               trailing:
                   Icon(Icons.chevron_right, color: context.colors.primary),
-              onTap: () => _pickPurim(context, ref, purimDate),
+              onTap: () => _pickOne(
+                context,
+                ref,
+                options: PurimDate.values,
+                current: purimDate,
+                label: (d) => s.t(_purimKey(d)),
+                onChosen: ref.read(purimDateProvider.notifier).set,
+              ),
+            ),
+            _SectionHeader(title: s.t('section_shabbat_times')),
+            ListTile(
+              leading: Icon(Icons.local_fire_department_outlined,
+                  color: context.colors.primary),
+              title: Text(s.t('candle_lighting')),
+              subtitle: Text(_candlesLabel(s, candleMinutes)),
+              trailing:
+                  Icon(Icons.chevron_right, color: context.colors.primary),
+              onTap: () => _pickOne<int?>(
+                context,
+                ref,
+                options: const [null, ...City.candleLightingChoices],
+                current: candleMinutes,
+                label: (m) => _candlesLabel(s, m),
+                onChosen: ref.read(candleLightingMinutesProvider.notifier).set,
+              ),
+            ),
+            ListTile(
+              leading: Icon(Icons.auto_awesome_outlined,
+                  color: context.colors.primary),
+              title: Text(s.t('havdalah_time')),
+              subtitle: Text(_havdalahLabel(s, havdalahTime)),
+              trailing:
+                  Icon(Icons.chevron_right, color: context.colors.primary),
+              onTap: () => _pickOne(
+                context,
+                ref,
+                options: HavdalahTime.values,
+                current: havdalahTime,
+                label: (h) => _havdalahLabel(s, h),
+                onChosen: ref.read(havdalahTimeProvider.notifier).set,
+              ),
             ),
             _SectionHeader(title: s.t('reminders')),
             ListTile(

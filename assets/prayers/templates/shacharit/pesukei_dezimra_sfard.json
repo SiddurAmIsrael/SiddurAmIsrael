@@ -96,6 +96,11 @@
       "allowed_nusach": []
     },
     {
+      "segment_id": "baruch_hashem_leolam",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
       "segment_id": "vayevarech_david",
       "condition_flags": [],
       "exclude_flags": [],
@@ -115,6 +120,13 @@
       "exclude_flags": [],
       "optional": false,
       "allowed_nusach": []
+    },
+    {
+      "segment_id": "psalm_130",
+      "condition_flags": [
+        "aseret_yemei_teshuva"
+      ],
+      "exclude_flags": []
     }
   ]
 }

@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kosher_dart/kosher_dart.dart';
 import 'package:siddur_am_israel_chai/core/data/cities.dart';
 import 'package:siddur_am_israel_chai/domain/entities/city.dart';
+import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
 import 'package:siddur_am_israel_chai/domain/services/kiddush_levana_window.dart';
 import 'package:siddur_am_israel_chai/domain/services/reminder_planner.dart';
@@ -46,6 +47,28 @@ void main() {
     final all = plan({ReminderKind.sofZmanShma}, DateTime(2026, 12, 23, 14));
     expect(on(all, 2026, 12, 23), isEmpty);
     expect(on(all, 2026, 12, 24), hasLength(1));
+  });
+
+  test("reminders keep to the user's Shabbat times", () {
+    final city = jerusalem.withCustoms(
+        candleMinutes: 20, havdalah: HavdalahTime.minutes72);
+    DateTime at(ReminderKind kind, DateTime now, City city) =>
+        plan({kind}, now, city: city).first.at;
+
+    final friday = DateTime(2026, 12, 25, 8);
+    expect(
+      at(ReminderKind.candleLighting, friday, city)
+          .difference(at(ReminderKind.candleLighting, friday, jerusalem)),
+      const Duration(minutes: 20),
+    );
+
+    // The Omer on Motzaei Shabbat waits for the end of Shabbat.
+    final shabbat = DateTime(2027, 5, 1, 8);
+    expect(
+      at(ReminderKind.sefiratHaomer, shabbat, city)
+          .isAfter(at(ReminderKind.sefiratHaomer, shabbat, jerusalem)),
+      isTrue,
+    );
   });
 
   test('on Friday Mincha comes ahead of candle lighting', () {

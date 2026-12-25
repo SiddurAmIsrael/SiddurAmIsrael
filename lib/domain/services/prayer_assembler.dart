@@ -1,5 +1,6 @@
 import 'package:siddur_am_israel_chai/domain/entities/assembled_segment.dart';
 import 'package:siddur_am_israel_chai/domain/entities/blessing_section.dart';
+import 'package:siddur_am_israel_chai/domain/entities/day_flags.dart';
 import 'package:siddur_am_israel_chai/domain/entities/prayer_template.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 import 'package:siddur_am_israel_chai/domain/repositories/i_gra_ssy_repository.dart';
@@ -9,6 +10,7 @@ import 'package:siddur_am_israel_chai/domain/repositories/i_prayer_repository.da
 import 'package:siddur_am_israel_chai/domain/repositories/i_sukkot_korbanot_repository.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_prayer_assembler.dart';
 import 'package:siddur_am_israel_chai/domain/services/omer_post_processor.dart';
+import 'package:siddur_am_israel_chai/domain/services/sick_names_post_processor.dart';
 import 'package:siddur_am_israel_chai/domain/services/sukkot_korbanot_post_processor.dart';
 import 'package:siddur_am_israel_chai/domain/services/today_marks.dart';
 
@@ -21,6 +23,7 @@ class PrayerAssembler implements IPrayerAssembler {
     IKriahRepository? kriahRepository,
     OmerPostProcessor omerProcessor = const OmerPostProcessor(),
     SukkotKorbanotPostProcessor sukkotProcessor = const SukkotKorbanotPostProcessor(),
+    this.sickNames = const SickNamesPostProcessor(),
     this.todayMarks = const TodayMarks(),
   })  : _omerRepository = omerRepository,
         _omerProcessor = omerProcessor,
@@ -29,6 +32,7 @@ class PrayerAssembler implements IPrayerAssembler {
         _graSsyRepository = graSsyRepository,
         _kriahRepository = kriahRepository;
 
+  final SickNamesPostProcessor sickNames;
   final TodayMarks todayMarks;
   final IPrayerRepository _repository;
   final IOmerMappingRepository? _omerRepository;
@@ -55,7 +59,10 @@ class PrayerAssembler implements IPrayerAssembler {
     bool inheritedIsToday = false,
   }) async {
     final template = await _repository.loadTemplate(templateId);
-    final contextKeys = _buildContextKeys(userContext);
+    final contextKeys = [
+      ..._buildContextKeys(userContext),
+      if (inheritedGroupId == DayFlag.chazaratHashatz) DayFlag.chazaratHashatz,
+    ];
     final results = <AssembledSegment>[];
 
     for (final entry in template.segments) {
@@ -108,6 +115,10 @@ class PrayerAssembler implements IPrayerAssembler {
     }
 
     var out = results;
+
+    if (userContext.sickNames.isNotEmpty) {
+      out = [for (final s in out) sickNames.process(s, userContext.sickNames)];
+    }
 
     // Sefirat HaOmer post-processing: fill {{omer_day_count}} / {{omer_sefira}}
     // placeholders and inject <b>...</b> bold tokens into Lamenatzeach + Ana

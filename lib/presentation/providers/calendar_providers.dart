@@ -34,7 +34,16 @@ final currentLocationProvider = FutureProvider<City?>((ref) async {
 
 /// The city actually used for zmanim: GPS location when mode is 'gps' and it
 /// resolved, otherwise the fixed selected city.
+/// It carries the user's customs for candle lighting and havdalah, so all that
+/// shows these times agrees.
 final effectiveCityProvider = Provider<City>((ref) {
+  return ref.watch(_placeProvider).withCustoms(
+        candleMinutes: ref.watch(candleLightingMinutesProvider),
+        havdalah: ref.watch(havdalahTimeProvider),
+      );
+});
+
+final _placeProvider = Provider<City>((ref) {
   if (ref.watch(locationModeProvider) == 'gps') {
     final gps = ref.watch(currentLocationProvider).valueOrNull;
     if (gps != null) return gps;

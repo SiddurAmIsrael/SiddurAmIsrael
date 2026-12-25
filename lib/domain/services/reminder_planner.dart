@@ -1,8 +1,10 @@
 import 'package:kosher_dart/kosher_dart.dart';
 
 import 'package:siddur_am_israel_chai/domain/entities/city.dart';
+import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/entities/prayer_zmanim.dart';
 import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
+import 'package:siddur_am_israel_chai/domain/services/havdalah_calculator.dart';
 import 'package:siddur_am_israel_chai/domain/services/kiddush_levana_window.dart';
 import 'package:siddur_am_israel_chai/domain/services/prayer_zmanim_service.dart';
 
@@ -188,8 +190,10 @@ class _Day {
   late final DateTime? candleLighting =
       isNextHoly && !isHoly ? _sun.getCandleLighting() : null;
 
-  /// The stricter nightfall used to end Shabbat.
-  late final DateTime? havdalah = _sun.getTzaisGeonim8Point5Degrees();
+  /// When Shabbat or Yom Tov ends by the user's custom; on other days, the
+  /// stricter nightfall.
+  late final DateTime? havdalah =
+      (isHoly ? city.havdalah : HavdalahTime.degrees8Point5).on(_sun);
 
   bool isHolyAt(DateTime time) {
     if (isHoly) {

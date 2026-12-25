@@ -22,7 +22,8 @@
         "כשחל ביום א':"
       ],
       "condition_flags": [],
-      "exclude_flags": []
+      "exclude_flags": [],
+      "is_rubric": true
     },
     {
       "text": [
@@ -37,7 +38,8 @@
         "כשחל ביום ג', ד', או ו':"
       ],
       "condition_flags": [],
-      "exclude_flags": []
+      "exclude_flags": [],
+      "is_rubric": true
     },
     {
       "text": [
@@ -52,7 +54,8 @@
         "לאחר אמירת ההושענא המתאימה לאותו יום, חותמים עם:"
       ],
       "condition_flags": [],
-      "exclude_flags": []
+      "exclude_flags": [],
+      "is_rubric": true
     },
     {
       "text": [
@@ -166,7 +169,8 @@
         "קדיש שלם"
       ],
       "condition_flags": [],
-      "exclude_flags": []
+      "exclude_flags": [],
+      "is_rubric": true
     }
   ]
 }

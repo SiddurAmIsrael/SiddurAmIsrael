@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:siddur_am_israel_chai/data/datasources/local/settings_local_datasource.dart';
 import 'package:siddur_am_israel_chai/data/repositories/settings_repository_impl.dart';
+import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 
@@ -124,6 +125,28 @@ void main() {
       expect(r.getAutoScrollSpeed(), 7);
       expect(r.getReminderSettings().enabled, {ReminderKind.mincha});
       expect(r.getReminderSettings().leadMinutes, 15);
+    });
+
+    test('Shabbat times follow the place until a custom is chosen', () async {
+      final r = await makeRepo();
+      expect(r.getCandleLightingMinutes(), isNull);
+      expect(r.getHavdalahTime(), HavdalahTime.degrees8Point5);
+      await r.setCandleLightingMinutes(30);
+      await r.setHavdalahTime(HavdalahTime.minutes72);
+      expect(r.getCandleLightingMinutes(), 30);
+      expect(r.getHavdalahTime(), HavdalahTime.minutes72);
+      await r.setCandleLightingMinutes(null);
+      expect(r.getCandleLightingMinutes(), isNull);
+    });
+
+    test('the prayer for the sick is off until turned on', () async {
+      final r = await makeRepo();
+      expect(r.getPrayForSick(), isFalse);
+      expect(r.getPrayForOwnRecovery(), isFalse);
+      await r.setPrayForSick(true);
+      await r.setPrayForOwnRecovery(true);
+      expect(r.getPrayForSick(), isTrue);
+      expect(r.getPrayForOwnRecovery(), isTrue);
     });
 
     test('unknown values fall back', () async {

@@ -65,6 +65,7 @@ class BerachotScreen extends ConsumerWidget {
           Icons.bedtime_outlined,
           nusachPrayerProvider('shema_al_hamita'),
         ),
+        ('tikkun_chatzot', Icons.dark_mode_outlined, tikkunChatzotProvider),
         (
           'kiddush_levana',
           Icons.nightlight_outlined,

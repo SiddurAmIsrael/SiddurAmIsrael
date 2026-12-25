@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:siddur_am_israel_chai/core/data/cities.dart';
+import 'package:siddur_am_israel_chai/domain/entities/calendar_day.dart';
+import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/services/calendar_service.dart';
 
 void main() {
@@ -70,6 +72,33 @@ void main() {
       final candle =
           fri.shabbatZmanim.firstWhere((z) => z.label == 'הדלקת נרות');
       expect(candle.note, contains('40'));
+    });
+
+    test("the user's customs set candle lighting and havdalah", () {
+      final city = jerusalem.withCustoms(
+          candleMinutes: 30, havdalah: HavdalahTime.minutes42);
+      final friday = svc.dayFor(DateTime(2025, 1, 17), city);
+      DateTime sunset(CalendarDay day) =>
+          day.zmanim.firstWhere((z) => z.label == 'שקיעת החמה').time!;
+      final candles = friday.shabbatZmanim.single;
+      expect(sunset(friday).difference(candles.time!),
+          const Duration(minutes: 30));
+
+      final shabbat = svc.dayFor(DateTime(2025, 1, 18), city);
+      expect([
+        for (final z in shabbat.shabbatZmanim)
+          (z.note, z.time!.difference(sunset(shabbat)).inMinutes),
+      ], [
+        ('42 ד׳', 42),
+        ('רבינו תם', 72),
+      ]);
+    });
+
+    test('with the custom of Rabbeinu Tam there is one havdalah', () {
+      final city = jerusalem.withCustoms(havdalah: HavdalahTime.minutes72);
+      final shabbat = svc.dayFor(DateTime(2025, 1, 18), city);
+      expect(shabbat.shabbatZmanim.single.note, 'רבינו תם');
+      expect(city.candleLightingMinutes, 40);
     });
 
     test('cityById falls back to Jerusalem for an unknown id', () {

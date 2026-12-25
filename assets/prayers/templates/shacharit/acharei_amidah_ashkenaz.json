@@ -633,13 +633,6 @@
       "allowed_nusach": []
     },
     {
-      "segment_id": "uva_letzion_closing",
-      "condition_flags": [],
-      "exclude_flags": [],
-      "optional": true,
-      "allowed_nusach": []
-    },
-    {
       "segment_id": "kriat_hatorah_hachnasah",
       "condition_flags": [
         "kriat_hatorah",
