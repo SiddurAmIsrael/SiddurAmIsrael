@@ -1,0 +1,16 @@
+{
+  "id": "hagomel_edot_mizrach",
+  "name": "ברכת הגומל",
+  "segments": [
+    {
+      "segment_id": "hagomel_rules",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "hagomel_blessing",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

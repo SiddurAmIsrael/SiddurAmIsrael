@@ -40,13 +40,17 @@ void main() {
         await settle(tester);
         for (final title in [
           'בורא נפשות',
-          'הדלקת נרות',
-          'קידוש ליל שבת',
-          'קידוש יום שבת',
-          'הבדלה',
           'קריאת שמע על המיטה',
           'תיקון חצות',
           'ברכת הלבנה',
+          'הפרשת חלה',
+          'הדלקת נרות',
+          'ליל שבת וקידוש',
+          'קידוש יום שבת',
+          'הבדלה',
+          'ברקים ורעמים',
+          'ברכת הגומל',
+          'שבע ברכות',
         ]) {
           await openTile(tester, title);
           expect(find.byType(PrayerTextWidget), findsWidgets, reason: title);

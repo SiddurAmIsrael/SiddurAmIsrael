@@ -44,9 +44,10 @@ description**; its graphics are in [play-store/](play-store/).
 • גלילה אוטומטית במהירות שתבחרו, ומסך שנשאר דולק
 
 ברכות
-• ברכת המזון, ברכה מעין שלוש, בורא נפשות ותפילת הדרך
-• הדלקת נרות, קידוש לליל שבת וליום השבת, והבדלה
+• ברכת המזון, ברכה מעין שלוש ובורא נפשות
 • קריאת שמע על המיטה, תיקון חצות וברכת הלבנה
+• לשבת: הפרשת חלה, הדלקת נרות, שלום עליכם, אשת חיל, ברכת הבנים, קידוש והבדלה
+• תפילת הדרך, ברקים ורעמים, ברכת הגומל ושבע ברכות
 
 תהילים
 • כל הספר, לפי ימי החודש, ימי השבוע או פרקים
@@ -85,6 +86,7 @@ description**; its graphics are in [play-store/](play-store/).
 • שורה שאומרת מה מיוחד היום בתפילה, והדגשת ההוספות
 • תזכורות לזמני היום, שלא נשלחות בשבת ובחג, וווידג'ט עם הזמן הבא
 • מצב לילה, גלילה אוטומטית, והמשך מהמקום שבו עצרתם
+• שלום עליכם, אשת חיל, ברכת הבנים, הפרשת חלה, ברכת הגומל, ברקים ורעמים ושבע ברכות
 • תיקון חצות, תפילה לחולים, וזמני הדלקת נרות והבדלה לפי מנהגכם
 • מצפן חדש ויציב יותר
 • בדיקה מחודשת של נוסח התפילות ותיקונים רבים, בעיקר בעדות המזרח ובספרד
@@ -129,9 +131,10 @@ PRAYERS
 • Automatic scrolling at your pace, and a screen that stays on
 
 BLESSINGS
-• Birkat HaMazon, Me'ein Shalosh, Borei Nefashot and Tefilat HaDerech
-• Candle lighting, Shabbat Kiddush for night and day, and Havdalah
+• Birkat HaMazon, Me'ein Shalosh and Borei Nefashot
 • Bedtime Shema, Tikkun Chatzot and Kiddush Levana
+• For Shabbat: separating challah, candle lighting, Shalom Aleichem, Eshet Chayil, blessing the children, Kiddush and Havdalah
+• Tefilat HaDerech, lightning and thunder, Birkat HaGomel and Sheva Berachot
 
 TEHILLIM
 • The whole book, by day of the month, day of the week or chapter
@@ -170,6 +173,7 @@ A new design, and much more:
 • A line that says what is special in today's prayer, with the additions highlighted
 • Reminders for the day's times, never sent on Shabbat or Yom Tov, and a home-screen widget
 • Dark mode, automatic scrolling, and continuing where you stopped
+• Shalom Aleichem, Eshet Chayil, blessing the children, separating challah, HaGomel, lightning and thunder, and Sheva Berachot
 • Tikkun Chatzot, a prayer for the sick, and candle lighting and Havdalah by your custom
 • A new, steadier compass
 • The prayer texts were checked again, with many corrections, mostly in Edot HaMizrach and Sfard

@@ -1,7 +1,22 @@
 {
   "id": "kiddush_ashkenaz",
-  "name": "קידוש ליל שבת",
+  "name": "ליל שבת וקידוש",
   "segments": [
+    {
+      "segment_id": "shalom_aleichem",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "eshet_chayil",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "birkat_habanim",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
     {
       "segment_id": "kiddush_vayechulu",
       "condition_flags": [],

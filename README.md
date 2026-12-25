@@ -29,9 +29,11 @@ the person praying. All texts ship inside the app; nothing is collected or sent.
   continue from where you stopped.
 
 **Blessings**
-- Birkat HaMazon, Me'ein Shalosh, Borei Nefashot, Tefilat HaDerech.
-- Candle lighting, Shabbat Kiddush (night and day), Havdalah.
-- Bedtime Shema, Kiddush Levana, and Tikkun Chatzot with the parts said on that night.
+- After eating: Birkat HaMazon, Me'ein Shalosh, Borei Nefashot.
+- Night: bedtime Shema, Tikkun Chatzot with the parts said on that night, Kiddush Levana.
+- Shabbat: separating challah, candle lighting, Friday night (Shalom Aleichem, Eshet Chayil,
+  blessing the children, Kiddush), day Kiddush, Havdalah.
+- Occasions: Tefilat HaDerech, lightning and thunder, HaGomel, Sheva Berachot.
 
 **Tehillim**
 - The whole book, by day of the month, by day of the week or by chapter.
@@ -206,7 +208,8 @@ Shabbat ends at 8.5°. Candles are lit 40 minutes before sunset in Jerusalem and
 ## Text sources and credits
 
 - Tehillim: the source and licence are shown at the bottom of the Tehillim screen.
-- Candle lighting, Kiddush, Havdalah, bedtime Shema and Kiddush Levana: based on the
+- Candle lighting, Friday night, Kiddush, Havdalah, bedtime Shema, Kiddush Levana and the
+  blessings for occasions: based on the
   *Metsudah Siddur* (1981) and other siddurim digitised by [Sefaria](https://www.sefaria.org),
   CC BY. Vocalisation and layout were edited.
 - Weekday prayers were checked, and in many places corrected, against siddurim of each nusach

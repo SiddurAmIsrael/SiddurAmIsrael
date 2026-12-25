@@ -1,0 +1,26 @@
+{
+  "id": "sheva_brachot_edot_mizrach",
+  "name": "שבע ברכות",
+  "segments": [
+    {
+      "segment_id": "sheva_erusin",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "sheva_blessings",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "sheva_eshkachech",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "sheva_rules",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

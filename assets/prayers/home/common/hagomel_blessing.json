@@ -1,0 +1,24 @@
+{
+  "id": "hagomel_blessing",
+  "sections": [
+    {
+      "text": [
+        "בָּרוּךְ אַתָּה יְהֹוָה אֱלֹהֵֽינוּ מֶֽלֶךְ הָעוֹלָם הַגּוֹמֵל לְחַיָּבִים טוֹבוֹת",
+        "שֶׁגְּמָלַֽנִי כָּל טוֹב:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": "הקהל עונים:",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": "אָמֵן. מִי שֶׁגְּמָלְךָ טוֹב הוּא יִגְמָלְךָ כָּל־טוֹב סֶֽלָה:",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

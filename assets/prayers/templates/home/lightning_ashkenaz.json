@@ -1,0 +1,21 @@
+{
+  "id": "lightning_ashkenaz",
+  "name": "ברקים ורעמים",
+  "segments": [
+    {
+      "segment_id": "lightning_rules",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "lightning_blessing",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "thunder_blessing",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}
