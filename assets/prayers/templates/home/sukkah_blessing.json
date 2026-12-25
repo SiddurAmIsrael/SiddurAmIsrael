@@ -1,0 +1,11 @@
+{
+  "id": "sukkah_blessing",
+  "name": "לישב בסוכה",
+  "segments": [
+    {
+      "segment_id": "sukkah_blessing",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

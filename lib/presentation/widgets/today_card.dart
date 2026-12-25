@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:siddur_am_israel_chai/domain/entities/assembled_segment.dart';
+import 'package:siddur_am_israel_chai/domain/entities/day_flags.dart';
+import 'package:siddur_am_israel_chai/domain/entities/no_tachanun_reason.dart';
 import 'package:siddur_am_israel_chai/domain/services/service_time_resolver.dart';
 import 'package:siddur_am_israel_chai/domain/services/today_summary.dart';
 import 'package:siddur_am_israel_chai/presentation/constants/today_labels.dart';
@@ -18,14 +20,21 @@ class TodayCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final flags = ref.watch(serviceContextProvider(service)).activeFlags;
     final changes = const TodaySummary().of(
       segments,
-      activeFlags: ref.watch(serviceContextProvider(service)).activeFlags,
+      activeFlags: flags,
       isTachanunService: service == PrayerService.shacharit ||
           service == PrayerService.mincha,
     );
     if (changes.isEmpty) return const SizedBox.shrink();
     final colors = context.colors;
+    String label(TodayChange change) => change == TodayChange.noTachanun
+        ? noTachanunLabel(
+            NoTachanunReason.among(flags),
+            isEve: flags.contains(DayFlag.noTachanunEve),
+          )
+        : todayChangeLabel(change);
 
     return Container(
       margin: const EdgeInsets.fromLTRB(20, 12, 20, 0),
@@ -41,7 +50,7 @@ class TodayCard extends ConsumerWidget {
               text: 'היום בתפילה: ',
               style: TextStyle(fontWeight: FontWeight.w800),
             ),
-            TextSpan(text: changes.map(todayChangeLabel).join(' · ')),
+            TextSpan(text: changes.map(label).join(' · ')),
           ],
         ),
         textDirection: TextDirection.rtl,

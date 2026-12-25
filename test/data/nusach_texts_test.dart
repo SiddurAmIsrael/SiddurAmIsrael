@@ -287,5 +287,65 @@ void main() {
         );
       }
     });
+
+    test('Yom Tov night: every festival, Rosh Hashanah and Havdalah', () async {
+      for (final nusach in nuscachim) {
+        expectOrder(
+          await prayer('yom_tov_kiddush_$nusach', nusach),
+          [
+            'ויכלו השמים',
+            'בורא פרי הגפן',
+            'אשר בחר בנו מכל עם',
+            'חג המצות הזה',
+            'חג השבועות הזה',
+            'חג הסכות הזה',
+            'זמן שמחתנו',
+            'מקדש השבת וישראל והזמנים',
+            'הזכרון הזה',
+            'השבת וישראל ויום הזכרון',
+            'בורא מאורי האש',
+            'המבדיל בין קדש לקדש',
+            'לישב בסכה',
+            'שהחינו',
+            'ותודיענו',
+          ],
+          nusach,
+        );
+      }
+    });
+
+    test('what is said only on Shabbat stands in brackets', () async {
+      for (final nusach in nuscachim) {
+        final segments = await assembler.assemble(
+          templateId: 'yom_tov_kiddush_$nusach',
+          userContext: UserContext(nusach: nusach),
+        );
+        for (final id in ['yt_kiddush', 'yt_rosh_hashanah']) {
+          final text =
+              segments.singleWhere((s) => s.id == id).resolvedText;
+          final outside = letters(text.replaceAll(RegExp(r'\([^)]*\)'), ''));
+          expect(letters(text), contains('השבת הזה'), reason: '$nusach $id');
+          expect(outside, isNot(contains('השבת')), reason: '$nusach $id');
+          expect(outside, isNot(contains('שבתות')), reason: '$nusach $id');
+        }
+      }
+    });
+
+    test('Yom Tov day, the sukkah and the eruv', () async {
+      for (final nusach in nuscachim) {
+        expectOrder(
+          await prayer('yom_tov_kiddush_day_$nusach', nusach),
+          ['אלה מועדי יהוה', 'בורא פרי הגפן', 'לישב בסכה'],
+          nusach,
+        );
+        expectOrder(
+          await prayer('eruv_tavshilin', nusach),
+          ['על מצות עירוב', 'בדין ערובא', 'מיומא טבא לשבתא'],
+          nusach,
+        );
+        expect(await prayer('sukkah_blessing', nusach),
+            contains('וצונו לישב בסכה'));
+      }
+    });
   });
 }

@@ -1,9 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:siddur_am_israel_chai/data/datasources/device/app_info.dart';
 import 'package:siddur_am_israel_chai/data/datasources/device/notification_scheduler.dart';
 import 'package:siddur_am_israel_chai/data/datasources/device/screen_awake.dart';
 import 'package:siddur_am_israel_chai/data/datasources/device/zmanim_widget.dart';
 import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
+import 'package:siddur_am_israel_chai/domain/services/i_app_info.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_notification_scheduler.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_screen_awake.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_zmanim_widget.dart';
@@ -13,6 +15,8 @@ import 'package:siddur_am_israel_chai/presentation/constants/reminder_texts.dart
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
+
+final appInfoProvider = Provider<IAppInfo>((ref) => const AppInfo());
 
 final screenAwakeProvider =
     Provider<IScreenAwake>((ref) => const ScreenAwake());

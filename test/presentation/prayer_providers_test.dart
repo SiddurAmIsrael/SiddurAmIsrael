@@ -64,6 +64,30 @@ void main() {
         HebrewDate.fromGregorian(DateTime(2026, 12, 23)).day);
   });
 
+  test('Avinu Malkeinu at Mincha of Taanit Esther, unless Purim is next',
+      () async {
+    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+      for (final (day, isSaid) in [
+        (DateTime(2025, 3, 13, 14), false), // 13 Adar
+        (DateTime(2024, 3, 21, 14), true), // brought forward to 11 Adar II
+      ]) {
+        SharedPreferences.setMockInitialValues({'v1.settings.nusach': nusach});
+        final container = ProviderContainer(overrides: [
+          sharedPreferencesProvider
+              .overrideWithValue(await SharedPreferences.getInstance()),
+          devDateTimeOverrideProvider.overrideWith((ref) => day),
+        ]);
+        addTearDown(container.dispose);
+        container.read(withMinyanProvider.notifier).set(true);
+        final ids = [
+          for (final s in await container.read(minchaProvider.future)) s.id,
+        ];
+        expect(ids.any((id) => id.startsWith('avinu_malkeinu')), isSaid,
+            reason: '$nusach $day');
+      }
+    }
+  });
+
   group('userContextProvider — reactivity', () {
     late ProviderContainer container;
 

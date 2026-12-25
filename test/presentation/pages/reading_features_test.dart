@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 import 'package:siddur_am_israel_chai/presentation/constants/app_config.dart';
@@ -15,8 +17,26 @@ import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/menu_tile.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/prayer_text_widget.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/today_card.dart';
+import 'package:url_launcher_platform_interface/link.dart';
+import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 
 import '../../support/app_harness.dart';
+
+class _RecordingLauncher extends UrlLauncherPlatform
+    with MockPlatformInterfaceMixin {
+  _RecordingLauncher(this.onLaunch);
+
+  final void Function(String url) onLaunch;
+
+  @override
+  LinkDelegate? get linkDelegate => null;
+
+  @override
+  Future<bool> launchUrl(String url, LaunchOptions options) async {
+    onLaunch(url);
+    return true;
+  }
+}
 
 void main() {
   setUpAll(loadAppFonts);
@@ -51,6 +71,10 @@ void main() {
           'ליל שבת וקידוש',
           'קידוש יום שבת',
           'הבדלה',
+          'עירוב תבשילין',
+          'ליל יום טוב וקידוש',
+          'קידוש יום טוב ביום',
+          'לישב בסוכה',
           'ברקים ורעמים',
           'ברכת הגומל',
           'שבע ברכות',
@@ -74,13 +98,27 @@ void main() {
         of: find.byType(TodayCard), matching: find.byType(RichText));
     final text = tester.widget<RichText>(card).text.toPlainText();
     expect(text, startsWith('היום בתפילה: '));
-    expect(text, contains('אין אומרים תחנון'));
+    expect(text, contains('אין אומרים תחנון (ראש חודש)'));
     expect(text, contains('יעלה ויבוא'));
     expect(text, contains('חצי הלל'));
     expect(text, contains('מוסף'));
     expect(text, isNot(contains('עשרת ימי תשובה')));
     await shot(tester, 'today_rc');
   });
+
+  for (final (now, reason) in [
+    (DateTime(2026, 12, 25, 13), 'ערב שבת'),
+    (DateTime(2027, 4, 7, 13, 30), 'ערב ראש חודש'),
+  ]) {
+    testWidgets('Mincha says why it has no Tachanun: $reason', (tester) async {
+      await pumpApp(tester, now: now);
+      final card = find.descendant(
+          of: find.byType(TodayCard), matching: find.byType(RichText));
+      expect(tester.widget<RichText>(card).text.toPlainText(),
+          contains('אין אומרים תחנון ($reason)'));
+      await shot(tester, 'today_${now.month}');
+    });
+  }
 
   testWidgets('an ordinary day has no line about today', (tester) async {
     await pumpApp(tester, now: DateTime(2026, 12, 23, 13));
@@ -374,6 +412,30 @@ void main() {
     await settle(tester);
     expect(copied, AppConfig.contactEmail);
     expect(find.textContaining('הכתובת הועתקה'), findsOneWidget);
+  });
+
+  testWidgets('the message names the version and the nusach', (tester) async {
+    Uri? opened;
+    UrlLauncherPlatform.instance = _RecordingLauncher((url) {
+      opened = Uri.parse(url);
+    });
+    PackageInfo.setMockInitialValues(
+      appName: 'Siddur',
+      packageName: 'app',
+      version: '1.1.0',
+      buildNumber: '35',
+      buildSignature: '',
+    );
+    await pumpApp(tester, now: thursday, size: const Size(390, 2600), settings: {
+      'v1.settings.nusach': 'ashkenaz',
+    });
+    await tester.tap(tab('הגדרות'));
+    await settle(tester);
+    await tester.tap(find.text('שליחת הערות, תיקונים והצעות'));
+    await settle(tester);
+    expect(opened!.path, AppConfig.contactEmail);
+    expect(Uri.decodeComponent(opened!.query),
+        'subject=הערה על סידור עם ישראל · גרסה 1.1.0 (35) · נוסח אשכנז');
   });
 
   test('the message to us has a readable subject', () {

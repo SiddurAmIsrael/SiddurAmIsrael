@@ -1,0 +1,47 @@
+{
+  "id": "yom_tov_kiddush_ashkenaz",
+  "name": "ליל יום טוב וקידוש",
+  "segments": [
+    {
+      "segment_id": "yt_shabbat_note",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kiddush_vayechulu",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "yt_kiddush",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "yt_rosh_hashanah",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "yt_motzaei_shabbat",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "yt_sukkah",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "yt_shehecheyanu",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "yt_vetodienu",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "optional": true
+    }
+  ]
+}

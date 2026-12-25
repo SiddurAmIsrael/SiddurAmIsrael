@@ -1,0 +1,11 @@
+{
+  "id": "eruv_tavshilin",
+  "name": "עירוב תבשילין",
+  "segments": [
+    {
+      "segment_id": "eruv_tavshilin",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

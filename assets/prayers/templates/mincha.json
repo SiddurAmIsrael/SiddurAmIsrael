@@ -87,7 +87,8 @@
       ],
       "exclude_flags": [
         "avinu_malkeinu_after_tachanun",
-        "erev_shabbat"
+        "erev_shabbat",
+        "no_tachanun_purim"
       ],
       "optional": false,
       "allowed_nusach": [
@@ -102,7 +103,8 @@
       ],
       "exclude_flags": [
         "avinu_malkeinu_after_tachanun",
-        "erev_shabbat"
+        "erev_shabbat",
+        "no_tachanun_purim"
       ],
       "optional": false,
       "allowed_nusach": [
@@ -150,7 +152,8 @@
         "avinu_malkeinu_after_tachanun"
       ],
       "exclude_flags": [
-        "erev_shabbat"
+        "erev_shabbat",
+        "no_tachanun_purim"
       ],
       "optional": false,
       "allowed_nusach": [
@@ -163,7 +166,9 @@
         "avinu_malkeinu",
         "with_minyan"
       ],
-      "exclude_flags": [],
+      "exclude_flags": [
+        "no_tachanun_purim"
+      ],
       "optional": false,
       "allowed_nusach": [
         "edot_mizrach"

@@ -1,0 +1,14 @@
+{
+  "id": "yt_shabbat_note",
+  "sections": [
+    {
+      "text": [
+        "כשיום טוב חל בליל שבת אומרים תחילה ״ויכולו״,",
+        "ובקידוש מוסיפים את המילים שבסוגריים."
+      ],
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    }
+  ]
+}

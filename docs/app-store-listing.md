@@ -47,6 +47,7 @@ description**; its graphics are in [play-store/](play-store/).
 • ברכת המזון, ברכה מעין שלוש ובורא נפשות
 • קריאת שמע על המיטה, תיקון חצות וברכת הלבנה
 • לשבת: הפרשת חלה, הדלקת נרות, שלום עליכם, אשת חיל, ברכת הבנים, קידוש והבדלה
+• לחג: עירוב תבשילין, קידוש ליל יום טוב וראש השנה, קידוש היום ולישב בסוכה
 • תפילת הדרך, ברקים ורעמים, ברכת הגומל ושבע ברכות
 
 תהילים
@@ -87,6 +88,7 @@ description**; its graphics are in [play-store/](play-store/).
 • תזכורות לזמני היום, שלא נשלחות בשבת ובחג, וווידג'ט עם הזמן הבא
 • מצב לילה, גלילה אוטומטית, והמשך מהמקום שבו עצרתם
 • שלום עליכם, אשת חיל, ברכת הבנים, הפרשת חלה, ברכת הגומל, ברקים ורעמים ושבע ברכות
+• קידוש ליום טוב ולראש השנה, עירוב תבשילין ולישב בסוכה
 • תיקון חצות, תפילה לחולים, וזמני הדלקת נרות והבדלה לפי מנהגכם
 • מצפן חדש ויציב יותר
 • בדיקה מחודשת של נוסח התפילות ותיקונים רבים, בעיקר בעדות המזרח ובספרד
@@ -134,6 +136,7 @@ BLESSINGS
 • Birkat HaMazon, Me'ein Shalosh and Borei Nefashot
 • Bedtime Shema, Tikkun Chatzot and Kiddush Levana
 • For Shabbat: separating challah, candle lighting, Shalom Aleichem, Eshet Chayil, blessing the children, Kiddush and Havdalah
+• For Yom Tov: Eruv Tavshilin, Kiddush for the festivals and Rosh Hashanah, and Leshev BaSukkah
 • Tefilat HaDerech, lightning and thunder, Birkat HaGomel and Sheva Berachot
 
 TEHILLIM
@@ -174,6 +177,7 @@ A new design, and much more:
 • Reminders for the day's times, never sent on Shabbat or Yom Tov, and a home-screen widget
 • Dark mode, automatic scrolling, and continuing where you stopped
 • Shalom Aleichem, Eshet Chayil, blessing the children, separating challah, HaGomel, lightning and thunder, and Sheva Berachot
+• Yom Tov Kiddush, Eruv Tavshilin and Leshev BaSukkah
 • Tikkun Chatzot, a prayer for the sick, and candle lighting and Havdalah by your custom
 • A new, steadier compass
 • The prayer texts were checked again, with many corrections, mostly in Edot HaMizrach and Sfard

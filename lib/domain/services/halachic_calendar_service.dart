@@ -1,6 +1,7 @@
 import 'package:kosher_dart/kosher_dart.dart';
 
 import 'package:siddur_am_israel_chai/domain/entities/day_flags.dart';
+import 'package:siddur_am_israel_chai/domain/entities/no_tachanun_reason.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_calendar_flag_provider.dart';
 
@@ -425,9 +426,6 @@ class HalachicCalendarService implements ICalendarFlagProvider {
       f.add(DayFlag.shushanPurimKatan);
     }
 
-    // Erev Purim (13 Adar / 13 Adar II) = Taanit Esther day
-    if (yomTov == JewishCalendar.FAST_OF_ESTHER) f.add(DayFlag.erevPurim);
-
     // Purim proper (14 Adar) — respects PurimDate setting
     if (yomTov == JewishCalendar.PURIM) {
       if (ctx.purimDate == PurimDate.fourteenth ||
@@ -522,91 +520,113 @@ class HalachicCalendarService implements ICalendarFlagProvider {
     UserContext context,
     Set<String> f,
   ) {
-    if (_skipsTachanun(cal, f)) {
-      f.add(DayFlag.skipTachanun);
-    } else if (_minchaSkipsTachanun(date, context, f)) {
-      f.add(DayFlag.skipTachanunMincha);
+    final today = _noTachanunReason(cal, f);
+    if (today != null) {
+      f.addAll([DayFlag.skipTachanun, today.flag]);
+      return;
+    }
+    if (date.weekday == DateTime.friday) {
+      f.addAll([
+        DayFlag.skipTachanunMincha,
+        NoTachanunReason.erevShabbat.flag,
+      ]);
+      return;
+    }
+    final tomorrow = _minchaReasonOfTomorrow(date, context);
+    if (tomorrow != null) {
+      f.addAll([
+        DayFlag.skipTachanunMincha,
+        DayFlag.noTachanunEve,
+        tomorrow.flag,
+      ]);
     }
   }
 
   /// Mincha on Friday and before a day without Tachanun has none either
   /// (Shulchan Aruch O.C. 131:6-7 and Rema). It is said before Erev Rosh
-  /// Hashanah, Erev Yom Kippur and Pesach Sheni.
-  bool _minchaSkipsTachanun(
-      DateTime date, UserContext context, Set<String> f) {
-    if (date.weekday == DateTime.friday) return true;
+  /// Hashanah, Erev Yom Kippur and Pesach Sheni. The reason is that of the
+  /// next day.
+  NoTachanunReason? _minchaReasonOfTomorrow(
+      DateTime date, UserContext context) {
     final next = DateTime(date.year, date.month, date.day + 1, 12);
     final cal = JewishCalendar.fromDateTime(next)
       ..inIsrael = context.isInIsrael;
     final flags = <String>{};
     _addDayIdentification(cal, next, context, flags);
     _addSeasonFlags(cal, next, context, flags);
+    final reason = _noTachanunReason(cal, flags);
     const saidBefore = {
-      DayFlag.erevRoshHashanah,
-      DayFlag.erevYomKippur,
-      DayFlag.pesachSheni,
+      NoTachanunReason.erevRoshHashanah,
+      NoTachanunReason.erevYomKippur,
+      NoTachanunReason.pesachSheni,
     };
-    return !flags.any(saidBefore.contains) && _skipsTachanun(cal, flags);
+    return saidBefore.contains(reason) ? null : reason;
   }
 
-  bool _skipsTachanun(JewishCalendar cal, Set<String> f) {
+  /// Why [cal] has no Tachanun all day, or null when it is said. The most
+  /// particular reason comes first.
+  NoTachanunReason? _noTachanunReason(JewishCalendar cal, Set<String> f) {
     final m = cal.getJewishMonth();
     final d = cal.getJewishDayOfMonth();
+    final yomTov = cal.getYomTovIndex();
 
-    bool skipAll = false;
+    if (f.contains(DayFlag.roshChodesh)) return NoTachanunReason.roshChodesh;
+    if (f.contains(DayFlag.chanukah)) return NoTachanunReason.chanukah;
+    if (f.contains(DayFlag.tuBishvat)) return NoTachanunReason.tuBishvat;
 
-    // Whole Nisan (1–30)
-    if (m == JewishDate.NISSAN) skipAll = true;
-
-    // Standard skip-tachanun days — all identified via their flags
-    if (f.contains(DayFlag.chanukah)) skipAll = true;
-    if (f.contains(DayFlag.roshChodesh)) skipAll = true;
-    if (f.contains(DayFlag.purim) ||
-        f.contains(DayFlag.shushanPurim) ||
-        f.contains(DayFlag.erevPurim) ||
-        f.contains(DayFlag.purimKatan) ||
-        f.contains(DayFlag.shushanPurimKatan)) {
-      skipAll = true;
+    // Both days, wherever the Megillah is read (O.C. 693:3). By the date and
+    // not by the flags, which follow the day the user keeps.
+    if (yomTov == JewishCalendar.PURIM) return NoTachanunReason.purim;
+    if (yomTov == JewishCalendar.SHUSHAN_PURIM) {
+      return NoTachanunReason.shushanPurim;
     }
-    if (f.contains(DayFlag.pesachSheni)) skipAll = true;
-    if (f.contains(DayFlag.tuBishvat) ||
-        f.contains(DayFlag.lagBaomer) ||
-        f.contains(DayFlag.tuBav)) {
-      skipAll = true;
+    if (f.contains(DayFlag.purimKatan)) return NoTachanunReason.purimKatan;
+    if (f.contains(DayFlag.shushanPurimKatan)) {
+      return NoTachanunReason.shushanPurimKatan;
     }
-    if (f.contains(DayFlag.roshHashanah) ||
-        f.contains(DayFlag.yomKippur) ||
-        f.contains(DayFlag.erevYomKippur) ||
-        f.contains(DayFlag.sukkot) ||
-        f.contains(DayFlag.cholHamoedSukkot) ||
-        f.contains(DayFlag.hoshanahRaba) ||
+
+    if (f.contains(DayFlag.roshHashanah)) return NoTachanunReason.roshHashanah;
+    if (f.contains(DayFlag.erevYomKippur)) {
+      return NoTachanunReason.erevYomKippur;
+    }
+    if (f.contains(DayFlag.yomKippur)) return NoTachanunReason.yomKippur;
+    if (f.contains(DayFlag.cholHamoedSukkot) ||
+        f.contains(DayFlag.cholHamoedPesach)) {
+      return NoTachanunReason.cholHamoed;
+    }
+    if (f.contains(DayFlag.isruChag)) return NoTachanunReason.isruChag;
+    if (f.contains(DayFlag.sukkot) ||
         f.contains(DayFlag.sheminiAtzeret) ||
         f.contains(DayFlag.simchatTorah) ||
-        f.contains(DayFlag.pesach) ||
-        f.contains(DayFlag.cholHamoedPesach) ||
         f.contains(DayFlag.shavuot) ||
-        f.contains(DayFlag.isruChag)) {
-      skipAll = true;
+        (f.contains(DayFlag.pesach) && !f.contains(DayFlag.erevPesach))) {
+      return NoTachanunReason.yomTov;
     }
 
-    // 11–14 Tishri (between Yom Kippur and Sukkot)
-    if (m == JewishDate.TISHREI && d >= 11 && d <= 14) skipAll = true;
+    if (m == JewishDate.NISSAN) return NoTachanunReason.nisan;
+    if (f.contains(DayFlag.pesachSheni)) return NoTachanunReason.pesachSheni;
+    if (f.contains(DayFlag.lagBaomer)) return NoTachanunReason.lagBaomer;
 
-    // 1–12 Sivan: no tachanun (preparation for Shavuot through 12 Sivan,
-    // the tashlumin period; Shulchan Aruch O.C. 131:7, Rema).
-    // RC Sivan (1 Sivan), Erev Shavuot (5 Sivan), Shavuot (6 Sivan) and
-    // Isru Chag (7 Sivan) are already caught above — this catches 2–4
-    // and 8–12 Sivan.
-    if (m == JewishDate.SIVAN && d >= 1 && d <= 12) skipAll = true;
+    // Between Yom Kippur and Sukkot.
+    if (m == JewishDate.TISHREI && d >= 11 && d <= 14) {
+      return NoTachanunReason.afterYomKippur;
+    }
 
-    // Erev Rosh Hashanah (Shulchan Aruch O.C. 581:3).
-    if (f.contains(DayFlag.erevRoshHashanah)) skipAll = true;
+    // Until 12 Sivan, when the offerings of Shavuot could still be brought
+    // (O.C. 131:7, Rema).
+    if (m == JewishDate.SIVAN && d <= 12) return NoTachanunReason.sivan;
+
+    // O.C. 581:3.
+    if (f.contains(DayFlag.erevRoshHashanah)) {
+      return NoTachanunReason.erevRoshHashanah;
+    }
 
     // Tisha B'Av is called a moed (Shulchan Aruch O.C. 559:4), so Mincha
     // before it has no Tachanun either (O.C. 552:12).
-    if (f.contains(DayFlag.tishaBaav)) skipAll = true;
+    if (f.contains(DayFlag.tishaBaav)) return NoTachanunReason.tishaBeav;
+    if (f.contains(DayFlag.tuBav)) return NoTachanunReason.tuBeav;
 
-    return skipAll;
+    return null;
   }
 
   // ── 3. Lamenatzeach ───────────────────────────────────────────────────────

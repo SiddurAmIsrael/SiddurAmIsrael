@@ -414,7 +414,19 @@
     "hagomel_blessing": "assets/prayers/home/common/hagomel_blessing.json",
     "sheva_erusin": "assets/prayers/home/common/sheva_erusin.json",
     "sheva_blessings": "assets/prayers/home/common/sheva_blessings.json",
-    "sheva_rules": "assets/prayers/home/common/sheva_rules.json"
+    "sheva_rules": "assets/prayers/home/common/sheva_rules.json",
+    "yt_shabbat_note": "assets/prayers/home/common/yt_shabbat_note.json",
+    "yt_kiddush": "assets/prayers/home/common/yt_kiddush.json",
+    "yt_rosh_hashanah": "assets/prayers/home/common/yt_rosh_hashanah.json",
+    "yt_motzaei_shabbat": "assets/prayers/home/common/yt_motzaei_shabbat.json",
+    "yt_sukkah": "assets/prayers/home/common/yt_sukkah.json",
+    "yt_shehecheyanu": "assets/prayers/home/common/yt_shehecheyanu.json",
+    "yt_vetodienu": "assets/prayers/home/common/yt_vetodienu.json",
+    "yt_day_note": "assets/prayers/home/common/yt_day_note.json",
+    "yt_day_verses": "assets/prayers/home/common/yt_day_verses.json",
+    "yt_day_sukkah": "assets/prayers/home/common/yt_day_sukkah.json",
+    "sukkah_blessing": "assets/prayers/home/common/sukkah_blessing.json",
+    "eruv_tavshilin": "assets/prayers/home/common/eruv_tavshilin.json"
   },
   "nusach": {
     "ashkenaz": {
@@ -721,7 +733,13 @@
       "sheva_erusin": "assets/prayers/home/nusach/edot_mizrach/sheva_erusin.json",
       "sheva_blessings": "assets/prayers/home/nusach/edot_mizrach/sheva_blessings.json",
       "sheva_eshkachech": "assets/prayers/home/nusach/edot_mizrach/sheva_eshkachech.json",
-      "sheva_rules": "assets/prayers/home/nusach/edot_mizrach/sheva_rules.json"
+      "sheva_rules": "assets/prayers/home/nusach/edot_mizrach/sheva_rules.json",
+      "yt_verses": "assets/prayers/home/nusach/edot_mizrach/yt_verses.json",
+      "yt_kiddush": "assets/prayers/home/nusach/edot_mizrach/yt_kiddush.json",
+      "yt_rosh_hashanah": "assets/prayers/home/nusach/edot_mizrach/yt_rosh_hashanah.json",
+      "yt_motzaei_shabbat": "assets/prayers/home/nusach/edot_mizrach/yt_motzaei_shabbat.json",
+      "yt_vetodienu": "assets/prayers/home/nusach/edot_mizrach/yt_vetodienu.json",
+      "yt_day_verses": "assets/prayers/home/nusach/edot_mizrach/yt_day_verses.json"
     },
     "sfard": {
       "ahavat_olam": "assets/prayers/shared_global/nusach/sfard/ahavat_olam.json",
@@ -911,6 +929,14 @@
     "hagomel_edot_mizrach": "assets/prayers/templates/home/hagomel_edot_mizrach.json",
     "sheva_brachot_ashkenaz": "assets/prayers/templates/home/sheva_brachot_ashkenaz.json",
     "sheva_brachot_sfard": "assets/prayers/templates/home/sheva_brachot_sfard.json",
-    "sheva_brachot_edot_mizrach": "assets/prayers/templates/home/sheva_brachot_edot_mizrach.json"
+    "sheva_brachot_edot_mizrach": "assets/prayers/templates/home/sheva_brachot_edot_mizrach.json",
+    "yom_tov_kiddush_ashkenaz": "assets/prayers/templates/home/yom_tov_kiddush_ashkenaz.json",
+    "yom_tov_kiddush_day_ashkenaz": "assets/prayers/templates/home/yom_tov_kiddush_day_ashkenaz.json",
+    "yom_tov_kiddush_sfard": "assets/prayers/templates/home/yom_tov_kiddush_sfard.json",
+    "yom_tov_kiddush_day_sfard": "assets/prayers/templates/home/yom_tov_kiddush_day_sfard.json",
+    "yom_tov_kiddush_edot_mizrach": "assets/prayers/templates/home/yom_tov_kiddush_edot_mizrach.json",
+    "yom_tov_kiddush_day_edot_mizrach": "assets/prayers/templates/home/yom_tov_kiddush_day_edot_mizrach.json",
+    "sukkah_blessing": "assets/prayers/templates/home/sukkah_blessing.json",
+    "eruv_tavshilin": "assets/prayers/templates/home/eruv_tavshilin.json"
   }
 }

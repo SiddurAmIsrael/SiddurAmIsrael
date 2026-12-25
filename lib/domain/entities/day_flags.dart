@@ -80,7 +80,6 @@ abstract final class DayFlag {
   static const shushanPurim = 'shushan_purim';
   static const purimKatan = 'purim_katan';
   static const shushanPurimKatan = 'shushan_purim_katan';
-  static const erevPurim = 'erev_purim';
   // purimSecondDay: user celebrates BOTH 14 and 15 Adar and today is the
   // 15th (Shushan Purim). On this day A/S read megillah without blessings;
   // EM does not say Al HaNisim.
@@ -128,6 +127,8 @@ abstract final class DayFlag {
   static const tikkunVidui = 'tikkun_vidui';
   static const tikkunNone = 'tikkun_none';
   static const skipTachanunMincha = 'skip_tachanun_mincha';
+  // Beside a NoTachanunReason: the reason is that of the next day.
+  static const noTachanunEve = 'no_tachanun_eve';
 
   // ── Lamenatzeach ─────────────────────────────────────────────────────────
   static const skipLamenatzeach = 'skip_lamenatzeach';
