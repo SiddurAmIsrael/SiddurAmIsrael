@@ -1,0 +1,48 @@
+{
+  "id": "shema_al_hamita_edot_mizrach",
+  "name": "קריאת שמע על המיטה",
+  "segments": [
+    {
+      "segment_id": "bed_leshem_yichud",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "optional": true
+    },
+    {
+      "segment_id": "bed_ribono",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "bed_hamapil",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "bed_shema",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "bed_verses",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "bed_viduy",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "optional": true
+    },
+    {
+      "segment_id": "bed_ana_bekoach",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "bed_closing",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

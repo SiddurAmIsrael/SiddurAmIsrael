@@ -1,0 +1,21 @@
+{
+  "id": "candle_lighting_sfard",
+  "name": "הדלקת נרות",
+  "segments": [
+    {
+      "segment_id": "candles_shabbat",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "candles_yom_tov",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "candles_yom_kippur",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

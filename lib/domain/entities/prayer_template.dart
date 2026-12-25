@@ -4,7 +4,7 @@ part 'prayer_template.freezed.dart';
 part 'prayer_template.g.dart';
 
 @freezed
-class PrayerTemplate with _$PrayerTemplate {
+abstract class PrayerTemplate with _$PrayerTemplate {
   const factory PrayerTemplate({
     required String id,
     required String name,
@@ -16,7 +16,7 @@ class PrayerTemplate with _$PrayerTemplate {
 }
 
 @freezed
-class TemplateEntry with _$TemplateEntry {
+abstract class TemplateEntry with _$TemplateEntry {
   const factory TemplateEntry({
     @Default('') @JsonKey(name: 'segment_id') String segmentId,
     @Default('') @JsonKey(name: 'sub_template_id') String subTemplateId,

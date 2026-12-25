@@ -1,3 +1,4 @@
+import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 
 /// Persistent user preferences. Backed by SharedPreferences in production;
@@ -46,6 +47,26 @@ abstract class ISettingsRepository {
   /// Location mode: 'city' (fixed) or 'gps' (default 'city').
   String getLocationMode();
   Future<void> setLocationMode(String value);
+
+  /// Appearance: 'light' (default), 'dark' or 'system'.
+  String getThemeMode();
+  Future<void> setThemeMode(String value);
+
+  /// Whether the screen stays on while the app is open (default true).
+  bool getKeepScreenOn();
+  Future<void> setKeepScreenOn(bool value);
+
+  /// Whether the readers offer automatic scrolling (default false).
+  bool getAutoScrollEnabled();
+  Future<void> setAutoScrollEnabled(bool value);
+
+  /// Speed level of the automatic scrolling, from 1 to 10 (default 3).
+  int getAutoScrollSpeed();
+  Future<void> setAutoScrollSpeed(int value);
+
+  /// Which reminders to send, and how long ahead (all off by default).
+  ReminderSettings getReminderSettings();
+  Future<void> setReminderSettings(ReminderSettings value);
 
   /// Interface language code ('he' | 'en' | 'ru' | 'fr'). Defaults to 'he'.
   /// Affects only the framework UI, never the prayer texts.

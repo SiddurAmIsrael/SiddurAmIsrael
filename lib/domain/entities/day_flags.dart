@@ -5,7 +5,7 @@ part 'day_flags.freezed.dart';
 /// The computed set of Halachic flags for a specific day + nusach combination.
 /// Produced by [ICalendarFlagProvider] and merged into [UserContext.activeFlags].
 @freezed
-class DayFlags with _$DayFlags {
+abstract class DayFlags with _$DayFlags {
   const DayFlags._();
 
   const factory DayFlags({
@@ -115,7 +115,7 @@ abstract final class DayFlag {
   // ── Tachanun ──────────────────────────────────────────────────────────────
   // skip_tachanun     → both Shacharit AND Mincha skip
   // skip_tachanun_mincha → only Mincha skips (Shacharit still says it)
-  // Note: 29 Elul and 13 Iyar get NO skip flag (explicit Halachic exception)
+  // Note: Mincha on 28 Elul and 13 Iyar gets NO skip flag (explicit Halachic exception)
   static const skipTachanun = 'skip_tachanun';
   static const skipTachanunMincha = 'skip_tachanun_mincha';
 
@@ -363,9 +363,13 @@ abstract final class DayFlag {
   static const beitAvel = 'beit_avel';
 
   // ── Motzaei Shabbat ──────────────────────────────────────────────────────
-  // Injected by maarivProvider when the calendar day is Shabbat.
-  // Gates: Atah Honantanu (in amidah_daat) + Vihi Noam section.
+  // Injected by maarivProvider all through the night after Shabbat.
+  // Gates: Vihi Noam section.
   static const motzaeiShabbat = 'motzaei_shabbat';
+
+  // Injected by maarivProvider after Shabbat and after Yom Tov.
+  // Gates: Atah Chonantanu (in amidah_daat).
+  static const atahChonantanu = 'atah_chonantanu';
 
   // yom_tov_next_week: a Yom Tov from the excluded list falls within the
   // next Mon–Fri after this Motzaei Shabbat (Ashkenaz/Sfard only).

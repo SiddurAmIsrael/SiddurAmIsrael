@@ -5,7 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:siddur_am_israel_chai/presentation/app_shell.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_locale.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
-import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
+import 'package:siddur_am_israel_chai/presentation/theme/app_theme.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/dev_overlay.dart';
 
 class SmartSiddurApp extends ConsumerWidget {
@@ -26,18 +27,9 @@ class SmartSiddurApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: AppLanguage.supportedLocales,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: AppColors.primary,
-          brightness: Brightness.light,
-        ),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
-          elevation: 0,
-        ),
-      ),
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: ThemeMode.values.byName(ref.watch(themeModeProvider)),
       home: const DevOverlay(child: AppShell()),
     );
   }

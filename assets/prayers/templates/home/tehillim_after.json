@@ -1,0 +1,33 @@
+{
+  "id": "tehillim_after",
+  "name": "תפילה אחרי אמירת תהילים",
+  "segments": [
+    {
+      "segment_id": "tehillim_after_verses",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tehillim_after_prayer",
+      "condition_flags": [],
+      "exclude_flags": [
+        "shabbat"
+      ]
+    },
+    {
+      "segment_id": "tehillim_after_shabbat",
+      "condition_flags": [],
+      "exclude_flags": [
+        "shabbat"
+      ],
+      "optional": true
+    },
+    {
+      "segment_id": "tehillim_after_shabbat",
+      "condition_flags": [
+        "shabbat"
+      ],
+      "exclude_flags": []
+    }
+  ]
+}

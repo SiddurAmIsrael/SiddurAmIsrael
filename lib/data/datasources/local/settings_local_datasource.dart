@@ -74,6 +74,34 @@ class SettingsLocalDatasource {
   Future<void> writeLocationMode(String v) =>
       _prefs.setString(_kLocationMode, v);
 
+  /// Appearance: 'light', 'dark' or 'system'.
+  static const _kThemeMode = 'v1.settings.theme_mode';
+  String? readThemeMode() => _prefs.getString(_kThemeMode);
+  Future<void> writeThemeMode(String v) => _prefs.setString(_kThemeMode, v);
+
+  static const _kKeepScreenOn = 'v1.settings.keep_screen_on';
+  bool? readKeepScreenOn() => _prefs.getBool(_kKeepScreenOn);
+  Future<void> writeKeepScreenOn(bool v) => _prefs.setBool(_kKeepScreenOn, v);
+
+  static const _kAutoScroll = 'v1.settings.auto_scroll';
+  bool? readAutoScrollEnabled() => _prefs.getBool(_kAutoScroll);
+  Future<void> writeAutoScrollEnabled(bool v) =>
+      _prefs.setBool(_kAutoScroll, v);
+
+  static const _kAutoScrollSpeed = 'v1.settings.auto_scroll_speed';
+  int? readAutoScrollSpeed() => _prefs.getInt(_kAutoScrollSpeed);
+  Future<void> writeAutoScrollSpeed(int v) =>
+      _prefs.setInt(_kAutoScrollSpeed, v);
+
+  static const _kReminders = 'v1.settings.reminders';
+  List<String>? readReminders() => _prefs.getStringList(_kReminders);
+  Future<void> writeReminders(List<String> v) =>
+      _prefs.setStringList(_kReminders, v);
+
+  static const _kReminderLead = 'v1.settings.reminder_lead';
+  int? readReminderLead() => _prefs.getInt(_kReminderLead);
+  Future<void> writeReminderLead(int v) => _prefs.setInt(_kReminderLead, v);
+
   /// Interface language code (e.g. 'he', 'en', 'ru', 'fr'). Affects only the
   /// app's framework UI (tabs, titles, settings) — never the prayer texts.
   static const _kAppLanguage = 'v1.settings.app_language';

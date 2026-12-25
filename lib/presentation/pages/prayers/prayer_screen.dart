@@ -3,15 +3,21 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:siddur_am_israel_chai/domain/entities/assembled_segment.dart';
+import 'package:siddur_am_israel_chai/domain/entities/reading_position.dart';
 import 'package:siddur_am_israel_chai/domain/services/service_time_resolver.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/compass/compass_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
-import 'package:siddur_am_israel_chai/presentation/widgets/font_size_fab.dart';
+import 'package:siddur_am_israel_chai/presentation/theme/app_theme.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/halachic_header.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/prayer_text_widget.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/reader_controls.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/section_progress.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/section_stepper.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/settings_reminder_banner.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/today_card.dart';
 
 // ── Group accordion config ────────────────────────────────────────────────────
 
@@ -29,9 +35,7 @@ const _groupTitles = <String, String>{
 const _defaultOpenGroups = <String>{'tachanun'};
 
 // Titles for nested sub-accordions rendered INSIDE a group accordion.
-const _subGroupTitles = <String, String>{
-  'vidui': 'וידוי וי״ג מידות',
-};
+const _subGroupTitles = <String, String>{'vidui': 'וידוי וי״ג מידות'};
 
 // Sub-accordions that open by default. Those absent here start collapsed.
 const _subGroupDefaultOpen = <String>{};
@@ -43,8 +47,12 @@ const _subGroupDefaultOpen = <String>{};
 // prayer — this list only determines which ones are included and their labels.
 
 class _NavSpec {
-  const _NavSpec(this.segmentId, this.label,
-      {this.occurrence = 0, this.group = ''});
+  const _NavSpec(
+    this.segmentId,
+    this.label, {
+    this.occurrence = 0,
+    this.group = '',
+  });
   final String segmentId;
   final String label;
   final int occurrence; // 0 = first occurrence, 1 = second, …
@@ -149,22 +157,99 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> {
   List<_NavEntry>? _cachedNavEntries;
   List<AssembledSegment>? _lastSegments;
 
+  /// Where the reader is, for the stepper. A notifier rather than setState so
+  /// scrolling never rebuilds the prayer text.
+  final ValueNotifier<SectionProgress> _progress = ValueNotifier(
+    SectionProgress.start,
+  );
+
+  /// Where the reader stopped last time, while it is still offered.
+  PrayerPosition? _resume;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_updateProgress);
+    final service = widget.service;
+    if (service == null) return;
+    final saved = ref
+        .read(readingRepositoryProvider)
+        .prayerPosition(service.name);
+    if (saved != null && saved.isWorthResuming(ref.read(readClockProvider)())) {
+      _resume = saved;
+    }
+  }
+
+  double get _fraction {
+    final position = _scrollController.position;
+    return position.maxScrollExtent <= 0
+        ? 0
+        : (position.pixels / position.maxScrollExtent).clamp(0.0, 1.0);
+  }
+
+  /// Remembers the place in a daily prayer; reaching the end forgets it.
+  bool _onScrollEnd(ScrollEndNotification n) {
+    final service = widget.service;
+    if (service == null || n.metrics.axis != Axis.vertical || n.depth != 0) {
+      return false;
+    }
+    final fraction = _fraction;
+    if (_resume != null) {
+      // A nudge at the top is not yet a new reading.
+      if (fraction < PrayerPosition.started) return false;
+      setState(() => _resume = null);
+    }
+    final index = _progress.value.index;
+    ref
+        .read(readingRepositoryProvider)
+        .savePrayerPosition(
+          service.name,
+          fraction >= PrayerPosition.finished
+              ? null
+              : PrayerPosition(
+                  section: index < 0 ? '' : _cachedNavEntries![index].label,
+                  fraction: fraction,
+                  savedAt: ref.read(readClockProvider)(),
+                ),
+        );
+    return false;
+  }
+
+  void _continueReading() {
+    final target = _resume!.fraction;
+    setState(() => _resume = null);
+    // Once the bar is gone the page has its full height again.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _scrollController.animateTo(
+        target * _scrollController.position.maxScrollExtent,
+        duration: const Duration(milliseconds: 500),
+        curve: Curves.easeInOut,
+      );
+    });
+  }
+
   @override
   void dispose() {
     _scrollController.dispose();
+    _progress.dispose();
     super.dispose();
   }
 
   void _updateCache(List<AssembledSegment> segments) {
     if (identical(segments, _lastSegments)) return;
     // Save scroll offset before the list rebuilds (e.g. after inline toggle).
-    final savedOffset = _scrollController.hasClients &&
+    final savedOffset =
+        _scrollController.hasClients &&
             _scrollController.position.hasContentDimensions
         ? _scrollController.offset
         : 0.0;
     _lastSegments = segments;
     _cachedItems = _buildListItems(segments, widget.service);
     _cachedNavEntries = _buildNavEntries(_cachedItems!);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _updateProgress();
+    });
     // Restore scroll position after layout so inline toggles don't jump.
     if (savedOffset > 0) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -178,136 +263,285 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> {
     }
   }
 
-  void _showNavSheet() {
+  /// Scroll offset that brings [entry] right below the pinned header, or null
+  /// while it sits inside a collapsed accordion.
+  double? _offsetOf(_NavEntry entry) {
+    final box = entry.key.currentContext?.findRenderObject();
+    if (box is! RenderBox || !box.attached) return null;
+    return RenderAbstractViewport.of(box).getOffsetToReveal(box, 0.0).offset;
+  }
+
+  void _updateProgress() {
+    final entries = _cachedNavEntries;
+    if (entries == null || !_scrollController.hasClients) return;
+    final position = _scrollController.position;
+    if (!position.hasContentDimensions) return;
+    _progress.value = SectionProgress.resolve(
+      sectionOffsets: [for (final e in entries) _offsetOf(e)],
+      scrollOffset: position.pixels,
+      maxScroll: position.maxScrollExtent,
+    );
+  }
+
+  Future<void> _jumpTo(_NavEntry entry) async {
+    final expand = entry.onBeforeScroll;
+    if (expand != null) {
+      expand();
+      // Let the accordion finish opening so the target has its final offset.
+      await Future<void>.delayed(const Duration(milliseconds: 350));
+    }
+    if (!mounted) return;
+    final target = _offsetOf(entry);
+    if (target == null) return;
+    await _scrollController.animateTo(
+      target.clamp(0.0, _scrollController.position.maxScrollExtent),
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeInOut,
+    );
+  }
+
+  Future<void> _showNavSheet() async {
     final entries = _cachedNavEntries;
     if (entries == null || entries.isEmpty) return;
-    showModalBottomSheet<void>(
+    final chosen = await showModalBottomSheet<_NavEntry>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => _NavSheet(
         title: ref.read(appStringsProvider).t('jump_to_section'),
         entries: entries,
-        scrollController: _scrollController,
       ),
     );
+    if (chosen != null) await _jumpTo(chosen);
   }
 
   @override
   Widget build(BuildContext context) {
     final prayerAsync = ref.watch(widget.contentProvider);
-    final bannerSeen = ref.watch(hasSeenSettingsBannerProvider);
+    if (prayerAsync.valueOrNull case final segments?) _updateCache(segments);
+    final entries = _cachedNavEntries ?? const <_NavEntry>[];
+    final strings = ref.watch(appStringsProvider);
     return Scaffold(
-      backgroundColor: AppColors.background,
-      // The AppShell paints the status-bar inset and strips the top padding,
-      // so this screen only needs to avoid the bottom inset.
-      body: SafeArea(
-        bottom: false,
-        child: Stack(
-          children: [
-            Column(
-              children: [
-                SettingsReminderBanner(onOpenSettings: widget.onOpenSettings),
-                Expanded(
-                  child: CustomScrollView(
-                    controller: _scrollController,
-                    slivers: [
-                      SliverAppBar(
-                        expandedHeight: 140,
-                        pinned: true,
-                        backgroundColor: AppColors.primary,
-                        foregroundColor: Colors.white,
-                        title: Text(
-                          widget.title,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontWeight: FontWeight.w700,
+      backgroundColor: context.colors.background,
+      // The AppShell already insets the status bar and the bottom navigation.
+      body: Column(
+        children: [
+          SettingsReminderBanner(onOpenSettings: widget.onOpenSettings),
+          Expanded(
+            child: NotificationListener<ScrollEndNotification>(
+              onNotification: _onScrollEnd,
+              child: CustomScrollView(
+                controller: _scrollController,
+                slivers: [
+                  SliverAppBar(
+                    pinned: true,
+                    title: Text(widget.title),
+                    actions: [
+                      IconButton(
+                        icon: const Icon(Icons.explore_outlined),
+                        tooltip: strings.t('compass_tooltip'),
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const CompassScreen(),
                           ),
                         ),
-                        centerTitle: true,
-                        actions: [
-                          IconButton(
-                            icon: const Icon(Icons.explore),
-                            tooltip: ref
-                                .read(appStringsProvider)
-                                .t('compass_tooltip'),
-                            onPressed: () => Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) => const CompassScreen(),
-                              ),
-                            ),
-                          ),
-                        ],
-                        flexibleSpace: const FlexibleSpaceBar(
-                          background: HalachicHeader(),
-                          collapseMode: CollapseMode.pin,
-                        ),
-                      ),
-                      prayerAsync.when(
-                        // Inline toggles change a watched provider → the prayer
-                        // FutureProvider RELOADS (dependency change), not just
-                        // refreshes. skipLoadingOnReload keeps the previous
-                        // content visible so the SliverList is never replaced by
-                        // the loading spinner — which is what reset scroll to top.
-                        skipLoadingOnReload: true,
-                        skipLoadingOnRefresh: true,
-                        loading: () => const SliverFillRemaining(
-                          child: Center(
-                            child: CircularProgressIndicator(
-                                color: AppColors.primary),
-                          ),
-                        ),
-                        error: (err, _) => SliverFillRemaining(
-                          child: Center(
-                            child: Padding(
-                              padding: const EdgeInsets.all(24),
-                              child: Text(
-                                'שגיאה בטעינת התפילה\n$err',
-                                textAlign: TextAlign.center,
-                                textDirection: TextDirection.rtl,
-                                style: const TextStyle(color: Colors.red),
-                              ),
-                            ),
-                          ),
-                        ),
-                        data: (segments) {
-                          _updateCache(segments);
-                          final items = _cachedItems!;
-                          // Truly eager: a Column inside SliverToBoxAdapter keeps
-                          // EVERY child (and its nav GlobalKey) in the element
-                          // tree at all times — unlike SliverList, which is lazy
-                          // and only builds children near the viewport. This is
-                          // required so Scrollable.ensureVisible can always reach
-                          // any nav target accurately, regardless of distance.
-                          return SliverToBoxAdapter(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                for (final item in items) item.build(context),
-                              ],
-                            ),
-                          );
-                        },
                       ),
                     ],
+                    bottom: entries.length < 2
+                        ? null
+                        : SectionStepper(
+                            labels: [for (final e in entries) e.label],
+                            progress: _progress,
+                            onSelected: (i) => _jumpTo(entries[i]),
+                          ),
                   ),
-                ),
-              ],
-            ),
-            FontSizeFab(scrollController: _scrollController),
-            if (prayerAsync.hasValue &&
-                (_cachedNavEntries?.isNotEmpty ?? false))
-              Positioned(
-                // Below the collapsed toolbar + clear of the title text.
-                // Add extra offset when the settings banner is still visible
-                // (~44 dp) so the button doesn't land on the banner row.
-                top: bannerSeen ? kToolbarHeight + 4 : kToolbarHeight + 48,
-                right: 12,
-                child: _NavFab(onTap: _showNavSheet),
+                  SliverToBoxAdapter(
+                    child: HalachicHeader(
+                      isMaariv: widget.service == PrayerService.maariv,
+                    ),
+                  ),
+                  if (prayerAsync.valueOrNull case final segments?)
+                    SliverToBoxAdapter(
+                      child: TodayCard(
+                        segments: segments,
+                        service: widget.service,
+                      ),
+                    ),
+                  prayerAsync.when(
+                    // Inline toggles change a watched provider → the prayer
+                    // FutureProvider RELOADS (dependency change), not just
+                    // refreshes. skipLoadingOnReload keeps the previous
+                    // content visible so the SliverList is never replaced by
+                    // the loading spinner — which is what reset scroll to top.
+                    skipLoadingOnReload: true,
+                    skipLoadingOnRefresh: true,
+                    loading: () => SliverFillRemaining(
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          color: context.colors.primary,
+                        ),
+                      ),
+                    ),
+                    error: (err, _) => SliverFillRemaining(
+                      child: Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Text(
+                            'שגיאה בטעינת התפילה\n$err',
+                            textAlign: TextAlign.center,
+                            textDirection: TextDirection.rtl,
+                            style: TextStyle(color: context.colors.error),
+                          ),
+                        ),
+                      ),
+                    ),
+                    data: (_) {
+                      final items = _cachedItems!;
+                      // Truly eager: a Column inside SliverToBoxAdapter keeps
+                      // EVERY child (and its nav GlobalKey) in the element
+                      // tree at all times — unlike SliverList, which is lazy
+                      // and only builds children near the viewport. This is
+                      // required so Scrollable.ensureVisible can always reach
+                      // any nav target accurately, regardless of distance.
+                      return SliverToBoxAdapter(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (final item in items) item.build(context),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ],
               ),
-          ],
-        ),
+            ),
+          ),
+          if (_resume case final resume? when prayerAsync.hasValue)
+            _ResumeBar(
+              label: resume.section.isEmpty
+                  ? strings.t('resume_reading')
+                  : strings
+                        .t('resume_from')
+                        .replaceFirst('{section}', resume.section),
+              closeTooltip: strings.t('close'),
+              onResume: _continueReading,
+              onDismiss: () => setState(() => _resume = null),
+            ),
+          _ReaderToolbar(
+            jumpLabel: strings.t('jump_to_section'),
+            onJump: entries.isEmpty ? null : _showNavSheet,
+            controller: _scrollController,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Offers to return to the place where the reader stopped.
+class _ResumeBar extends StatelessWidget {
+  const _ResumeBar({
+    required this.label,
+    required this.closeTooltip,
+    required this.onResume,
+    required this.onDismiss,
+  });
+
+  final String label;
+  final String closeTooltip;
+  final VoidCallback onResume;
+  final VoidCallback onDismiss;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Material(
+      color: colors.primary,
+      child: Row(
+        children: [
+          Expanded(
+            child: InkWell(
+              onTap: onResume,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 8, 14),
+                child: Row(
+                  children: [
+                    Icon(Icons.bookmark, color: colors.onPrimary, size: 22),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        label,
+                        style: TextStyle(
+                          color: colors.onPrimary,
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          IconButton(
+            tooltip: closeTooltip,
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            icon: Icon(Icons.close, color: colors.onPrimary),
+            onPressed: onDismiss,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Bar under the text with the section list and the text-size buttons. It
+/// takes its own space so that no control ever covers the prayer.
+class _ReaderToolbar extends StatelessWidget {
+  const _ReaderToolbar({
+    required this.jumpLabel,
+    required this.onJump,
+    required this.controller,
+  });
+
+  final ScrollController controller;
+
+  final String jumpLabel;
+  final VoidCallback? onJump;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      decoration: BoxDecoration(
+        color: context.colors.background,
+        border: Border(top: BorderSide(color: context.colors.border)),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: onJump == null
+                ? const SizedBox.shrink()
+                : Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton.icon(
+                      onPressed: onJump,
+                      icon: const Icon(Icons.format_list_bulleted),
+                      label: Text(jumpLabel, overflow: TextOverflow.ellipsis),
+                      style: TextButton.styleFrom(
+                        minimumSize: const Size(0, 48),
+                        textStyle: const TextStyle(
+                          fontFamily: AppTheme.uiFont,
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+          ),
+          ReaderControls(controller: controller),
+        ],
       ),
     );
   }
@@ -322,7 +556,9 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> {
 /// [occurrenceCounts] is shared across all items so grouped children count
 /// toward the global occurrence index.
 List<_ListItem> _buildListItems(
-    List<AssembledSegment> segments, PrayerService? service) {
+  List<AssembledSegment> segments,
+  PrayerService? service,
+) {
   final items = <_ListItem>[];
   final counts = <String, int>{};
   final satisfiedGroups = <String>{};
@@ -346,15 +582,17 @@ List<_ListItem> _buildListItems(
         i++;
       }
       final title = _groupTitles[gid] ?? gid;
-      items.add(_GroupItem(
-        groupId: gid,
-        title: title,
-        segments: grouped,
-        counts: counts,
-        satisfiedGroups: satisfiedGroups,
-        itemIndex: groupStartIdx,
-        // totalItems placeholder — filled after full list is built
-      ));
+      items.add(
+        _GroupItem(
+          groupId: gid,
+          title: title,
+          segments: grouped,
+          counts: counts,
+          satisfiedGroups: satisfiedGroups,
+          itemIndex: groupStartIdx,
+          // totalItems placeholder — filled after full list is built
+        ),
+      );
     } else {
       if (!shemaNoteDone && seg.id == 'shema') {
         if (service == PrayerService.shacharit) {
@@ -374,12 +612,14 @@ List<_ListItem> _buildListItems(
       counts[seg.id] = occ + 1;
       final spec = _findNavSpec(seg.id, occ, satisfiedGroups);
       final key = spec != null ? GlobalKey() : null;
-      items.add(_SegmentItem(
-        segment: seg,
-        navKey: key,
-        navLabel: spec?.label,
-        itemIndex: items.length,
-      ));
+      items.add(
+        _SegmentItem(
+          segment: seg,
+          navKey: key,
+          navLabel: spec?.label,
+          itemIndex: items.length,
+        ),
+      );
       i++;
     }
   }
@@ -468,7 +708,8 @@ class _ZmanNote extends ConsumerWidget {
   const _ZmanNote({required this.kind});
   final _ZmanNoteKind kind;
 
-  static String _hm(DateTime t) => '${t.hour.toString().padLeft(2, '0')}:'
+  static String _hm(DateTime t) =>
+      '${t.hour.toString().padLeft(2, '0')}:'
       '${t.minute.toString().padLeft(2, '0')}';
 
   @override
@@ -500,8 +741,9 @@ class _ZmanNote extends ConsumerWidget {
         } else if (sunset != null &&
             tzeit != null &&
             !now.isBefore(sunset.subtract(const Duration(minutes: 30)))) {
-          lines.add(_ZmanLine(
-              'צאת הכוכבים בשעה ${_hm(tzeit)}', '18 דק׳ אחרי השקיעה'));
+          lines.add(
+            _ZmanLine('צאת הכוכבים בשעה ${_hm(tzeit)}', '18 דק׳ אחרי השקיעה'),
+          );
         }
     }
 
@@ -510,7 +752,7 @@ class _ZmanNote extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [for (final l in lines) l.build()],
+        children: [for (final l in lines) l.build(context)],
       ),
     );
   }
@@ -521,34 +763,34 @@ class _ZmanLine {
   final String main;
   final String? qualifier;
 
-  Widget build() => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 1),
-        child: Text.rich(
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 1),
+    child: Text.rich(
+      TextSpan(
+        children: [
           TextSpan(
-            children: [
-              TextSpan(
-                text: main,
-                style: const TextStyle(
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w300,
-                  color: AppColors.primaryDark,
-                ),
-              ),
-              if (qualifier != null)
-                TextSpan(
-                  text: '  ($qualifier)',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w300,
-                    color: Colors.grey.shade600,
-                  ),
-                ),
-            ],
+            text: main,
+            style: TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w300,
+              color: context.colors.prayerText,
+            ),
           ),
-          textAlign: TextAlign.right,
-          textDirection: TextDirection.rtl,
-        ),
-      );
+          if (qualifier != null)
+            TextSpan(
+              text: '  ($qualifier)',
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w300,
+                color: context.colors.textSecondary,
+              ),
+            ),
+        ],
+      ),
+      textAlign: TextAlign.right,
+      textDirection: TextDirection.rtl,
+    ),
+  );
 }
 
 // ── Group item (accordion) ────────────────────────────────────────────────────
@@ -561,8 +803,8 @@ class _GroupItem extends _ListItem {
     required Map<String, int> counts,
     required Set<String> satisfiedGroups,
     required this.itemIndex,
-  })  : _key = GlobalKey(),
-        _controller = ExpansibleController() {
+  }) : _key = GlobalKey(),
+       _controller = ExpansibleController() {
     // Scan children for nav anchors; update the shared occurrence counter.
     final childKeys = <int, GlobalKey>{};
     final entries = <_NavEntry>[];
@@ -576,13 +818,15 @@ class _GroupItem extends _ListItem {
       if (spec != null) {
         final key = GlobalKey();
         childKeys[i] = key;
-        entries.add(_NavEntry(
-          label: spec.label,
-          key: key,
-          onBeforeScroll: _controller.expand,
-          itemIndex: itemIndex, // group's position in the full list
-          totalItems: _totalItems,
-        ));
+        entries.add(
+          _NavEntry(
+            label: spec.label,
+            key: key,
+            onBeforeScroll: _controller.expand,
+            itemIndex: itemIndex, // group's position in the full list
+            totalItems: _totalItems,
+          ),
+        );
       }
     }
 
@@ -605,13 +849,13 @@ class _GroupItem extends _ListItem {
 
   @override
   Widget build(BuildContext context) => _GroupAccordion(
-        key: _key,
-        groupId: groupId,
-        title: title,
-        segments: segments,
-        controller: _controller,
-        childKeys: _childKeys,
-      );
+    key: _key,
+    groupId: groupId,
+    title: title,
+    segments: segments,
+    controller: _controller,
+    childKeys: _childKeys,
+  );
 }
 
 // ── Group accordion widget ────────────────────────────────────────────────────
@@ -659,24 +903,28 @@ class _GroupAccordionState extends ConsumerState<_GroupAccordion> {
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: context.colors.surface,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: context.colors.border),
         ),
         child: Theme(
           data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
           child: ExpansionTile(
+            showTrailingIcon: false,
             controller: widget.controller,
-            tilePadding:
-                const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+            tilePadding: const EdgeInsets.symmetric(
+              horizontal: 14,
+              vertical: 4,
+            ),
             childrenPadding: EdgeInsets.zero,
             initiallyExpanded: _expanded,
             shape: const Border(),
             collapsedShape: const Border(),
             onExpansionChanged: (v) {
               setState(() => _expanded = v);
-              final saved =
-                  ref.read(expandedSegmentsProvider).contains(_persistKey);
+              final saved = ref
+                  .read(expandedSegmentsProvider)
+                  .contains(_persistKey);
               if (v != saved) {
                 ref.read(expandedSegmentsProvider.notifier).toggle(_persistKey);
               }
@@ -687,14 +935,14 @@ class _GroupAccordionState extends ConsumerState<_GroupAccordion> {
                 children: [
                   Icon(
                     _expanded ? Icons.expand_less : Icons.expand_more,
-                    color: AppColors.primary,
+                    color: context.colors.primary,
                     size: 20 * factor,
                   ),
                   const SizedBox(width: 8),
                   Text(
                     widget.title,
                     style: TextStyle(
-                      color: AppColors.primary,
+                      color: context.colors.primary,
                       fontSize: 14 * factor,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.4,
@@ -728,10 +976,7 @@ class _GroupAccordionState extends ConsumerState<_GroupAccordion> {
         }
         out.add(_SubGroupAccordion(subGroupId: sub, segments: run));
       } else {
-        out.add(PrayerTextWidget(
-          key: widget.childKeys[i],
-          segment: segs[i],
-        ));
+        out.add(PrayerTextWidget(key: widget.childKeys[i], segment: segs[i]));
         i++;
       }
     }
@@ -746,10 +991,7 @@ class _GroupAccordionState extends ConsumerState<_GroupAccordion> {
 // state persisted under a 'subgroup:<id>' key.
 
 class _SubGroupAccordion extends ConsumerStatefulWidget {
-  const _SubGroupAccordion({
-    required this.subGroupId,
-    required this.segments,
-  });
+  const _SubGroupAccordion({required this.subGroupId, required this.segments});
 
   final String subGroupId;
   final List<AssembledSegment> segments;
@@ -780,6 +1022,7 @@ class _SubGroupAccordionState extends ConsumerState<_SubGroupAccordion> {
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
+          showTrailingIcon: false,
           tilePadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
           childrenPadding: EdgeInsets.zero,
           initiallyExpanded: _expanded,
@@ -787,8 +1030,9 @@ class _SubGroupAccordionState extends ConsumerState<_SubGroupAccordion> {
           collapsedShape: const Border(),
           onExpansionChanged: (v) {
             setState(() => _expanded = v);
-            final saved =
-                ref.read(expandedSegmentsProvider).contains(_persistKey);
+            final saved = ref
+                .read(expandedSegmentsProvider)
+                .contains(_persistKey);
             if (v != saved) {
               ref.read(expandedSegmentsProvider.notifier).toggle(_persistKey);
             }
@@ -799,14 +1043,14 @@ class _SubGroupAccordionState extends ConsumerState<_SubGroupAccordion> {
               children: [
                 Icon(
                   _expanded ? Icons.expand_less : Icons.expand_more,
-                  color: AppColors.primary,
+                  color: context.colors.primary,
                   size: 18 * factor,
                 ),
                 const SizedBox(width: 6),
                 Text(
                   title,
                   style: TextStyle(
-                    color: AppColors.primary,
+                    color: context.colors.primary,
                     fontSize: 13 * factor,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.4,
@@ -818,41 +1062,6 @@ class _SubGroupAccordionState extends ConsumerState<_SubGroupAccordion> {
           children: [
             for (final seg in widget.segments) PrayerTextWidget(segment: seg),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-// ── Nav FAB ───────────────────────────────────────────────────────────────────
-
-class _NavFab extends StatelessWidget {
-  const _NavFab({required this.onTap});
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 44,
-        height: 44,
-        decoration: BoxDecoration(
-          color: AppColors.background.withValues(alpha: 0.92),
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: AppColors.border),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.18),
-              blurRadius: 6,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
-        child: const Icon(
-          Icons.keyboard_arrow_down,
-          color: AppColors.primary,
-          size: 26,
         ),
       ),
     );
@@ -886,48 +1095,10 @@ class _NavEntry {
 // ── Navigation sheet ──────────────────────────────────────────────────────────
 
 class _NavSheet extends StatelessWidget {
-  const _NavSheet({
-    required this.title,
-    required this.entries,
-    required this.scrollController,
-  });
+  const _NavSheet({required this.title, required this.entries});
 
   final String title;
   final List<_NavEntry> entries;
-  final ScrollController scrollController;
-
-  Future<void> _jumpTo(BuildContext context, _NavEntry entry) async {
-    Navigator.pop(context);
-    await Future.delayed(const Duration(milliseconds: 200));
-
-    final beforeScroll = entry.onBeforeScroll;
-    if (beforeScroll != null) {
-      beforeScroll();
-      await Future.delayed(const Duration(milliseconds: 350));
-    }
-
-    final ctx = entry.key.currentContext;
-    if (ctx == null || !ctx.mounted) return;
-
-    // Compute the exact scroll offset that brings the target to the top of the
-    // viewport, then subtract the pinned app bar's collapsed height so the
-    // section lands just BELOW the app bar instead of behind it.
-    // Because the list is rendered eagerly (Column in SliverToBoxAdapter),
-    // every nav target's render object is always available — no estimation.
-    final box = ctx.findRenderObject();
-    if (box is! RenderBox) return;
-    final viewport = RenderAbstractViewport.of(box);
-    final revealOffset = viewport.getOffsetToReveal(box, 0.0).offset;
-    const pinnedAppBarHeight = kToolbarHeight;
-    final target = (revealOffset - pinnedAppBarHeight)
-        .clamp(0.0, scrollController.position.maxScrollExtent);
-
-    await scrollController.animateTo(
-      target,
-      duration: const Duration(milliseconds: 400),
-      curve: Curves.easeInOut,
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -937,8 +1108,8 @@ class _NavSheet extends StatelessWidget {
       maxChildSize: 0.9,
       expand: false,
       builder: (_, sheetScroll) => Container(
-        decoration: const BoxDecoration(
-          color: AppColors.background,
+        decoration: BoxDecoration(
+          color: context.colors.background,
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
         child: Column(
@@ -948,7 +1119,7 @@ class _NavSheet extends StatelessWidget {
               width: 36,
               height: 4,
               decoration: BoxDecoration(
-                color: AppColors.border,
+                color: context.colors.border,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -956,54 +1127,62 @@ class _NavSheet extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
               child: Row(
                 children: [
-                  const Icon(Icons.format_list_bulleted,
-                      color: AppColors.primary, size: 18),
+                  Icon(
+                    Icons.format_list_bulleted,
+                    color: context.colors.primary,
+                    size: 18,
+                  ),
                   const SizedBox(width: 8),
                   Text(
                     title,
-                    style: const TextStyle(
-                      color: AppColors.primary,
+                    style: TextStyle(
+                      color: context.colors.primary,
                       fontWeight: FontWeight.w700,
-                      fontSize: 15,
+                      fontSize: 20,
                     ),
                   ),
                   const Spacer(),
                   IconButton(
                     icon: const Icon(Icons.close),
                     onPressed: () => Navigator.pop(context),
-                    color: Colors.black54,
+                    color: context.colors.textSecondary,
                     iconSize: 20,
                   ),
                 ],
               ),
             ),
-            const Divider(height: 1, color: AppColors.borderLight),
+            Divider(height: 1, color: context.colors.border),
             Expanded(
               child: ListView.separated(
                 controller: sheetScroll,
                 itemCount: entries.length,
                 separatorBuilder: (_, __) =>
-                    const Divider(height: 1, color: AppColors.divider),
+                    Divider(height: 1, color: context.colors.divider),
                 itemBuilder: (ctx, i) {
                   final entry = entries[i];
                   return InkWell(
-                    onTap: () => _jumpTo(context, entry),
+                    onTap: () => Navigator.pop(context, entry),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 12),
+                        horizontal: 20,
+                        vertical: 12,
+                      ),
                       child: Row(
                         children: [
-                          const Icon(Icons.chevron_right,
-                              color: AppColors.primary, size: 18),
+                          Icon(
+                            Icons.chevron_right,
+                            color: context.colors.primary,
+                            size: 18,
+                          ),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
                               entry.label,
                               textDirection: TextDirection.rtl,
-                              style: const TextStyle(
-                                color: AppColors.textPrimary,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
+                              style: TextStyle(
+                                color: context.colors.textPrimary,
+                                fontSize: 17,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           ),

@@ -227,7 +227,7 @@ void main() {
         userContext: UserContext(nusach: 'ashkenaz', activeFlags: ['al_hanisim']),
       );
 
-      expect(result.single.resolvedText, 'main text\nal hanisim');
+      expect(result.single.resolvedText, 'main text\n<today>al hanisim</today>');
     });
 
     test('excludes section when its condition_flag is absent', () async {
@@ -271,7 +271,7 @@ void main() {
         userContext: UserContext(nusach: 'ashkenaz', activeFlags: ['fast_day']),
       );
 
-      expect(result.single.resolvedText, 'sim shalom');
+      expect(result.single.resolvedText, '<today>sim shalom</today>');
     });
 
     test('gender_female section is included when Gender.female is set', () async {

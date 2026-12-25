@@ -19,7 +19,7 @@ class HalachicCalendarService implements ICalendarFlagProvider {
 
     _addDayIdentification(cal, date, context, flags);
     _addSeasonFlags(cal, date, context, flags);
-    _addTachanunFlags(cal, flags);
+    _addTachanunFlags(cal, date, context, flags);
     _addLamenatzeachFlag(context, flags);
     _addAsaretYemeiTeshuva(cal, flags);
     _addAvinoMalkeinu(flags);
@@ -43,8 +43,8 @@ class HalachicCalendarService implements ICalendarFlagProvider {
 
     // Sukkot day (1..7): set only during 15–21 Tishrei.
     final int? sukkotDay = _computeSukkotDay(cal);
-    // Pesach day (1..7 EY): set only during 15-21 Nisan.
-    final int? pesachDay = _computePesachDay(cal);
+    // Pesach day (1..7 EY, 1..8 chu"l).
+    final int? pesachDay = _computePesachDay(cal, context.isInIsrael);
     // Chanukah day (1..8): kosher_dart returns -1 outside Chanukah.
     final int rawChan = cal.getDayOfChanukah();
     final int? chanukahDay = (rawChan >= 1 && rawChan <= 8) ? rawChan : null;
@@ -63,7 +63,10 @@ class HalachicCalendarService implements ICalendarFlagProvider {
         DayFlag.pesachDay4, DayFlag.pesachDay5, DayFlag.pesachDay6,
         DayFlag.pesachDay7,
       ];
-      flags.add(pesachDayFlags[pesachDay - 1]);
+      // The 8th day (chu"l) is Yom Tov Sheni and has no per-day flag.
+      if (pesachDay <= pesachDayFlags.length) {
+        flags.add(pesachDayFlags[pesachDay - 1]);
+      }
       // CHM Pesach reading shift when YT1 falls on Thursday (Dart=4):
       // Shabbat lands at pesachDay 3, so readings 3-5 shift down by one
       // (Psal Lecha goes to Shabbat, OOS for us).
@@ -263,11 +266,12 @@ class HalachicCalendarService implements ICalendarFlagProvider {
     return d - 14;
   }
 
-  // Pesach day-in-chag (1..7 EY, 1..8 chu"l). Null outside 15-22 Nisan.
-  int? _computePesachDay(JewishCalendar cal) {
+  // Pesach day-in-chag (1..7 EY, 1..8 chu"l). In EY 22 Nisan is already
+  // Isru Chag, so it is null.
+  int? _computePesachDay(JewishCalendar cal, bool inIsrael) {
     if (cal.getJewishMonth() != JewishDate.NISSAN) return null;
     final d = cal.getJewishDayOfMonth();
-    if (d < 15 || d > 22) return null;
+    if (d < 15 || d > (inIsrael ? 21 : 22)) return null;
     return d - 14;
   }
 
@@ -512,12 +516,44 @@ class HalachicCalendarService implements ICalendarFlagProvider {
 
   // ── 3. Tachanun ───────────────────────────────────────────────────────────
 
-  void _addTachanunFlags(JewishCalendar cal, Set<String> f) {
+  void _addTachanunFlags(
+    JewishCalendar cal,
+    DateTime date,
+    UserContext context,
+    Set<String> f,
+  ) {
+    if (_skipsTachanun(cal, f)) {
+      f.add(DayFlag.skipTachanun);
+    } else if (_minchaSkipsTachanun(date, context, f)) {
+      f.add(DayFlag.skipTachanunMincha);
+    }
+  }
+
+  /// Mincha on Friday and before a day without Tachanun has none either
+  /// (Shulchan Aruch O.C. 131:6-7 and Rema). It is said before Erev Rosh
+  /// Hashanah, Erev Yom Kippur and Pesach Sheni.
+  bool _minchaSkipsTachanun(
+      DateTime date, UserContext context, Set<String> f) {
+    if (date.weekday == DateTime.friday) return true;
+    final next = DateTime(date.year, date.month, date.day + 1, 12);
+    final cal = JewishCalendar.fromDateTime(next)
+      ..inIsrael = context.isInIsrael;
+    final flags = <String>{};
+    _addDayIdentification(cal, next, context, flags);
+    _addSeasonFlags(cal, next, context, flags);
+    const saidBefore = {
+      DayFlag.erevRoshHashanah,
+      DayFlag.erevYomKippur,
+      DayFlag.pesachSheni,
+    };
+    return !flags.any(saidBefore.contains) && _skipsTachanun(cal, flags);
+  }
+
+  bool _skipsTachanun(JewishCalendar cal, Set<String> f) {
     final m = cal.getJewishMonth();
     final d = cal.getJewishDayOfMonth();
 
     bool skipAll = false;
-    bool skipMinchaOnly = false;
 
     // Whole Nisan (1–30)
     if (m == JewishDate.NISSAN) skipAll = true;
@@ -563,17 +599,14 @@ class HalachicCalendarService implements ICalendarFlagProvider {
     // and 8–12 Sivan.
     if (m == JewishDate.SIVAN && d >= 1 && d <= 12) skipAll = true;
 
-    // Erev Shavuot (5 Sivan) — Mincha only (subsumed by the Sivan rule
-    // above, kept for clarity in case the Sivan window is ever narrowed).
-    if (f.contains(DayFlag.erevShavuot)) skipMinchaOnly = true;
+    // Erev Rosh Hashanah (Shulchan Aruch O.C. 581:3).
+    if (f.contains(DayFlag.erevRoshHashanah)) skipAll = true;
 
-    // EXPLICIT EXCEPTIONS — no skip flag set:
-    //   29 Elul (Erev Rosh Hashanah) — Mincha HAS tachanun
-    //   13 Iyar (Erev Pesach Sheni)  — Mincha HAS tachanun
-    // (simply do not set skipMinchaOnly for these)
+    // Tisha B'Av is called a moed (Shulchan Aruch O.C. 559:4), so Mincha
+    // before it has no Tachanun either (O.C. 552:12).
+    if (f.contains(DayFlag.tishaBaav)) skipAll = true;
 
-    if (skipAll) f.add(DayFlag.skipTachanun);
-    if (!skipAll && skipMinchaOnly) f.add(DayFlag.skipTachanunMincha);
+    return skipAll;
   }
 
   // ── 3. Lamenatzeach ───────────────────────────────────────────────────────

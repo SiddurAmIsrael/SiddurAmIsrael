@@ -1,0 +1,16 @@
+{
+  "id": "havdalah_edot_mizrach",
+  "name": "הבדלה",
+  "segments": [
+    {
+      "segment_id": "havdalah_opening",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "havdalah_brachot",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

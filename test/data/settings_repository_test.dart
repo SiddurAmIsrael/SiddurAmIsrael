@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:siddur_am_israel_chai/data/datasources/local/settings_local_datasource.dart';
 import 'package:siddur_am_israel_chai/data/repositories/settings_repository_impl.dart';
+import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 
 void main() {
@@ -95,6 +96,47 @@ void main() {
       final r = await makeRepo();
       await r.setHasSeenSettingsBanner(true);
       expect(r.getHasSeenSettingsBanner(), isTrue);
+    });
+  });
+
+  group('SettingsRepository — appearance, reading and reminders', () {
+    test('defaults: white page, screen on, no scrolling, no reminders',
+        () async {
+      final r = await makeRepo();
+      expect(r.getThemeMode(), 'light');
+      expect(r.getKeepScreenOn(), isTrue);
+      expect(r.getAutoScrollEnabled(), isFalse);
+      expect(r.getReminderSettings().enabled, isEmpty);
+      expect(r.getReminderSettings().leadMinutes, 30);
+    });
+
+    test('round-trip', () async {
+      final r = await makeRepo();
+      await r.setThemeMode('dark');
+      await r.setKeepScreenOn(false);
+      await r.setAutoScrollEnabled(true);
+      await r.setAutoScrollSpeed(7);
+      await r.setReminderSettings(const ReminderSettings(
+          enabled: {ReminderKind.mincha}, leadMinutes: 15));
+      expect(r.getThemeMode(), 'dark');
+      expect(r.getKeepScreenOn(), isFalse);
+      expect(r.getAutoScrollEnabled(), isTrue);
+      expect(r.getAutoScrollSpeed(), 7);
+      expect(r.getReminderSettings().enabled, {ReminderKind.mincha});
+      expect(r.getReminderSettings().leadMinutes, 15);
+    });
+
+    test('unknown values fall back', () async {
+      final r = await makeRepo(seed: {
+        'v1.settings.theme_mode': 'pink',
+        'v1.settings.auto_scroll_speed': 99,
+        'v1.settings.reminders': ['other', 'mincha'],
+        'v1.settings.reminder_lead': 7,
+      });
+      expect(r.getThemeMode(), 'light');
+      expect(r.getAutoScrollSpeed(), 10);
+      expect(r.getReminderSettings().enabled, {ReminderKind.mincha});
+      expect(r.getReminderSettings().leadMinutes, 30);
     });
   });
 

@@ -29,7 +29,7 @@ enum MealType { regular, seudatMitzvah, shevaBrachot, britMilah }
 enum MeeinType { mezonot, gefen, perot }
 
 @freezed
-class UserContext with _$UserContext {
+abstract class UserContext with _$UserContext {
   const factory UserContext({
     required String nusach,
     @Default(true) bool isInIsrael,

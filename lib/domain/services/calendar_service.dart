@@ -4,6 +4,7 @@ import 'package:siddur_am_israel_chai/core/calendar/hebrew_date.dart';
 import 'package:siddur_am_israel_chai/core/utils/hebrew_formatter.dart';
 import 'package:siddur_am_israel_chai/domain/entities/calendar_day.dart';
 import 'package:siddur_am_israel_chai/domain/entities/city.dart';
+import 'package:siddur_am_israel_chai/domain/services/prayer_zmanim_service.dart';
 
 /// Builds a [CalendarDay] (Hebrew date, holidays, parsha, Daf Yomi, and all
 /// zmanim) for a Gregorian date at a given [City]. A pure wrapper over
@@ -11,7 +12,8 @@ import 'package:siddur_am_israel_chai/domain/entities/city.dart';
 ///
 /// Zmanim shitot follow standard Orthodox opinions:
 ///   • סוף זמן ק״ש / תפילה shown for both מג״א and הגר״א.
-///   • צאת הכוכבים: the Geonim 8.5° opinion; רבינו תם shown as 72 minutes.
+///   • צאת הכוכבים: 18 minutes after sunset; רבינו תם shown as 72 minutes.
+///   • הבדלה: the stricter 8.5° nightfall, and רבינו תם.
 ///   • הדלקת נרות: [City.candleLightingMinutes] before sunset (40 Jerusalem / 20 else).
 class CalendarService {
   const CalendarService();
@@ -85,7 +87,11 @@ class CalendarService {
       ZmanEntry('מנחה קטנה', zc.getMinchaKetana()),
       ZmanEntry('פלג המנחה', zc.getPlagHamincha()),
       ZmanEntry('שקיעת החמה', zc.getSunset()),
-      ZmanEntry('צאת הכוכבים', zc.getTzaisGeonim8Point5Degrees()),
+      ZmanEntry(
+        'צאת הכוכבים',
+        zc.getSunset()?.add(PrayerZmanimService.tzeitAfterSunset),
+        note: '18 ד׳',
+      ),
       ZmanEntry('צאת הכוכבים', zc.getTzais72(), note: 'רבינו תם'),
       ZmanEntry('חצות הלילה', chatzos?.add(const Duration(hours: 12))),
     ];
@@ -102,7 +108,7 @@ class CalendarService {
     }
     if (isShabbat || isYomTov) {
       shabbatZmanim.add(
-        ZmanEntry('הבדלה', zc.getTzaisGeonim8Point5Degrees(), note: 'צאת הכוכבים'),
+        ZmanEntry('הבדלה', zc.getTzaisGeonim8Point5Degrees(), note: '8.5°'),
       );
       shabbatZmanim.add(
         ZmanEntry('הבדלה', zc.getTzais72(), note: 'רבינו תם'),
@@ -182,11 +188,11 @@ class CalendarService {
   }
 
   static const _months = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December',
+    'ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני',
+    'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר',
   ];
 
-  String _gregorianLabel(DateTime d) => '${d.day} ${_months[d.month - 1]} ${d.year}';
+  String _gregorianLabel(DateTime d) => '${d.day} ב${_months[d.month - 1]} ${d.year}';
 
   // Molad day-of-week names (kosher_dart getDayOfWeek: 1=Sunday … 7=Saturday).
   static const _moladDows = [

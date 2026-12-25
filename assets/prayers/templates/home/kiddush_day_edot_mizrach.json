@@ -1,0 +1,22 @@
+{
+  "id": "kiddush_day_edot_mizrach",
+  "name": "קידוש יום שבת",
+  "segments": [
+    {
+      "segment_id": "kiddush_day_leshem_yichud",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "optional": true
+    },
+    {
+      "segment_id": "kiddush_day_verses",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kiddush_day_bracha",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

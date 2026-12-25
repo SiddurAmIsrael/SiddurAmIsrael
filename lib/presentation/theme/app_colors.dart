@@ -1,41 +1,116 @@
 import 'package:flutter/material.dart';
 
-/// Centralized brand color palette for the siddur UI — the single source of
-/// truth that replaces the hardcoded `Color(0x...)` literals previously
-/// scattered across the presentation layer.
-///
-/// Note: per-category flag colors (see `flag_badge.dart`) and debug-only
-/// status colors (`dev_overlay.dart`) are intentionally kept local, as they
-/// are not part of the brand palette.
-abstract final class AppColors {
-  // ── Israel Blue ─────────────────────────────────────────────────────────
-  /// Royal Blue — main header background, icons, and interactive elements.
-  static const Color primary = Color(0xFF0047AB);
-  /// Deep Navy — gradient top of the header block.
-  static const Color primaryDark = Color(0xFF0A3663);
-  /// Dark Navy — text on the cream banner; internal section headers.
-  static const Color primaryDarker = Color(0xFF0B3C5D);
+/// The app's colour palette: the single source of truth for the UI, in a
+/// light version (the default) and a dark one for reading at night. Widgets
+/// read it with `context.colors`.
+@immutable
+class AppColors extends ThemeExtension<AppColors> {
+  const AppColors({
+    required this.primary,
+    required this.onPrimary,
+    required this.onPrimaryTrack,
+    required this.prayerText,
+    required this.rubric,
+    required this.seasonal,
+    required this.iconMuted,
+    required this.ringRemaining,
+    required this.background,
+    required this.surface,
+    required this.seasonalSurface,
+    required this.border,
+    required this.divider,
+    required this.textPrimary,
+    required this.textSecondary,
+    required this.error,
+  });
 
-  // ── Surfaces ────────────────────────────────────────────────────────────
-  /// Pure white — scaffold background of every screen.
-  static const Color background = Color(0xFFFFFFFF);
-  /// Light parchment — prayer-text panels and cards.
-  static const Color surface = Color(0xFFFAF5EC);
+  /// White pages, navy ink.
+  static const light = AppColors(
+    primary: Color(0xFF102A63),
+    onPrimary: Color(0xFFFFFFFF),
+    onPrimaryTrack: Color(0xFF47608F),
+    prayerText: Color(0xFF0B1F4D),
+    rubric: Color(0xFF5E6675),
+    seasonal: Color(0xFF9A4A00),
+    iconMuted: Color(0xFF7E8DB3),
+    ringRemaining: Color(0xFF9DB0D8),
+    background: Color(0xFFFFFFFF),
+    surface: Color(0xFFEEF2FA),
+    seasonalSurface: Color(0xFFFDF1E3),
+    border: Color(0xFFD5DDEE),
+    divider: Color(0xFFE4E9F4),
+    textPrimary: Color(0xFF102A63),
+    textSecondary: Color(0xFF4F618C),
+    error: Color(0xFFB3261E),
+  );
 
-  // ── Borders & dividers ──────────────────────────────────────────────────
-  static const Color border = Color(0xFFD4C5A9);
-  static const Color borderLight = Color(0xFFE0D5C5);
-  static const Color divider = Color(0xFFEEE5D5);
+  /// Night: a near-black navy page with soft light ink.
+  static const dark = AppColors(
+    primary: Color(0xFFA9C1F7),
+    onPrimary: Color(0xFF0B1530),
+    onPrimaryTrack: Color(0xFF6C83B5),
+    prayerText: Color(0xFFE3E9F6),
+    rubric: Color(0xFF9DA7BC),
+    seasonal: Color(0xFFF2B56B),
+    iconMuted: Color(0xFF6F7E9F),
+    ringRemaining: Color(0xFF3B4C74),
+    background: Color(0xFF0B1120),
+    surface: Color(0xFF172038),
+    seasonalSurface: Color(0xFF2B2318),
+    border: Color(0xFF2A3656),
+    divider: Color(0xFF202B47),
+    textPrimary: Color(0xFFDCE5FA),
+    textSecondary: Color(0xFFA3B1CF),
+    error: Color(0xFFF2B8B5),
+  );
 
-  // ── Text ────────────────────────────────────────────────────────────────
-  /// Deep navy — section headers and labels (high contrast on white).
-  static const Color textPrimary = Color(0xFF0B3C5D);
-  static const Color textSecondary = Color(0xFF6B5848);
+  /// Icons, headings, filled controls and the current prayer.
+  final Color primary;
 
-  // ── Accents ─────────────────────────────────────────────────────────────
-  /// Light periwinkle — subtitle text on the blue header gradient.
-  static const Color headerSubtitle = Color(0xFFBDD7F0);
+  /// Text and icons on a [primary] surface.
+  final Color onPrimary;
 
-  /// Background of the first-launch settings-reminder banner.
-  static const Color bannerBackground = Color(0xFFFFF6DE);
+  /// Unfilled progress track on a [primary] surface.
+  final Color onPrimaryTrack;
+
+  final Color prayerText;
+
+  /// Instructions inside a prayer.
+  final Color rubric;
+
+  /// Passages said only because of today's date.
+  final Color seasonal;
+
+  /// Icons of the bottom-menu tabs that are not open.
+  final Color iconMuted;
+
+  /// The part of the compass ring still left to turn.
+  final Color ringRemaining;
+
+  /// The page behind every screen.
+  final Color background;
+
+  /// Cards, panels and round buttons on the page.
+  final Color surface;
+
+  /// Card that lists today's additions.
+  final Color seasonalSurface;
+
+  final Color border;
+  final Color divider;
+  final Color textPrimary;
+  final Color textSecondary;
+  final Color error;
+
+  @override
+  AppColors copyWith() => this;
+
+  @override
+  AppColors lerp(AppColors? other, double t) =>
+      other == null || t < 0.5 ? this : other;
+}
+
+extension AppColorsContext on BuildContext {
+  AppColors get colors =>
+      Theme.of(this).extension<AppColors>() ?? AppColors.light;
 }

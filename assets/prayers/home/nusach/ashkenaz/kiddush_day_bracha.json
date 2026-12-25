@@ -1,0 +1,41 @@
+{
+  "id": "kiddush_day_bracha",
+  "sections": [
+    {
+      "text": [
+        "סַבְרִי מָרָנָן וְרַבָּנָן:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": [
+        "בָּרוּךְ אַתָּה יְהֹוָה. אֱלֹהֵֽינוּ מֶֽלֶךְ הָעוֹלָם. בּוֹרֵא פְּרִי הַגָּֽפֶן:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": [
+        "על שאר משקין, כשאין יין:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": [
+        "בִּרְשׁוּת מָרָנָן וְרַבָּנָן:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": [
+        "בָּרוּךְ אַתָּה יְהֹוָה. אֱלֹהֵֽינוּ מֶֽלֶךְ הָעוֹלָם. שֶׁהַכֹּל נִהְיֶה בִּדְבָרוֹ:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

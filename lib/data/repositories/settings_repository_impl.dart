@@ -1,4 +1,5 @@
 import 'package:siddur_am_israel_chai/data/datasources/local/settings_local_datasource.dart';
+import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 import 'package:siddur_am_israel_chai/domain/repositories/i_settings_repository.dart';
 
@@ -119,6 +120,61 @@ class SettingsRepositoryImpl implements ISettingsRepository {
 
   @override
   Future<void> setLocationMode(String value) => _ds.writeLocationMode(value);
+
+  static const _themeModes = {'light', 'dark', 'system'};
+
+  @override
+  String getThemeMode() {
+    final raw = _ds.readThemeMode();
+    return _themeModes.contains(raw) ? raw! : 'light';
+  }
+
+  @override
+  Future<void> setThemeMode(String value) => _ds.writeThemeMode(value);
+
+  @override
+  bool getKeepScreenOn() => _ds.readKeepScreenOn() ?? true;
+
+  @override
+  Future<void> setKeepScreenOn(bool value) => _ds.writeKeepScreenOn(value);
+
+  @override
+  bool getAutoScrollEnabled() => _ds.readAutoScrollEnabled() ?? false;
+
+  @override
+  Future<void> setAutoScrollEnabled(bool value) =>
+      _ds.writeAutoScrollEnabled(value);
+
+  static const _defaultAutoScrollSpeed = 3;
+
+  @override
+  int getAutoScrollSpeed() =>
+      (_ds.readAutoScrollSpeed() ?? _defaultAutoScrollSpeed).clamp(1, 10);
+
+  @override
+  Future<void> setAutoScrollSpeed(int value) =>
+      _ds.writeAutoScrollSpeed(value.clamp(1, 10));
+
+  @override
+  ReminderSettings getReminderSettings() {
+    final names = _ds.readReminders() ?? const [];
+    final lead = _ds.readReminderLead();
+    return ReminderSettings(
+      enabled: {
+        for (final kind in ReminderKind.values)
+          if (names.contains(kind.name)) kind,
+      },
+      leadMinutes: ReminderSettings.leadChoices.contains(lead)
+          ? lead!
+          : ReminderSettings.defaultLead,
+    );
+  }
+
+  @override
+  Future<void> setReminderSettings(ReminderSettings value) async {
+    await _ds.writeReminders([for (final kind in value.enabled) kind.name]);
+    await _ds.writeReminderLead(value.leadMinutes);
+  }
 
   static const _defaultAppLanguage = 'he';
   static const _supportedLanguages = {'he', 'en', 'ru', 'fr'};

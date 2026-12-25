@@ -1,0 +1,11 @@
+{
+  "id": "borei_nefashot",
+  "name": "בורא נפשות",
+  "segments": [
+    {
+      "segment_id": "borei_nefashot",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

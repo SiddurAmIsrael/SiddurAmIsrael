@@ -1,0 +1,16 @@
+{
+  "id": "kiddush_day_ashkenaz",
+  "name": "קידוש יום שבת",
+  "segments": [
+    {
+      "segment_id": "kiddush_day_verses",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kiddush_day_bracha",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

@@ -32,5 +32,17 @@ double initialBearing(
 double bearingToHarHabayit(double lat, double lng) =>
     initialBearing(lat, lng, kHarHabayitLat, kHarHabayitLng);
 
+/// Great-circle distance in kilometres from ([lat], [lng]) to Har HaBayit.
+double distanceKmToHarHabayit(double lat, double lng) {
+  const earthRadiusKm = 6371.0;
+  final dPhi = _deg2rad(kHarHabayitLat - lat);
+  final dLambda = _deg2rad(kHarHabayitLng - lng);
+  final h = math.pow(math.sin(dPhi / 2), 2) +
+      math.cos(_deg2rad(lat)) *
+          math.cos(_deg2rad(kHarHabayitLat)) *
+          math.pow(math.sin(dLambda / 2), 2);
+  return 2 * earthRadiusKm * math.asin(math.min(1, math.sqrt(h)));
+}
+
 double _deg2rad(double d) => d * math.pi / 180.0;
 double _rad2deg(double r) => r * 180.0 / math.pi;

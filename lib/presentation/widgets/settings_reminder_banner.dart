@@ -27,22 +27,22 @@ class SettingsReminderBanner extends ConsumerWidget {
     }
 
     return Material(
-      color: AppColors.bannerBackground,
+      color: context.colors.surface,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         child: Directionality(
           textDirection: lang.direction,
           child: Row(
             children: [
-              const Icon(Icons.info_outline,
-                  size: 18, color: AppColors.primary),
+              Icon(Icons.info_outline,
+                  size: 18, color: context.colors.primary),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   notice,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
-                    color: AppColors.primaryDarker,
+                    color: context.colors.primary,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -53,7 +53,7 @@ class SettingsReminderBanner extends ConsumerWidget {
                   onOpenSettings?.call();
                 },
                 style: TextButton.styleFrom(
-                  foregroundColor: AppColors.primary,
+                  foregroundColor: context.colors.primary,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
                   minimumSize: const Size(0, 32),
@@ -64,7 +64,7 @@ class SettingsReminderBanner extends ConsumerWidget {
               IconButton(
                 onPressed: dismiss,
                 icon: const Icon(Icons.close, size: 18),
-                color: AppColors.primary,
+                color: context.colors.primary,
                 tooltip: s.t('close'),
                 visualDensity: VisualDensity.compact,
                 padding: EdgeInsets.zero,

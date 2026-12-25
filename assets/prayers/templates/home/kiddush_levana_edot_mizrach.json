@@ -1,0 +1,48 @@
+{
+  "id": "kiddush_levana_edot_mizrach",
+  "name": "ברכת הלבנה",
+  "segments": [
+    {
+      "segment_id": "kl_opening",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kl_leshem_yichud",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "optional": true
+    },
+    {
+      "segment_id": "kl_bracha",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kl_greeting",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kl_verses",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kl_tana",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kl_kaddish",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "optional": true
+    },
+    {
+      "segment_id": "kl_closing",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

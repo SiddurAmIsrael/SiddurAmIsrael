@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_compass/flutter_compass.dart';
 
 /// Streams the device heading from the magnetometer.
@@ -14,5 +16,10 @@ class CompassDatasource {
   const CompassDatasource();
 
   Stream<double?>? headingStream() =>
-      FlutterCompass.events?.map((event) => event.heading);
+      FlutterCompass.events?.map((event) {
+        final heading = event.heading;
+        // Core Location reports -1 while true north is unknown; passing it on
+        // would swing the arrow to north for a moment.
+        return Platform.isIOS && heading == -1 ? null : heading;
+      });
 }

@@ -1,26 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:siddur_am_israel_chai/core/utils/hebrew_formatter.dart';
 import 'package:siddur_am_israel_chai/domain/entities/assembled_segment.dart';
 import 'package:siddur_am_israel_chai/domain/services/service_time_resolver.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/pages/compass/compass_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/prayers/prayer_screen.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/day_timeline_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
-
-/// One selectable prayer service in the menu.
-class _PrayerEntry {
-  const _PrayerEntry(this.service, this.titleKey, this.icon);
-  final PrayerService service;
-  final String titleKey;
-  final IconData icon;
-}
-
-const _entries = <_PrayerEntry>[
-  _PrayerEntry(PrayerService.shacharit, 'shacharit', Icons.wb_sunny_outlined),
-  _PrayerEntry(PrayerService.mincha, 'mincha', Icons.brightness_6_outlined),
-  _PrayerEntry(PrayerService.maariv, 'maariv', Icons.brightness_4_outlined),
-];
+import 'package:siddur_am_israel_chai/presentation/widgets/day_timeline_view.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/halachic_header.dart';
 
 FutureProvider<List<AssembledSegment>> _providerFor(PrayerService s) =>
     switch (s) {
@@ -46,8 +38,8 @@ Widget buildPrayerReader(
       ),
     );
 
-/// Landing list for the "תפילות" tab. Shows Shacharit / Mincha / Maariv with
-/// the service matching the current time highlighted; tapping one opens it.
+/// Home of the "תפילות" tab: today's zmanim as a timeline, with the three
+/// services placed on it and the current one highlighted.
 class PrayerMenuScreen extends ConsumerWidget {
   const PrayerMenuScreen({super.key, this.onOpenSettings});
 
@@ -56,93 +48,89 @@ class PrayerMenuScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(appStringsProvider);
-    final current = ref.watch(currentServiceProvider);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(s.t('tab_prayers'),
-            style: const TextStyle(
-                color: Colors.white, fontWeight: FontWeight.w700)),
-        backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
-        centerTitle: true,
-      ),
-      body: ListView(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        children: [
-          for (final e in _entries)
-            _PrayerTile(
-              title: s.t(e.titleKey),
-              icon: e.icon,
-              isCurrent: e.service == current,
-              nowLabel: s.t('now_badge'),
-              onTap: () => Navigator.of(context).push(
+      backgroundColor: context.colors.background,
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _Header(strings: s),
+            const DayBadges(padding: EdgeInsets.only(top: 10)),
+            const SizedBox(height: 16),
+            DayTimelineView(
+              timeline: ref.watch(dayTimelineProvider),
+              strings: s,
+              onOpenService: (service) => Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => buildPrayerReader(
-                    e.service,
-                    s.t(e.titleKey),
+                    service,
+                    s.t(service.name),
                     onOpenSettings: onOpenSettings,
                   ),
                 ),
               ),
             ),
-        ],
+          ],
+        ),
       ),
     );
   }
 }
 
-class _PrayerTile extends StatelessWidget {
-  const _PrayerTile({
-    required this.title,
-    required this.icon,
-    required this.isCurrent,
-    required this.nowLabel,
-    required this.onTap,
-  });
+class _Header extends ConsumerWidget {
+  const _Header({required this.strings});
 
-  final String title;
-  final IconData icon;
-  final bool isCurrent;
-  final String nowLabel;
-  final VoidCallback onTap;
+  final AppStrings strings;
 
   @override
-  Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      color: Colors.white,
-      elevation: isCurrent ? 2 : 1,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: BorderSide(
-          color: isCurrent ? AppColors.primary : AppColors.borderLight,
-          width: isCurrent ? 1.5 : 1,
-        ),
-      ),
-      child: ListTile(
-        leading: Icon(icon, color: AppColors.primary),
-        title: Text(title,
-            style: const TextStyle(
-                fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
-        trailing: isCurrent
-            ? Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(12),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final date = HebrewFormatter.formatFullDate(ref.watch(hebrewDateProvider));
+    final city = ref.watch(effectiveCityProvider).name;
+    final nusach = strings.t('nusach_prefix').replaceFirst(
+        '{nusach}', strings.t('nusach_${ref.watch(nusachProvider)}'));
+
+    return Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                date,
+                style: TextStyle(
+                  fontSize: 23,
+                  height: 1.2,
+                  fontWeight: FontWeight.w800,
+                  color: context.colors.textPrimary,
                 ),
-                child: Text(nowLabel,
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700)),
-              )
-            : const Icon(Icons.chevron_right, color: AppColors.textSecondary),
-        onTap: onTap,
-      ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                '$city · $nusach',
+                style: TextStyle(
+                  fontSize: 16,
+                  color: context.colors.textSecondary,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 12),
+        IconButton.filled(
+          style: IconButton.styleFrom(
+            backgroundColor: context.colors.surface,
+            foregroundColor: context.colors.primary,
+            minimumSize: const Size(48, 48),
+          ),
+          icon: const Icon(Icons.explore_outlined),
+          tooltip: strings.t('compass_tooltip'),
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const CompassScreen()),
+          ),
+        ),
+      ],
     );
   }
 }

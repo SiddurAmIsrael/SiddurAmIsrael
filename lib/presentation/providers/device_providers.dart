@@ -1,0 +1,89 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'package:siddur_am_israel_chai/data/datasources/device/notification_scheduler.dart';
+import 'package:siddur_am_israel_chai/data/datasources/device/screen_awake.dart';
+import 'package:siddur_am_israel_chai/data/datasources/device/zmanim_widget.dart';
+import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
+import 'package:siddur_am_israel_chai/domain/services/i_notification_scheduler.dart';
+import 'package:siddur_am_israel_chai/domain/services/i_screen_awake.dart';
+import 'package:siddur_am_israel_chai/domain/services/i_zmanim_widget.dart';
+import 'package:siddur_am_israel_chai/domain/services/reminder_planner.dart';
+import 'package:siddur_am_israel_chai/domain/services/widget_schedule.dart';
+import 'package:siddur_am_israel_chai/presentation/constants/reminder_texts.dart';
+import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
+
+final screenAwakeProvider =
+    Provider<IScreenAwake>((ref) => const ScreenAwake());
+
+// ── Reminders ────────────────────────────────────────────────────────────────
+
+final notificationSchedulerProvider =
+    Provider<INotificationScheduler>((ref) => NotificationScheduler());
+
+final reminderPlannerProvider =
+    Provider<ReminderPlanner>((ref) => const ReminderPlanner());
+
+class ReminderSettingsNotifier extends Notifier<ReminderSettings> {
+  @override
+  ReminderSettings build() =>
+      ref.read(settingsRepositoryProvider).getReminderSettings();
+
+  void _set(ReminderSettings settings) {
+    state = settings;
+    ref.read(settingsRepositoryProvider).setReminderSettings(settings);
+  }
+
+  /// Returns false when the device blocks notifications; nothing changes then.
+  Future<bool> toggle(ReminderKind kind, {required bool isOn}) async {
+    if (isOn &&
+        !await ref.read(notificationSchedulerProvider).requestPermission()) {
+      return false;
+    }
+    _set(ReminderSettings(
+      enabled: isOn
+          ? {...state.enabled, kind}
+          : state.enabled.difference({kind}),
+      leadMinutes: state.leadMinutes,
+    ));
+    return true;
+  }
+
+  void setLead(int minutes) => _set(
+      ReminderSettings(enabled: state.enabled, leadMinutes: minutes));
+}
+
+final reminderSettingsProvider =
+    NotifierProvider<ReminderSettingsNotifier, ReminderSettings>(
+        ReminderSettingsNotifier.new);
+
+/// The coming reminders in words. Follows the settings, the place, the nusach
+/// and the date, so whoever listens can keep the device up to date.
+final noticesProvider = Provider<List<Notice>>((ref) {
+  final strings = ref.watch(appStringsProvider);
+  return [
+    for (final reminder in ref.watch(reminderPlannerProvider).plan(
+          city: ref.watch(effectiveCityProvider),
+          now: ref.watch(effectiveNowProvider),
+          nusach: ref.watch(nusachProvider),
+          settings: ref.watch(reminderSettingsProvider),
+        ))
+      noticeOf(reminder, strings),
+  ];
+});
+
+// ── Home-screen widget ───────────────────────────────────────────────────────
+
+final zmanimWidgetProvider =
+    Provider<IZmanimWidget>((ref) => const ZmanimWidget());
+
+/// The coming zmanim, for the home-screen widget.
+final widgetZmanimProvider = Provider<List<WidgetZman>>((ref) {
+  final strings = ref.watch(appStringsProvider);
+  return const WidgetSchedule().build(
+    city: ref.watch(effectiveCityProvider),
+    now: ref.watch(effectiveNowProvider),
+    labelOf: (kind) => strings.t('zman_${kind.name}'),
+  );
+});

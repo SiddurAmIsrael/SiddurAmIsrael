@@ -254,10 +254,11 @@ void main() {
         expect(f.skipTachanunMincha, isFalse);
       });
 
-      test('29 Elul → NO skip flags (Mincha HAS tachanun, explicit exception)', () {
-        final f = service.flagsFor(DateTime(2024, 10, 2), ctx);
-        expect(f.skipTachanun, isFalse);
-        expect(f.skipTachanunMincha, isFalse);
+      test('29 Elul → skip_tachanun (O.C. 581:3), not at Mincha before it', () {
+        expect(service.flagsFor(DateTime(2024, 10, 2), ctx).skipTachanun, isTrue);
+        final eve = service.flagsFor(DateTime(2024, 10, 1), ctx);
+        expect(eve.skipTachanun, isFalse);
+        expect(eve.skipTachanunMincha, isFalse);
       });
 
       test('13 Iyar → NO skip flags (Mincha HAS tachanun, explicit exception)', () {
@@ -277,6 +278,34 @@ void main() {
         final f = service.flagsFor(DateTime(2025, 7, 13), ctx);
         expect(f.skipTachanun, isFalse);
         expect(f.skipTachanunMincha, isFalse);
+      });
+    });
+
+    group('tachanun at Mincha', () {
+      ({bool day, bool mincha}) on(int y, int m, int d) {
+        final f = service.flagsFor(DateTime(y, m, d), ctx);
+        return (day: f.skipTachanun, mincha: f.skipTachanunMincha);
+      }
+
+      test('Friday has none at Mincha (O.C. 131:6)', () {
+        expect(on(2026, 12, 25), (day: false, mincha: true));
+      });
+
+      test('nor the eve of a day without Tachanun (O.C. 131:6)', () {
+        // Lag BaOmer is Tuesday, 25 May 2027.
+        expect(on(2027, 5, 24), (day: false, mincha: true));
+        expect(on(2027, 5, 25), (day: true, mincha: false));
+      });
+
+      test("Tisha B'Av is a moed, and so is Mincha before it", () {
+        // Thursday, 12 August 2027 (O.C. 552:12, 559:4).
+        expect(on(2027, 8, 11), (day: false, mincha: true));
+        expect(on(2027, 8, 12).day, isTrue);
+      });
+
+      test('Mincha before Erev Yom Kippur keeps it', () {
+        // 8 Tishrei 5785 is Thursday, 10 October 2024.
+        expect(on(2024, 10, 10).mincha, isFalse);
       });
     });
 
@@ -549,5 +578,29 @@ void main() {
         expect(merged.flags, containsAll(['shabbat', 'rosh_chodesh', 'chanukah']));
       });
     });
+  });
+
+  test('22 Nisan is Isru Chag in Israel and the 8th day abroad', () {
+    final service = HalachicCalendarService();
+    final day = DateTime(2027, 4, 29, 12);
+    final israel = service.flagsFor(
+        day, const UserContext(nusach: 'ashkenaz', isInIsrael: true));
+    final abroad = service.flagsFor(
+        day, const UserContext(nusach: 'ashkenaz', isInIsrael: false));
+    expect(israel.pesachDay, isNull);
+    expect(israel.flags, contains(DayFlag.isruChag));
+    expect(abroad.pesachDay, 8);
+  });
+
+  test('every day of 20 years resolves, in Israel and abroad', () {
+    final service = HalachicCalendarService();
+    for (final inIsrael in [true, false]) {
+      final ctx = UserContext(nusach: 'ashkenaz', isInIsrael: inIsrael);
+      for (var i = 0; i < 20 * 366; i++) {
+        final day = DateTime(2026, 1, 1 + i, 12);
+        expect(() => service.flagsFor(day, ctx), returnsNormally,
+            reason: '$day');
+      }
+    }
   });
 }
