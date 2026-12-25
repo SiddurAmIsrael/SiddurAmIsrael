@@ -76,15 +76,15 @@ else
   files.new_reference('AppGroup.entitlements')
   widget.add_system_framework(%w[SwiftUI WidgetKit])
 
-  # Flutter's own xcconfig files carry the version and the build number.
-  flutter_config = lambda do |name|
-    file = name == 'Debug' ? 'Debug.xcconfig' : 'Release.xcconfig'
-    project.files.find { |f| f.path.to_s.end_with?(file) }
-  end
+  # Carries the version and the build number. Not Release.xcconfig: CocoaPods
+  # adds the app's plugins to it, and a widget linked to a framework that it does
+  # not contain crashes on launch, so iOS never lists it.
+  flutter_config = project.files.find { |f| f.path.to_s.end_with?('Generated.xcconfig') }
+  raise 'Generated.xcconfig is missing from the project' if flutter_config.nil?
   app_id = target.build_configurations.first.build_settings['PRODUCT_BUNDLE_IDENTIFIER']
 
   widget.build_configurations.each do |config|
-    config.base_configuration_reference = flutter_config.call(config.name)
+    config.base_configuration_reference = flutter_config
     config.build_settings.merge!(
       'PRODUCT_NAME'                => '$(TARGET_NAME)',
       'PRODUCT_BUNDLE_IDENTIFIER'   => "#{app_id}.#{WIDGET}",
