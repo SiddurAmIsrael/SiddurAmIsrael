@@ -14,7 +14,8 @@ import 'package:siddur_am_israel_chai/domain/services/prayer_zmanim_service.dart
 ///
 /// Zmanim shitot follow standard Orthodox opinions:
 ///   • סוף זמן ק״ש / תפילה shown for both מג״א and הגר״א.
-///   • צאת הכוכבים: 18 minutes after sunset; רבינו תם shown as 72 minutes.
+///   • צאת הכוכבים: 18 minutes after sunset, and 7.083° outside Eretz Yisrael;
+///     רבינו תם shown as 72 minutes.
 ///   • הבדלה: [City.havdalah] (by default the stricter 8.5° nightfall), and רבינו תם.
 ///   • הדלקת נרות: [City.candleLightingMinutes] before sunset (by default 40 Jerusalem / 20 else).
 class CalendarService {
@@ -91,10 +92,14 @@ class CalendarService {
       ZmanEntry('שקיעת החמה', zc.getSunset()),
       ZmanEntry(
         'צאת הכוכבים',
-        zc.getSunset()?.add(PrayerZmanimService.tzeitAfterSunset),
-        note: '18 ד׳',
+        PrayerZmanimService.tzeit(zc, inIsrael: city.inIsrael),
+        note: city.inIsrael ? '18 ד׳' : '7.08°',
       ),
-      ZmanEntry('צאת הכוכבים', zc.getTzais72(), note: 'רבינו תם'),
+      ZmanEntry(
+        'צאת הכוכבים',
+        HavdalahTime.minutes72.on(zc, inIsrael: city.inIsrael),
+        note: 'רבינו תם',
+      ),
       ZmanEntry('חצות הלילה', chatzos?.add(const Duration(hours: 12))),
     ];
 
@@ -109,13 +114,17 @@ class CalendarService {
       ));
     }
     if (isShabbat || isYomTov) {
+      final stars =
+          HavdalahTime.degrees8Point5.on(zc, inIsrael: city.inIsrael);
       for (final custom in {city.havdalah, HavdalahTime.minutes72}) {
+        final time = custom.on(zc, inIsrael: city.inIsrael);
         shabbatZmanim.add(ZmanEntry(
           'הבדלה',
-          custom.on(zc),
+          time,
           note: switch (custom) {
             HavdalahTime.degrees8Point5 => '8.5°',
             HavdalahTime.minutes72 => 'רבינו תם',
+            _ when time == stars => '8.5°',
             _ => '${custom.minutesAfterSunset} ד׳',
           },
         ));

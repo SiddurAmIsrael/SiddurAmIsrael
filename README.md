@@ -193,8 +193,10 @@ The siddur follows mainstream Orthodox practice only; other liturgical changes a
 accepted in texts, code or tests. A text that differs between men and women needs a source
 in the poskim. See [CLAUDE.md](CLAUDE.md) for the full contribution rules.
 
-Zmanim follow the Gra for Shema and prayer. Nightfall is shown 18 minutes after sunset, and
-Shabbat ends at 8.5°. Candles are lit 40 minutes before sunset in Jerusalem and 20 elsewhere.
+Zmanim follow the Gra for Shema and prayer. Nightfall is shown 18 minutes after sunset in
+Israel and at 7.083° elsewhere. Shabbat ends at 8.5°; a custom of fixed minutes can be chosen,
+but outside Israel it never comes before 8.5°. Candles are lit 40 minutes before sunset in
+Jerusalem and 20 elsewhere.
 
 ## Limitations
 
@@ -206,6 +208,8 @@ Shabbat ends at 8.5°. Candles are lit 40 minutes before sunset in Jerusalem and
   from time to time.
 
 ## Text sources and credits
+
+Comments and corrections: [admin@sidduramisrael.com](mailto:admin@sidduramisrael.com).
 
 - Tehillim: the source and licence are shown at the bottom of the Tehillim screen.
 - Candle lighting, Friday night, Kiddush, Havdalah, bedtime Shema, Kiddush Levana and the

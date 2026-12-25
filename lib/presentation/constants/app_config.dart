@@ -1,5 +1,12 @@
 /// App-wide configuration constants.
-/// To change the support link: update [supportUrl] here.
 abstract final class AppConfig {
-  static const String supportUrl = 'https://github.com/SiddurAmIsrael/SiddurAmIsrael';
+  /// Where comments, corrections and suggestions are sent.
+  static const contactEmail = 'admin@sidduramisrael.com';
+
+  /// Opens a new message to [contactEmail] with a [subject].
+  static Uri contactUri(String subject) => Uri(
+        scheme: 'mailto',
+        path: contactEmail,
+        query: 'subject=${Uri.encodeComponent(subject)}',
+      );
 }

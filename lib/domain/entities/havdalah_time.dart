@@ -1,4 +1,5 @@
-/// When Shabbat and Yom Tov end, by the custom of the place.
+/// When Shabbat and Yom Tov end, by the custom of the place. Outside Eretz
+/// Yisrael the minutes are a minimum (see HavdalahCalculator).
 enum HavdalahTime {
   /// The sun is 8.5° below the horizon: the stricter nightfall. The default.
   degrees8Point5(null),

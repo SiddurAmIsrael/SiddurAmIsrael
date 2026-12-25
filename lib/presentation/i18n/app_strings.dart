@@ -455,12 +455,6 @@ const Map<String, Map<String, String>> _table = {
     'ru': 'Написать в поддержку',
     'fr': 'Contacter le support',
   },
-  'support': {
-    'he': 'לתמיכה',
-    'en': 'Support',
-    'ru': 'Поддержка',
-    'fr': 'Support',
-  },
   // ── Compass (prayer direction toward Har HaBayit) ───────────────────────
   'compass_title': {
     'he': 'כיוון התפילה',
@@ -1152,6 +1146,30 @@ const Map<String, Map<String, String>> _table = {
     'en': 'At the chuppah and the meals after it',
     'ru': 'Под хупой и на трапезах жениха и невесты',
     'fr': 'Sous la \'houppa et aux repas des mariés',
+  },
+  'contact_send': {
+    'he': 'שליחת הערות, תיקונים והצעות',
+    'en': 'Send comments, corrections and ideas',
+    'ru': 'Отправить замечания и предложения',
+    'fr': 'Envoyer remarques et suggestions',
+  },
+  'contact_subject': {
+    'he': 'הערה על סידור עם ישראל',
+    'en': 'A comment on Siddur Am Israel',
+    'ru': 'Замечание о «Сидур Ам Исраэль»',
+    'fr': 'Remarque sur Siddur Am Israel',
+  },
+  'contact_copied': {
+    'he': 'לא נמצאה אפליקציית דואר. הכתובת הועתקה.',
+    'en': 'No mail app was found. The address was copied.',
+    'ru': 'Почтовое приложение не найдено. Адрес скопирован.',
+    'fr': 'Aucune application de messagerie. L\'adresse a été copiée.',
+  },
+  'havdalah_abroad': {
+    'he': 'בחו״ל, לא לפני צאת הכוכבים (8.5 מעלות)',
+    'en': 'Outside Israel, not before nightfall (8.5 degrees)',
+    'ru': 'За пределами Израиля – не раньше выхода звёзд (8,5°)',
+    'fr': 'Hors d\'Israël, pas avant la sortie des étoiles (8,5°)',
   },
 };
 

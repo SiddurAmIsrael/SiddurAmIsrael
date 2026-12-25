@@ -742,7 +742,12 @@ class _ZmanNote extends ConsumerWidget {
             tzeit != null &&
             !now.isBefore(sunset.subtract(const Duration(minutes: 30)))) {
           lines.add(
-            _ZmanLine('צאת הכוכבים בשעה ${_hm(tzeit)}', '18 דק׳ אחרי השקיעה'),
+            _ZmanLine(
+              'צאת הכוכבים בשעה ${_hm(tzeit)}',
+              ref.watch(isInIsraelProvider)
+                  ? '18 דק׳ אחרי השקיעה'
+                  : 'שלושה כוכבים בינוניים, 7.08 מעלות',
+            ),
           );
         }
     }
