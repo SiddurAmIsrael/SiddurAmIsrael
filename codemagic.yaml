@@ -118,6 +118,7 @@ workflows:
           flutter build ipa --release \
             --build-number=$PROJECT_BUILD_NUMBER \
             --export-options-plist=/Users/builder/export_options.plist
+          [ "$ENABLE_IOS_WIDGET" != "true" ] || bash ci/check_widget.sh build/ios/ipa/*.ipa
 
     artifacts:
       - build/ios/ipa/*.ipa
@@ -235,6 +236,7 @@ workflows:
           flutter build ipa --release \
             --build-number=$PROJECT_BUILD_NUMBER \
             --export-options-plist=/Users/builder/export_options.plist
+          [ "$ENABLE_IOS_WIDGET" != "true" ] || bash ci/check_widget.sh build/ios/ipa/*.ipa
 
     artifacts:
       - build/ios/ipa/*.ipa
