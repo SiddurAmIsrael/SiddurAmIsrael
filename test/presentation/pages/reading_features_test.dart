@@ -93,6 +93,26 @@ void main() {
     }
   });
 
+  testWidgets('a wedding meal turns on the zimmun of ten', (tester) async {
+    await pumpApp(tester, now: thursday);
+    await tester.tap(tab('ברכות'));
+    await settle(tester);
+    await openTile(tester, 'ברכת המזון');
+    expect(containerOf(tester).read(zimmunProvider), Zimmun.individual);
+    await shot(tester, 'bhm_individual');
+    await tester.tap(find.text('שבע ברכות').first);
+    await settle(tester);
+    expect(containerOf(tester).read(zimmunProvider), Zimmun.ten);
+    await shot(tester, 'bhm_sheva');
+    final three = find.text('זימון בשלושה');
+    await Scrollable.ensureVisible(tester.element(three), alignment: 0.5);
+    await settle(tester);
+    await tester.tap(three);
+    await settle(tester);
+    expect(containerOf(tester).read(zimmunProvider), Zimmun.three);
+    await shot(tester, 'bhm_sheva_three');
+  });
+
   testWidgets("today's additions are named at the top and marked in the text",
       (tester) async {
     await pumpApp(tester, now: roshChodesh);

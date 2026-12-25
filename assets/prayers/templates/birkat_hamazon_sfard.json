@@ -8,6 +8,11 @@
       "exclude_flags": []
     },
     {
+      "segment_id": "inline_toggle_zimmun",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
       "segment_id": "bhm_shir_hamaalot",
       "condition_flags": [
         "birkat_festive_psalm"
@@ -23,11 +28,6 @@
       "optional": true
     },
     {
-      "segment_id": "inline_toggle_zimmun",
-      "condition_flags": [],
-      "exclude_flags": []
-    },
-    {
       "segment_id": "bhm_zimmun_open",
       "condition_flags": [
         "zimmun_active"
@@ -37,7 +37,7 @@
     {
       "segment_id": "bhm_zimmun_sheva_intro",
       "condition_flags": [
-        "zimmun_active",
+        "zimmun_ten",
         "meal_sheva_brachot"
       ],
       "exclude_flags": []
@@ -69,9 +69,17 @@
       ]
     },
     {
+      "segment_id": "bhm_zimmun_main_sheva_three",
+      "condition_flags": [
+        "zimmun_three",
+        "meal_sheva_brachot"
+      ],
+      "exclude_flags": []
+    },
+    {
       "segment_id": "bhm_zimmun_main_sheva",
       "condition_flags": [
-        "zimmun_active",
+        "zimmun_ten",
         "meal_sheva_brachot"
       ],
       "exclude_flags": []
@@ -180,38 +188,8 @@
       "exclude_flags": []
     },
     {
-      "segment_id": "inline_toggle_dining",
+      "segment_id": "bhm_dining",
       "condition_flags": [],
-      "exclude_flags": []
-    },
-    {
-      "segment_id": "bhm_dining_own_male",
-      "condition_flags": [
-        "dining_own_table",
-        "gender_male"
-      ],
-      "exclude_flags": []
-    },
-    {
-      "segment_id": "bhm_dining_own_female",
-      "condition_flags": [
-        "dining_own_table",
-        "gender_female"
-      ],
-      "exclude_flags": []
-    },
-    {
-      "segment_id": "bhm_dining_parents",
-      "condition_flags": [
-        "dining_parents"
-      ],
-      "exclude_flags": []
-    },
-    {
-      "segment_id": "bhm_dining_guest",
-      "condition_flags": [
-        "dining_guest"
-      ],
       "exclude_flags": []
     },
     {
@@ -266,12 +244,35 @@
       "exclude_flags": []
     },
     {
-      "segment_id": "bhm_sheva_kos",
+      "segment_id": "bhm_sheva_note",
       "condition_flags": [
-        "meal_sheva_brachot",
-        "zimmun_active"
+        "sheva_kos"
       ],
       "exclude_flags": []
+    },
+    {
+      "segment_id": "bhm_sheva_kos",
+      "condition_flags": [
+        "sheva_kos"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "bhm_sheva_asher_bara",
+      "condition_flags": [
+        "zimmun_three",
+        "meal_sheva_brachot"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "bhm_kos_bpg",
+      "condition_flags": [
+        "meal_sheva_brachot"
+      ],
+      "exclude_flags": [
+        "sheva_kos"
+      ]
     },
     {
       "segment_id": "bhm_kos_bpg",

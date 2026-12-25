@@ -29,7 +29,7 @@ the person praying. All texts ship inside the app; nothing is collected or sent.
   continue from where you stopped.
 
 **Blessings**
-- After eating: Birkat HaMazon, Me'ein Shalosh, Borei Nefashot.
+- After eating: Birkat HaMazon (with zimmun, and for Sheva Berachot and Brit Milah), Me'ein Shalosh, Borei Nefashot.
 - Night: bedtime Shema, Tikkun Chatzot with the parts said on that night, Kiddush Levana.
 - Shabbat: separating challah, candle lighting, Friday night (Shalom Aleichem, Eshet Chayil,
   blessing the children, Kiddush), day Kiddush, Havdalah.

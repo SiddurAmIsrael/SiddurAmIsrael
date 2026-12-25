@@ -413,10 +413,8 @@ abstract final class DayFlag {
   static const zimmunThree = 'zimmun_three';
   static const zimmunTen = 'zimmun_ten';
 
-  // Whose table — drives the host Harachaman blessing.
-  static const diningOwnTable = 'dining_own_table';
-  static const diningParents = 'dining_parents';
-  static const diningGuest = 'dining_guest';
+  // The seven blessings after the meal: a wedding meal with a zimmun of ten.
+  static const shevaKos = 'sheva_kos';
 
   // birkat_festive_psalm: injected when the pre-bentching psalm is Shir
   // HaMaalot (Ps 126) rather than Al Naharot Bavel (Ps 137) — fires on days

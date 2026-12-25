@@ -224,10 +224,6 @@
     "bhm_rachem_chatima": "assets/prayers/birkat_hamazon/common/bhm_rachem_chatima.json",
     "bhm_hatov": "assets/prayers/birkat_hamazon/common/bhm_hatov.json",
     "bhm_harachaman_main": "assets/prayers/birkat_hamazon/common/bhm_harachaman_main.json",
-    "bhm_dining_own_male": "assets/prayers/birkat_hamazon/common/bhm_dining_own_male.json",
-    "bhm_dining_own_female": "assets/prayers/birkat_hamazon/common/bhm_dining_own_female.json",
-    "bhm_dining_parents": "assets/prayers/birkat_hamazon/common/bhm_dining_parents.json",
-    "bhm_dining_guest": "assets/prayers/birkat_hamazon/common/bhm_dining_guest.json",
     "bhm_dining_continuation": "assets/prayers/birkat_hamazon/common/bhm_dining_continuation.json",
     "bhm_guest_bracha": "assets/prayers/birkat_hamazon/common/bhm_guest_bracha.json",
     "bhm_bamarom": "assets/prayers/birkat_hamazon/common/bhm_bamarom.json",
@@ -240,7 +236,6 @@
     "bhm_kos_bpg": "assets/prayers/birkat_hamazon/common/bhm_kos_bpg.json",
     "inline_toggle_meal_type": "assets/prayers/birkat_hamazon/common/inline_toggle_meal_type.json",
     "inline_toggle_zimmun": "assets/prayers/birkat_hamazon/common/inline_toggle_zimmun.json",
-    "inline_toggle_dining": "assets/prayers/birkat_hamazon/common/inline_toggle_dining.json",
     "ms_opening": "assets/prayers/meein_shalosh/common/ms_opening.json",
     "ms_kiatah": "assets/prayers/meein_shalosh/common/ms_kiatah.json",
     "ms_date_rc": "assets/prayers/meein_shalosh/common/ms_date_rc.json",
@@ -426,7 +421,11 @@
     "yt_day_verses": "assets/prayers/home/common/yt_day_verses.json",
     "yt_day_sukkah": "assets/prayers/home/common/yt_day_sukkah.json",
     "sukkah_blessing": "assets/prayers/home/common/sukkah_blessing.json",
-    "eruv_tavshilin": "assets/prayers/home/common/eruv_tavshilin.json"
+    "eruv_tavshilin": "assets/prayers/home/common/eruv_tavshilin.json",
+    "bhm_zimmun_main_sheva_three": "assets/prayers/birkat_hamazon/common/bhm_zimmun_main_sheva_three.json",
+    "bhm_sheva_note": "assets/prayers/birkat_hamazon/common/bhm_sheva_note.json",
+    "bhm_sheva_asher_bara": "assets/prayers/birkat_hamazon/common/bhm_sheva_asher_bara.json",
+    "bhm_dining": "assets/prayers/birkat_hamazon/common/bhm_dining.json"
   },
   "nusach": {
     "ashkenaz": {
@@ -739,7 +738,12 @@
       "yt_rosh_hashanah": "assets/prayers/home/nusach/edot_mizrach/yt_rosh_hashanah.json",
       "yt_motzaei_shabbat": "assets/prayers/home/nusach/edot_mizrach/yt_motzaei_shabbat.json",
       "yt_vetodienu": "assets/prayers/home/nusach/edot_mizrach/yt_vetodienu.json",
-      "yt_day_verses": "assets/prayers/home/nusach/edot_mizrach/yt_day_verses.json"
+      "yt_day_verses": "assets/prayers/home/nusach/edot_mizrach/yt_day_verses.json",
+      "bhm_em_zimmun_sheva_three": "assets/prayers/birkat_hamazon/nusach/edot_mizrach/bhm_em_zimmun_sheva_three.json",
+      "bhm_em_zimmun_sheva_ten": "assets/prayers/birkat_hamazon/nusach/edot_mizrach/bhm_em_zimmun_sheva_ten.json",
+      "bhm_sheva_note": "assets/prayers/birkat_hamazon/nusach/edot_mizrach/bhm_sheva_note.json",
+      "bhm_sheva_asher_bara": "assets/prayers/birkat_hamazon/nusach/edot_mizrach/bhm_sheva_asher_bara.json",
+      "bhm_kos_bpg": "assets/prayers/birkat_hamazon/nusach/edot_mizrach/bhm_kos_bpg.json"
     },
     "sfard": {
       "ahavat_olam": "assets/prayers/shared_global/nusach/sfard/ahavat_olam.json",

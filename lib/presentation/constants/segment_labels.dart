@@ -374,7 +374,6 @@ const _segmentLabels = <String, String>{
   // ── Birkat HaMazon ───────────────────────────────────────────────────────
   'inline_toggle_meal_type': '',
   'inline_toggle_zimmun': '',
-  'inline_toggle_dining': '',
   'bhm_shir_hamaalot': '',
   'bhm_naharot': 'על נהרות בבל',
   'bhm_zimmun_open': 'זימון',
@@ -400,10 +399,6 @@ const _segmentLabels = <String, String>{
   'bhm_rachem_chatima': '',
   'bhm_hatov': 'הטוב והמטיב',
   'bhm_harachaman_main': 'הרחמן',
-  'bhm_dining_own_male': '',
-  'bhm_dining_own_female': '',
-  'bhm_dining_parents': '',
-  'bhm_dining_guest': '',
   'bhm_dining_continuation': '',
   'bhm_guest_bracha': 'ברכת האורח',
   'bhm_bamarom': '',
@@ -412,7 +407,13 @@ const _segmentLabels = <String, String>{
   'bhm_harachaman_sukkot': '',
   'bhm_yezakenu_migdil': '',
   'bhm_yezakenu_migdol': '',
-  'bhm_sheva_kos': 'שבע ברכות',
+  'bhm_sheva_note': 'שבע ברכות',
+  'bhm_sheva_asher_bara': 'ברכת חתנים',
+  'bhm_dining': '',
+  'bhm_zimmun_main_sheva_three': '',
+  'bhm_em_zimmun_sheva_three': '',
+  'bhm_em_zimmun_sheva_ten': '',
+  'bhm_sheva_kos': '',
   'bhm_kos_bpg': 'ברכה על הכוס',
 
   // ── Birkat HaMazon — Edot HaMizrach ──────────────────────────────────────
@@ -443,7 +444,7 @@ const _segmentLabels = <String, String>{
   'bhm_em_yechayenu': '',
   'bhm_em_closing_migdil': '',
   'bhm_em_closing_migdol': '',
-  'bhm_em_sheva_kos': 'שבע ברכות',
+  'bhm_em_sheva_kos': '',
 
   // ── Berachah Me'ein Shalosh ──────────────────────────────────────────────
   // The whole blessing reads as one short flow under the screen title; no

@@ -15,10 +15,11 @@ enum PurimDate { fourteenth, fifteenth, both }
 /// seudatMitzvah  = (retained for enum stability; no longer user-selectable)
 /// shevaBrachot   = wedding / sheva brachot meal (adds zimmun + kos blessings)
 /// britMilah      = circumcision meal (adds zimmun intro + Harachaman block)
-///
-/// The zimmun (3/10) and dining-status variants are no longer user toggles —
-/// the full text is shown with rubric instructions / parentheses instead.
 enum MealType { regular, seudatMitzvah, shevaBrachot, britMilah }
+
+/// How many bless together after the meal. Transient — NOT persisted.
+/// Ten add the Name to the zimmun (שו״ע או״ח קצ״ב א׳).
+enum Zimmun { individual, three, ten }
 
 /// Food type(s) for Berachah Me'ein Shalosh. A user may bless on any
 /// combination; recitation order is always mezonot → gefen → perot.
