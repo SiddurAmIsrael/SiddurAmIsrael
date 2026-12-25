@@ -1,0 +1,22 @@
+{
+  "id": "challah_declaration",
+  "sections": [
+    {
+      "text": "מפרישים מן הבצק חתיכה, ונוהגים להפריש כזית (רמ״א יו״ד שכ״ב, ה׳), ואומרים:",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": "הֲרֵי זוֹ חַלָּה:",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": "את החלה שהופרשה אסור לאכול. שורפים אותה, ואין נוהגים בה בזיון.",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    }
+  ]
+}

@@ -13,14 +13,15 @@ typedef _Item = (
   FutureProvider<List<AssembledSegment>> content,
 );
 
-/// The "ברכות" tab: the blessings said through the day, the Shabbat table and
-/// the night. A string key names the title; `<key>_sub` is its description.
+/// The "ברכות" tab, from the blessings said every day to those said when the
+/// occasion comes. A string key names the title; `<key>_sub` is its
+/// description, and `<group>_note` says how often the group is used.
 class BerachotScreen extends ConsumerWidget {
   const BerachotScreen({super.key});
 
   static final List<(String heading, List<_Item> items)> _groups = [
     (
-      'group_blessings',
+      'group_after_eating',
       [
         ('birkat_hamazon', Icons.bakery_dining_outlined, birkatHamazonProvider),
         ('meein_shalosh', Icons.local_cafe_outlined, meeinShaloshProvider),
@@ -28,32 +29,6 @@ class BerachotScreen extends ConsumerWidget {
           'borei_nefashot',
           Icons.local_drink_outlined,
           commonPrayerProvider('borei_nefashot'),
-        ),
-        (
-          'tefilat_haderech',
-          Icons.directions_walk_outlined,
-          tefilatHaderechProvider,
-        ),
-      ],
-    ),
-    (
-      'group_shabbat',
-      [
-        (
-          'candle_lighting',
-          Icons.local_fire_department_outlined,
-          nusachPrayerProvider('candle_lighting'),
-        ),
-        ('kiddush', Icons.wine_bar_outlined, nusachPrayerProvider('kiddush')),
-        (
-          'kiddush_day',
-          Icons.wb_sunny_outlined,
-          nusachPrayerProvider('kiddush_day'),
-        ),
-        (
-          'havdalah',
-          Icons.auto_awesome_outlined,
-          nusachPrayerProvider('havdalah'),
         ),
       ],
     ),
@@ -73,6 +48,57 @@ class BerachotScreen extends ConsumerWidget {
         ),
       ],
     ),
+    (
+      'group_shabbat',
+      [
+        (
+          'hafrashat_challah',
+          Icons.cookie_outlined,
+          nusachPrayerProvider('hafrashat_challah'),
+        ),
+        (
+          'candle_lighting',
+          Icons.local_fire_department_outlined,
+          nusachPrayerProvider('candle_lighting'),
+        ),
+        ('kiddush', Icons.wine_bar_outlined, nusachPrayerProvider('kiddush')),
+        (
+          'kiddush_day',
+          Icons.wb_sunny_outlined,
+          nusachPrayerProvider('kiddush_day'),
+        ),
+        (
+          'havdalah',
+          Icons.auto_awesome_outlined,
+          nusachPrayerProvider('havdalah'),
+        ),
+      ],
+    ),
+    (
+      'group_occasions',
+      [
+        (
+          'tefilat_haderech',
+          Icons.directions_walk_outlined,
+          tefilatHaderechProvider,
+        ),
+        (
+          'lightning',
+          Icons.thunderstorm_outlined,
+          nusachPrayerProvider('lightning'),
+        ),
+        (
+          'hagomel',
+          Icons.volunteer_activism_outlined,
+          nusachPrayerProvider('hagomel'),
+        ),
+        (
+          'sheva_brachot',
+          Icons.favorite_outline,
+          nusachPrayerProvider('sheva_brachot'),
+        ),
+      ],
+    ),
   ];
 
   @override
@@ -85,7 +111,7 @@ class BerachotScreen extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
         children: [
           for (final (heading, items) in _groups) ...[
-            MenuHeading(s.t(heading)),
+            MenuHeading(s.t(heading), note: s.t('${heading}_note')),
             for (final (key, icon, content) in items)
               MenuTile(
                 title: s.t(key),

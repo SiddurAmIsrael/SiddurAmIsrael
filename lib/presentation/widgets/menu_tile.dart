@@ -55,20 +55,38 @@ class MenuTile extends StatelessWidget {
 
 /// Title of a group of [MenuTile]s.
 class MenuHeading extends StatelessWidget {
-  const MenuHeading(this.text, {super.key});
+  const MenuHeading(this.text, {super.key, this.note});
 
   final String text;
 
+  /// A short remark at the end of the line.
+  final String? note;
+
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: 22, bottom: 6),
-        child: Text(
-          text,
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w800,
-            color: context.colors.textPrimary,
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Padding(
+      padding: const EdgeInsets.only(top: 22, bottom: 6),
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 12,
+        children: [
+          Text(
+            text,
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w800,
+              color: colors.textPrimary,
+            ),
           ),
-        ),
-      );
+          if (note != null)
+            Text(
+              note!,
+              style: TextStyle(fontSize: 15, color: colors.textSecondary),
+            ),
+        ],
+      ),
+    );
+  }
 }

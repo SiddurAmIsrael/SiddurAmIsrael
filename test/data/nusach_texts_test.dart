@@ -189,4 +189,103 @@ void main() {
     }
     expect(odd, isEmpty);
   });
+
+  group('blessings at home', () {
+    /// Fails unless the phrases appear in this order.
+    void expectOrder(String text, List<String> phrases, String reason) {
+      var from = 0;
+      for (final phrase in phrases) {
+        final at = text.indexOf(phrase, from);
+        expect(at, isNonNegative, reason: '$reason: $phrase');
+        from = at + phrase.length;
+      }
+    }
+
+    const nuscachim = ['ashkenaz', 'sfard', 'edot_mizrach'];
+
+    test('Friday night runs from Shalom Aleichem to the Kiddush', () async {
+      for (final nusach in nuscachim) {
+        final text = await prayer('kiddush_$nusach', nusach);
+        expectOrder(
+          text,
+          [
+            'שלום עליכם מלאכי השרת',
+            'אשת חיל מי ימצא',
+            'תנו לה מפרי ידיה',
+            'אלהים כאפרים וכמנשה',
+            'ישימך אלהים כשרה רבקה רחל ולאה',
+            'ויכלו השמים',
+            'מקדש השבת',
+          ],
+          nusach,
+        );
+        final mizrach = nusach == 'edot_mizrach';
+        expect(text.contains('בשבתכם לשלום'), mizrach, reason: nusach);
+        expect(text.contains('ממלך מלכי המלכים'), !mizrach, reason: nusach);
+      }
+    });
+
+    test('challah is separated with the wording of the nusach', () async {
+      for (final nusach in nuscachim) {
+        expectOrder(
+          await prayer('hafrashat_challah_$nusach', nusach),
+          [
+            nusach == 'edot_mizrach'
+                ? 'להפריש חלה תרומה'
+                : 'להפריש חלה מן העסה',
+            'הרי זו חלה',
+          ],
+          nusach,
+        );
+      }
+    });
+
+    test('lightning comes before thunder, each with its blessing', () async {
+      for (final nusach in nuscachim) {
+        expectOrder(
+          await prayer('lightning_$nusach', nusach),
+          [
+            'מלך העולם עושה מעשה בראשית',
+            'מלך העולם שכחו וגבורתו מלא עולם',
+          ],
+          nusach,
+        );
+      }
+    });
+
+    test('HaGomel has the answer of the congregation', () async {
+      for (final nusach in nuscachim) {
+        expectOrder(
+          await prayer('hagomel_$nusach', nusach),
+          [
+            'הגומל לחיבים טובות שגמלני כל טוב',
+            nusach == 'edot_mizrach' ? 'האל שגמלך כל טוב' : 'מי שגמלך טוב',
+            'הוא יגמלך כל טוב סלה',
+          ],
+          nusach,
+        );
+      }
+    });
+
+    test('Sheva Berachot open with the wine, as under the chuppah', () async {
+      for (final nusach in nuscachim) {
+        expectOrder(
+          await prayer('sheva_brachot_$nusach', nusach),
+          [
+            'מקדש עמו ישראל על ידי חפה',
+            'הרי את מקדשת לי',
+            'בורא פרי הגפן',
+            'שהכל ברא לכבודו',
+            'יוצר האדם',
+            'אשר יצר את האדם בצלמו',
+            'משמח ציון בבניה',
+            'משמח חתן וכלה',
+            'אשר ברא ששון ושמחה',
+            'עם הכלה',
+          ],
+          nusach,
+        );
+      }
+    });
+  });
 }

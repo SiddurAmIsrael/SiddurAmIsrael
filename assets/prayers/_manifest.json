@@ -400,7 +400,21 @@
     "baruch_hashem_leolam": "assets/prayers/shacharit/pesukei_dezimra/common/baruch_hashem_leolam.json",
     "psalm_130": "assets/prayers/shacharit/pesukei_dezimra/common/psalm_130.json",
     "baruch_hashem_leolam_arvit": "assets/prayers/maariv/birkot_kriat_shema/common/baruch_hashem_leolam_arvit.json",
-    "amidah_ki_shem": "assets/prayers/shared_global/amidah/common/amidah_ki_shem.json"
+    "amidah_ki_shem": "assets/prayers/shared_global/amidah/common/amidah_ki_shem.json",
+    "shalom_aleichem": "assets/prayers/home/common/shalom_aleichem.json",
+    "eshet_chayil": "assets/prayers/home/common/eshet_chayil.json",
+    "birkat_habanim": "assets/prayers/home/common/birkat_habanim.json",
+    "challah_rules": "assets/prayers/home/common/challah_rules.json",
+    "challah_blessing": "assets/prayers/home/common/challah_blessing.json",
+    "challah_declaration": "assets/prayers/home/common/challah_declaration.json",
+    "lightning_rules": "assets/prayers/home/common/lightning_rules.json",
+    "lightning_blessing": "assets/prayers/home/common/lightning_blessing.json",
+    "thunder_blessing": "assets/prayers/home/common/thunder_blessing.json",
+    "hagomel_rules": "assets/prayers/home/common/hagomel_rules.json",
+    "hagomel_blessing": "assets/prayers/home/common/hagomel_blessing.json",
+    "sheva_erusin": "assets/prayers/home/common/sheva_erusin.json",
+    "sheva_blessings": "assets/prayers/home/common/sheva_blessings.json",
+    "sheva_rules": "assets/prayers/home/common/sheva_rules.json"
   },
   "nusach": {
     "ashkenaz": {
@@ -694,7 +708,20 @@
       "shir_shel_yom_thursday": "assets/prayers/shacharit/sof_hatfila/nusach/edot_mizrach/shir_shel_yom_thursday.json",
       "shir_shel_yom_friday": "assets/prayers/shacharit/sof_hatfila/nusach/edot_mizrach/shir_shel_yom_friday.json",
       "uva_letzion": "assets/prayers/shacharit/acharei_amidah/nusach/edot_mizrach/uva_letzion.json",
-      "sefirat_haomer_ana_bekoach": "assets/prayers/maariv/sefirat_haomer/nusach/edot_mizrach/sefirat_haomer_ana_bekoach.json"
+      "sefirat_haomer_ana_bekoach": "assets/prayers/maariv/sefirat_haomer/nusach/edot_mizrach/sefirat_haomer_ana_bekoach.json",
+      "shalom_aleichem": "assets/prayers/home/nusach/edot_mizrach/shalom_aleichem.json",
+      "eshet_chayil": "assets/prayers/home/nusach/edot_mizrach/eshet_chayil.json",
+      "birkat_habanim": "assets/prayers/home/nusach/edot_mizrach/birkat_habanim.json",
+      "challah_rules": "assets/prayers/home/nusach/edot_mizrach/challah_rules.json",
+      "challah_blessing": "assets/prayers/home/nusach/edot_mizrach/challah_blessing.json",
+      "challah_declaration": "assets/prayers/home/nusach/edot_mizrach/challah_declaration.json",
+      "lightning_rules": "assets/prayers/home/nusach/edot_mizrach/lightning_rules.json",
+      "hagomel_rules": "assets/prayers/home/nusach/edot_mizrach/hagomel_rules.json",
+      "hagomel_blessing": "assets/prayers/home/nusach/edot_mizrach/hagomel_blessing.json",
+      "sheva_erusin": "assets/prayers/home/nusach/edot_mizrach/sheva_erusin.json",
+      "sheva_blessings": "assets/prayers/home/nusach/edot_mizrach/sheva_blessings.json",
+      "sheva_eshkachech": "assets/prayers/home/nusach/edot_mizrach/sheva_eshkachech.json",
+      "sheva_rules": "assets/prayers/home/nusach/edot_mizrach/sheva_rules.json"
     },
     "sfard": {
       "ahavat_olam": "assets/prayers/shared_global/nusach/sfard/ahavat_olam.json",
@@ -872,6 +899,18 @@
     "tikkun_haklali_closing": "assets/prayers/templates/home/tikkun_haklali_closing.json",
     "tikkun_chatzot_edot_mizrach": "assets/prayers/templates/home/tikkun_chatzot_edot_mizrach.json",
     "tikkun_chatzot_ashkenaz": "assets/prayers/templates/home/tikkun_chatzot_ashkenaz.json",
-    "tikkun_chatzot_sfard": "assets/prayers/templates/home/tikkun_chatzot_sfard.json"
+    "tikkun_chatzot_sfard": "assets/prayers/templates/home/tikkun_chatzot_sfard.json",
+    "hafrashat_challah_ashkenaz": "assets/prayers/templates/home/hafrashat_challah_ashkenaz.json",
+    "hafrashat_challah_sfard": "assets/prayers/templates/home/hafrashat_challah_sfard.json",
+    "hafrashat_challah_edot_mizrach": "assets/prayers/templates/home/hafrashat_challah_edot_mizrach.json",
+    "lightning_ashkenaz": "assets/prayers/templates/home/lightning_ashkenaz.json",
+    "lightning_sfard": "assets/prayers/templates/home/lightning_sfard.json",
+    "lightning_edot_mizrach": "assets/prayers/templates/home/lightning_edot_mizrach.json",
+    "hagomel_ashkenaz": "assets/prayers/templates/home/hagomel_ashkenaz.json",
+    "hagomel_sfard": "assets/prayers/templates/home/hagomel_sfard.json",
+    "hagomel_edot_mizrach": "assets/prayers/templates/home/hagomel_edot_mizrach.json",
+    "sheva_brachot_ashkenaz": "assets/prayers/templates/home/sheva_brachot_ashkenaz.json",
+    "sheva_brachot_sfard": "assets/prayers/templates/home/sheva_brachot_sfard.json",
+    "sheva_brachot_edot_mizrach": "assets/prayers/templates/home/sheva_brachot_edot_mizrach.json"
   }
 }

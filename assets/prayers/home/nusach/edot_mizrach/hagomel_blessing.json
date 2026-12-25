@@ -1,0 +1,52 @@
+{
+  "id": "hagomel_blessing",
+  "sections": [
+    {
+      "text": "לפני הברכה אומרים:",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": "אוֹדֶה יְהֹוָה בְּכָל־לֵבָב בְּסוֹד יְשָׁרִים וְעֵדָֽה:",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": "ומברכים:",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": [
+        "בָּרוּךְ אַתָּה יְהֹוָה, אֱלֹהֵֽינוּ מֶֽלֶךְ הָעוֹלָם,",
+        "הַגּוֹמֵל לְחַיָּבִים טוֹבוֹת, שֶׁגְּמָלַֽנִי כָּל־טוּב:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": "הקהל עונים:",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": "אָמֵן. הָאֵל שֶׁגְּמָלְךָ כָּל־טוּב, הוּא יִגְמָלְךָ כָּל־טוּב סֶֽלָה:",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": "והמברך עונה:",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": "אָמֵן כֵּן יְהִי רָצוֹן:",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

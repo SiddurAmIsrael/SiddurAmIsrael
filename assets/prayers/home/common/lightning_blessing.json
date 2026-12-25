@@ -1,0 +1,18 @@
+{
+  "id": "lightning_blessing",
+  "sections": [
+    {
+      "text": [
+        "בָּרוּךְ אַתָּה יְהֹוָה, אֱלֹהֵֽינוּ מֶלֶךְ הָעוֹלָם, עוֹשֶׂה מַעֲשֵׂה בְרֵאשִׁית:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": "ראה ברק ושמע רעם כאחד – מברך ברכה זו בלבד.",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    }
+  ]
+}
