@@ -347,5 +347,16 @@ void main() {
             contains('וצונו לישב בסכה'));
       }
     });
+
+    test('no Shehecheyanu on the last nights of Pesach, abroad as well',
+        () async {
+      const both = 'בליל שביעי של פסח ובחול גם בליל שמיני אין מברכים שהחיינו';
+      for (final nusach in nuscachim) {
+        expect(await prayer('yom_tov_kiddush_$nusach', nusach), contains(both));
+      }
+      for (final nusach in ['ashkenaz', 'sfard']) {
+        expect(await prayer('candle_lighting_$nusach', nusach), contains(both));
+      }
+    });
   });
 }

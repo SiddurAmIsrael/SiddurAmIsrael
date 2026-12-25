@@ -10,7 +10,8 @@
       ],
       "condition_flags": [],
       "exclude_flags": [
-        "ein_kohanim"
+        "ein_kohanim",
+        "no_nesiat_kapayim"
       ]
     },
     {
@@ -20,7 +21,8 @@
       ],
       "condition_flags": [],
       "exclude_flags": [
-        "ein_kohanim"
+        "ein_kohanim",
+        "no_nesiat_kapayim"
       ]
     },
     {
@@ -40,7 +42,8 @@
       ],
       "condition_flags": [],
       "exclude_flags": [
-        "ein_kohanim"
+        "ein_kohanim",
+        "no_nesiat_kapayim"
       ]
     },
     {
@@ -60,7 +63,8 @@
       ],
       "condition_flags": [],
       "exclude_flags": [
-        "ein_kohanim"
+        "ein_kohanim",
+        "no_nesiat_kapayim"
       ]
     },
     {

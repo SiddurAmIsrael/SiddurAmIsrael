@@ -3,16 +3,6 @@
   "name": "ברכת המזון",
   "segments": [
     {
-      "segment_id": "inline_toggle_meal_type",
-      "condition_flags": [],
-      "exclude_flags": []
-    },
-    {
-      "segment_id": "inline_toggle_zimmun",
-      "condition_flags": [],
-      "exclude_flags": []
-    },
-    {
       "segment_id": "bhm_shir_hamaalot",
       "condition_flags": [
         "birkat_festive_psalm"
@@ -26,6 +16,16 @@
         "birkat_festive_psalm"
       ],
       "optional": true
+    },
+    {
+      "segment_id": "inline_toggle_meal_type",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "inline_toggle_zimmun",
+      "condition_flags": [],
+      "exclude_flags": []
     },
     {
       "segment_id": "bhm_zimmun_open",

@@ -3,8 +3,10 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:siddur_am_israel_chai/domain/entities/assembled_segment.dart';
+import 'package:siddur_am_israel_chai/domain/entities/prayer_search.dart';
 import 'package:siddur_am_israel_chai/domain/entities/reading_position.dart';
 import 'package:siddur_am_israel_chai/domain/services/service_time_resolver.dart';
+import 'package:siddur_am_israel_chai/presentation/constants/prayer_sections.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/compass/compass_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
@@ -18,113 +20,15 @@ import 'package:siddur_am_israel_chai/presentation/widgets/section_progress.dart
 import 'package:siddur_am_israel_chai/presentation/widgets/section_stepper.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/settings_reminder_banner.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/today_card.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/words_finder.dart';
 
 // ── Group accordion config ────────────────────────────────────────────────────
-
-const _groupTitles = <String, String>{
-  'chazarat_hashatz': 'חזרת הש״ץ',
-  'ketoret_group': 'פרשת הקטורת',
-  'pitum_group': 'פטום הקטורת',
-  'eizehu_group': 'איזהו מקומן',
-  'tachanun': 'תחנון',
-  'zimmun': 'זימון',
-  'selichot_bahab': 'סליחות בה״ב',
-};
 
 // Group accordions that open by default (the user can still collapse them).
 const _defaultOpenGroups = <String>{'tachanun'};
 
-// Titles for nested sub-accordions rendered INSIDE a group accordion.
-const _subGroupTitles = <String, String>{'vidui': 'וידוי וי״ג מידות'};
-
 // Sub-accordions that open by default. Those absent here start collapsed.
 const _subGroupDefaultOpen = <String>{};
-
-// ── Nav anchors ───────────────────────────────────────────────────────────────
-// Defines WHICH segments appear as nav list items and with what label.
-// Only entries matching (segmentId + occurrence index) produce a nav item.
-// Segments appear in the nav list in the order they occur in the assembled
-// prayer — this list only determines which ones are included and their labels.
-
-class _NavSpec {
-  const _NavSpec(
-    this.segmentId,
-    this.label, {
-    this.occurrence = 0,
-    this.group = '',
-  });
-  final String segmentId;
-  final String label;
-  final int occurrence; // 0 = first occurrence, 1 = second, …
-  // When non-empty, only the FIRST matching spec in this group creates a nav
-  // entry. Use to handle mutually-exclusive anchors (e.g. psalm_030 vs hodu
-  // both map to "פסוקי דזמרה" but only whichever appears first fires).
-  final String group;
-}
-
-const _navSpecs = <_NavSpec>[
-  // ── Lifnei HaTfila ──────────────────────────────────────────────────────
-  _NavSpec('modeh_ani', 'השכמת הבוקר'),
-  _NavSpec('birkat_tzitzit_gadol', 'סדר לבישת ציצית'),
-  _NavSpec('seder_tefillin', 'סדר הנחת תפילין'),
-  _NavSpec('birkot_hashachar_header', 'ברכות השחר'),
-  _NavSpec('akeidah', 'פרשת העקידה'),
-  _NavSpec('korbanot_eizehu_header', 'איזהו מקומן'),
-  _NavSpec('korbanot_conclusion', 'רבי ישמעאל'),
-  _NavSpec('kaddish_derabanan_header', 'קדיש דרבנן'),
-  // ── Pesukei DeZimra ─────────────────────────────────────────────────────
-  // Ashkenaz starts with psalm_030; Sfard/EM starts with hodu.
-  // group:'pezimra_start' ensures only the first one found fires.
-  _NavSpec('psalm_030', 'פסוקי דזמרה', group: 'pezimra_start'),
-  _NavSpec('hodu', 'פסוקי דזמרה', group: 'pezimra_start'),
-  _NavSpec('baruch_sheamar', 'ברוך שאמר'),
-  _NavSpec('ashrei', 'אשרי יושבי ביתך'), // 1st = pesukei dezimra
-  _NavSpec('yishtabach', 'ישתבח'),
-  // ── Birkot Kriat Shema ──────────────────────────────────────────────────
-  _NavSpec('yotzer_or', 'יוצר אור'),
-  _NavSpec('shema', 'קריאת שמע'),
-  // ── Amidah (one entry for entire amidah) ────────────────────────────────
-  _NavSpec('amidah_intro', 'עמידה'),
-  // ── Chazarat HaShatz (inside accordion) ─────────────────────────────────
-  _NavSpec('kedushah', 'קדושה'),
-  _NavSpec('modim_derabanan', 'מודים דרבנן'),
-  _NavSpec('birkat_kohanim', 'ברכת כהנים'),
-  // ── Post-amidah ─────────────────────────────────────────────────────────
-  _NavSpec('selichot_header', 'סליחות'),
-  _NavSpec('tachanun_header', 'תחנון'),
-  // Hallel — full or half; only whichever is said fires (mutually exclusive).
-  _NavSpec('hallel', 'הלל', group: 'hallel'),
-  _NavSpec('hallel_half', 'הלל', group: 'hallel'),
-  _NavSpec('kriat_hatorah_hotzaah', 'קריאת התורה'),
-  _NavSpec('ashrei', 'אשרי', occurrence: 1), // 2nd = after musaf
-  // שיר של יום — exactly one day-variant fires per service.
-  _NavSpec('shir_shel_yom_sunday', 'שיר של יום'),
-  _NavSpec('shir_shel_yom_monday', 'שיר של יום'),
-  _NavSpec('shir_shel_yom_tuesday', 'שיר של יום'),
-  _NavSpec('shir_shel_yom_wednesday', 'שיר של יום'),
-  _NavSpec('shir_shel_yom_thursday', 'שיר של יום'),
-  _NavSpec('shir_shel_yom_friday', 'שיר של יום'),
-  _NavSpec('shir_shel_yom_shabbat', 'שיר של יום'),
-  // ── Sof HaTfila ─────────────────────────────────────────────────────────
-  _NavSpec('musaf_header', 'מוסף'),
-  _NavSpec('ein_keloheinu', 'אין כאלקינו'),
-  _NavSpec('aleinu', 'עלינו לשבח'),
-  _NavSpec('ladavid', 'לדוד ה׳'),
-];
-
-/// Finds the matching nav spec for [id] at [occurrence], respecting group
-/// exclusivity via [satisfiedGroups] (mutates it when a group fires).
-_NavSpec? _findNavSpec(String id, int occurrence, Set<String> satisfiedGroups) {
-  for (final spec in _navSpecs) {
-    if (spec.segmentId != id || spec.occurrence != occurrence) continue;
-    if (spec.group.isNotEmpty && satisfiedGroups.contains(spec.group)) {
-      return null; // another spec in this group already fired
-    }
-    if (spec.group.isNotEmpty) satisfiedGroups.add(spec.group);
-    return spec;
-  }
-  return null;
-}
 
 // ── PrayerScreen ─────────────────────────────────────────────────────────────
 
@@ -135,9 +39,13 @@ class PrayerScreen extends ConsumerStatefulWidget {
     required this.contentProvider,
     this.service,
     this.onOpenSettings,
+    this.openAt,
   });
 
   final String title;
+
+  /// Opens at this place instead of at the beginning.
+  final PrayerPlace? openAt;
 
   /// The daily service this screen shows, when applicable. Drives the
   /// prayer-time notes (Sof zman Shema/Tefila, tzeit/chatzot). Null for the
@@ -171,7 +79,7 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> {
     super.initState();
     _scrollController.addListener(_updateProgress);
     final service = widget.service;
-    if (service == null) return;
+    if (service == null || widget.openAt != null) return;
     final saved = ref
         .read(readingRepositoryProvider)
         .prayerPosition(service.name);
@@ -190,7 +98,11 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> {
   /// Remembers the place in a daily prayer; reaching the end forgets it.
   bool _onScrollEnd(ScrollEndNotification n) {
     final service = widget.service;
-    if (service == null || n.metrics.axis != Axis.vertical || n.depth != 0) {
+    // A look at a searched place does not move the reader's bookmark.
+    if (service == null ||
+        widget.openAt != null ||
+        n.metrics.axis != Axis.vertical ||
+        n.depth != 0) {
       return false;
     }
     final fraction = _fraction;
@@ -244,8 +156,12 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> {
             _scrollController.position.hasContentDimensions
         ? _scrollController.offset
         : 0.0;
+    final isFirst = _lastSegments == null;
     _lastSegments = segments;
-    _cachedItems = _buildListItems(segments, widget.service);
+    _cachedItems = _buildListItems(segments, widget.service, _target);
+    if (isFirst && widget.openAt != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _openAtPlace());
+    }
     _cachedNavEntries = _buildNavEntries(_cachedItems!);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _updateProgress();
@@ -261,6 +177,26 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> {
         }
       });
     }
+  }
+
+  late final _target =
+      widget.openAt == null ? null : _Target(widget.openAt!);
+
+  /// Shows the searched words a little below the header.
+  Future<void> _openAtPlace() async {
+    final target = _target!;
+    target.expand?.call();
+    // An accordion first has to open, and the page to reach its full height.
+    await Future<void>.delayed(const Duration(milliseconds: 350));
+    if (!mounted) return;
+    final box = target.key.currentContext?.findRenderObject();
+    if (box is! RenderBox || !box.attached) return;
+    _scrollController.jumpTo(
+      offsetOfWords(
+        box,
+        target.place.words,
+      ).clamp(0.0, _scrollController.position.maxScrollExtent),
+    );
   }
 
   /// Scroll offset that brings [entry] right below the pinned header, or null
@@ -558,6 +494,7 @@ class _ReaderToolbar extends StatelessWidget {
 List<_ListItem> _buildListItems(
   List<AssembledSegment> segments,
   PrayerService? service,
+  _Target? target,
 ) {
   final items = <_ListItem>[];
   final counts = <String, int>{};
@@ -581,7 +518,7 @@ List<_ListItem> _buildListItems(
         grouped.add(segments[i]);
         i++;
       }
-      final title = _groupTitles[gid] ?? gid;
+      final title = groupTitles[gid] ?? gid;
       items.add(
         _GroupItem(
           groupId: gid,
@@ -590,6 +527,7 @@ List<_ListItem> _buildListItems(
           counts: counts,
           satisfiedGroups: satisfiedGroups,
           itemIndex: groupStartIdx,
+          target: target,
           // totalItems placeholder — filled after full list is built
         ),
       );
@@ -610,10 +548,16 @@ List<_ListItem> _buildListItems(
       }
       final occ = counts[seg.id] ?? 0;
       counts[seg.id] = occ + 1;
-      final spec = _findNavSpec(seg.id, occ, satisfiedGroups);
-      final key = spec != null ? GlobalKey() : null;
+      final spec = findPrayerSection(seg.id, occ, satisfiedGroups);
+      final isTarget = target?.isAt(seg.id, occ) ?? false;
+      final key = isTarget
+          ? target!.key
+          : spec != null
+          ? GlobalKey()
+          : null;
       items.add(
         _SegmentItem(
+          startsOpen: isTarget,
           segment: seg,
           navKey: key,
           navLabel: spec?.label,
@@ -647,6 +591,20 @@ List<_NavEntry> _buildNavEntries(List<_ListItem> items) {
   return entries;
 }
 
+/// The searched place the prayer opens at.
+class _Target {
+  _Target(this.place);
+
+  final PrayerPlace place;
+  final GlobalKey key = GlobalKey();
+
+  /// Opens the accordion the place is in.
+  VoidCallback? expand;
+
+  bool isAt(String segmentId, int occurrence) =>
+      segmentId == place.segmentId && occurrence == place.occurrence;
+}
+
 // ── Abstract list item ────────────────────────────────────────────────────────
 
 abstract class _ListItem {
@@ -662,9 +620,11 @@ class _SegmentItem extends _ListItem {
     required this.navKey,
     required this.navLabel,
     required this.itemIndex,
+    this.startsOpen = false,
   });
 
   final AssembledSegment segment;
+  final bool startsOpen;
   final GlobalKey? navKey;
   final String? navLabel;
   final int itemIndex;
@@ -685,7 +645,7 @@ class _SegmentItem extends _ListItem {
 
   @override
   Widget build(BuildContext context) =>
-      PrayerTextWidget(key: navKey, segment: segment);
+      PrayerTextWidget(key: navKey, segment: segment, startsOpen: startsOpen);
 }
 
 // ── Prayer-time note item ─────────────────────────────────────────────────────
@@ -808,6 +768,7 @@ class _GroupItem extends _ListItem {
     required Map<String, int> counts,
     required Set<String> satisfiedGroups,
     required this.itemIndex,
+    this.target,
   }) : _key = GlobalKey(),
        _controller = ExpansibleController() {
     // Scan children for nav anchors; update the shared occurrence counter.
@@ -819,9 +780,14 @@ class _GroupItem extends _ListItem {
       final occ = counts[seg.id] ?? 0;
       counts[seg.id] = occ + 1;
 
-      final spec = _findNavSpec(seg.id, occ, satisfiedGroups);
+      final isTarget = target?.isAt(seg.id, occ) ?? false;
+      if (isTarget) {
+        target!.expand = _controller.expand;
+        childKeys[i] = target!.key;
+      }
+      final spec = findPrayerSection(seg.id, occ, satisfiedGroups);
       if (spec != null) {
-        final key = GlobalKey();
+        final key = isTarget ? target!.key : GlobalKey();
         childKeys[i] = key;
         entries.add(
           _NavEntry(
@@ -843,6 +809,7 @@ class _GroupItem extends _ListItem {
   final String title;
   final List<AssembledSegment> segments;
   final int itemIndex;
+  final _Target? target;
   final GlobalKey _key;
   final ExpansibleController _controller;
   late final Map<int, GlobalKey> _childKeys;
@@ -860,6 +827,7 @@ class _GroupItem extends _ListItem {
     segments: segments,
     controller: _controller,
     childKeys: _childKeys,
+    targetKey: target?.key,
   );
 }
 
@@ -873,6 +841,7 @@ class _GroupAccordion extends ConsumerStatefulWidget {
     required this.segments,
     required this.controller,
     required this.childKeys,
+    this.targetKey,
   });
 
   final String groupId;
@@ -880,6 +849,7 @@ class _GroupAccordion extends ConsumerStatefulWidget {
   final List<AssembledSegment> segments;
   final ExpansibleController controller;
   final Map<int, GlobalKey> childKeys;
+  final GlobalKey? targetKey;
 
   @override
   ConsumerState<_GroupAccordion> createState() => _GroupAccordionState();
@@ -944,13 +914,15 @@ class _GroupAccordionState extends ConsumerState<_GroupAccordion> {
                     size: 20 * factor,
                   ),
                   const SizedBox(width: 8),
-                  Text(
-                    widget.title,
-                    style: TextStyle(
-                      color: context.colors.primary,
-                      fontSize: 14 * factor,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.4,
+                  Expanded(
+                    child: Text(
+                      widget.title,
+                      style: TextStyle(
+                        color: context.colors.primary,
+                        fontSize: 14 * factor,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.4,
+                      ),
                     ),
                   ),
                   // No hint text — the arrow icon already signals tappability.
@@ -964,6 +936,9 @@ class _GroupAccordionState extends ConsumerState<_GroupAccordion> {
     );
   }
 
+  bool _hasTarget(List<GlobalKey?> keys) =>
+      widget.targetKey != null && keys.contains(widget.targetKey);
+
   /// Builds the group's children, coalescing consecutive segments that share a
   /// non-empty subGroupId into a single nested accordion (e.g. vidui inside
   /// tachanun). Plain segments render as individual [PrayerTextWidget]s.
@@ -975,13 +950,29 @@ class _GroupAccordionState extends ConsumerState<_GroupAccordion> {
       final sub = segs[i].subGroupId;
       if (sub.isNotEmpty) {
         final run = <AssembledSegment>[];
+        final keys = <GlobalKey?>[];
         while (i < segs.length && segs[i].subGroupId == sub) {
           run.add(segs[i]);
+          keys.add(widget.childKeys[i]);
           i++;
         }
-        out.add(_SubGroupAccordion(subGroupId: sub, segments: run));
+        out.add(
+          _SubGroupAccordion(
+            subGroupId: sub,
+            segments: run,
+            keys: keys,
+            startsOpen: _hasTarget(keys),
+          ),
+        );
       } else {
-        out.add(PrayerTextWidget(key: widget.childKeys[i], segment: segs[i]));
+        final key = widget.childKeys[i];
+        out.add(
+          PrayerTextWidget(
+            key: key,
+            segment: segs[i],
+            startsOpen: _hasTarget([key]),
+          ),
+        );
         i++;
       }
     }
@@ -992,14 +983,23 @@ class _GroupAccordionState extends ConsumerState<_GroupAccordion> {
 // ── Nested sub-group accordion ────────────────────────────────────────────────
 // A second-level accordion rendered INSIDE a group accordion (e.g. the
 // "וידוי וי״ג מידות" block inside the open "תחנון" group). Title from
-// [_subGroupTitles]; default open/closed from [_subGroupDefaultOpen]; open
+// [subGroupTitles]; default open/closed from [_subGroupDefaultOpen]; open
 // state persisted under a 'subgroup:<id>' key.
 
 class _SubGroupAccordion extends ConsumerStatefulWidget {
-  const _SubGroupAccordion({required this.subGroupId, required this.segments});
+  const _SubGroupAccordion({
+    required this.subGroupId,
+    required this.segments,
+    required this.keys,
+    required this.startsOpen,
+  });
 
   final String subGroupId;
   final List<AssembledSegment> segments;
+
+  /// One for each segment that is jumped to.
+  final List<GlobalKey?> keys;
+  final bool startsOpen;
 
   @override
   ConsumerState<_SubGroupAccordion> createState() => _SubGroupAccordionState();
@@ -1013,7 +1013,8 @@ class _SubGroupAccordionState extends ConsumerState<_SubGroupAccordion> {
   @override
   void initState() {
     super.initState();
-    final defaultOpen = _subGroupDefaultOpen.contains(widget.subGroupId);
+    final defaultOpen =
+        widget.startsOpen || _subGroupDefaultOpen.contains(widget.subGroupId);
     _expanded =
         defaultOpen || ref.read(expandedSegmentsProvider).contains(_persistKey);
   }
@@ -1021,7 +1022,7 @@ class _SubGroupAccordionState extends ConsumerState<_SubGroupAccordion> {
   @override
   Widget build(BuildContext context) {
     final factor = ref.watch(fontSizeFactorProvider);
-    final title = _subGroupTitles[widget.subGroupId] ?? widget.subGroupId;
+    final title = subGroupTitles[widget.subGroupId] ?? widget.subGroupId;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       child: Theme(
@@ -1052,20 +1053,27 @@ class _SubGroupAccordionState extends ConsumerState<_SubGroupAccordion> {
                   size: 18 * factor,
                 ),
                 const SizedBox(width: 6),
-                Text(
-                  title,
-                  style: TextStyle(
-                    color: context.colors.primary,
-                    fontSize: 13 * factor,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.4,
+                Expanded(
+                  child: Text(
+                    title,
+                    style: TextStyle(
+                      color: context.colors.primary,
+                      fontSize: 13 * factor,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.4,
+                    ),
                   ),
                 ),
               ],
             ),
           ),
           children: [
-            for (final seg in widget.segments) PrayerTextWidget(segment: seg),
+            for (final (i, seg) in widget.segments.indexed)
+              PrayerTextWidget(
+                key: widget.keys[i],
+                segment: seg,
+                startsOpen: widget.startsOpen,
+              ),
           ],
         ),
       ),

@@ -14,6 +14,7 @@ import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.d
 import 'package:siddur_am_israel_chai/presentation/providers/tehillim_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/menu_tile.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/search_button.dart';
 
 /// Today's portions of Tehillim, special selections, the round in progress and
 /// every chapter by number.
@@ -42,7 +43,10 @@ class TehillimScreen extends ConsumerWidget {
     final weekday = HebrewFormatter.dayOfWeekName(date.dayOfWeek);
 
     return Scaffold(
-      appBar: AppBar(title: Text(s.t('tab_tehillim'))),
+      appBar: AppBar(
+        title: Text(s.t('tab_tehillim')),
+        actions: const [SearchButton()],
+      ),
       body: CustomScrollView(
         slivers: [
           SliverPadding(

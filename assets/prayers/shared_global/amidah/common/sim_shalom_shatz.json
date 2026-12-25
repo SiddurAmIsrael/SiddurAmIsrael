@@ -1,0 +1,11 @@
+{
+  "id": "sim_shalom_shatz",
+  "sections": [
+    {
+      "text": "בתענית ציבור שליח הציבור אומר ״שים שלום״ במקום ״שלום רב״.",
+      "is_rubric": true,
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

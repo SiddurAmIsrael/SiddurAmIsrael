@@ -167,7 +167,7 @@ class SettingsScreen extends ConsumerWidget {
     final language = ref.watch(appLanguageProvider);
     final lang = ref.watch(appLanguageEnumProvider);
     final s = ref.watch(appStringsProvider);
-    // Tallit / shaliach tzibbur / kohanim toggles are now inline in the prayer screen.
+    // Tallit / kohanim toggles are now inline in the prayer screen.
 
     return Directionality(
       textDirection: lang.direction,

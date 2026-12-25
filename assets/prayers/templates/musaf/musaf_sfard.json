@@ -13,14 +13,6 @@
       "exclude_flags": []
     },
     {
-      "sub_template_id": "chazarat_hashatz_musaf",
-      "condition_flags": [
-        "with_minyan"
-      ],
-      "exclude_flags": [],
-      "group_id": "chazarat_hashatz"
-    },
-    {
       "sub_template_id": "kaddish_titkabal",
       "condition_flags": [
         "with_minyan"

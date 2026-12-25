@@ -1,6 +1,5 @@
 import 'package:siddur_am_israel_chai/domain/entities/assembled_segment.dart';
 import 'package:siddur_am_israel_chai/domain/entities/blessing_section.dart';
-import 'package:siddur_am_israel_chai/domain/entities/day_flags.dart';
 import 'package:siddur_am_israel_chai/domain/entities/prayer_template.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 import 'package:siddur_am_israel_chai/domain/repositories/i_gra_ssy_repository.dart';
@@ -59,10 +58,7 @@ class PrayerAssembler implements IPrayerAssembler {
     bool inheritedIsToday = false,
   }) async {
     final template = await _repository.loadTemplate(templateId);
-    final contextKeys = [
-      ..._buildContextKeys(userContext),
-      if (inheritedGroupId == DayFlag.chazaratHashatz) DayFlag.chazaratHashatz,
-    ];
+    final contextKeys = _buildContextKeys(userContext);
     final results = <AssembledSegment>[];
 
     for (final entry in template.segments) {

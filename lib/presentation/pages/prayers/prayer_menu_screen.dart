@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:siddur_am_israel_chai/core/utils/hebrew_formatter.dart';
 import 'package:siddur_am_israel_chai/domain/entities/assembled_segment.dart';
+import 'package:siddur_am_israel_chai/domain/entities/prayer_search.dart';
 import 'package:siddur_am_israel_chai/domain/services/service_time_resolver.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/compass/compass_screen.dart';
@@ -13,6 +14,7 @@ import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.da
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/day_timeline_view.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/halachic_header.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/search_button.dart';
 
 FutureProvider<List<AssembledSegment>> _providerFor(PrayerService s) =>
     switch (s) {
@@ -27,6 +29,7 @@ Widget buildPrayerReader(
   PrayerService service,
   String title, {
   VoidCallback? onOpenSettings,
+  PrayerPlace? openAt,
 }) =>
     Directionality(
       textDirection: TextDirection.rtl,
@@ -35,6 +38,7 @@ Widget buildPrayerReader(
         service: service,
         contentProvider: _providerFor(service),
         onOpenSettings: onOpenSettings,
+        openAt: openAt,
       ),
     );
 
@@ -118,6 +122,8 @@ class _Header extends ConsumerWidget {
           ),
         ),
         const SizedBox(width: 12),
+        const SearchButton.filled(),
+        const SizedBox(width: 8),
         IconButton.filled(
           style: IconButton.styleFrom(
             backgroundColor: context.colors.surface,

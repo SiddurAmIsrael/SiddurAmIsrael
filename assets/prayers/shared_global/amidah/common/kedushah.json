@@ -36,28 +36,6 @@
       "text": "יִמְלֹךְ יְהֹוָה לְעוֹלָם אֱלֹהַֽיִךְ צִיּוֹן לְדֹר וָדֹר הַלְלוּיָהּ:",
       "condition_flags": [],
       "exclude_flags": []
-    },
-    {
-      "text": [
-        "אַתָּה קָדוֹשׁ וְשִׁמְךָ קָדוֹשׁ",
-        "וּקְדוֹשִׁים בְּכָל יוֹם יְהַלְלֽוּךָ סֶּֽלָה:"
-      ],
-      "condition_flags": [],
-      "exclude_flags": []
-    },
-    {
-      "text": "בָּרוּךְ אַתָּה יְהֹוָה הָאֵל הַקָּדוֹשׁ:",
-      "condition_flags": [],
-      "exclude_flags": [
-        "aseret_yemei_teshuva"
-      ]
-    },
-    {
-      "text": "בָּרוּךְ אַתָּה יְהֹוָה הַמֶּֽלֶךְ הַקָּדוֹשׁ:",
-      "condition_flags": [
-        "aseret_yemei_teshuva"
-      ],
-      "exclude_flags": []
     }
   ]
 }

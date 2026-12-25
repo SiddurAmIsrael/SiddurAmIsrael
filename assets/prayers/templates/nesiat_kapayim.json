@@ -1,0 +1,25 @@
+{
+  "id": "nesiat_kapayim",
+  "name": "ברכת כהנים",
+  "segments": [
+    {
+      "segment_id": "inline_toggle_kohanim",
+      "condition_flags": [],
+      "exclude_flags": [
+        "no_nesiat_kapayim"
+      ]
+    },
+    {
+      "segment_id": "ein_kohanim_bracha",
+      "condition_flags": [
+        "ein_kohanim"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "birkat_kohanim_bracha",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

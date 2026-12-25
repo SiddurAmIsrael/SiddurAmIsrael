@@ -141,15 +141,15 @@ const _segmentLabels = <String, String>{
   'amidah_conclusion': 'אלקי נצור',
   'yehi_ratzon_pre_elokai': 'יהיו לרצון',
   // ── Chazarat HaShatz ───────────────────────────────────────────────────────
-  'chazarat_hashatz_header': 'חזרת הש״ץ',
-  'kedushah': 'קדושה',
-  'kedushah_musaf': 'קדושה',
-  'kedushah_ledorvador': 'לדור ודור',
-  'modim_derabanan': 'מודים דרבנן',
-  'birkat_kohanim': '',
-  'birkat_kohanim_bracha': 'ברכת כהנים',
-  'elokeinu_velohei_avoteinu': 'אלהינו ואלהי אבותינו',
-  'anenu_shliach_tzibur': 'עננו',
+  // Titled by the accordion they stand in.
+  'kedushah': '',
+  'kedushah_musaf': '',
+  'kedushah_ledorvador': '',
+  'modim_derabanan': '',
+  'birkat_kohanim_bracha': '',
+  'nesiat_kapayim_mincha': '',
+  'sim_shalom_shatz': '',
+  'anenu_shliach_tzibur': '',
   // ── Hallel + Lulav ────────────────────────────────────────────────────────
   'hallel': 'הלל',
   'hallel_half': 'הלל',
@@ -369,7 +369,6 @@ const _segmentLabels = <String, String>{
   'seder_tzitzit_gadol_em': 'עטיפת טלית',
   'ein_kohanim_bracha': '',
   'inline_toggle_tallit_gadol': '',
-  'inline_toggle_shaliach_tzibbur': '',
   'inline_toggle_kohanim': '',
   // ── Birkat HaMazon ───────────────────────────────────────────────────────
   'inline_toggle_meal_type': '',

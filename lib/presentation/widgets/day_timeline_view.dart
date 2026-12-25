@@ -9,7 +9,7 @@ import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 /// Interface-string key of a zman's name.
 String zmanLabelKey(ZmanKind kind) => 'zman_${kind.name}';
 
-IconData _serviceIcon(PrayerService service) => switch (service) {
+IconData serviceIcon(PrayerService service) => switch (service) {
   PrayerService.shacharit => Icons.wb_sunny_outlined,
   PrayerService.mincha => Icons.wb_twilight,
   PrayerService.maariv => Icons.nightlight_outlined,
@@ -178,7 +178,7 @@ class _ServiceCard extends StatelessWidget {
               Row(
                 children: [
                   Icon(
-                    _serviceIcon(mark.service),
+                    serviceIcon(mark.service),
                     color: ink,
                     size: isCurrent ? 30 : 24,
                   ),

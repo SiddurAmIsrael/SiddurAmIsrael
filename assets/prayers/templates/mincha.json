@@ -70,16 +70,6 @@
       "allowed_nusach": []
     },
     {
-      "sub_template_id": "chazarat_hashatz_mincha",
-      "condition_flags": [
-        "with_minyan"
-      ],
-      "exclude_flags": [],
-      "optional": false,
-      "allowed_nusach": [],
-      "group_id": "chazarat_hashatz"
-    },
-    {
       "segment_id": "avinu_malkeinu",
       "condition_flags": [
         "avinu_malkeinu",

@@ -119,7 +119,8 @@ abstract final class DayFlag {
   // The blessing of healing: names of the sick, and the reader's own recovery.
   static const prayForSick = 'pray_for_sick';
   static const prayForRecovery = 'pray_for_recovery';
-  // Set by the assembler inside the reader's repetition.
+  // The Amidah is repeated by the reader (Shacharit, Mincha and Musaf). With a
+  // minyan, what is said only in the repetition stands in its place inside it.
   static const chazaratHashatz = 'chazarat_hashatz';
   // Tikkun Chatzot, set by TikkunChatzot for the night.
   static const tikkunRachel = 'tikkun_rachel';
@@ -393,13 +394,13 @@ abstract final class DayFlag {
   static const yomTovNextShabbat = 'yom_tov_next_shabbat';
 
   // ── Prayer-role flags (user-toggled) ─────────────────────────────────────
-  // is_shaliach_tzibbur: the user is the cantor (shaliach tzibbur).
-  // When set: modim_derabanan is excluded (chazzan says full modim instead).
-  static const isShaliachTzibbur = 'is_shaliach_tzibbur';
-
   // ein_kohanim: there are no kohanim present to duchen.
-  // When set: birkat_kohanim_bracha is replaced by ein_kohanim_bracha.
+  // When set: ein_kohanim_bracha is said by the reader before the verses.
   static const einKohanim = 'ein_kohanim';
+
+  // no_nesiat_kapayim: by custom the kohanim do not bless on weekdays here, so
+  // the reader always says the verses and there is nothing to choose.
+  static const noNesiatKapayim = 'no_nesiat_kapayim';
 
   // ── Birkat HaMazon (meal-context, user-toggled — transient) ───────────────
   // Meal type. regular emits no flag. The three below are injected by the

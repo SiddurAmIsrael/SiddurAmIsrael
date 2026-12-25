@@ -96,19 +96,6 @@ class SettingsRepositoryImpl implements ISettingsRepository {
   Future<void> setWearsTallitGadol(bool value) =>
       _ds.writeWearsTallitGadol(value);
 
-  @override
-  bool getIsShaliachTzibbur() => _ds.readIsShaliachTzibbur();
-
-  @override
-  Future<void> setIsShaliachTzibbur(bool value) =>
-      _ds.writeIsShaliachTzibbur(value);
-
-  @override
-  bool getEinKohanim() => false;
-
-  @override
-  Future<void> setEinKohanim(bool value) => Future.value();
-
   static const _defaultLocationCity = 'jerusalem';
 
   @override

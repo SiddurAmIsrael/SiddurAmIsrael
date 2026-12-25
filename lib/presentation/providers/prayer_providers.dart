@@ -33,6 +33,7 @@ import 'package:siddur_am_israel_chai/domain/services/halachic_calendar_service.
 import 'package:siddur_am_israel_chai/domain/services/i_calendar_flag_provider.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_prayer_assembler.dart';
 import 'package:siddur_am_israel_chai/domain/services/maariv_night.dart';
+import 'package:siddur_am_israel_chai/domain/services/nesiat_kapayim.dart';
 import 'package:siddur_am_israel_chai/domain/services/prayer_assembler.dart';
 import 'package:siddur_am_israel_chai/domain/services/prayer_zmanim_service.dart';
 import 'package:siddur_am_israel_chai/domain/services/service_time_resolver.dart';
@@ -388,17 +389,6 @@ final expandedSegmentsProvider =
   _ExpandedSegmentsNotifier.new,
 );
 
-/// Whether the user wears a tallit gadol (default true).
-/// Used to inject [DayFlag.wearsTallitGadol] into the Shacharit context for
-/// Ashkenaz/Sfard, gating the seder atifat tallit gadol accordion.
-final isShaliachTzibburProvider =
-    NotifierProvider<_PersistentNotifier<bool>, bool>(
-  () => _PersistentNotifier<bool>(
-    read: (r) => r.getIsShaliachTzibbur(),
-    write: (r, v) => r.setIsShaliachTzibbur(v),
-  ),
-);
-
 /// User toggle: "אין כהנים" (no kohanim present).
 /// AutoDispose: resets to false when prayer screen unmounts.
 final einKohanimProvider = StateProvider.autoDispose<bool>((ref) => false);
@@ -421,6 +411,9 @@ final locationModeProvider =
   ),
 );
 
+/// Whether the user wears a tallit gadol (default true).
+/// Used to inject [DayFlag.wearsTallitGadol] into the Shacharit context for
+/// Ashkenaz/Sfard, gating the seder atifat tallit gadol accordion.
 final wearsTallitGadolProvider =
     NotifierProvider<_PersistentNotifier<bool>, bool>(
   () => _PersistentNotifier<bool>(
@@ -622,29 +615,42 @@ List<AssembledSegment> _applyFlowGroups(List<AssembledSegment> segs) {
   return out;
 }
 
-final shacharitProvider = FutureProvider<List<AssembledSegment>>((ref) {
-  final assembler = ref.watch(prayerAssemblerProvider);
+List<String> _kohanimFlags(UserContext context, bool einKohanim) {
+  final isCustom = NesiatKapayim.isWeekdayCustom(
+    nusach: context.nusach,
+    isInIsrael: context.isInIsrael,
+  );
+  return [
+    if (!isCustom) DayFlag.noNesiatKapayim,
+    if (einKohanim || !isCustom) DayFlag.einKohanim,
+  ];
+}
+
+/// The day's context with what applies only at Shacharit.
+final shacharitContextProvider = Provider<UserContext>((ref) {
   final baseCtx = ref.watch(userContextProvider);
   final wearsTallitGadol = ref.watch(wearsTallitGadolProvider);
-  final isShaliachTzibbur = ref.watch(isShaliachTzibburProvider);
   final einKohanim = ref.watch(einKohanimProvider);
   final isMale = baseCtx.gender == Gender.male;
   final extra = [
     DayFlag.serviceShacharit,
-    // Tallit / shaliach tzibbur flags are male-only — women do not wear a
-    // tallit gadol or serve as shaliach tzibbur in Orthodox Halacha.
+    DayFlag.chazaratHashatz,
+    // Male-only — women do not wear a tallit gadol in Orthodox Halacha.
     if (isMale &&
         wearsTallitGadol &&
         (baseCtx.nusach == 'ashkenaz' || baseCtx.nusach == 'sfard'))
       DayFlag.wearsTallitGadol,
-    if (isMale && isShaliachTzibbur) DayFlag.isShaliachTzibbur,
-    if (einKohanim) DayFlag.einKohanim,
+    ..._kohanimFlags(baseCtx, einKohanim),
   ];
-  final ctx = _ctxWithExtraFlags(baseCtx, extra);
-  return assembler.assemble(
-    templateId: 'shacharit_${ctx.nusach}',
-    userContext: ctx,
-  );
+  return _ctxWithExtraFlags(baseCtx, extra);
+});
+
+final shacharitProvider = FutureProvider<List<AssembledSegment>>((ref) {
+  final ctx = ref.watch(shacharitContextProvider);
+  return ref.watch(prayerAssemblerProvider).assemble(
+        templateId: 'shacharit_${ctx.nusach}',
+        userContext: ctx,
+      );
 });
 
 /// The day's context with what applies only at Mincha.
@@ -656,6 +662,7 @@ final minchaContextProvider = Provider<UserContext>((ref) {
     baseCtx,
     [
       DayFlag.serviceMincha,
+      DayFlag.chazaratHashatz,
       if (baseCtx.activeFlags.contains(DayFlag.skipTachanunMincha))
         DayFlag.skipTachanun,
       if (baseCtx.activeFlags.contains('tisha_beav')) 'tisha_beav_mincha',
@@ -675,7 +682,12 @@ final serviceContextProvider = Provider.family<UserContext, PrayerService?>(
 final minchaProvider = FutureProvider<List<AssembledSegment>>(
   (ref) => ref.watch(prayerAssemblerProvider).assemble(
         templateId: 'mincha',
-        userContext: ref.watch(minchaContextProvider),
+        userContext: _ctxWithExtraFlags(ref.watch(minchaContextProvider), [
+          ..._kohanimFlags(
+            ref.watch(minchaContextProvider),
+            ref.watch(einKohanimProvider),
+          ),
+        ]),
       ),
 );
 
