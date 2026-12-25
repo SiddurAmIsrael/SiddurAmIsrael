@@ -183,7 +183,14 @@ A new design, and much more:
 
 ## Screenshots
 
-Portrait, 1320×2868 (iPhone 6.9"), RGB without an alpha channel. The app is iPhone-only, so
+Portrait, RGB without an alpha channel: 1320×2868 for "Dynamic Island (large display)", and the
+same pictures resized to 1206×2622 for "Dynamic Island (medium display)". The app is iPhone-only, so
 no iPad set is needed. Make them with
 `STORE_SHOTS=build/store flutter test test/store_screenshots_test.dart`, again for every
 release that changes the design.
+
+## Header image
+
+[header-he.png](app-store/header-he.png) and [header-en.png](app-store/header-en.png), 3840×1646,
+go under **Header and Search Results → Header**. Optional. Leave **Search Results** empty, so that
+the screenshots are shown there.
