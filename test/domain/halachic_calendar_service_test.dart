@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:siddur_am_israel_chai/core/calendar/hebrew_date.dart';
 import 'package:siddur_am_israel_chai/domain/entities/day_flags.dart';
+import 'package:siddur_am_israel_chai/domain/entities/no_tachanun_reason.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 import 'package:siddur_am_israel_chai/domain/services/halachic_calendar_service.dart';
 
@@ -309,6 +310,43 @@ void main() {
       });
     });
 
+    group('the reason for no Tachanun', () {
+      (NoTachanunReason?, bool) on(int y, int m, int d) {
+        final flags = service.flagsFor(DateTime(y, m, d), ctx).flags;
+        return (
+          NoTachanunReason.among(flags),
+          flags.contains(DayFlag.noTachanunEve),
+        );
+      }
+
+      test('is given with every day that has none, and only then', () {
+        for (var i = 0; i < 800; i++) {
+          final date = DateTime(2026, 9, 1 + i);
+          final f = service.flagsFor(date, ctx);
+          final skips = f.skipTachanun || f.skipTachanunMincha;
+          expect(NoTachanunReason.among(f.flags) != null, skips,
+              reason: '$date');
+          expect(f.flags.where((x) => x.startsWith('no_tachanun_')).length,
+              lessThanOrEqualTo(2));
+        }
+      });
+
+      test('names the day itself', () {
+        expect(on(2026, 12, 25), (NoTachanunReason.erevShabbat, false));
+        expect(on(2024, 12, 27), (NoTachanunReason.chanukah, false)); // Friday
+        expect(on(2025, 1, 30), (NoTachanunReason.roshChodesh, false));
+        expect(on(2025, 4, 11), (NoTachanunReason.nisan, false));
+        expect(on(2025, 4, 15), (NoTachanunReason.cholHamoed, false));
+        expect(on(2025, 6, 4), (NoTachanunReason.sivan, false));
+      });
+
+      test('or the day after it, at Mincha', () {
+        expect(on(2025, 1, 29), (NoTachanunReason.roshChodesh, true));
+        expect(on(2027, 5, 24), (NoTachanunReason.lagBaomer, true));
+        expect(on(2027, 8, 11), (NoTachanunReason.tishaBeav, true));
+      });
+    });
+
     // ── Lamenatzeach ─────────────────────────────────────────────────────────
     group('lamenatzeach', () {
       test('Edot HaMizrach: Chanukah → skip_lamenatzeach', () {
@@ -487,12 +525,32 @@ void main() {
         );
       });
 
-      test('Erev Purim (13 Adar) → erev_purim + fast_day + skip_tachanun', () {
-        // Taanit Esther is the 13th, but erev_purim triggers skip_tachanun
+      test('Taanit Esther has Tachanun at Shacharit, not at Mincha', () {
         final f = service.flagsFor(DateTime(2025, 3, 13), ctx);
-        expect(f.flags, contains(DayFlag.erevPurim));
-        expect(f.flags, contains(DayFlag.fastDay));
-        expect(f.skipTachanun, isTrue);
+        expect(f.isFastDay, isTrue);
+        expect(f.skipTachanun, isFalse);
+        expect(f.skipTachanunMincha, isTrue);
+        expect(NoTachanunReason.among(f.flags), NoTachanunReason.purim);
+        expect(f.flags, contains(DayFlag.noTachanunEve));
+      });
+
+      test('a Taanit Esther brought forward to Thursday keeps it all day', () {
+        // Purim 5784 is Sunday, 24 March 2024; the fast is on the 21st.
+        final f = service.flagsFor(DateTime(2024, 3, 21), ctx);
+        expect(f.isFastDay, isTrue);
+        expect(f.skipTachanun, isFalse);
+        expect(f.skipTachanunMincha, isFalse);
+      });
+
+      test('14 and 15 Adar have none, whichever day is kept', () {
+        for (final purim in PurimDate.values) {
+          final user = ctx.copyWith(purimDate: purim);
+          for (final day in [14, 15]) {
+            // 5786: 14 Adar is Tuesday, 3 March 2026.
+            final f = service.flagsFor(DateTime(2026, 3, day - 11), user);
+            expect(f.skipTachanun, isTrue, reason: '$purim $day');
+          }
+        }
       });
     });
 

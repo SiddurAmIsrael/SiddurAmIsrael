@@ -20,6 +20,7 @@ import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/settings/reminders_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/settings/sick_prayer_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/device_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_dimens.dart';
@@ -120,12 +121,20 @@ String _havdalahLabel(AppStrings s, HavdalahTime time) => switch (time) {
           .replaceFirst('{count}', '${time.minutesAfterSunset}'),
     };
 
-/// Opens the mail app; without one, copies the address.
-Future<void> _writeToUs(BuildContext context, AppStrings s) async {
+/// Opens the mail app; without one, copies the address. The subject names the
+/// version and the nusach, which are needed to find the text in question.
+Future<void> _writeToUs(
+    BuildContext context, WidgetRef ref, AppStrings s) async {
   final messenger = ScaffoldMessenger.of(context);
+  final nusach = ref.read(nusachProvider);
+  final version = await ref.read(appInfoProvider).version();
+  final subject = s
+      .t('contact_subject')
+      .replaceFirst('{version}', version ?? '?')
+      .replaceFirst('{nusach}', s.t('nusach_$nusach'));
   var opened = false;
   try {
-    opened = await launchUrl(AppConfig.contactUri(s.t('contact_subject')));
+    opened = await launchUrl(AppConfig.contactUri(subject));
   } on Exception {
     // No mail app is set up.
   }
@@ -408,7 +417,7 @@ class SettingsScreen extends ConsumerWidget {
                   side: BorderSide(color: context.colors.primary),
                   minimumSize: const Size.fromHeight(44),
                 ),
-                onPressed: () => _writeToUs(context, s),
+                onPressed: () => _writeToUs(context, ref, s),
               ),
             ),
             Padding(

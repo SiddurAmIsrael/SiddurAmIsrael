@@ -1,0 +1,11 @@
+{
+  "id": "yt_day_note",
+  "sections": [
+    {
+      "text": "כשיום טוב חל בשבת אומרים תחילה את פסוקי השבת:",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    }
+  ]
+}

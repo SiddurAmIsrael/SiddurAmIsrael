@@ -33,6 +33,8 @@ the person praying. All texts ship inside the app; nothing is collected or sent.
 - Night: bedtime Shema, Tikkun Chatzot with the parts said on that night, Kiddush Levana.
 - Shabbat: separating challah, candle lighting, Friday night (Shalom Aleichem, Eshet Chayil,
   blessing the children, Kiddush), day Kiddush, Havdalah.
+- Yom Tov: Eruv Tavshilin, night Kiddush (with Rosh Hashanah and Motzaei Shabbat), day
+  Kiddush, Leshev BaSukkah.
 - Occasions: Tefilat HaDerech, lightning and thunder, HaGomel, Sheva Berachot.
 
 **Tehillim**
@@ -200,7 +202,7 @@ Jerusalem and 20 elsewhere.
 
 ## Limitations
 
-- The prayers of Shabbat and Yom Tov are not included, nor is the Yom Tov Kiddush.
+- The prayers of Shabbat and Yom Tov are not included.
 - On Tisha B'Av, Nachem is said at Mincha, but Kinot and the shortened Shacharit are missing.
 - With GPS, being in Eretz Yisrael is decided by a rectangle that also covers nearby areas
   across the borders. Choosing a city is exact.
@@ -212,7 +214,7 @@ Jerusalem and 20 elsewhere.
 Comments and corrections: [admin@sidduramisrael.com](mailto:admin@sidduramisrael.com).
 
 - Tehillim: the source and licence are shown at the bottom of the Tehillim screen.
-- Candle lighting, Friday night, Kiddush, Havdalah, bedtime Shema, Kiddush Levana and the
+- Candle lighting, Friday night, Kiddush, Eruv Tavshilin, Havdalah, bedtime Shema, Kiddush Levana and the
   blessings for occasions: based on the
   *Metsudah Siddur* (1981) and other siddurim digitised by [Sefaria](https://www.sefaria.org),
   CC BY. Vocalisation and layout were edited.

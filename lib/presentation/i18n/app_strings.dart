@@ -530,10 +530,10 @@ const Map<String, Map<String, String>> _table = {
     'fr': 'Après le repas',
   },
   'group_shabbat': {
-    'he': 'שבת וחג',
-    'en': 'Shabbat and Yom Tov',
-    'ru': 'Шабат и праздники',
-    'fr': 'Chabbat et fêtes',
+    'he': 'שבת',
+    'en': 'Shabbat',
+    'ru': 'Шабат',
+    'fr': 'Chabbat',
   },
   'group_night': {
     'he': 'לילה',
@@ -1154,10 +1154,10 @@ const Map<String, Map<String, String>> _table = {
     'fr': 'Envoyer remarques et suggestions',
   },
   'contact_subject': {
-    'he': 'הערה על סידור עם ישראל',
-    'en': 'A comment on Siddur Am Israel',
-    'ru': 'Замечание о «Сидур Ам Исраэль»',
-    'fr': 'Remarque sur Siddur Am Israel',
+    'he': 'הערה על סידור עם ישראל · גרסה {version} · נוסח {nusach}',
+    'en': 'Siddur Am Israel: a comment · version {version} · {nusach}',
+    'ru': 'Сидур Ам Исраэль: замечание · версия {version} · {nusach}',
+    'fr': 'Siddur Am Israel : remarque · version {version} · {nusach}',
   },
   'contact_copied': {
     'he': 'לא נמצאה אפליקציית דואר. הכתובת הועתקה.',
@@ -1170,6 +1170,66 @@ const Map<String, Map<String, String>> _table = {
     'en': 'Outside Israel, not before nightfall (8.5 degrees)',
     'ru': 'За пределами Израиля – не раньше выхода звёзд (8,5°)',
     'fr': 'Hors d\'Israël, pas avant la sortie des étoiles (8,5°)',
+  },
+  'group_yom_tov': {
+    'he': 'יום טוב',
+    'en': 'Yom Tov',
+    'ru': 'Праздники',
+    'fr': 'Fêtes',
+  },
+  'group_yom_tov_note': {
+    'he': 'בחגים',
+    'en': 'On the festivals',
+    'ru': 'В праздники',
+    'fr': 'Aux fêtes',
+  },
+  'eruv_tavshilin': {
+    'he': 'עירוב תבשילין',
+    'en': 'Eruv Tavshilin',
+    'ru': 'Эрув тавшилин',
+    'fr': 'Erouv Tavchilin',
+  },
+  'eruv_tavshilin_sub': {
+    'he': 'בערב יום טוב, כשיום טוב חל ביום שישי',
+    'en': 'Before Yom Tov, when it falls on Friday',
+    'ru': 'Накануне праздника, если он выпадает на пятницу',
+    'fr': 'La veille de la fête, si elle tombe un vendredi',
+  },
+  'yom_tov_kiddush': {
+    'he': 'ליל יום טוב וקידוש',
+    'en': 'Yom Tov night Kiddush',
+    'ru': 'Кидуш праздничного вечера',
+    'fr': 'Kiddouch du soir de fête',
+  },
+  'yom_tov_kiddush_sub': {
+    'he': 'שלוש רגלים, ראש השנה ומוצאי שבת',
+    'en': 'Festivals, Rosh Hashanah and Motzaei Shabbat',
+    'ru': 'Праздники, Рош а-Шана и исход Шабата',
+    'fr': 'Fêtes, Roch Hachana et sortie de Chabbat',
+  },
+  'yom_tov_kiddush_day': {
+    'he': 'קידוש יום טוב ביום',
+    'en': 'Yom Tov day Kiddush',
+    'ru': 'Дневной праздничный кидуш',
+    'fr': 'Kiddouch du jour de fête',
+  },
+  'yom_tov_kiddush_day_sub': {
+    'he': 'לפני סעודת היום',
+    'en': 'Before the day meal',
+    'ru': 'Перед дневной трапезой',
+    'fr': 'Avant le repas du jour',
+  },
+  'sukkah_blessing': {
+    'he': 'לישב בסוכה',
+    'en': 'Leshev BaSukkah',
+    'ru': 'Лейшев ба-сука',
+    'fr': 'Lechev Bassouka',
+  },
+  'sukkah_blessing_sub': {
+    'he': 'לפני הסעודה בסוכה',
+    'en': 'Before a meal in the sukkah',
+    'ru': 'Перед трапезой в суке',
+    'fr': 'Avant un repas dans la soucca',
   },
 };
 

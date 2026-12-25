@@ -1,0 +1,31 @@
+{
+  "id": "yom_tov_kiddush_day_edot_mizrach",
+  "name": "קידוש יום טוב ביום",
+  "segments": [
+    {
+      "segment_id": "yt_day_note",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kiddush_day_verses",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "yt_day_verses",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kiddush_day_bracha",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "yt_day_sukkah",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

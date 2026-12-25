@@ -75,6 +75,31 @@ class BerachotScreen extends ConsumerWidget {
       ],
     ),
     (
+      'group_yom_tov',
+      [
+        (
+          'eruv_tavshilin',
+          Icons.egg_outlined,
+          commonPrayerProvider('eruv_tavshilin'),
+        ),
+        (
+          'yom_tov_kiddush',
+          Icons.wine_bar_outlined,
+          nusachPrayerProvider('yom_tov_kiddush'),
+        ),
+        (
+          'yom_tov_kiddush_day',
+          Icons.wb_sunny_outlined,
+          nusachPrayerProvider('yom_tov_kiddush_day'),
+        ),
+        (
+          'sukkah_blessing',
+          Icons.cottage_outlined,
+          commonPrayerProvider('sukkah_blessing'),
+        ),
+      ],
+    ),
+    (
       'group_occasions',
       [
         (
