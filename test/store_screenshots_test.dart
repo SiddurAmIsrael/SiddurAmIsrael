@@ -124,6 +124,20 @@ void main() {
       settings: {},
       open: (tester, _) => openTab(tester, 3),
     ),
+    (
+      name: '8_search',
+      he: 'חיפוש בתפילות\nובתהילים',
+      en: 'Search the prayers\nand Tehillim',
+      now: thursday,
+      settings: {},
+      open: (tester, _) async {
+        await openTab(tester, 0);
+        await tester.tap(find.byIcon(Icons.search));
+        await settle(tester);
+        await tester.tap(find.text('מודים'));
+        await settle(tester);
+      },
+    ),
   ];
 
   for (final isHebrew in [true, false]) {
