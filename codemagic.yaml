@@ -117,11 +117,14 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
-        # Uploads to TestFlight AND submits for App Store review; the version
+        # Uploads the build AND submits it for App Store review; the version
         # is released automatically once Apple approves (AFTER_APPROVAL).
         # If Apple flags missing metadata (e.g. What's New), complete it in
         # App Store Connect — the submitted build stays attached.
-        submit_to_testflight: true
+        # Internal testers get every upload anyway. "true" would also ask Apple
+        # to review it for external testers, which needs contact details in
+        # App Store Connect and, without them, stops the store submission too.
+        submit_to_testflight: false
         submit_to_app_store: true
         release_type: AFTER_APPROVAL
       email:
@@ -221,7 +224,10 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
-        submit_to_testflight: true
+        # Internal testers get every upload anyway. "true" would also ask Apple
+        # to review it for external testers, which needs contact details in
+        # App Store Connect and, without them, stops the store submission too.
+        submit_to_testflight: false
         submit_to_app_store: false
       email:
         recipients:
