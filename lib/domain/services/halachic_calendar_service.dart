@@ -473,7 +473,8 @@ class HalachicCalendarService implements ICalendarFlagProvider {
     // mashiv_haruach: 22 Tishrei (Shemini Atzeret) through 14 Nisan (Erev Pesach)
     if (_isMashivHaruachPeriod(m, d)) f.add(DayFlag.mashivHaruach);
 
-    // tal_umatar: Israel from 7 Cheshvan; Diaspora from Dec 4/5; both through 14 Nisan
+    // tal_umatar: Israel from 7 Cheshvan; elsewhere from the night
+    // before Dec 5/6; both through 14 Nisan (O.C. 117:1)
     if (_isTalUmatarPeriod(m, d, date, ctx.isInIsrael)) f.add(DayFlag.talUmatar);
 
     // tisha_beav
@@ -488,9 +489,8 @@ class HalachicCalendarService implements ICalendarFlagProvider {
   }
 
   bool _isTalUmatarPeriod(int m, int d, DateTime date, bool inIsrael) {
-    // Summer months: no tal u'matar
-    if (m >= JewishDate.IYAR && m < JewishDate.TISHREI) return false;
-    if (m == JewishDate.TISHREI && d < 22) return false;
+    // From Iyar through Tishrei there is no tal u'matar anywhere.
+    if (m >= JewishDate.IYAR && m <= JewishDate.TISHREI) return false;
     // Ends before 15 Nisan
     if (m == JewishDate.NISSAN && d >= 15) return false;
 
@@ -499,7 +499,7 @@ class HalachicCalendarService implements ICalendarFlagProvider {
       return true;
     }
 
-    // Diaspora: starts December 4 or 5
+    // Elsewhere: Maariv of December 4 or 5, which is the day after by the date.
     if (date.month == 12) return date.day >= _diasporaTalUmatarStartDay(date.year);
     if (date.month <= 5) return true; // Jan–May: past December start
     return false; // Oct–Nov: before December start
@@ -509,7 +509,7 @@ class HalachicCalendarService implements ICalendarFlagProvider {
     final nextYear = year + 1;
     final nextIsLeap =
         (nextYear % 4 == 0 && nextYear % 100 != 0) || nextYear % 400 == 0;
-    return nextIsLeap ? 5 : 4;
+    return nextIsLeap ? 6 : 5;
   }
 
   // ── 3. Tachanun ───────────────────────────────────────────────────────────

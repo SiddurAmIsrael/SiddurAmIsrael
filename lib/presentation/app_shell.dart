@@ -1,10 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
+import 'package:siddur_am_israel_chai/domain/entities/widget_content.dart';
 import 'package:siddur_am_israel_chai/domain/services/service_time_resolver.dart';
-import 'package:siddur_am_israel_chai/domain/services/widget_schedule.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/berachot/berachot_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/calendar/calendar_screen.dart';
@@ -55,21 +57,42 @@ class _AppShellState extends ConsumerState<AppShell> {
     _lifecycle; // starts listening
     _keepScreenOn(ref.read(keepScreenOnProvider));
     _schedule(ref.read(noticesProvider));
-    _updateWidget(ref.read(widgetZmanimProvider));
+    _updateWidget(ref.read(widgetContentProvider));
+    _widgetTaps = ref.read(zmanimWidgetProvider).taps.listen(
+          _openFromWidget,
+          onError: (Object _) {}, // no widgets on this device
+        );
   }
 
   @override
   void dispose() {
     _lifecycle.dispose();
+    _widgetTaps.cancel();
     super.dispose();
   }
 
   void _schedule(List<Notice> notices) =>
       ref.read(notificationSchedulerProvider).replaceAll(notices);
 
-  void _updateWidget(List<WidgetZman> zmanim) => ref
-      .read(zmanimWidgetProvider)
-      .update(zmanim, place: ref.read(effectiveCityProvider).name);
+  void _updateWidget(WidgetContent content) =>
+      ref.read(zmanimWidgetProvider).update(content);
+
+  late final StreamSubscription<WidgetTarget> _widgetTaps;
+
+  /// The times of the day are above the prayers; the rest is in the calendar.
+  void _openFromWidget(WidgetTarget target) {
+    if (!mounted) return;
+    switch (target) {
+      case WidgetTarget.zmanim:
+        _prayersNavKey.currentState?.popUntil((r) => r.isFirst);
+        _goTo(_prayersIdx);
+      case WidgetTarget.calendar:
+        final today = calendarToday();
+        ref.read(calendarAnchorProvider.notifier).state = today;
+        ref.read(calendarSelectedDayProvider.notifier).state = today;
+        _goTo(_calendarIdx);
+    }
+  }
 
   void _keepScreenOn(bool isOn) => ref.read(screenAwakeProvider).keepOn(isOn);
 
@@ -90,6 +113,7 @@ class _AppShellState extends ConsumerState<AppShell> {
   static const int _prayersIdx = 0;
   static const int _berachotIdx = 1;
   static const int _tehillimIdx = 2;
+  static const int _calendarIdx = 3;
   static const int _settingsIdx = 4;
 
   final _prayersNavKey = GlobalKey<NavigatorState>();
@@ -130,7 +154,7 @@ class _AppShellState extends ConsumerState<AppShell> {
   Widget build(BuildContext context) {
     final s = ref.watch(appStringsProvider);
     ref.listen(noticesProvider, (_, notices) => _schedule(notices));
-    ref.listen(widgetZmanimProvider, (_, zmanim) => _updateWidget(zmanim));
+    ref.listen(widgetContentProvider, (_, content) => _updateWidget(content));
     ref.listen(keepScreenOnProvider, (_, isOn) => _keepScreenOn(isOn));
 
     final screens = <Widget>[

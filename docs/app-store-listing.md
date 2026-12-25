@@ -59,7 +59,7 @@ description**; its graphics are in [play-store/](play-store/).
 זמנים וכלים
 • ציר של זמני היום, ולוח שנה עברי עם זמני שבת ויום טוב לפי מנהג המקום
 • תזכורות לסוף זמן קריאת שמע, מנחה, הדלקת נרות, ספירת העומר וברכת הלבנה. התזכורות לא נשלחות בשבת ובחג
-• ווידג'ט למסך הבית עם הזמן הבא
+• ווידג'טים למסך הבית: הזמן הבא, שבת וחג, והיום בלוח. הזמן הבא גם במסך הנעילה
 • מצפן להר הבית מכל מקום בעולם
 
 נוח לקריאה
@@ -85,7 +85,7 @@ description**; its graphics are in [play-store/](play-store/).
 • תהילים: כל הספר, תיקון הכללי, תהילים לפי שם ומעקב עד סיום הספר
 • הדלקת נרות, קידוש, הבדלה, בורא נפשות, קריאת שמע על המיטה וברכת הלבנה
 • שורה שאומרת מה מיוחד היום בתפילה, והדגשת ההוספות
-• תזכורות לזמני היום, שלא נשלחות בשבת ובחג, וווידג'ט עם הזמן הבא
+• תזכורות לזמני היום, שלא נשלחות בשבת ובחג, וווידג'טים למסך הבית ולמסך הנעילה
 • מצב לילה, גלילה אוטומטית, והמשך מהמקום שבו עצרתם
 • שלום עליכם, אשת חיל, ברכת הבנים, הפרשת חלה, ברכת הגומל, ברקים ורעמים ושבע ברכות
 • קידוש ליום טוב ולראש השנה, עירוב תבשילין ולישב בסוכה
@@ -148,7 +148,7 @@ TEHILLIM
 TIMES AND TOOLS
 • A timeline of the day's zmanim, and a Hebrew calendar with Shabbat and Yom Tov times by your custom
 • Reminders for Shema, Mincha, candle lighting, Sefirat HaOmer and Kiddush Levana, never sent on Shabbat or Yom Tov
-• A home-screen widget with the next time
+• Home-screen widgets: the next time, Shabbat and Yom Tov, and today in the calendar. The next time is also on the lock screen
 • A compass towards Har HaBayit from anywhere in the world
 
 EASY TO READ
@@ -174,7 +174,7 @@ A new design, and much more:
 • Tehillim: the whole book, Tikkun HaKlali, Tehillim by name, and tracking until you finish
 • Candle lighting, Kiddush, Havdalah, Borei Nefashot, bedtime Shema and Kiddush Levana
 • A line that says what is special in today's prayer, with the additions highlighted
-• Reminders for the day's times, never sent on Shabbat or Yom Tov, and a home-screen widget
+• Reminders for the day's times, never sent on Shabbat or Yom Tov, and widgets for the home and lock screens
 • Dark mode, automatic scrolling, and continuing where you stopped
 • Shalom Aleichem, Eshet Chayil, blessing the children, separating challah, HaGomel, lightning and thunder, and Sheva Berachot
 • Yom Tov Kiddush, Eruv Tavshilin and Leshev BaSukkah

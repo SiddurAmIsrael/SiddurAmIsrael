@@ -1,15 +1,8 @@
 import 'package:siddur_am_israel_chai/domain/entities/city.dart';
 import 'package:siddur_am_israel_chai/domain/entities/day_timeline.dart';
+import 'package:siddur_am_israel_chai/domain/entities/widget_content.dart';
 import 'package:siddur_am_israel_chai/domain/services/day_timeline_service.dart';
 import 'package:siddur_am_israel_chai/domain/services/service_time_resolver.dart';
-
-/// A named time shown on the home-screen widget.
-class WidgetZman {
-  const WidgetZman(this.label, this.time);
-
-  final String label;
-  final DateTime time;
-}
 
 /// The zmanim of the coming days, enough to keep the widget right while the
 /// app is not opened.

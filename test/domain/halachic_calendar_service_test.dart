@@ -310,6 +310,26 @@ void main() {
       });
     });
 
+    test('Tal Umatar: 7 Cheshvan in Israel, 5 or 6 December elsewhere', () {
+      bool on(DateTime date, {required bool israel}) => service
+          .flagsFor(date, ctx.copyWith(isInIsrael: israel))
+          .flags
+          .contains(DayFlag.talUmatar);
+      // 5787: Simchat Torah is 3 October 2026, 7 Cheshvan is the 18th.
+      for (var d = 3; d <= 31; d++) {
+        expect(on(DateTime(2026, 10, d), israel: true), d >= 18, reason: '$d');
+        expect(on(DateTime(2026, 10, d), israel: false), isFalse);
+      }
+      expect(on(DateTime(2026, 12, 4), israel: false), isFalse);
+      expect(on(DateTime(2026, 12, 5), israel: false), isTrue);
+      // The winter before a leap year begins a day later.
+      expect(on(DateTime(2027, 12, 5), israel: false), isFalse);
+      expect(on(DateTime(2027, 12, 6), israel: false), isTrue);
+      // Until Pesach.
+      expect(on(DateTime(2027, 4, 21), israel: true), isTrue);
+      expect(on(DateTime(2027, 4, 22), israel: true), isFalse);
+    });
+
     group('the reason for no Tachanun', () {
       (NoTachanunReason?, bool) on(int y, int m, int d) {
         final flags = service.flagsFor(DateTime(y, m, d), ctx).flags;
