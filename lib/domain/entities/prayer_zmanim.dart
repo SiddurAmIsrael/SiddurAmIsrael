@@ -1,7 +1,7 @@
 /// Zmanim relevant to the prayer-time notes shown inside the siddur.
 ///
 /// All fields are local `DateTime`s (or null when the sun event does not occur,
-/// e.g. polar latitudes). [tzeit] is a fixed 18 minutes after sunset and
+/// e.g. polar latitudes). [tzeit] is explained at PrayerZmanimService.tzeit, and
 /// [chatzotNight] is halachic midday + 12 hours, matching the calendar screen.
 class PrayerZmanim {
   const PrayerZmanim({
@@ -20,7 +20,7 @@ class PrayerZmanim {
 
   final DateTime? sunset;
 
-  /// Nightfall: a fixed 18 minutes after sunset.
+  /// Nightfall on a weekday.
   final DateTime? tzeit;
 
   /// Halachic midnight (midday + 12h).

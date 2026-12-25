@@ -101,6 +101,62 @@ void main() {
       expect(city.candleLightingMinutes, 40);
     });
 
+    group('outside Eretz Yisrael', () {
+      final summer = DateTime(2027, 6, 19); // Shabbat
+      final winter = DateTime(2026, 12, 19); // Shabbat
+
+      DateTime time(CalendarDay day, String label) =>
+          day.zmanim.firstWhere((z) => z.label == label).time!;
+
+      List<(String?, int)> havdalah(String id, HavdalahTime custom, DateTime d) {
+        final day = svc.dayFor(d, cityById(id).withCustoms(havdalah: custom));
+        return [
+          for (final z in day.shabbatZmanim)
+            (z.note, z.time!.difference(time(day, 'שקיעת החמה')).inMinutes),
+        ];
+      }
+
+      test('minutes never come before the stricter nightfall', () {
+        for (final id in ['new_york', 'paris', 'london']) {
+          for (final date in [summer, winter]) {
+            final [(_, stars), _] =
+                havdalah(id, HavdalahTime.degrees8Point5, date);
+            for (final custom in HavdalahTime.values) {
+              for (final (_, minutes) in havdalah(id, custom, date)) {
+                expect(minutes, greaterThanOrEqualTo(stars),
+                    reason: '$id $date ${custom.name}');
+              }
+            }
+          }
+        }
+      });
+
+      test('a London summer: 8.5° is later even than 72 minutes', () {
+        final [custom, tam] = havdalah('london', HavdalahTime.minutes42, summer);
+        expect(custom.$1, '8.5°');
+        expect(custom.$2, inInclusiveRange(73, 77));
+        expect(tam, ('רבינו תם', custom.$2));
+      });
+
+      test('minutes that are late enough stay as chosen', () {
+        expect(havdalah('new_york', HavdalahTime.minutes50, winter),
+            [('50 ד׳', 50), ('רבינו תם', 72)]);
+      });
+
+      test('in Israel the chosen minutes are kept', () {
+        expect(havdalah('jerusalem', HavdalahTime.minutes42, summer).first,
+            ('42 ד׳', 42));
+      });
+
+      test('weekday nightfall waits for three medium stars', () {
+        final day = svc.dayFor(summer, cityById('london'));
+        final tzeit = day.zmanim.firstWhere((z) => z.label == 'צאת הכוכבים');
+        expect(tzeit.note, '7.08°');
+        expect(tzeit.time!.difference(time(day, 'שקיעת החמה')).inMinutes,
+            inInclusiveRange(57, 61));
+      });
+    });
+
     test('cityById falls back to Jerusalem for an unknown id', () {
       expect(cityById('nope').id, 'jerusalem');
     });

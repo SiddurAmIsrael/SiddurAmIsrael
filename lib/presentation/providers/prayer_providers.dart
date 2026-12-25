@@ -4,7 +4,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:kosher_dart/kosher_dart.dart';
 import 'package:siddur_am_israel_chai/core/calendar/hebrew_date.dart';
-import 'package:siddur_am_israel_chai/core/data/cities.dart';
 import 'package:siddur_am_israel_chai/data/datasources/local/gra_ssy_datasource.dart';
 import 'package:siddur_am_israel_chai/data/datasources/local/kriah_datasource.dart';
 import 'package:siddur_am_israel_chai/data/datasources/local/omer_mapping_datasource.dart';
@@ -72,7 +71,7 @@ final sessionNowProvider = StateProvider<DateTime>((ref) => DateTime.now());
 // noon-stamped DateTime so downstream date arithmetic is DST-safe.
 DateTime _halachicNow(Ref ref) {
   final now = _effectiveNow(ref);
-  final city = cityById(ref.watch(selectedCityIdProvider));
+  final city = ref.watch(effectiveCityProvider);
   final geo =
       GeoLocation.setLocation(city.name, city.latitude, city.longitude, now);
   final tzeit =

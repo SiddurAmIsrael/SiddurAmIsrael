@@ -30,7 +30,7 @@ void main() {
     expect(z.sofZmanShmaGra!.isBefore(z.sofZmanTfilaGra!), isTrue);
   });
 
-  test('tzeit is exactly 18 minutes after sunset', () {
+  test('in Eretz Yisrael tzeit is exactly 18 minutes after sunset', () {
     expect(z.tzeit!.difference(z.sunset!), const Duration(minutes: 18));
   });
 

@@ -1,7 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:siddur_am_israel_chai/core/calendar/hebrew_date.dart';
+import 'package:siddur_am_israel_chai/core/data/cities.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 
 void main() {
@@ -43,6 +46,22 @@ void main() {
       expect(date.month, inInclusiveRange(1, 13));
       expect(date.day, inInclusiveRange(1, 30));
     });
+  });
+
+  test('with GPS the Hebrew day changes at nightfall of that place', () async {
+    SharedPreferences.setMockInitialValues({'v1.settings.location_mode': 'gps'});
+    final container = ProviderContainer(overrides: [
+      sharedPreferencesProvider
+          .overrideWithValue(await SharedPreferences.getInstance()),
+      currentLocationProvider.overrideWith((ref) => cityById('new_york')),
+      // Noon in New York, when it is already night in Jerusalem.
+      devDateTimeOverrideProvider
+          .overrideWith((ref) => DateTime.utc(2026, 12, 23, 17).toLocal()),
+    ]);
+    addTearDown(container.dispose);
+    await container.read(currentLocationProvider.future);
+    expect(container.read(hebrewDateProvider).day,
+        HebrewDate.fromGregorian(DateTime(2026, 12, 23)).day);
   });
 
   group('userContextProvider — reactivity', () {

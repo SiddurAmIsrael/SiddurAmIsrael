@@ -6,6 +6,7 @@
 // ignore_for_file: deprecated_member_use
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -118,6 +119,20 @@ String _havdalahLabel(AppStrings s, HavdalahTime time) => switch (time) {
           .t('havdalah_minutes')
           .replaceFirst('{count}', '${time.minutesAfterSunset}'),
     };
+
+/// Opens the mail app; without one, copies the address.
+Future<void> _writeToUs(BuildContext context, AppStrings s) async {
+  final messenger = ScaffoldMessenger.of(context);
+  var opened = false;
+  try {
+    opened = await launchUrl(AppConfig.contactUri(s.t('contact_subject')));
+  } on Exception {
+    // No mail app is set up.
+  }
+  if (opened) return;
+  await Clipboard.setData(const ClipboardData(text: AppConfig.contactEmail));
+  messenger.showSnackBar(SnackBar(content: Text(s.t('contact_copied'))));
+}
 
 /// User preferences screen. Every change writes through to
 /// SharedPreferences immediately via the persistent providers.
@@ -268,7 +283,12 @@ class SettingsScreen extends ConsumerWidget {
               leading: Icon(Icons.auto_awesome_outlined,
                   color: context.colors.primary),
               title: Text(s.t('havdalah_time')),
-              subtitle: Text(_havdalahLabel(s, havdalahTime)),
+              subtitle: Text([
+                _havdalahLabel(s, havdalahTime),
+                if (!ref.watch(isInIsraelProvider) &&
+                    havdalahTime.minutesAfterSunset != null)
+                  s.t('havdalah_abroad'),
+              ].join('\n')),
               trailing:
                   Icon(Icons.chevron_right, color: context.colors.primary),
               onTap: () => _pickOne(
@@ -381,20 +401,24 @@ class SettingsScreen extends ConsumerWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               child: OutlinedButton.icon(
-                icon: const Icon(Icons.open_in_new),
-                label: Text(s.t('support')),
+                icon: const Icon(Icons.mail_outline),
+                label: Text(s.t('contact_send')),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: context.colors.primary,
                   side: BorderSide(color: context.colors.primary),
-                  alignment: AlignmentDirectional.centerEnd,
                   minimumSize: const Size.fromHeight(44),
                 ),
-                onPressed: () async {
-                  final uri = Uri.parse(AppConfig.supportUrl);
-                  if (await canLaunchUrl(uri)) {
-                    await launchUrl(uri, mode: LaunchMode.externalApplication);
-                  }
-                },
+                onPressed: () => _writeToUs(context, s),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: SelectableText(
+                AppConfig.contactEmail,
+                textAlign: TextAlign.center,
+                textDirection: TextDirection.ltr,
+                style: TextStyle(
+                    fontSize: 16, color: context.colors.textSecondary),
               ),
             ),
             Padding(

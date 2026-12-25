@@ -1,9 +1,12 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
+import 'package:siddur_am_israel_chai/presentation/constants/app_config.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/prayers/prayer_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
@@ -353,6 +356,48 @@ void main() {
       expect(tester.widget<SwitchListTile>(row).value, isFalse);
       expect(find.textContaining('ההתראות חסומות'), findsOneWidget);
     });
+  });
+
+  testWidgets('without a mail app the address is copied', (tester) async {
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') {
+        copied = (call.arguments as Map)['text'] as String;
+      }
+      return null;
+    });
+    await pumpApp(tester, now: thursday, size: const Size(390, 2600));
+    await tester.tap(tab('הגדרות'));
+    await settle(tester);
+    await tester.tap(find.text('שליחת הערות, תיקונים והצעות'));
+    await settle(tester);
+    expect(copied, AppConfig.contactEmail);
+    expect(find.textContaining('הכתובת הועתקה'), findsOneWidget);
+  });
+
+  test('the message to us has a readable subject', () {
+    final uri = AppConfig.contactUri('הערה על סידור');
+    expect(uri.toString(), startsWith('mailto:admin@sidduramisrael.com?'));
+    expect(uri.toString(), isNot(contains('+')));
+    expect(Uri.decodeComponent(uri.query), 'subject=הערה על סידור');
+  });
+
+  testWidgets('abroad, the settings say that nightfall is the minimum',
+      (tester) async {
+    await pumpApp(tester, now: thursday, size: const Size(390, 2600), settings: {
+      'v1.settings.location_city': 'london',
+    });
+    await tester.tap(tab('הגדרות'));
+    await settle(tester);
+    const remark = 'בחו״ל, לא לפני צאת הכוכבים';
+    expect(find.textContaining(remark), findsNothing);
+    containerOf(tester)
+        .read(havdalahTimeProvider.notifier)
+        .set(HavdalahTime.minutes42);
+    await settle(tester);
+    expect(find.textContaining(remark), findsOneWidget);
+    await shot(tester, 'settings_abroad');
   });
 
   testWidgets('the day of Purim is chosen beside the city', (tester) async {

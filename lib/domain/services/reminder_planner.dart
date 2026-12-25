@@ -193,7 +193,8 @@ class _Day {
   /// When Shabbat or Yom Tov ends by the user's custom; on other days, the
   /// stricter nightfall.
   late final DateTime? havdalah =
-      (isHoly ? city.havdalah : HavdalahTime.degrees8Point5).on(_sun);
+      (isHoly ? city.havdalah : HavdalahTime.degrees8Point5)
+          .on(_sun, inIsrael: city.inIsrael);
 
   bool isHolyAt(DateTime time) {
     if (isHoly) {
