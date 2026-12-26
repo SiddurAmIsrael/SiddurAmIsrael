@@ -423,7 +423,15 @@
     "bhm_zimmun_main_sheva_three": "assets/prayers/birkat_hamazon/common/bhm_zimmun_main_sheva_three.json",
     "bhm_sheva_note": "assets/prayers/birkat_hamazon/common/bhm_sheva_note.json",
     "bhm_sheva_asher_bara": "assets/prayers/birkat_hamazon/common/bhm_sheva_asher_bara.json",
-    "bhm_dining": "assets/prayers/birkat_hamazon/common/bhm_dining.json"
+    "bhm_dining": "assets/prayers/birkat_hamazon/common/bhm_dining.json",
+    "avot_opening": "assets/prayers/home/common/avot_opening.json",
+    "avot_closing": "assets/prayers/home/common/avot_closing.json",
+    "avot_1": "assets/prayers/home/common/avot_1.json",
+    "avot_2": "assets/prayers/home/common/avot_2.json",
+    "avot_3": "assets/prayers/home/common/avot_3.json",
+    "avot_4": "assets/prayers/home/common/avot_4.json",
+    "avot_5": "assets/prayers/home/common/avot_5.json",
+    "avot_6": "assets/prayers/home/common/avot_6.json"
   },
   "nusach": {
     "ashkenaz": {
@@ -740,7 +748,15 @@
       "bhm_em_zimmun_sheva_ten": "assets/prayers/birkat_hamazon/nusach/edot_mizrach/bhm_em_zimmun_sheva_ten.json",
       "bhm_sheva_note": "assets/prayers/birkat_hamazon/nusach/edot_mizrach/bhm_sheva_note.json",
       "bhm_sheva_asher_bara": "assets/prayers/birkat_hamazon/nusach/edot_mizrach/bhm_sheva_asher_bara.json",
-      "bhm_kos_bpg": "assets/prayers/birkat_hamazon/nusach/edot_mizrach/bhm_kos_bpg.json"
+      "bhm_kos_bpg": "assets/prayers/birkat_hamazon/nusach/edot_mizrach/bhm_kos_bpg.json",
+      "avot_opening": "assets/prayers/home/nusach/edot_mizrach/avot_opening.json",
+      "avot_closing": "assets/prayers/home/nusach/edot_mizrach/avot_closing.json",
+      "avot_1": "assets/prayers/home/nusach/edot_mizrach/avot_1.json",
+      "avot_2": "assets/prayers/home/nusach/edot_mizrach/avot_2.json",
+      "avot_3": "assets/prayers/home/nusach/edot_mizrach/avot_3.json",
+      "avot_4": "assets/prayers/home/nusach/edot_mizrach/avot_4.json",
+      "avot_5": "assets/prayers/home/nusach/edot_mizrach/avot_5.json",
+      "avot_6": "assets/prayers/home/nusach/edot_mizrach/avot_6.json"
     },
     "sfard": {
       "ahavat_olam": "assets/prayers/shared_global/nusach/sfard/ahavat_olam.json",
@@ -1124,6 +1140,12 @@
     "hagomel_chabad": "assets/prayers/templates/home/hagomel_sfard.json",
     "sheva_brachot_chabad": "assets/prayers/templates/home/sheva_brachot_sfard.json",
     "yom_tov_kiddush_chabad": "assets/prayers/templates/home/yom_tov_kiddush_sfard.json",
-    "yom_tov_kiddush_day_chabad": "assets/prayers/templates/home/yom_tov_kiddush_day_sfard.json"
+    "yom_tov_kiddush_day_chabad": "assets/prayers/templates/home/yom_tov_kiddush_day_sfard.json",
+    "avot_1": "assets/prayers/templates/home/avot_1.json",
+    "avot_2": "assets/prayers/templates/home/avot_2.json",
+    "avot_3": "assets/prayers/templates/home/avot_3.json",
+    "avot_4": "assets/prayers/templates/home/avot_4.json",
+    "avot_5": "assets/prayers/templates/home/avot_5.json",
+    "avot_6": "assets/prayers/templates/home/avot_6.json"
   }
 }

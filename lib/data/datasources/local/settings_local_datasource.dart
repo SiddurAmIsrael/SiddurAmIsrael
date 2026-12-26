@@ -75,6 +75,12 @@ class SettingsLocalDatasource {
       ? _prefs.remove(_kCandleLighting)
       : _prefs.setInt(_kCandleLighting, v);
 
+  static const _kAvotSeason = 'v1.settings.avot_season';
+  String? readAvotSeason() => _prefs.getString(_kAvotSeason);
+  Future<void> writeAvotSeason(String? v) => v == null
+      ? _prefs.remove(_kAvotSeason)
+      : _prefs.setString(_kAvotSeason, v);
+
   static const _kHavdalah = 'v1.settings.havdalah';
   String? readHavdalah() => _prefs.getString(_kHavdalah);
   Future<void> writeHavdalah(String v) => _prefs.setString(_kHavdalah, v);

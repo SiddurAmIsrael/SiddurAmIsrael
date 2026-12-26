@@ -1,3 +1,4 @@
+import 'package:siddur_am_israel_chai/domain/entities/avot_season.dart';
 import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
@@ -46,6 +47,10 @@ abstract class ISettingsRepository {
   /// Minutes from candle lighting to sunset; null (default) follows the place.
   int? getCandleLightingMinutes();
   Future<void> setCandleLightingMinutes(int? value);
+
+  /// Until when Pirkei Avot is read; null (default) follows the nusach.
+  AvotSeason? getAvotSeason();
+  Future<void> setAvotSeason(AvotSeason? value);
 
   HavdalahTime getHavdalahTime();
   Future<void> setHavdalahTime(HavdalahTime value);

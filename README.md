@@ -39,6 +39,7 @@ the person praying. All texts ship inside the app; nothing is collected or sent.
   blessing the children, Kiddush), day Kiddush, Havdalah.
 - Yom Tov: Eruv Tavshilin, night Kiddush (with Rosh Hashanah and Motzaei Shabbat), day
   Kiddush, Leshev BaSukkah.
+- Pirkei Avot, with the chapter of the week from Pesach to Shavuot or to Rosh Hashanah, by custom.
 - Occasions: Tefilat HaDerech, lightning and thunder, HaGomel, Sheva Berachot.
 
 **Tehillim**
@@ -237,6 +238,8 @@ calendar and never around prayer, on Shabbat, Yom Tov or a fast (see `RatingPoli
 
 Comments and corrections: [admin@sidduramisrael.com](mailto:admin@sidduramisrael.com).
 
+- Pirkei Avot: the *Shaliehsaboo* siddur of Edot HaMizrach, CC0, from Sefaria, compared with
+  *Siddur Sefard* there.
 - Tehillim: the source and licence are shown at the bottom of the Tehillim screen.
 - Candle lighting, Friday night, Kiddush, Eruv Tavshilin, Havdalah, bedtime Shema, Kiddush Levana and the
   blessings for occasions: based on the

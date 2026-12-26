@@ -1,5 +1,6 @@
 import 'package:siddur_am_israel_chai/data/datasources/local/settings_local_datasource.dart';
 import 'package:siddur_am_israel_chai/domain/entities/city.dart';
+import 'package:siddur_am_israel_chai/domain/entities/avot_season.dart';
 import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
@@ -119,6 +120,14 @@ class SettingsRepositoryImpl implements ISettingsRepository {
   @override
   Future<void> setCandleLightingMinutes(int? value) =>
       _ds.writeCandleLighting(value);
+
+  @override
+  AvotSeason? getAvotSeason() =>
+      AvotSeason.values.asNameMap()[_ds.readAvotSeason()];
+
+  @override
+  Future<void> setAvotSeason(AvotSeason? value) =>
+      _ds.writeAvotSeason(value?.name);
 
   @override
   HavdalahTime getHavdalahTime() =>

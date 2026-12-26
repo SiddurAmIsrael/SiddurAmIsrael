@@ -6,6 +6,7 @@ import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 import 'package:siddur_am_israel_chai/domain/services/prayer_search.dart';
 import 'package:siddur_am_israel_chai/domain/services/prayer_search_indexer.dart';
 import 'package:siddur_am_israel_chai/presentation/constants/search_titles.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/avot_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/berachot_catalog.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/tehillim_providers.dart';
@@ -19,6 +20,7 @@ const _common = {
   'eruv_tavshilin',
   'sukkah_blessing',
   ...tehillimPrayers,
+  ...avotChapters,
 };
 
 typedef _Content = FutureProvider<List<AssembledSegment>>;
@@ -40,7 +42,8 @@ final prayerSearchProvider = FutureProvider<PrayerSearch>((
     for (final (_, items) in berachotGroups)
       for (final (key, _, content) in items)
         (key, key == 'tikkun_chatzot' ? maariv : day, content),
-    for (final id in tehillimPrayers) (id, day, commonPrayerProvider(id)),
+    for (final id in [...tehillimPrayers, ...avotChapters])
+      (id, day, commonPrayerProvider(id)),
   ];
   final indexer = PrayerSearchIndexer(
     ref.watch(prayerRepositoryProvider),

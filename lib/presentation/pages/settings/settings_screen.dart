@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:siddur_am_israel_chai/core/data/cities.dart';
+import 'package:siddur_am_israel_chai/domain/entities/avot_season.dart';
 import 'package:siddur_am_israel_chai/domain/entities/city.dart';
 import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
@@ -21,6 +22,7 @@ import 'package:siddur_am_israel_chai/presentation/layout/page_width.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/settings/reminders_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/settings/sick_prayer_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/settings/yahrzeits_screen.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/avot_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/device_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
@@ -350,6 +352,23 @@ class SettingsScreen extends ConsumerWidget {
                 MaterialPageRoute<void>(
                   builder: (_) => const RemindersScreen(),
                 ),
+              ),
+            ),
+            ListTile(
+              leading: Icon(Icons.menu_book_outlined,
+                  color: context.colors.primary),
+              title: Text(s.t('avot_season')),
+              subtitle: Text(
+                  s.t('avot_${ref.watch(avotSeasonInForceProvider).name}')),
+              trailing:
+                  Icon(Icons.chevron_right, color: context.colors.primary),
+              onTap: () => _pickOne(
+                context,
+                ref,
+                options: AvotSeason.values,
+                current: ref.read(avotSeasonInForceProvider),
+                label: (a) => s.t('avot_${a.name}'),
+                onChosen: ref.read(avotSeasonProvider.notifier).set,
               ),
             ),
             _SectionHeader(title: s.t('section_reading')),

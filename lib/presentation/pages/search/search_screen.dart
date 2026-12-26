@@ -15,6 +15,7 @@ import 'package:siddur_am_israel_chai/presentation/pages/berachot/berachot_scree
 import 'package:siddur_am_israel_chai/presentation/pages/prayers/prayer_menu_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/search/passage_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/tehillim/tehillim_reader_screen.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/avot_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/berachot_catalog.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.dart';
@@ -201,7 +202,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           ),
         ),
       ),
-      for (final id in tehillimPrayers)
+      for (final id in [...tehillimPrayers, ...avotChapters])
         (
           id,
           Icons.menu_book_outlined,
@@ -280,7 +281,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       for (final (_, items) in berachotGroups)
         for (final (key, _, content) in items)
           if (key == p.prayerId) content,
-      if (tehillimPrayers.contains(p.prayerId))
+      if (tehillimPrayers.contains(p.prayerId) ||
+          avotChapters.contains(p.prayerId))
         commonPrayerProvider(p.prayerId),
     ].single;
     openPrayer(context, s.t(p.prayerId), content, openAt: place);
