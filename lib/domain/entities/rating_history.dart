@@ -7,6 +7,7 @@ class RatingHistory {
     this.lastRead,
     this.lastContact,
     this.asked = const [],
+    this.invitationAnswered,
   });
 
   factory RatingHistory.fromJson(Map<String, dynamic> json) {
@@ -22,6 +23,7 @@ class RatingHistory {
         for (final t in json['asked'] as List<dynamic>? ?? const [])
           DateTime.parse(t as String),
       ],
+      invitationAnswered: time('invitationAnswered'),
     );
   }
 
@@ -40,6 +42,10 @@ class RatingHistory {
   /// When a rating was asked for.
   final List<DateTime> asked;
 
+  /// When the invitation in the settings was accepted or closed. The store does
+  /// not tell whether a rating was given.
+  final DateTime? invitationAnswered;
+
   Map<String, dynamic> toJson() => {
         'firstUse': firstUse?.toIso8601String(),
         'lastUse': lastUse?.toIso8601String(),
@@ -47,6 +53,7 @@ class RatingHistory {
         'lastRead': lastRead?.toIso8601String(),
         'lastContact': lastContact?.toIso8601String(),
         'asked': [for (final t in asked) t.toIso8601String()],
+        'invitationAnswered': invitationAnswered?.toIso8601String(),
       };
 
   RatingHistory used(DateTime now) {
@@ -68,6 +75,8 @@ class RatingHistory {
 
   RatingHistory askedAt(DateTime now) => _copy(asked: [...asked, now]);
 
+  RatingHistory answered(DateTime now) => _copy(invitationAnswered: now);
+
   RatingHistory _copy({
     DateTime? firstUse,
     DateTime? lastUse,
@@ -75,6 +84,7 @@ class RatingHistory {
     DateTime? lastRead,
     DateTime? lastContact,
     List<DateTime>? asked,
+    DateTime? invitationAnswered,
   }) =>
       RatingHistory(
         firstUse: firstUse ?? this.firstUse,
@@ -83,5 +93,6 @@ class RatingHistory {
         lastRead: lastRead ?? this.lastRead,
         lastContact: lastContact ?? this.lastContact,
         asked: asked ?? this.asked,
+        invitationAnswered: invitationAnswered ?? this.invitationAnswered,
       );
 }

@@ -60,11 +60,10 @@ void main() {
 
   testWidgets('a set is chosen in the settings and kept', (tester) async {
     await pumpApp(tester, now: DateTime(2026, 12, 24, 13));
-    await tester.tap(find.byType(NavigationDestination).last);
-    await settle(tester);
+    await openSettings(tester, 'מראה ושפה');
     final tile = find.widgetWithText(ListTile, 'ערכת צבעים');
     await tester.dragUntilVisible(
-        tile, find.byType(ListView).hitTestable(), const Offset(0, -200));
+        tile, find.byType(ListView).hitTestable().last, const Offset(0, -200));
     await settle(tester);
     await shot(tester, 'themes_1_settings');
     await tester.tap(tile);
@@ -100,11 +99,10 @@ void main() {
         'v1.settings.color_theme': 'kinneret',
       },
     );
-    await tester.tap(find.byType(NavigationDestination).last);
-    await settle(tester);
+    await openSettings(tester, 'מראה ושפה');
     final tile = find.widgetWithText(ListTile, 'ערכת צבעים');
     await tester.dragUntilVisible(
-        tile, find.byType(ListView).hitTestable(), const Offset(0, -150));
+        tile, find.byType(ListView).hitTestable().last, const Offset(0, -150));
     await settle(tester);
     await tester.tap(tile);
     await settle(tester);

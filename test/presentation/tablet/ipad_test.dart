@@ -47,26 +47,26 @@ void main() {
       'v1.reading.yahrzeits':
           '[{"name":"משה בן שרה","year":5780,"month":10,"day":14,"adar":null}]',
     });
-    await tester.tap(tab('הגדרות'));
-    await settle(tester);
-    for (final (i, title) in const [
-      'תפילה לחולים',
-      'יארצייט',
-      'תזכורות',
-      'גופן התפילה',
-      'ערכת צבעים',
+    for (final (i, (part, title)) in const [
+      ('התפילה שלי', 'תפילה לחולים'),
+      ('התפילה שלי', 'יארצייט'),
+      ('טקסט וקריאה', 'גופן התפילה'),
+      ('מראה ושפה', 'ערכת צבעים'),
+      ('מקום וזמנים', null),
+      ('קשר ומידע', null),
+      ('תזכורות', null),
     ].indexed) {
-      final row = find.widgetWithText(ListTile, title);
-      await tester.scrollUntilVisible(row, 200,
-          scrollable: find.byType(Scrollable).hitTestable().first);
-      await tester.ensureVisible(row);
-      await settle(tester);
-      await tester.tap(row);
-      await settle(tester);
+      await openSettings(tester, part);
+      if (title != null) {
+        await tester.tap(find.widgetWithText(ListTile, title));
+        await settle(tester);
+      }
       await shot(tester, 'ip_set_$i');
-      expect(tester.takeException(), isNull, reason: title);
-      await tester.tap(find.byType(BackButton).hitTestable());
-      await settle(tester);
+      expect(tester.takeException(), isNull, reason: title ?? part);
+      for (var back = title == null ? 1 : 2; back > 0; back--) {
+        await tester.tap(find.byType(BackButton).hitTestable());
+        await settle(tester);
+      }
     }
   });
 

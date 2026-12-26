@@ -70,11 +70,8 @@ void main() {
 
   testWidgets('the row in the settings opens the store', (tester) async {
     await pumpApp(tester, now: now);
-    await tester.tap(tab('הגדרות'));
-    await settle(tester);
+    await openSettings(tester, 'קשר ומידע');
     final row = find.widgetWithText(ListTile, 'דירוג האפליקציה');
-    await tester.dragUntilVisible(
-        row, find.byType(ListView).hitTestable(), const Offset(0, -200));
     await settle(tester);
     await shot(tester, 'rating_settings');
     await tester.tap(row);
@@ -83,5 +80,71 @@ void main() {
       (await SharedPreferences.getInstance()).getString('v1.rating.history'),
       contains('"daysUsed":1'),
     );
+  });
+
+  group('the invitation in the settings', () {
+    const title = 'עוד לא דירגתם את הסידור?';
+
+    Future<void> openWith(WidgetTester tester,
+        [Map<String, Object> settings = const {}]) async {
+      await pumpApp(tester, now: now, settings: settings);
+      await openSettings(tester);
+    }
+
+    Future<Map<String, Object>> saved() async => {
+          'v1.rating.history': (await SharedPreferences.getInstance())
+              .getString('v1.rating.history')!,
+        };
+
+    testWidgets('opens the store, and is gone from then on', (tester) async {
+      await openWith(tester);
+      await shot(tester, 'rating_invitation');
+      expect(find.text(title), findsOneWidget);
+      await tester.tap(find.text('לדירוג'));
+      await settle(tester);
+      expect(storeRating.opened, 1);
+      expect(find.text(title), findsNothing);
+      await openWith(tester, await saved());
+      expect(find.text(title), findsNothing);
+    });
+
+    testWidgets('may be closed without rating', (tester) async {
+      await openWith(tester);
+      await tester.tap(find.byTooltip('סגור'));
+      await settle(tester);
+      expect(storeRating.opened, 0);
+      await openWith(tester, await saved());
+      expect(find.text(title), findsNothing);
+    });
+
+    testWidgets('once answered, no rating is asked for that year',
+        (tester) async {
+      await pumpApp(tester, now: now, settings: {
+        'v1.rating.history': jsonEncode({
+          'firstUse': '2026-11-01T08:00:00',
+          'daysUsed': 20,
+          'invitationAnswered': '2026-12-01T08:00:00',
+        }),
+      });
+      await tester.tap(tab('לוח'));
+      await tester.pump(quiet);
+      expect(storeRating.asked, 0);
+    });
+  });
+
+  testWidgets('the nusach and the minyan are changed from the summary',
+      (tester) async {
+    await pumpApp(tester, now: now);
+    await openSettings(tester);
+    await tester.tap(find.text('נוסח'));
+    await settle(tester);
+    await tester.tap(find.text('חב״ד').last);
+    await settle(tester);
+    await tester.tap(find.text('מניין'));
+    await settle(tester);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('v1.settings.nusach'), 'chabad');
+    expect(prefs.getBool('v1.settings.with_minyan'), isNotNull);
+    expect(find.text('חב״ד'), findsOneWidget);
   });
 }

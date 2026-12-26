@@ -50,12 +50,17 @@ void main() {
     await settle(tester);
   }
 
-  Future<void> openSetting(WidgetTester tester, String title) async {
+  Future<void> openSetting(
+      WidgetTester tester, String part,
+      [String? title]) async {
     await openTab(tester, 4);
+    await tester.tap(find.widgetWithText(ListTile, part));
+    await settle(tester);
+    if (title == null) return;
     final tile = find.widgetWithText(ListTile, title);
     await tester.dragUntilVisible(
       tile,
-      find.byType(ListView).hitTestable(),
+      find.byType(ListView).hitTestable().last,
       const Offset(0, -200),
     );
     await settle(tester);
@@ -124,7 +129,8 @@ void main() {
             '[{"name":"אברהם בן יצחק","year":5771,"month":11,"day":10,"adar":null},'
             '{"name":"רבקה בת שרה","year":5779,"month":1,"day":21,"adar":null}]',
       },
-      open: (tester, s) => openSetting(tester, s.t('yahrzeits')),
+      open: (tester, s) => 
+          openSetting(tester, s.t('section_my_prayer'), s.t('yahrzeits')),
     ),
     (
       name: '05_blessings',
@@ -150,7 +156,8 @@ void main() {
       },
       now: thursday,
       settings: {'v1.settings.color_theme': 'green'},
-      open: (tester, s) => openSetting(tester, s.t('color_theme')),
+      open: (tester, s) => 
+          openSetting(tester, s.t('section_look'), s.t('color_theme')),
     ),
     (
       name: '07_reminders',
