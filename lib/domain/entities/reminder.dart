@@ -5,6 +5,7 @@ enum ReminderKind {
   candleLighting,
   sefiratHaomer,
   kiddushLevana,
+  yahrzeit,
 }
 
 /// The reader's choices. Everything is off until asked for.
@@ -25,7 +26,13 @@ class ReminderSettings {
 
 /// One reminder, not yet put into words.
 class Reminder {
-  const Reminder(this.kind, this.at, {this.deadline, this.isSpecial = false});
+  const Reminder(
+    this.kind,
+    this.at, {
+    this.deadline,
+    this.isSpecial = false,
+    this.name,
+  });
 
   final ReminderKind kind;
 
@@ -37,7 +44,11 @@ class Reminder {
 
   /// ספירת העומר: sent before Shabbat for the coming night.
   /// ברכת הלבנה: this is the last night.
+  /// יארצייט: the candle can be lit now, as the holy day is over.
   final bool isSpecial;
+
+  /// Whose yahrzeit it is.
+  final String? name;
 }
 
 /// A reminder in the reader's language, ready to be shown.

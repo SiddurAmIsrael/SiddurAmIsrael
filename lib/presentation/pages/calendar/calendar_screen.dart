@@ -6,11 +6,13 @@ import 'package:siddur_am_israel_chai/core/calendar/hebrew_date.dart';
 import 'package:siddur_am_israel_chai/core/utils/hebrew_formatter.dart';
 import 'package:siddur_am_israel_chai/core/utils/time_formatter.dart';
 import 'package:siddur_am_israel_chai/domain/entities/calendar_day.dart';
+import 'package:siddur_am_israel_chai/domain/entities/yahrzeit.dart';
 import 'package:siddur_am_israel_chai/domain/services/city_clock.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/day_timeline_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/sun_arc.dart';
 
 const _gregMonthNames = [
@@ -119,6 +121,7 @@ class CalendarScreen extends ConsumerWidget {
                 city.differsFromPhone(now)
                     ? '${city.name}, לפי השעון שם'
                     : city.name,
+                ref.watch(yahrzeitsOnProvider(selected)),
               ),
             ],
           ),
@@ -432,7 +435,12 @@ class CalendarScreen extends ConsumerWidget {
   }
 
   // ── Selected-day info ───────────────────────────────────────────────────────
-  Widget _dayInfo(BuildContext context, CalendarDay info, String cityName) {
+  Widget _dayInfo(
+    BuildContext context,
+    CalendarDay info,
+    String cityName,
+    List<Yahrzeit> yahrzeits,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -479,7 +487,9 @@ class CalendarScreen extends ConsumerWidget {
                     ),
                   ),
                 ),
-              if (info.tags.isNotEmpty || info.shabbatNotes.isNotEmpty)
+              if (info.tags.isNotEmpty ||
+                  info.shabbatNotes.isNotEmpty ||
+                  yahrzeits.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
                   child: Wrap(
@@ -488,6 +498,8 @@ class CalendarScreen extends ConsumerWidget {
                     children: [
                       for (final t in info.tags) _chip(context, t),
                       for (final s in info.shabbatNotes) _chip(context, s),
+                      for (final y in yahrzeits)
+                        _chip(context, 'יארצייט: ${y.name}'),
                     ],
                   ),
                 ),

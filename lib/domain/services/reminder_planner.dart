@@ -4,17 +4,23 @@ import 'package:siddur_am_israel_chai/domain/entities/city.dart';
 import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/entities/prayer_zmanim.dart';
 import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
+import 'package:siddur_am_israel_chai/domain/entities/yahrzeit.dart';
 import 'package:siddur_am_israel_chai/domain/services/city_clock.dart';
 import 'package:siddur_am_israel_chai/domain/services/havdalah_calculator.dart';
 import 'package:siddur_am_israel_chai/domain/services/kiddush_levana_window.dart';
 import 'package:siddur_am_israel_chai/domain/services/prayer_zmanim_service.dart';
+import 'package:siddur_am_israel_chai/domain/services/yahrzeit_calendar.dart';
 
 /// Decides when to remind. No reminder ever falls on Shabbat or Yom Tov, from
 /// candle lighting until havdalah.
 class ReminderPlanner {
-  const ReminderPlanner({this.prayerZmanim = const PrayerZmanimService()});
+  const ReminderPlanner({
+    this.prayerZmanim = const PrayerZmanimService(),
+    this.yahrzeitCalendar = const YahrzeitCalendar(),
+  });
 
   final PrayerZmanimService prayerZmanim;
+  final YahrzeitCalendar yahrzeitCalendar;
 
   /// iOS keeps at most 64 pending notifications.
   static const maxReminders = 60;
@@ -26,11 +32,15 @@ class ReminderPlanner {
     required DateTime now,
     required String nusach,
     required ReminderSettings settings,
+    List<Yahrzeit> yahrzeits = const [],
   }) {
     if (settings.enabled.isEmpty) return const [];
     final lead = Duration(minutes: settings.leadMinutes);
     final levana = settings.enabled.contains(ReminderKind.kiddushLevana)
         ? _levanaNights(city, now, waitsSevenDays: nusach != 'ashkenaz')
+        : const <Reminder>[];
+    final remembered = settings.enabled.contains(ReminderKind.yahrzeit)
+        ? _yahrzeits(city, now, lead, yahrzeits, nusach)
         : const <Reminder>[];
 
     final result = <Reminder>[];
@@ -40,6 +50,7 @@ class ReminderPlanner {
         for (final kind in settings.enabled)
           if (_ofDay(kind, day, lead) case final reminder?) reminder,
         ...levana.where((r) => _isSameDay(r.at, day.date)),
+        ...remembered.where((r) => _isSameDay(r.at, day.date)),
       ]..sort((a, b) => a.at.compareTo(b.at));
       result.addAll(
         reminders.where((r) => r.at.isAfter(now) && !day.isHolyAt(r.at)),
@@ -65,6 +76,7 @@ class ReminderPlanner {
       ReminderKind.candleLighting => before(day.candleLighting),
       ReminderKind.sefiratHaomer => _omer(day, lead),
       ReminderKind.kiddushLevana => null, // planned by the month
+      ReminderKind.yahrzeit => null, // planned by the year
     };
   }
 
@@ -82,6 +94,34 @@ class ReminderPlanner {
     return at == null
         ? null
         : Reminder(ReminderKind.sefiratHaomer, at, isSpecial: isSpecial);
+  }
+
+  /// On the eve, in time to light the candle. When the eve is itself Shabbat or
+  /// Yom Tov: once it is over, or, if another holy day follows, before it began.
+  List<Reminder> _yahrzeits(City city, DateTime now, Duration lead,
+      List<Yahrzeit> all, String nusach) {
+    final result = <Reminder>[];
+    for (final y in all) {
+      final day = yahrzeitCalendar.next(y, _shift(now, 1), nusach: nusach);
+      var eve = _Day(city, _shift(day, -1), prayerZmanim);
+      if (eve.isHoly && !eve.isNextHoly) {
+        final end = eve.havdalah;
+        if (end != null) {
+          result.add(Reminder(ReminderKind.yahrzeit, end,
+              isSpecial: true, name: y.name));
+        }
+        continue;
+      }
+      while (eve.isHoly) {
+        eve = _Day(city, _shift(eve.date, -1), prayerZmanim);
+      }
+      final deadline = eve.candleLighting ?? eve.zmanim.sunset;
+      if (deadline != null) {
+        result.add(Reminder(ReminderKind.yahrzeit, deadline.subtract(lead),
+            deadline: deadline, name: y.name));
+      }
+    }
+    return result;
   }
 
   /// The best night and the last night of each month.

@@ -20,6 +20,7 @@ import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_icons.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_theme.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/reader_controls.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/tab_label_size.dart';
 
 /// Top-level shell with 5 bottom tabs:
 ///   0 → Prayers   (Shacharit / Mincha / Maariv — opens on the current service)
@@ -225,10 +226,10 @@ class _AppShellState extends ConsumerState<AppShell> {
           decoration: BoxDecoration(
             border: Border(top: BorderSide(color: context.colors.border)),
           ),
-          child: NavigationBar(
-            selectedIndex: _currentIndex,
-            onDestinationSelected: _onTapTab,
-            destinations: [
+          child: _TabBar(
+            selected: _currentIndex,
+            onSelected: _onTapTab,
+            tabs: [
               for (final (icon, label) in [
                 (AppIcons.prayers, 'tab_prayers'),
                 (AppIcons.berachot, 'tab_berachot'),
@@ -236,11 +237,47 @@ class _AppShellState extends ConsumerState<AppShell> {
                 (AppIcons.calendar, 'tab_calendar'),
                 (AppIcons.settings, 'tab_settings'),
               ])
-                NavigationDestination(icon: Icon(icon), label: s.t(label)),
+                (icon, s.t(label)),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The bottom bar, with labels that stay on one line in every language.
+class _TabBar extends StatelessWidget {
+  const _TabBar({
+    required this.tabs,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final List<(IconData, String)> tabs;
+  final int selected;
+  final ValueChanged<int> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final styles = Theme.of(context).navigationBarTheme.labelTextStyle!;
+    final size = tabLabelSize(
+      labels: [for (final (_, label) in tabs) label],
+      style: styles.resolve({WidgetState.selected})!,
+      barWidth: MediaQuery.sizeOf(context).width,
+      // The bar itself does not enlarge its labels beyond this.
+      textScaler:
+          MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3),
+    );
+    return NavigationBar(
+      selectedIndex: selected,
+      onDestinationSelected: onSelected,
+      labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => styles.resolve(states)!.copyWith(fontSize: size)),
+      destinations: [
+        for (final (icon, label) in tabs)
+          NavigationDestination(icon: Icon(icon), label: label),
+      ],
     );
   }
 }

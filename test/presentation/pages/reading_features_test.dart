@@ -453,7 +453,7 @@ void main() {
       }
       return null;
     });
-    await pumpApp(tester, now: thursday, size: const Size(390, 2600));
+    await pumpApp(tester, now: thursday, size: const Size(390, 2900));
     await tester.tap(tab('הגדרות'));
     await settle(tester);
     await tester.tap(find.text('שליחת הערות, תיקונים והצעות'));
@@ -474,7 +474,7 @@ void main() {
       buildNumber: '35',
       buildSignature: '',
     );
-    await pumpApp(tester, now: thursday, size: const Size(390, 2600), settings: {
+    await pumpApp(tester, now: thursday, size: const Size(390, 2900), settings: {
       'v1.settings.nusach': 'ashkenaz',
     });
     await tester.tap(tab('הגדרות'));
@@ -495,7 +495,7 @@ void main() {
 
   testWidgets('abroad, the settings say that nightfall is the minimum',
       (tester) async {
-    await pumpApp(tester, now: thursday, size: const Size(390, 2600), settings: {
+    await pumpApp(tester, now: thursday, size: const Size(390, 2900), settings: {
       'v1.settings.location_city': 'london',
     });
     await tester.tap(tab('הגדרות'));

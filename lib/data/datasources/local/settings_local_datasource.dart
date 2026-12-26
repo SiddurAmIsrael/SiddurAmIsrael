@@ -124,7 +124,7 @@ class SettingsLocalDatasource {
   int? readReminderLead() => _prefs.getInt(_kReminderLead);
   Future<void> writeReminderLead(int v) => _prefs.setInt(_kReminderLead, v);
 
-  /// Interface language code (e.g. 'he', 'en', 'ru', 'fr'). Affects only the
+  /// Interface language code (e.g. 'he', 'en', 'ru', 'fr', 'es'). Affects only the
   /// app's framework UI (tabs, titles, settings) — never the prayer texts.
   static const _kAppLanguage = 'v1.settings.app_language';
   String? readAppLanguage() => _prefs.getString(_kAppLanguage);

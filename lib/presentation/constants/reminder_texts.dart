@@ -13,9 +13,9 @@ Notice noticeOf(Reminder reminder, AppStrings strings) {
   return Notice(
     at: reminder.at,
     title: strings.t('reminder_$kind'),
-    body: strings.t('reminder_${kind}_text$special').replaceFirst(
-          '{time}',
-          time,
-        ),
+    body: strings
+        .t('reminder_${kind}_text$special')
+        .replaceFirst('{time}', time)
+        .replaceFirst('{name}', reminder.name ?? ''),
   );
 }

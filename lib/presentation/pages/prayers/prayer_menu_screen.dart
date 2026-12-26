@@ -8,12 +8,15 @@ import 'package:siddur_am_israel_chai/domain/services/service_time_resolver.dart
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/compass/compass_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/prayers/prayer_screen.dart';
+import 'package:siddur_am_israel_chai/presentation/pages/settings/yahrzeits_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/day_timeline_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/day_timeline_view.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/halachic_header.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/menu_tile.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/search_button.dart';
 
 FutureProvider<List<AssembledSegment>> _providerFor(PrayerService s) =>
@@ -62,6 +65,16 @@ class PrayerMenuScreen extends ConsumerWidget {
           children: [
             _Header(strings: s),
             const DayBadges(padding: EdgeInsets.only(top: 10)),
+            for (final y in ref.watch(yahrzeitsTodayProvider))
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: MenuTile(
+                  title: y.name,
+                  subtitle: s.t('yahrzeit_today'),
+                  icon: Icons.local_fire_department_outlined,
+                  onTap: () => openYahrzeitTehillim(context, ref, y),
+                ),
+              ),
             const SizedBox(height: 16),
             DayTimelineView(
               timeline: ref.watch(dayTimelineProvider),

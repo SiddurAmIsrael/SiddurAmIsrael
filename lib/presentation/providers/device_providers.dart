@@ -24,6 +24,7 @@ import 'package:siddur_am_israel_chai/presentation/constants/reminder_texts.dart
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
+import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.dart';
 
 final appInfoProvider = Provider<IAppInfo>((ref) => const AppInfo());
 
@@ -125,6 +126,7 @@ final noticesProvider = Provider<List<Notice>>((ref) {
           now: ref.watch(effectiveNowProvider),
           nusach: ref.watch(nusachProvider),
           settings: ref.watch(reminderSettingsProvider),
+          yahrzeits: ref.watch(yahrzeitsProvider),
         ))
       noticeOf(reminder, strings),
   ];
