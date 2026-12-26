@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'package:siddur_am_israel_chai/core/utils/hebrew_formatter.dart';
 import 'package:siddur_am_israel_chai/core/utils/hebrew_search.dart';
@@ -20,6 +19,7 @@ import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.da
 import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/search_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
+import 'package:siddur_am_israel_chai/presentation/theme/app_theme.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/day_timeline_view.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/menu_tile.dart';
 
@@ -477,7 +477,8 @@ class _Result extends StatelessWidget {
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
       textDirection: TextDirection.rtl,
-      style: GoogleFonts.notoSerifHebrew(
+      style: TextStyle(
+        fontFamily: AppTheme.prayerFont,
         fontSize: 18,
         height: 1.5,
         color: colors.prayerText,

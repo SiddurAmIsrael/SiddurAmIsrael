@@ -9,7 +9,8 @@
         "with_minyan"
       ],
       "exclude_flags": [
-        "purim"
+        "purim",
+        "musaf_content"
       ],
       "optional": false,
       "allowed_nusach": []
@@ -17,21 +18,27 @@
     {
       "segment_id": "beit_yaakov",
       "condition_flags": [],
-      "exclude_flags": [],
+      "exclude_flags": [
+        "hallel_with_musaf"
+      ],
       "optional": true,
       "allowed_nusach": []
     },
     {
       "sub_template_id": "shir_shel_yom",
       "condition_flags": [],
-      "exclude_flags": [],
+      "exclude_flags": [
+        "hallel_with_musaf"
+      ],
       "optional": false,
       "allowed_nusach": []
     },
     {
       "segment_id": "hoshienu",
       "condition_flags": [],
-      "exclude_flags": [],
+      "exclude_flags": [
+        "hallel_with_musaf"
+      ],
       "optional": false,
       "allowed_nusach": []
     },

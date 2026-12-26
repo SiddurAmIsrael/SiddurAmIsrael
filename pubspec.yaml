@@ -1,7 +1,7 @@
 name: siddur_am_israel_chai
 description: סידור עם ישראל — אפליקציית תפילה חכמה לאייפון
 publish_to: 'none'
-version: 2.0.0+9
+version: 2.1.0+10
 
 environment:
   sdk: ^3.8.0
@@ -22,9 +22,6 @@ dependencies:
   # Immutable models & JSON
   freezed_annotation: ^3.1.0
   json_annotation: ^4.12.0
-
-  # Typography — Hebrew-optimised font with full nikud support
-  google_fonts: ^6.2.0
 
   # Local persistence (nusach, settings)
   shared_preferences: ^2.3.3
@@ -99,13 +96,21 @@ flutter:
           weight: 700
         - asset: assets/fonts/Assistant-ExtraBold.ttf
           weight: 800
+    # The prayer text. Bundled, never downloaded.
+    - family: NotoSerifHebrew
+      fonts:
+        - asset: assets/fonts/NotoSerifHebrew-Regular.ttf
+        - asset: assets/fonts/NotoSerifHebrew-Bold.ttf
+          weight: 700
     # The filled icons of the bottom menu (see AppIcons).
     - family: NavIcons
       fonts:
         - asset: assets/fonts/NavIcons.ttf
   assets:
-    # google_fonts finds NotoSerifHebrew-*.ttf here instead of downloading it.
-    - assets/fonts/
+    # The licences of the fonts travel with them.
+    - assets/fonts/Assistant-OFL.txt
+    - assets/fonts/NotoSerifHebrew-OFL.txt
+    - assets/fonts/NavIcons-LICENSE.txt
     - assets/tehillim/
     - assets/prayers/_manifest.json
     - assets/prayers/templates/

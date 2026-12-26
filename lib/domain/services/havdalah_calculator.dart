@@ -9,7 +9,20 @@ extension HavdalahCalculator on HavdalahTime {
   /// Outside Eretz Yisrael a number of minutes never comes before the stricter
   /// nightfall: the further from the equator, the longer it takes to get dark.
   /// In a London summer that is 75 minutes, more than even Rabbeinu Tam's 72.
+  ///
+  /// Rounded up to the minute: the clock shows no seconds, and Shabbat must not
+  /// seem to end before its time.
   DateTime? on(ComplexZmanimCalendar sun, {required bool inIsrael}) {
+    final exact = _exact(sun, inIsrael: inIsrael);
+    if (exact == null) return null;
+    const minute = Duration.microsecondsPerMinute;
+    final over = exact.microsecondsSinceEpoch % minute;
+    return over == 0
+        ? exact
+        : exact.add(Duration(microseconds: minute - over));
+  }
+
+  DateTime? _exact(ComplexZmanimCalendar sun, {required bool inIsrael}) {
     final minutes = minutesAfterSunset;
     final stars = sun.getTzaisGeonim8Point5Degrees();
     if (minutes == null) return stars;

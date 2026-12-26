@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:siddur_am_israel_chai/core/data/cities.dart';
 import 'package:siddur_am_israel_chai/domain/entities/calendar_day.dart';
+import 'package:siddur_am_israel_chai/domain/entities/city.dart';
 import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/services/calendar_service.dart';
 
@@ -47,6 +48,72 @@ void main() {
     test('a regular weekday has no candle-lighting / havdalah rows', () {
       final day = svc.dayFor(DateTime(2025, 1, 15), jerusalem); // Wednesday
       expect(day.shabbatZmanim, isEmpty);
+    });
+
+    group('Shabbat and Yom Tov times', () {
+      final newYork = cityById('new_york');
+
+      List<String> rows(DateTime date, [City? city]) => [
+            for (final z in svc.dayFor(date, city ?? jerusalem).shabbatZmanim)
+              '${z.label} ${z.note}',
+          ];
+
+      const before = 'הדלקת נרות 40 ד׳';
+      const afterNightfall = 'הדלקת נרות אחרי צאת הכוכבים';
+      const havdalah = ['הבדלה 8.5°', 'הבדלה רבינו תם'];
+
+      test('none on Chol HaMoed, Chanukah, Purim and other weekdays', () {
+        for (final date in [
+          DateTime(2026, 9, 29), // Chol HaMoed Sukkot
+          DateTime(2026, 12, 8), // Chanukah
+          DateTime(2027, 3, 23), // Purim
+          DateTime(2027, 4, 26), // Chol HaMoed Pesach
+          DateTime(2027, 5, 25), // Lag BaOmer
+          DateTime(2027, 8, 18), // Tu BeAv
+        ]) {
+          expect(rows(date), isEmpty, reason: '$date');
+        }
+      });
+
+      test('a Friday has candle lighting only, even as Yom Tov', () {
+        for (final date in [
+          DateTime(2026, 10, 2), // Hoshana Rabbah
+          DateTime(2026, 12, 11), // Chanukah
+          DateTime(2027, 6, 11), // Shavuot
+        ]) {
+          expect(rows(date), [before], reason: '$date');
+        }
+      });
+
+      test('Yom Tov that ends has havdalah', () {
+        expect(rows(DateTime(2026, 9, 13)), havdalah); // Rosh Hashanah
+        expect(rows(DateTime(2026, 9, 21)), havdalah); // Yom Kippur
+        expect(rows(DateTime(2027, 4, 28)), havdalah); // last day of Pesach
+      });
+
+      test('for Yom Tov after Yom Tov candles wait for nightfall', () {
+        expect(rows(DateTime(2026, 9, 12)), [afterNightfall]);
+        expect(rows(DateTime(2027, 4, 22), newYork), [afterNightfall]);
+        expect(rows(DateTime(2027, 4, 22)), havdalah);
+      });
+
+      test('for Yom Tov after Shabbat candles wait for nightfall', () {
+        final eve = DateTime(2025, 4, 12); // Shabbat, erev Pesach
+        final day = svc.dayFor(eve, jerusalem);
+        final sunset =
+            day.zmanim.firstWhere((z) => z.label == 'שקיעת החמה').time!;
+        expect(rows(eve), [afterNightfall]);
+        expect(day.shabbatZmanim.single.time!.isAfter(sunset), isTrue);
+      });
+
+      test('havdalah is rounded up to the whole minute', () {
+        for (var i = 0; i < 52; i++) {
+          final day = svc.dayFor(DateTime(2027, 1, 2 + 7 * i), jerusalem);
+          for (final z in day.shabbatZmanim) {
+            expect(z.time!.second, 0);
+          }
+        }
+      });
     });
 
     test('Friday shows candle lighting', () {

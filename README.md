@@ -211,6 +211,8 @@ Jerusalem and 20 elsewhere.
 - On Tisha B'Av, Nachem is said at Mincha, but Kinot and the shortened Shacharit are missing.
 - With GPS, being in Eretz Yisrael is decided by a rectangle that also covers nearby areas
   across the borders. Choosing a city is exact.
+- Times are shown by the clock of the phone, so for a city in another time zone they are those
+  of the place where the phone is.
 - Reminders and the widget are planned ahead for a few weeks, so the app has to be opened
   from time to time.
 
