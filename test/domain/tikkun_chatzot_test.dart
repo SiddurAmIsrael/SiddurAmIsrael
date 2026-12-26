@@ -10,14 +10,20 @@ void main() {
   const vidui = 'tikkun_vidui';
 
   /// The flags of the night that opens [day] of [month].
-  Set<String> on(int year, int month, int day, {bool inIsrael = true}) {
+  Set<String> on(
+    int year,
+    int month,
+    int day, {
+    bool inIsrael = true,
+    String nusach = 'edot_mizrach',
+  }) {
     final date = JewishDate.initDate(
       jewishYear: year,
       jewishMonth: month,
       jewishDayOfMonth: day,
     ).getGregorianCalendar();
     final noon = DateTime(date.year, date.month, date.day, 12);
-    final base = UserContext(nusach: 'edot_mizrach', isInIsrael: inIsrael);
+    final base = UserContext(nusach: nusach, isInIsrael: inIsrael);
     final flags = const HalachicCalendarService().flagsFor(noon, base).flags;
     return const TikkunChatzot().flagsFor(
       noon,
@@ -34,6 +40,19 @@ void main() {
     expect(on(5787, JewishDate.TISHREI, 1), {'tikkun_none'});
     expect(on(5787, JewishDate.TISHREI, 10), {'tikkun_none'});
     expect(on(5787, JewishDate.NISSAN, 18), {'tikkun_none'});
+  });
+
+  test('in Chabad Tikkun Leah also on Shabbat and Yom Tov', () {
+    for (final (month, day) in [
+      (JewishDate.CHESHVAN, 13), // Shabbat
+      (JewishDate.TISHREI, 1),
+      (JewishDate.NISSAN, 18),
+    ]) {
+      expect(on(5787, month, day, nusach: 'chabad'), {leah});
+    }
+    expect(on(5787, JewishDate.CHESHVAN, 9, nusach: 'chabad'),
+        {rachel, leah, vidui});
+    expect(on(5787, JewishDate.AV, 9, nusach: 'chabad'), {rachel});
   });
 
   test('the second day of Yom Tov counts only outside Israel', () {

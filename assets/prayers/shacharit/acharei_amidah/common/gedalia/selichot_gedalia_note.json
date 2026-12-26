@@ -1,0 +1,11 @@
+{
+  "id": "selichot_gedalia_note",
+  "sections": [
+    {
+      "text": "יש האומרים את הסליחות לפני התפילה, כמו בשאר עשרת ימי תשובה.",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    }
+  ]
+}

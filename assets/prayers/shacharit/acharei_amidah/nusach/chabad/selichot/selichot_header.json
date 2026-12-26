@@ -1,0 +1,11 @@
+{
+  "id": "selichot_header",
+  "sections": [
+    {
+      "text": "אומרים את הסליחות בעמידה.",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    }
+  ]
+}

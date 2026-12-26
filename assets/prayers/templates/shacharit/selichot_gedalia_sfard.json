@@ -1,0 +1,331 @@
+{
+  "id": "selichot_gedalia_sfard",
+  "name": "סליחות",
+  "segments": [
+    {
+      "segment_id": "selichot_gedalia_note",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_shared_0",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_1",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "el_erech_apayim_intro",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "yud_gimel_midot",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "vesalachta",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_polin_2",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_shared_1",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_shared_2",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_shared_3",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_shared_4",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_3",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "el_melech_yoshev",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "yud_gimel_midot",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "vesalachta",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_polin_4",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_shared_1",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_shared_4",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_5",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "el_melech_yoshev",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "yud_gimel_midot",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "vesalachta",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_polin_6",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_shared_1",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_shared_3",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_shared_4",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_7",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "el_melech_yoshev",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "yud_gimel_midot",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "vesalachta",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_polin_8",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_shared_1",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_shared_4",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_9",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "el_melech_yoshev",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "yud_gimel_midot",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "vesalachta",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_polin_10",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_shared_1",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_shared_4",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_11",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "el_melech_yoshev",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "yud_gimel_midot",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "vesalachta",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_14",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "el_melech_yoshev",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "yud_gimel_midot",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "vesalachta",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_polin_13",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_shared_1",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_shared_4",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_polin_14",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "el_melech_yoshev",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "yud_gimel_midot",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "vesalachta",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_polin_15",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_16",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_17",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_polin_18",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_polin_shema_kolenu",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_19",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_20",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_polin_21",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_shared_7",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "selichot_gedalia_end",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

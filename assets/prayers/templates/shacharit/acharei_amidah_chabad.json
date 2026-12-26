@@ -10,16 +10,6 @@
       ]
     },
     {
-      "segment_id": "selichot_chabad_note",
-      "condition_flags": [
-        "fast_day",
-        "with_minyan"
-      ],
-      "exclude_flags": [
-        "tisha_beav"
-      ]
-    },
-    {
       "sub_template_id": "chatzi_kaddish",
       "condition_flags": [
         "with_minyan"
@@ -130,6 +120,14 @@
       "condition_flags": [
         "hallel_with_musaf",
         "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "chibut_aravah",
+      "condition_flags": [
+        "sukkot_day_7",
+        "hoshanot_day"
       ],
       "exclude_flags": []
     },

@@ -53,12 +53,61 @@
       "exclude_flags": []
     },
     {
+      "sub_template_id": "selichot_10_tevet_chabad",
+      "condition_flags": [
+        "fast_10_tevet",
+        "with_minyan",
+        "service_shacharit"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "selichot_esther_chabad",
+      "condition_flags": [
+        "fast_esther",
+        "with_minyan",
+        "service_shacharit"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "selichot_17_tammuz_chabad",
+      "condition_flags": [
+        "fast_17_tammuz",
+        "with_minyan",
+        "service_shacharit"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "selichot_gedalia_chabad",
+      "condition_flags": [
+        "fast_gedalia",
+        "with_minyan",
+        "service_shacharit"
+      ],
+      "exclude_flags": []
+    },
+    {
       "segment_id": "shomer_yisrael",
       "condition_flags": [
         "monday_thursday",
         "service_shacharit"
       ],
-      "exclude_flags": []
+      "exclude_flags": [
+        "fast_day"
+      ]
+    },
+    {
+      "segment_id": "shomer_yisrael",
+      "condition_flags": [
+        "monday_thursday",
+        "service_shacharit",
+        "fast_day"
+      ],
+      "exclude_flags": [
+        "with_minyan"
+      ]
     },
     {
       "segment_id": "avinu_malkeinu",
