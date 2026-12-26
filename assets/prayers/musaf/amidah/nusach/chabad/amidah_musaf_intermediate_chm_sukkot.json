@@ -58,7 +58,29 @@
       "exclude_flags": []
     },
     {
-      "text": "{{daily_korban}}",
+      "text": "{{previous_korban}}",
+      "condition_flags": [
+        "not_in_israel"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "text": [
+        "וּמִנְחָתָם וְנִסְכֵּיהֶם כִּמְדֻבָּר.",
+        "שְׁלשָׁה עֶשְׂרֹנִים לַפָּר.",
+        "וּשְׁנֵי עֶשְׂרֹנִים לָאָיִל.",
+        "וְעִשָּׂרוֹן לַכֶּבֶשׂ.",
+        "וְיַיִן כְּנִסְכּוֹ.",
+        "וְשָׂעִיר לְכַפֵּר.",
+        "וּשְׁנֵי תְמִידִים כְּהִלְכָתָם:"
+      ],
+      "condition_flags": [
+        "not_in_israel"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "text": "{{today_korban}}",
       "condition_flags": [],
       "exclude_flags": []
     },

@@ -29,6 +29,11 @@ class SukkotKorban {
   String textFor({required bool isInIsrael}) =>
       isInIsrael ? pasukIsrael : pasukChul;
 
+  /// Outside Israel, what is said before the pasuk of [day] itself.
+  String get previousPasukChul => pasukChul.endsWith(pasukIsrael)
+      ? pasukChul.substring(0, pasukChul.length - pasukIsrael.length).trim()
+      : pasukChul;
+
   factory SukkotKorban.fromJson(Map<String, dynamic> json) => SukkotKorban(
         day: json['day'] as int,
         pasukIsrael: (json['pasuk_israel'] ?? '') as String,

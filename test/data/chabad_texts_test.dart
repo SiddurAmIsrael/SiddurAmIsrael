@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:siddur_am_israel_chai/data/datasources/local/prayer_local_datasource.dart';
+import 'package:siddur_am_israel_chai/data/datasources/local/sukkot_korbanot_datasource.dart';
 import 'package:siddur_am_israel_chai/data/repositories/prayer_repository_impl.dart';
+import 'package:siddur_am_israel_chai/data/repositories/sukkot_korbanot_repository_impl.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 import 'package:siddur_am_israel_chai/domain/services/prayer_assembler.dart';
 
@@ -426,5 +428,127 @@ void main() {
     expect(leah, isNot(contains('tc_psalm_20')));
     expect(leah, isNot(contains('tc_psalm_51')));
     expect(leah, isNot(contains('tc_ashes')));
+  });
+
+  test('Hallel as in Siddur Torah Or', () async {
+    Future<String> hallel(String nusach, List<String> flags) async {
+      final out = await assembler.assemble(
+        templateId: 'shacharit_acharei_amidah_$nusach',
+        userContext: UserContext(nusach: nusach, activeFlags: flags),
+      );
+      return letters(out
+          .where((s) => s.id.startsWith('hallel'))
+          .map((s) => s.resolvedText)
+          .join(' '));
+    }
+
+    const half = ['half_hallel', 'rosh_chodesh', 'with_minyan'];
+    const full = ['full_hallel', 'chanukah', 'with_minyan'];
+    for (final flags in [half, full]) {
+      final text = await hallel('chabad', flags);
+      expect('יהללוך'.allMatches(text), hasLength(1));
+      expect(text, contains('יהללוך יהוה אלהינו על כל מעשיך וחסידיך'));
+      expect(
+        await hallel('ashkenaz', flags),
+        contains('יהללוך יהוה אלהינו כל מעשיך'),
+      );
+    }
+    expect(await hallel('chabad', half), contains('לבדו מברך'));
+    expect(await hallel('chabad', full), isNot(contains('לבדו מברך')));
+    expect(await hallel('ashkenaz', half), isNot(contains('לבדו מברך')));
+    expect(
+      await hallel('chabad', half),
+      contains('אומרים ג פעמים ואברהם זקן בא בימים'),
+    );
+  });
+
+  test('Musaf of Hoshana Rabbah has the long Kedushah', () async {
+    Future<String> kedushah(int day) async => (await segments('amidah_musaf', [
+          'with_minyan',
+          'chazarat_hashatz',
+          'chol_hamoed',
+          'chol_hamoed_sukkot',
+          'sukkot_day_$day',
+        ]))
+            .singleWhere((s) => s.$1 == 'kedushah_musaf')
+            .$2;
+
+    final rabbah = await kedushah(7);
+    var at = -1;
+    for (final words in [
+      'כתר יתנו לך',
+      'משרתיו שואלים זה לזה',
+      'ברוך כבוד יהוה ממקומו',
+      'ממקומו הוא יפן',
+      'שמע ישראל',
+      'הוא יושיענו ויגאלנו שנית',
+      'הן גאלתי אתכם',
+      'ובדברי קדשך',
+      'ימלך יהוה לעולם',
+    ]) {
+      expect(rabbah.indexOf(words), greaterThan(at), reason: words);
+      at = rabbah.indexOf(words);
+    }
+    expect('לעמתם'.allMatches(rabbah), hasLength(1));
+
+    final cholHamoed = await kedushah(6);
+    expect(cholHamoed, isNot(contains('שמע ישראל')));
+    expect('לעמתם'.allMatches(cholHamoed), hasLength(1));
+  });
+
+  test('Musaf of Sukkot abroad: ומנחתם after each of the two days', () async {
+    final withKorbanot = PrayerAssembler(
+      PrayerRepositoryImpl(PrayerLocalDatasource()),
+      sukkotRepository: SukkotKorbanotRepositoryImpl(
+        SukkotKorbanotDatasource(),
+      ),
+    );
+    Future<String> musaf(int day, {required bool israel}) async {
+      final out = await withKorbanot.assemble(
+        templateId: 'amidah_musaf',
+        userContext: UserContext(
+          nusach: 'chabad',
+          isInIsrael: israel,
+          sukkotDay: day,
+          activeFlags: [
+            'chol_hamoed',
+            'chol_hamoed_sukkot',
+            'sukkot_day_$day',
+            israel ? 'in_israel' : 'not_in_israel',
+          ],
+        ),
+      );
+      final text = out
+          .singleWhere(
+              (s) => s.id == 'amidah_musaf_intermediate_chm_sukkot')
+          .resolvedText;
+      expect(text, isNot(contains('{{')));
+      return letters(text);
+    }
+
+    const days = {
+      2: 'השני',
+      3: 'השלישי',
+      4: 'הרביעי',
+      5: 'החמישי',
+      6: 'הששי',
+      7: 'השביעי',
+    };
+    for (var day = 3; day <= 7; day++) {
+      final abroad = await musaf(day, israel: false);
+      expect('ומנחתם'.allMatches(abroad), hasLength(2), reason: 'day $day');
+      final first = abroad.indexOf('וביום ${days[day - 1]}');
+      final minchah = abroad.indexOf('ומנחתם');
+      final second = abroad.indexOf('וביום ${days[day]}');
+      expect(first, greaterThan(0));
+      expect(minchah, greaterThan(first));
+      expect(second, greaterThan(minchah));
+      expect('אילם שנים'.allMatches(abroad), hasLength(2));
+
+      final israel = await musaf(day, israel: true);
+      expect('ומנחתם'.allMatches(israel), hasLength(1));
+      expect(israel, isNot(contains('וביום ${days[day - 1]}')));
+      expect(israel, contains('וביום ${days[day]}'));
+    }
   });
 }
