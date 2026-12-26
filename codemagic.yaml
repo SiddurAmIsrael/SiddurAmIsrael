@@ -38,3 +38,21 @@ workflows:
           set -e
           python3 -m venv /tmp/v && /tmp/v/bin/pip -q install pyjwt cryptography requests
           /tmp/v/bin/python ci/asc.py texts
+
+  store-screens:
+    name: Store screenshots - upload
+    instance_type: mac_mini_m2
+    max_build_duration: 20
+    integrations:
+      app_store_connect: SmartSiddur_ASC
+    environment:
+      vars:
+        BUNDLE_ID: "com.sidduramisrael.app"
+        VERSION: "2.1.0"
+      xcode: latest
+    scripts:
+      - name: Upload the screenshots
+        script: |
+          set -e
+          python3 -m venv /tmp/v && /tmp/v/bin/pip -q install pyjwt cryptography requests pillow
+          /tmp/v/bin/python ci/asc.py screens

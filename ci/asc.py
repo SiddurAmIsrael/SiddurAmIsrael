@@ -1,10 +1,14 @@
 """App Store Connect: read the texts and screenshots of a version.
 
 Never uploads a build and never submits for review."""
+import hashlib
+import io
 import json
 import os
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import jwt
 import requests
@@ -135,5 +139,69 @@ def texts():
         raise SystemExit(f"failed: {failed}")
 
 
+FOLDER = {"he": "he", "en-US": "en", "ru": "ru", "fr-FR": "fr", "es-ES": "es", "es-MX": "es"}
+SIZES = {"APP_IPHONE_67": None, "APP_IPHONE_61": (1206, 2622)}
+
+
+def picture(path, size):
+    from PIL import Image
+    if size is None:
+        return path.read_bytes()
+    out = io.BytesIO()
+    Image.open(path).convert("RGB").resize(size, Image.LANCZOS).save(out, "PNG", optimize=True)
+    return out.getvalue()
+
+
+def fill(job):
+    loc_id, locale, kind = job
+    path = f"/v1/appStoreVersionLocalizations/{loc_id}/appScreenshotSets"
+    found = [s for s in pages(path) if s["attributes"]["screenshotDisplayType"] == kind]
+    if found:
+        set_id = found[0]["id"]
+        for old in pages(f"/v1/appScreenshotSets/{set_id}/appScreenshots"):
+            call("DELETE", f"/v1/appScreenshots/{old['id']}")
+    else:
+        set_id = call("POST", "/v1/appScreenshotSets", {"data": {
+            "type": "appScreenshotSets", "attributes": {"screenshotDisplayType": kind},
+            "relationships": {"appStoreVersionLocalization": {"data": {
+                "type": "appStoreVersionLocalizations", "id": loc_id}}}}})["data"]["id"]
+    ids = []
+    for f in sorted(Path("ci/store", FOLDER[locale]).glob("*.png")):
+        data = picture(f, SIZES[kind])
+        shot = call("POST", "/v1/appScreenshots", {"data": {
+            "type": "appScreenshots", "attributes": {"fileName": f.name, "fileSize": len(data)},
+            "relationships": {"appScreenshotSet": {"data": {"type": "appScreenshotSets", "id": set_id}}}}})["data"]
+        for op in shot["attributes"]["uploadOperations"]:
+            part = data[op["offset"]:op["offset"] + op["length"]]
+            requests.request(op["method"], op["url"], data=part, timeout=120,
+                             headers={h["name"]: h["value"] for h in op["requestHeaders"]}).raise_for_status()
+        call("PATCH", f"/v1/appScreenshots/{shot['id']}", {"data": {
+            "type": "appScreenshots", "id": shot["id"],
+            "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}})
+        ids.append(shot["id"])
+    call("PATCH", f"/v1/appScreenshotSets/{set_id}/relationships/appScreenshots",
+         {"data": [{"type": "appScreenshots", "id": i} for i in ids]})
+    for _ in range(40):
+        shots = pages(f"/v1/appScreenshotSets/{set_id}/appScreenshots")
+        states = [x["attributes"]["assetDeliveryState"]["state"] for x in shots]
+        if all(x in ("COMPLETE", "FAILED") for x in states):
+            break
+        time.sleep(6)
+    errors = [x["attributes"]["assetDeliveryState"].get("errors") for x in shots
+              if x["attributes"]["assetDeliveryState"]["state"] != "COMPLETE"]
+    names = [x["attributes"]["fileName"][:2] for x in shots]
+    print(locale, kind, len(shots), names, "OK" if not errors and names == sorted(names) else ("PROBLEM", errors), flush=True)
+    return not errors
+
+
+def screens():
+    _, version = state()
+    jobs = [(l["id"], l["attributes"]["locale"], k)
+            for l in pages(f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations") for k in SIZES]
+    with ThreadPoolExecutor(6) as pool:
+        if not all(list(pool.map(fill, jobs))):
+            raise SystemExit("some screenshots failed")
+
+
 if __name__ == "__main__":
-    {"backup": backup, "texts": texts}[sys.argv[1]]()
+    {"backup": backup, "texts": texts, "screens": screens}[sys.argv[1]]()
