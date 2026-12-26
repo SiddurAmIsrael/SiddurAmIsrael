@@ -115,6 +115,7 @@ const _segmentLabels = <String, String>{
   'emet_veyatziv': 'אמת ויציב',
   // ── Other morning segments ────────────────────────────────────────────────
   'beit_yaakov': 'בית יעקב',
+  'beit_yaakov_verses': 'בית יעקב',
   'tefila_ledavid_ps86': 'תפילה לדוד',
   'petihat_eliyahu': 'פתיחת אליהו',
   'korbanot_mincha': 'קרבנות',

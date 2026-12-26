@@ -54,7 +54,7 @@ the person praying. All texts ship inside the app; nothing is collected or sent.
   off by default, and none is sent on Shabbat or Yom Tov.
 - Widgets: the next zman, Shabbat and Yom Tov, and today in the calendar on the iPhone home
   screen; the next zman on the lock screen (iOS 16). Android has the next zman only.
-- Light and dark appearance, a screen that stays on, and an interface in Hebrew, English,
+- Twelve colour sets, light and dark appearance, a screen that stays on, and an interface in Hebrew, English,
   Russian and French. Prayer texts are always Hebrew.
 
 ## Getting started
@@ -203,7 +203,10 @@ in the poskim. See [CLAUDE.md](CLAUDE.md) for the full contribution rules.
 Zmanim follow the Gra for Shema and prayer. Nightfall is shown 18 minutes after sunset in
 Israel and at 7.083° elsewhere. Shabbat ends at 8.5°; a custom of fixed minutes can be chosen,
 but outside Israel it never comes before 8.5°. Candles are lit 40 minutes before sunset in
-Jerusalem and 20 elsewhere.
+Jerusalem and 20 elsewhere. Times are on the clock of the chosen city, whatever that of the phone.
+
+A rating is asked for with the system's own window, at most once a year and twice in all, only in the
+calendar and never around prayer, on Shabbat, Yom Tov or a fast (see `RatingPolicy`).
 
 ## Limitations
 
@@ -232,8 +235,9 @@ Comments and corrections: [admin@sidduramisrael.com](mailto:admin@sidduramisrael
 - Nusach Chabad: the *Weekday Siddur Chabad* of Hebrew Wikisource, CC BY-SA 4.0, by way of
   Sefaria, compared with the transcription there of *Siddur Torah Or* (Schulzinger Bros.,
   1940). Edited. Kiddush, Havdalah, candle lighting, HaGomel and Hoshanot were compared
-  with *Siddur Torah Or*. Tikkun Chatzot and the Kiddush of Yom Tov are as in Sfard.
-- Fonts: Assistant and Noto Serif Hebrew. Menu icons: see
+  with *Siddur Torah Or*. Tikkun Chatzot is as in Sfard.
+- Fonts: Assistant, Noto Serif Hebrew, Frank Ruhl Libre, David Libre, Cardo, Noto Sans Hebrew, Alef and
+  Noto Rashi Hebrew, under the SIL Open Font License (texts in `assets/fonts/`). Menu icons: see
   [the licence](assets/fonts/NavIcons-LICENSE.txt).
 
 The original code was developed by **Refael Gamliel** (רפאל גמליאל) —

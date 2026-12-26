@@ -22,6 +22,7 @@ class ZmanimWidget implements IZmanimWidget {
     try {
       await HomeWidget.setAppGroupId(_appGroup);
       await HomeWidget.saveWidgetData<String>('place', content.place);
+      await HomeWidget.saveWidgetData<String>('timeZone', content.timeZone);
       await HomeWidget.saveWidgetData<String>(
           'zmanim', jsonEncode(_times(content.zmanim)));
       if (isAndroid) {

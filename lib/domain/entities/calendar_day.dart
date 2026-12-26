@@ -11,6 +11,11 @@ class ZmanEntry {
 
   /// Optional shita / qualifier, e.g. "מג״א", "גר״א", "רבינו תם".
   final String? note;
+
+  ZmanEntry at(DateTime Function(DateTime) clock) {
+    final time = this.time;
+    return time == null ? this : ZmanEntry(label, clock(time), note: note);
+  }
 }
 
 /// A label/value row for the "מידע נוסף ליום" section (e.g. Daf Yomi).

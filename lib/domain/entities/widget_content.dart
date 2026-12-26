@@ -66,11 +66,15 @@ class WidgetContent {
   const WidgetContent({
     required this.place,
     required this.zmanim,
+    this.timeZone,
     required this.holyDays,
     required this.days,
   });
 
   final String place;
+
+  /// The zone whose clock the times are shown on; null for that of the phone.
+  final String? timeZone;
   final List<WidgetZman> zmanim;
   final List<WidgetHolyDay> holyDays;
   final List<WidgetDay> days;

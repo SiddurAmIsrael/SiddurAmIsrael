@@ -2,6 +2,7 @@ import 'package:kosher_dart/kosher_dart.dart';
 
 import 'package:siddur_am_israel_chai/domain/entities/city.dart';
 import 'package:siddur_am_israel_chai/domain/entities/prayer_zmanim.dart';
+import 'package:siddur_am_israel_chai/domain/services/city_clock.dart';
 
 /// Computes the prayer-time zmanim shown inside the siddur for a given location
 /// and civil [date]. Sof zman Shema/Tefila use the GRA (Vilna Gaon) opinion,
@@ -31,13 +32,14 @@ class PrayerZmanimService {
     final zc = ComplexZmanimCalendar.intGeoLocation(geo);
 
     final chatzos = zc.getChatzos();
+    DateTime? here(DateTime? t) => t == null ? null : city.local(t);
 
     return PrayerZmanim(
-      sofZmanShmaGra: zc.getSofZmanShmaGRA(),
-      sofZmanTfilaGra: zc.getSofZmanTfilaGRA(),
-      sunset: zc.getSunset(),
-      tzeit: tzeit(zc, inIsrael: city.inIsrael),
-      chatzotNight: chatzos?.add(const Duration(hours: 12)),
+      sofZmanShmaGra: here(zc.getSofZmanShmaGRA()),
+      sofZmanTfilaGra: here(zc.getSofZmanTfilaGRA()),
+      sunset: here(zc.getSunset()),
+      tzeit: here(tzeit(zc, inIsrael: city.inIsrael)),
+      chatzotNight: here(chatzos?.add(const Duration(hours: 12))),
     );
   }
 }

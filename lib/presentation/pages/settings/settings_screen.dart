@@ -22,8 +22,12 @@ import 'package:siddur_am_israel_chai/presentation/pages/settings/sick_prayer_sc
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/device_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
+import 'package:siddur_am_israel_chai/presentation/pages/settings/color_theme_screen.dart';
+import 'package:siddur_am_israel_chai/presentation/pages/settings/prayer_font_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
+import 'package:siddur_am_israel_chai/presentation/theme/color_theme.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_dimens.dart';
+import 'package:siddur_am_israel_chai/presentation/theme/prayer_font.dart';
 
 /// Bottom sheet to choose the city used for the calendar's zmanim.
 Future<void> _pickCity(
@@ -138,6 +142,7 @@ Future<void> _writeToUs(
   } on Exception {
     // No mail app is set up.
   }
+  ref.read(ratingRequestsProvider).contacted();
   if (opened) return;
   await Clipboard.setData(const ClipboardData(text: AppConfig.contactEmail));
   messenger.showSnackBar(SnackBar(content: Text(s.t('contact_copied'))));
@@ -161,6 +166,7 @@ class SettingsScreen extends ConsumerWidget {
     final candleMinutes = ref.watch(candleLightingMinutesProvider);
     final havdalahTime = ref.watch(havdalahTimeProvider);
     final fontFactor = ref.watch(fontSizeFactorProvider);
+    final font = PrayerFont.byName(ref.watch(prayerFontProvider));
     final showLabels = ref.watch(showSegmentLabelsProvider);
     final city = ref.watch(selectedCityProvider);
     final locationMode = ref.watch(locationModeProvider);
@@ -380,13 +386,17 @@ class SettingsScreen extends ConsumerWidget {
                   borderRadius: BorderRadius.circular(8),
                   color: context.colors.background,
                 ),
-                child: Text(
-                  'מוֹדֶה אֲנִי לְפָנֶיךָ מֶלֶךְ חַי וְקַיָּם שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי בְּחֶמְלָה רַבָּה אֱמוּנָתֶךָ:',
-                  textDirection: TextDirection.rtl,
-                  textAlign: TextAlign.right,
-                  style: TextStyle(fontSize: 22 * fontFactor),
-                ),
+                child: PrayerFontSample(font, size: 22 * fontFactor),
               ),
+            ),
+            ListTile(
+              leading: Icon(Icons.text_fields, color: context.colors.primary),
+              title: Text(s.t('prayer_font')),
+              subtitle: Text(s.t('font_${font.name}')),
+              trailing:
+                  Icon(Icons.chevron_right, color: context.colors.primary),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                  builder: (_) => const PrayerFontScreen())),
             ),
             _SectionHeader(title: s.t('section_display')),
             for (final mode in const [
@@ -401,6 +411,15 @@ class SettingsScreen extends ConsumerWidget {
                 onChanged: (v) =>
                     ref.read(themeModeProvider.notifier).set(v ?? 'light'),
               ),
+            ListTile(
+              leading: const _ColorDots(),
+              title: Text(s.t('color_theme')),
+              subtitle: Text(s.t(
+                  'colors_${ColorTheme.byName(ref.watch(colorThemeProvider)).name}')),
+              trailing: Icon(Icons.chevron_right, color: context.colors.primary),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                  builder: (_) => const ColorThemeScreen())),
+            ),
             const SizedBox(height: 8),
             _SectionHeader(title: s.t('section_language')),
             for (final l in AppLanguage.values)
@@ -437,6 +456,13 @@ class SettingsScreen extends ConsumerWidget {
                     fontSize: 16, color: context.colors.textSecondary),
               ),
             ),
+            if (ref.watch(storeRatingProvider).isOffered)
+              ListTile(
+                leading: Icon(Icons.star_outline, color: context.colors.primary),
+                title: Text(s.t('rate_app')),
+                subtitle: Text(s.t('rate_app_note')),
+                onTap: () => ref.read(storeRatingProvider).openStorePage(),
+              ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
               child: Text(
@@ -583,6 +609,27 @@ class _SectionHeader extends StatelessWidget {
           fontWeight: FontWeight.w800,
         ),
       ),
+    );
+  }
+}
+
+/// The colours in use, beside the tile that changes them.
+class _ColorDots extends StatelessWidget {
+  const _ColorDots();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Container(
+      width: 36,
+      height: 36,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: colors.primary,
+        shape: BoxShape.circle,
+        border: Border.all(color: colors.border, width: 3),
+      ),
+      child: CircleAvatar(radius: 7, backgroundColor: colors.onPrimary),
     );
   }
 }

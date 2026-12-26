@@ -838,7 +838,8 @@
       "seder_tefillin": "assets/prayers/shacharit/lifnei_hatfila/nusach/sfard/seder_tefillin.json",
       "kriat_hatorah_hotzaah": "assets/prayers/shacharit/acharei_amidah/nusach/sfard/kriat_hatorah_hotzaah.json",
       "hagbahah": "assets/prayers/shacharit/acharei_amidah/nusach/sfard/hagbahah.json",
-      "korbanot_mincha": "assets/prayers/mincha/lifnei_mincha/nusach/sfard/korbanot_mincha.json"
+      "korbanot_mincha": "assets/prayers/mincha/lifnei_mincha/nusach/sfard/korbanot_mincha.json",
+      "beit_yaakov_verses": "assets/prayers/shacharit/sof_hatfila/nusach/sfard/beit_yaakov_verses.json"
     },
     "chabad": {
       "ahavat_olam": "assets/prayers/shared_global/nusach/chabad/ahavat_olam.json",

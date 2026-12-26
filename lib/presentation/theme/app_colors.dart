@@ -24,6 +24,58 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.error,
   });
 
+  /// White pages with [ink], and cards and lines in light shades of [tint].
+  factory AppColors.day({
+    required Color ink,
+    required Color onInk,
+    required Color tint,
+  }) {
+    const white = Color(0xFFFFFFFF);
+    return AppColors(
+      primary: ink,
+      onPrimary: onInk,
+      onPrimaryTrack: _mix(ink, onInk, 0.3),
+      prayerText: _mix(ink, const Color(0xFF000000), 0.35),
+      rubric: const Color(0xFF666666),
+      seasonal: light.seasonal,
+      iconMuted: _mix(ink, white, 0.48),
+      ringRemaining: _mix(tint, white, 0.45),
+      background: white,
+      surface: _mix(tint, white, 0.88),
+      seasonalSurface: light.seasonalSurface,
+      border: _mix(tint, white, 0.62),
+      divider: _mix(tint, white, 0.78),
+      textPrimary: ink,
+      textSecondary: _mix(ink, const Color(0xFF6B6B6B), 0.45),
+      error: light.error,
+    );
+  }
+
+  /// Near-black pages with light [ink] and a trace of [tint].
+  factory AppColors.night({required Color ink, required Color tint}) {
+    const black = Color(0xFF0C0C0D), white = Color(0xFFFFFFFF);
+    return AppColors(
+      primary: ink,
+      onPrimary: _mix(ink, black, 0.9),
+      onPrimaryTrack: _mix(ink, black, 0.4),
+      prayerText: _mix(ink, white, 0.75),
+      rubric: const Color(0xFFABABAB),
+      seasonal: dark.seasonal,
+      iconMuted: _mix(ink, black, 0.5),
+      ringRemaining: _mix(ink, black, 0.7),
+      background: _mix(tint, black, 0.96),
+      surface: _mix(tint, black, 0.86),
+      seasonalSurface: dark.seasonalSurface,
+      border: _mix(tint, black, 0.7),
+      divider: _mix(tint, black, 0.8),
+      textPrimary: _mix(ink, white, 0.5),
+      textSecondary: _mix(ink, const Color(0xFFB8B8B8), 0.6),
+      error: dark.error,
+    );
+  }
+
+  static Color _mix(Color a, Color b, double t) => Color.lerp(a, b, t)!;
+
   /// White pages, navy ink.
   static const light = AppColors(
     primary: Color(0xFF102A63),

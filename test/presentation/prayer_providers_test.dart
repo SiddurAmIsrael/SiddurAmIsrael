@@ -55,8 +55,7 @@ void main() {
           .overrideWithValue(await SharedPreferences.getInstance()),
       currentLocationProvider.overrideWith((ref) => cityById('new_york')),
       // Noon in New York, when it is already night in Jerusalem.
-      devDateTimeOverrideProvider
-          .overrideWith((ref) => DateTime.utc(2026, 12, 23, 17).toLocal()),
+      sessionNowProvider.overrideWith((ref) => DateTime.utc(2026, 12, 23, 17)),
     ]);
     addTearDown(container.dispose);
     await container.read(currentLocationProvider.future);
