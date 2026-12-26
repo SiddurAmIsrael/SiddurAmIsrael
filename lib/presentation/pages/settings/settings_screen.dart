@@ -19,6 +19,7 @@ import 'package:siddur_am_israel_chai/presentation/i18n/app_locale.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/settings/reminders_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/settings/sick_prayer_screen.dart';
+import 'package:siddur_am_israel_chai/presentation/pages/settings/yahrzeits_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/device_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
@@ -243,6 +244,19 @@ class SettingsScreen extends ConsumerWidget {
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => const SickPrayerScreen(),
+                ),
+              ),
+            ),
+            ListTile(
+              leading: Icon(Icons.local_fire_department_outlined,
+                  color: context.colors.primary),
+              title: Text(s.t('yahrzeits')),
+              subtitle: Text(s.t('yahrzeits_sub')),
+              trailing:
+                  Icon(Icons.chevron_right, color: context.colors.primary),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const YahrzeitsScreen(),
                 ),
               ),
             ),

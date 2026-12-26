@@ -6,6 +6,7 @@ import 'package:siddur_am_israel_chai/domain/entities/reading_position.dart';
 import 'package:siddur_am_israel_chai/domain/entities/tehillim.dart';
 import 'package:siddur_am_israel_chai/domain/entities/tehillim_dedication.dart';
 import 'package:siddur_am_israel_chai/domain/entities/tehillim_progress.dart';
+import 'package:siddur_am_israel_chai/domain/entities/yahrzeit.dart';
 import 'package:siddur_am_israel_chai/domain/repositories/i_reading_repository.dart';
 
 /// Stores each item as JSON under a `v1.reading.*` key. An unreadable value is
@@ -19,6 +20,7 @@ class ReadingRepositoryImpl implements IReadingRepository {
   static const _bookmark = 'v1.reading.tehillim_bookmark';
   static const _progress = 'v1.reading.tehillim_progress';
   static const _dedications = 'v1.reading.tehillim_names';
+  static const _yahrzeits = 'v1.reading.yahrzeits';
 
   T? _read<T>(String key, T? Function(dynamic json) parse) {
     final raw = _prefs.getString(key);
@@ -131,6 +133,38 @@ class ReadingRepositoryImpl implements IReadingRepository {
         _dedications,
         [
           for (final d in dedications) {'name': d.name, 'kind': d.kind.name},
+        ],
+      );
+
+  @override
+  List<Yahrzeit> yahrzeits() =>
+      _read(
+        _yahrzeits,
+        (j) => [
+          for (final y in j as List)
+            Yahrzeit(
+              name: y['name'] as String,
+              year: y['year'] as int,
+              month: y['month'] as int,
+              day: y['day'] as int,
+              adar: AdarCustom.values.asNameMap()[y['adar']],
+            ),
+        ],
+      ) ??
+      const [];
+
+  @override
+  Future<void> saveYahrzeits(List<Yahrzeit> yahrzeits) => _write(
+        _yahrzeits,
+        [
+          for (final y in yahrzeits)
+            {
+              'name': y.name,
+              'year': y.year,
+              'month': y.month,
+              'day': y.day,
+              'adar': y.adar?.name,
+            },
         ],
       );
 }

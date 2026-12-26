@@ -4,8 +4,10 @@ import 'package:siddur_am_israel_chai/data/repositories/reading_repository_impl.
 import 'package:siddur_am_israel_chai/domain/entities/reading_position.dart';
 import 'package:siddur_am_israel_chai/domain/entities/tehillim_dedication.dart';
 import 'package:siddur_am_israel_chai/domain/entities/tehillim_progress.dart';
+import 'package:siddur_am_israel_chai/domain/entities/yahrzeit.dart';
 import 'package:siddur_am_israel_chai/domain/repositories/i_reading_repository.dart';
 import 'package:siddur_am_israel_chai/domain/services/tehillim_selections.dart';
+import 'package:siddur_am_israel_chai/domain/services/yahrzeit_calendar.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 
 final readingRepositoryProvider = Provider<IReadingRepository>(
@@ -78,3 +80,40 @@ class DedicationsNotifier extends Notifier<List<TehillimDedication>> {
 final dedicationsProvider =
     NotifierProvider<DedicationsNotifier, List<TehillimDedication>>(
         DedicationsNotifier.new);
+
+// ── Yahrzeits ────────────────────────────────────────────────────────────────
+
+/// The yahrzeits the user keeps, newest first.
+class YahrzeitsNotifier extends Notifier<List<Yahrzeit>> {
+  @override
+  List<Yahrzeit> build() => ref.read(readingRepositoryProvider).yahrzeits();
+
+  void _set(List<Yahrzeit> list) {
+    state = list;
+    ref.read(readingRepositoryProvider).saveYahrzeits(list);
+  }
+
+  void add(Yahrzeit y) => _set([y, ...state.where((other) => other != y)]);
+
+  void remove(Yahrzeit y) => _set([...state.where((other) => other != y)]);
+}
+
+final yahrzeitsProvider =
+    NotifierProvider<YahrzeitsNotifier, List<Yahrzeit>>(YahrzeitsNotifier.new);
+
+final yahrzeitCalendarProvider =
+    Provider<YahrzeitCalendar>((ref) => const YahrzeitCalendar());
+
+/// The yahrzeits on the civil day of a date.
+final yahrzeitsOnProvider = Provider.family<List<Yahrzeit>, DateTime>(
+  (ref, date) => ref.watch(yahrzeitCalendarProvider).on(
+        date,
+        ref.watch(yahrzeitsProvider),
+        nusach: ref.watch(nusachProvider),
+      ),
+);
+
+/// The yahrzeits of the present Hebrew day, which begins at nightfall.
+final yahrzeitsTodayProvider = Provider<List<Yahrzeit>>(
+  (ref) => ref.watch(yahrzeitsOnProvider(ref.watch(halachicDayProvider))),
+);

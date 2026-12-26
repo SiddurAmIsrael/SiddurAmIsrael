@@ -86,7 +86,7 @@ abstract class ISettingsRepository {
   ReminderSettings getReminderSettings();
   Future<void> setReminderSettings(ReminderSettings value);
 
-  /// Interface language code ('he' | 'en' | 'ru' | 'fr'). Defaults to 'he'.
+  /// Interface language code ('he' | 'en' | 'ru' | 'fr' | 'es'). Defaults to 'he'.
   /// Affects only the framework UI, never the prayer texts.
   String getAppLanguage();
   Future<void> setAppLanguage(String value);

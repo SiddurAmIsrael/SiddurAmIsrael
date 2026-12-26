@@ -377,7 +377,7 @@ final autoScrollSpeedProvider = NotifierProvider<_PersistentNotifier<int>, int>(
   ),
 );
 
-/// Interface language code ('he' | 'en' | 'ru' | 'fr'). Affects only the
+/// Interface language code ('he' | 'en' | 'ru' | 'fr' | 'es'). Affects only the
 /// framework UI; the prayer texts are always Hebrew. Consumed by
 /// `appLanguageEnumProvider` / `appStringsProvider` and `MaterialApp.locale`.
 final appLanguageProvider =
@@ -491,8 +491,11 @@ final meeinMezonotEyProvider = NotifierProvider<_TransientNotifier<bool>, bool>(
 
 // ── Derived / computed ───────────────────────────────────────────────────────
 
+/// The civil day of the present Hebrew date, at noon.
+final halachicDayProvider = Provider<DateTime>(_halachicNow);
+
 final hebrewDateProvider = Provider<HebrewDate>(
-  (ref) => HebrewDate.fromGregorian(_halachicNow(ref)),
+  (ref) => HebrewDate.fromGregorian(ref.watch(halachicDayProvider)),
 );
 
 final maarivHebrewDateProvider = Provider<HebrewDate>(

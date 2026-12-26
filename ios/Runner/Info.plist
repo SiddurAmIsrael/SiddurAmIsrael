@@ -10,6 +10,9 @@
 	<array>
 		<string>he</string>
 		<string>en</string>
+		<string>ru</string>
+		<string>fr</string>
+		<string>es</string>
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>

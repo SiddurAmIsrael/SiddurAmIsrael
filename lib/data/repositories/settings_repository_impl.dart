@@ -210,7 +210,7 @@ class SettingsRepositoryImpl implements ISettingsRepository {
   }
 
   static const _defaultAppLanguage = 'he';
-  static const _supportedLanguages = {'he', 'en', 'ru', 'fr'};
+  static const _supportedLanguages = {'he', 'en', 'ru', 'fr', 'es'};
 
   @override
   String getAppLanguage() {

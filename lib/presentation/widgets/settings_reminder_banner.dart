@@ -37,29 +37,35 @@ class SettingsReminderBanner extends ConsumerWidget {
               Icon(Icons.info_outline,
                   size: 18, color: context.colors.primary),
               const SizedBox(width: 8),
+              // The button is under the text: beside it, large text left the
+              // notice a column one letter wide.
               Expanded(
-                child: Text(
-                  notice,
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: context.colors.primary,
-                    fontWeight: FontWeight.w500,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      notice,
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: context.colors.primary,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        dismiss();
+                        onOpenSettings?.call();
+                      },
+                      style: TextButton.styleFrom(
+                        foregroundColor: context.colors.primary,
+                        padding: EdgeInsets.zero,
+                        minimumSize: const Size(0, 32),
+                      ),
+                      child: Text(s.t('open_settings'),
+                          style: const TextStyle(fontWeight: FontWeight.w700)),
+                    ),
+                  ],
                 ),
-              ),
-              TextButton(
-                onPressed: () {
-                  dismiss();
-                  onOpenSettings?.call();
-                },
-                style: TextButton.styleFrom(
-                  foregroundColor: context.colors.primary,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
-                  minimumSize: const Size(0, 32),
-                ),
-                child: Text(s.t('open_settings'),
-                    style: const TextStyle(fontWeight: FontWeight.w700)),
               ),
               IconButton(
                 onPressed: dismiss,

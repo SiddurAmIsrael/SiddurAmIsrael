@@ -9,7 +9,8 @@ enum AppLanguage {
   hebrew('he', 'עברית', TextDirection.rtl),
   english('en', 'English', TextDirection.ltr),
   russian('ru', 'Русский', TextDirection.ltr),
-  french('fr', 'Français', TextDirection.ltr);
+  french('fr', 'Français', TextDirection.ltr),
+  spanish('es', 'Español', TextDirection.ltr);
 
   const AppLanguage(this.code, this.nativeName, this.direction);
 
