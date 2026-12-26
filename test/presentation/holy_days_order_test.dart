@@ -185,4 +185,23 @@ void main() {
           says, reason: '$d');
     }
   });
+
+  test('every nusach has Selichot on every minor fast', () async {
+    for (final n in _all) {
+      for (final (day, words) in [
+        (DateTime(2028, 9, 24), 'גדליה'), // 4 Tishrei 5789, put off
+        (DateTime(2028, 12, 28), 'טבת'),
+        (DateTime(2027, 3, 22), 'אסתר'),
+        (DateTime(2027, 7, 22), 'תמוז'),
+      ]) {
+        final s = await prayer('shacharit', day, n);
+        expect(s.ids.any((id) => id.startsWith('selichot_')), isTrue,
+            reason: '$n $day');
+        if (n != 'edot_mizrach') {
+          expect(s.text, contains(words), reason: '$n $day');
+          expect(s.text, contains('עננו יהוה עננו'), reason: '$n $day');
+        }
+      }
+    }
+  });
 }

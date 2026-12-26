@@ -373,6 +373,15 @@
         "chabad"
       ],
       "optional": false
+    },
+    {
+      "segment_id": "ach_tzadikim",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "allowed_nusach": [
+        "chabad"
+      ],
+      "optional": false
     }
   ]
 }

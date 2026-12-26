@@ -231,7 +231,6 @@ calendar and never around prayer, on Shabbat, Yom Tov or a fast (see `RatingPoli
 ## Limitations
 
 - The prayers of Shabbat and Yom Tov are not included.
-- The Selichot of fast days in Nusach Chabad are not included; a note is shown instead.
 - On Tisha B'Av the shortened Shacharit is not shown. The Kinot are under Blessings, not inside the prayer.
 - When 15 Adar is a Shabbat, the Megillah of Jerusalem on Friday is not shown (next in 5805).
 - With GPS, being in Eretz Yisrael is decided by a rectangle that also covers nearby areas
@@ -264,7 +263,12 @@ Comments and corrections: [admin@sidduramisrael.com](mailto:admin@sidduramisrael
 - Nusach Chabad: the *Weekday Siddur Chabad* of Hebrew Wikisource, CC BY-SA 4.0, by way of
   Sefaria, compared with the transcription there of *Siddur Torah Or* (Schulzinger Bros.,
   1940). Edited. Kiddush, Havdalah, candle lighting, HaGomel and Hoshanot were compared
-  with *Siddur Torah Or*. Tikkun Chatzot is as in Sfard.
+  with *Siddur Torah Or*. The Selichot of the fasts, Hoshana Rabbah with the beating of the aravah, and
+  Tikkun Chatzot were compared with, and corrected by, a scan of the same edition; the base text of the piyutim
+  is *Siddur Sefard* (Torat Emet), CC BY-NC. Where the Selichot stand in the prayer: the *Day-to-Day Halachic
+  Guide* of the Badatz of Crown Heights.
+- Selichot of the Fast of Gedaliah: Hebrew Wikisource, CC BY-SA, by way of Sefaria: the rite of Lita for
+  Ashkenaz and Chabad, that of Polin for Sfard. Edited.
 - Fonts: Assistant, Noto Serif Hebrew, Frank Ruhl Libre, David Libre, Cardo, Noto Sans Hebrew, Alef and
   Noto Rashi Hebrew, under the SIL Open Font License (texts in `assets/fonts/`). Menu icons: see
   [the licence](assets/fonts/NavIcons-LICENSE.txt).

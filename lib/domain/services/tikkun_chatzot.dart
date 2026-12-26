@@ -11,6 +11,9 @@ import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 /// * Tikkun Leah alone when Tachanun is not said, during the Omer, the Ten Days
 ///   of Repentance and Chol HaMoed Sukkot, and in Eretz Yisrael in a shemitah
 ///   year.
+///
+/// In Chabad, Tikkun Leah is said on every night on which there is no
+/// Tachanun, Shabbat and Yom Tov included (Siddur Torah Or).
 class TikkunChatzot {
   const TikkunChatzot();
 
@@ -22,7 +25,9 @@ class TikkunChatzot {
 
     if (calendar.isAssurBemelacha() ||
         flags.contains(DayFlag.cholHamoedPesach)) {
-      return const {DayFlag.tikkunNone};
+      return day.nusach == 'chabad'
+          ? const {DayFlag.tikkunLeah}
+          : const {DayFlag.tikkunNone};
     }
     if (flags.contains(DayFlag.tishaBaav)) return const {DayFlag.tikkunRachel};
 

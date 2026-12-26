@@ -187,6 +187,8 @@ flutter:
     - assets/prayers/shacharit/acharei_amidah/nusach/edot_mizrach/
     - assets/prayers/shacharit/acharei_amidah/nusach/edot_mizrach/hoshanot/
     - assets/prayers/shacharit/acharei_amidah/nusach/chabad/hoshanot/
+    - assets/prayers/shacharit/acharei_amidah/nusach/chabad/selichot/
+    - assets/prayers/shacharit/acharei_amidah/common/gedalia/
     - assets/prayers/shacharit/acharei_amidah/nusach/chabad/
     - assets/prayers/shacharit/sof_hatfila/common/
     - assets/prayers/shacharit/sof_hatfila/common/tehillim_gra/

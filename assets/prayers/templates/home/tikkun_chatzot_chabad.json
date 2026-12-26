@@ -1,0 +1,153 @@
+{
+  "id": "tikkun_chatzot_chabad",
+  "name": "תיקון חצות",
+  "segments": [
+    {
+      "segment_id": "tc_intro",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tc_rachel_header",
+      "condition_flags": [
+        "tikkun_rachel"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tc_ashes",
+      "condition_flags": [
+        "tikkun_rachel"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tc_psalm_137",
+      "condition_flags": [
+        "tikkun_rachel"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tc_psalm_79",
+      "condition_flags": [
+        "tikkun_rachel"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tc_eicha",
+      "condition_flags": [
+        "tikkun_rachel"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tc_habet",
+      "condition_flags": [
+        "tikkun_rachel"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tc_hitnaari",
+      "condition_flags": [
+        "tikkun_rachel"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tc_chomotayich",
+      "condition_flags": [
+        "tikkun_rachel"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tc_atah_takum",
+      "condition_flags": [
+        "tikkun_rachel"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tc_leah_header",
+      "condition_flags": [
+        "tikkun_leah"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tc_seu_shearim",
+      "condition_flags": [
+        "tikkun_leah"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tc_psalm_42",
+      "condition_flags": [
+        "tikkun_leah"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tc_psalm_43",
+      "condition_flags": [
+        "tikkun_leah"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tc_psalm_20",
+      "condition_flags": [
+        "tikkun_leah",
+        "tikkun_vidui"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tc_psalm_24",
+      "condition_flags": [
+        "tikkun_leah"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tc_psalm_67",
+      "condition_flags": [
+        "tikkun_leah"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tc_psalm_111",
+      "condition_flags": [
+        "tikkun_leah"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tc_noa_tanua",
+      "condition_flags": [
+        "tikkun_leah"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tc_psalm_51",
+      "condition_flags": [
+        "tikkun_leah",
+        "tikkun_vidui"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tc_ad_ana",
+      "condition_flags": [
+        "tikkun_leah"
+      ],
+      "exclude_flags": []
+    }
+  ]
+}

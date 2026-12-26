@@ -43,6 +43,7 @@ void main() {
     final amidah = await text('amidah', ['service_shacharit']);
     for (final phrase in [
       'גומל חסדים טובים קונה הכל',
+      'מחול לנו מלכנו כי פשענו',
       'וכל המינים וכל הזדים כרגע יאבדו וכל איבי עמך מהרה יכרתו',
       'וכסא דוד עבדך מהרה בתוכה תכין ובנה אותה',
       'שמע קולנו יהוה אלהינו אב הרחמן רחם עלינו',
@@ -65,6 +66,7 @@ void main() {
       'קוה אל יהוה',
       'להבל ולריק ואנחנו כורעים',
       'אל תירא מפחד פתאם',
+      'אך צדיקים יודו לשמך',
     ]) {
       expect(morning, contains(phrase));
     }
@@ -299,5 +301,130 @@ void main() {
     expect(await text('kaddish_yatom', ['aseret_yemei_teshuva']),
         allOf(contains('עושה השלום במרומיו'), isNot(contains('לעלא ולעלא'))));
     expect(await text('kaddish_yatom'), contains('עושה שלום במרומיו'));
+  });
+
+  group('Selichot of the fasts, inside Tachanun', () {
+    const inMinyan = ['service_shacharit', 'with_minyan', 'fast_day'];
+
+    test('come after Psalm 25, or after והוא רחום, and before Avinu Malkeinu',
+        () async {
+      for (final (fast, piyut) in [
+        ('fast_10_tevet', 'selichot_10_tevet_1'),
+        ('fast_esther', 'selichot_esther_1'),
+        ('fast_17_tammuz', 'selichot_17_tammuz_1'),
+        ('fast_gedalia', 'selichot_gedalia_2'),
+      ]) {
+        final said = await ids('tachanun_chabad',
+            [...inMinyan, fast, 'avinu_malkeinu', 'monday_thursday']);
+        expect(
+            said,
+            containsAllInOrder([
+              'tachanun_ledavid',
+              'vehu_rachum',
+              'selichot_header',
+              piyut,
+              'selichot_shared_7',
+              'avinu_malkeinu',
+              'tachanun_vaanachnu',
+            ]),
+            reason: fast);
+        expect(said, isNot(contains('shomer_yisrael')), reason: fast);
+        // The confession was already said in Tachanun.
+        expect(said.where((id) => id == 'ashamnu'), hasLength(1), reason: fast);
+        expect(await ids('tachanun_chabad', ['service_mincha', ...inMinyan, fast]
+              ..remove('service_shacharit')),
+            isNot(contains('selichot_header')));
+      }
+    });
+
+    test('in the wording of Siddur Torah Or', () async {
+      final tevet = await text('selichot_10_tevet_chabad');
+      for (final phrase in [
+        'סררתי פשעתי גלה לי טובו',
+        'מלך מלא רחמים',
+        'חמתו כאש בער',
+        'כמו שהודעת לענו מקדם',
+        'ופקדנו בישועתך',
+        'צדיק וישר עננו עננו קרוב לקוראיו עננו עננו קשה לכעוס',
+        'רחמנא דעני לתבירי לבא ענינא',
+      ]) {
+        expect(tevet, contains(phrase));
+      }
+      final esther = await text('selichot_esther_chabad');
+      expect(esther, contains('השיבנו למנוחתך כי ידך לא תקצר'));
+      expect(esther, contains('קדושים מלאכי שלום מר יבכיון'));
+      final tammuz = await text('selichot_17_tammuz_chabad');
+      expect(tammuz, contains('נהפך מחולנו לאבל וקינות'));
+      expect(tammuz, contains('שמחני והעלני ומחדק לקוט שושן'));
+    });
+  });
+
+  test('Hoshana Rabbah to the end, and the beating of the aravah', () async {
+    const day = ['sukkot_day_7', 'hoshanot_day', 'with_minyan', 'full_hallel',
+      'hallel_with_musaf', 'musaf_content'];
+    final all = await segments('shacharit_acharei_amidah_chabad', day);
+    final hoshanot =
+        all.singleWhere((s) => s.$1 == 'hoshanot_hoshana_rabba').$2;
+    var at = 0;
+    for (final phrase in [
+      'למען איתן',
+      'כהושעת אלים',
+      'תתננו לשם ולתהלה תשיתנו אל החבל',
+      'אנא אזון חין',
+      'אל נא תעינו כשה אובד',
+      'למען תמים בדורותיו',
+      'תענה אמונים',
+      'אז כעיני עבדים',
+      'שערי שמים פתח',
+      'קול מבשר מבשר ואומר אומץ ישעך בא',
+      'הושיעה את עמך',
+    ]) {
+      final next = hoshanot.indexOf(phrase, at);
+      expect(next, greaterThanOrEqualTo(0), reason: phrase);
+      at = next;
+    }
+    final order = [for (final s in all) s.$1];
+    expect(order.indexOf('chibut_aravah'),
+        greaterThan(order.indexOf('hoshanot_hoshana_rabba')));
+    expect(all.singleWhere((s) => s.$1 == 'chibut_aravah').$2,
+        contains('חמשה גבורות ממתקות'));
+    expect(
+        await ids('shacharit_acharei_amidah_chabad',
+            [...day.skip(1), 'sukkot_day_6']),
+        isNot(contains('chibut_aravah')));
+  });
+
+  test('Tikkun Chatzot in the order of Siddur Torah Or', () async {
+    expect(
+        await ids('tikkun_chatzot_chabad',
+            ['tikkun_rachel', 'tikkun_leah', 'tikkun_vidui']),
+        [
+          'tc_intro',
+          'tc_rachel_header',
+          'tc_ashes',
+          'tc_psalm_137',
+          'tc_psalm_79',
+          'tc_eicha',
+          'tc_habet',
+          'tc_hitnaari',
+          'tc_chomotayich',
+          'tc_atah_takum',
+          'tc_leah_header',
+          'tc_seu_shearim',
+          'tc_psalm_42',
+          'tc_psalm_43',
+          'tc_psalm_20',
+          'tc_psalm_24',
+          'tc_psalm_67',
+          'tc_psalm_111',
+          'tc_noa_tanua',
+          'tc_psalm_51',
+          'tc_ad_ana',
+        ]);
+    // Without Tachanun, neither Psalm 20 nor Psalm 51.
+    final leah = await ids('tikkun_chatzot_chabad', ['tikkun_leah']);
+    expect(leah, isNot(contains('tc_psalm_20')));
+    expect(leah, isNot(contains('tc_psalm_51')));
+    expect(leah, isNot(contains('tc_ashes')));
   });
 }

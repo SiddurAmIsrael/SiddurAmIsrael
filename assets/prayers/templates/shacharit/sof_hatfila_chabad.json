@@ -109,6 +109,11 @@
       "exclude_flags": []
     },
     {
+      "segment_id": "ach_tzadikim",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
       "segment_id": "shofar_elul",
       "condition_flags": [
         "elul"
