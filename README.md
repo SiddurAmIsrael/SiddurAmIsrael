@@ -59,6 +59,17 @@ the person praying. All texts ship inside the app; nothing is collected or sent.
 - Twelve colour sets, light and dark appearance, a screen that stays on, and an interface in Hebrew, English,
   Russian, French and Spanish. Prayer texts are always Hebrew.
 
+## Website
+
+[sidduramisrael.com](https://sidduramisrael.com) is built from `site/`: a home page, support and the
+privacy policy in the app's five languages. The texts are in `site/content.mjs`. It needs Node only.
+
+```
+node site/build.mjs                     # writes site/dist
+node --test site/site.test.mjs
+npx wrangler deploy -c site/wrangler.jsonc
+```
+
 ## Getting started
 
 You need [Flutter](https://docs.flutter.dev/get-started/install) 3.50.4 (the version used
@@ -194,7 +205,7 @@ Builds run on [Codemagic](https://codemagic.io) from `codemagic.yaml`. Raise `ve
 
 Guides: [App Store](docs/IOS_APP_STORE.md) · [Google Play](docs/ANDROID_PLAY_STORE.md) ·
 [store texts](docs/app-store-listing.md) ·
-[privacy policy](https://sidduramisrael.github.io/SiddurAmIsrael/privacy-policy.html)
+[privacy policy](https://sidduramisrael.com/en/privacy/)
 
 ## Halachic standard
 

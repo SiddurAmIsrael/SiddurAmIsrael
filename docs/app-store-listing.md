@@ -409,8 +409,9 @@ Llegó el nusaj Jabad, y no vino solo:
 
 ## Other listing fields
 
-- **Support URL (required):** `https://github.com/SiddurAmIsrael/SiddurAmIsrael`
-- **Privacy Policy URL:** `https://sidduramisrael.github.io/SiddurAmIsrael/privacy-policy.html`
+- **Support URL (required):** `https://sidduramisrael.com/<language>/support/`; Hebrew has no `<language>/`
+- **Privacy Policy URL:** `https://sidduramisrael.com/<language>/privacy/`. Versions up to 2.0.0 link to
+  `docs/privacy-policy.html` on GitHub Pages, so that page stays.
 - **Category:** Primary **Reference** (or **Lifestyle**); Secondary optional.
 - **Age rating:** answer the questionnaire → expect **4+** (no objectionable content).
 - **Price:** Free (suggested).
