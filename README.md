@@ -205,6 +205,9 @@ Israel and at 7.083° elsewhere. Shabbat ends at 8.5°; a custom of fixed minute
 but outside Israel it never comes before 8.5°. Candles are lit 40 minutes before sunset in
 Jerusalem and 20 elsewhere.
 
+A rating is asked for with the system's own window, at most once a year and twice in all, only in the
+calendar and never around prayer, on Shabbat, Yom Tov or a fast (see `RatingPolicy`).
+
 ## Limitations
 
 - The prayers of Shabbat and Yom Tov are not included.

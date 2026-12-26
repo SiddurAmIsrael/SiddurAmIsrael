@@ -3,14 +3,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:siddur_am_israel_chai/data/datasources/device/app_info.dart';
 import 'package:siddur_am_israel_chai/data/datasources/device/notification_scheduler.dart';
 import 'package:siddur_am_israel_chai/data/datasources/device/screen_awake.dart';
+import 'package:siddur_am_israel_chai/data/datasources/device/store_rating.dart';
 import 'package:siddur_am_israel_chai/data/datasources/device/zmanim_widget.dart';
+import 'package:siddur_am_israel_chai/data/repositories/rating_repository_impl.dart';
+import 'package:siddur_am_israel_chai/domain/entities/rating_history.dart';
 import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 import 'package:siddur_am_israel_chai/domain/entities/widget_content.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_app_info.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_notification_scheduler.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_screen_awake.dart';
+import 'package:siddur_am_israel_chai/domain/repositories/i_rating_repository.dart';
+import 'package:siddur_am_israel_chai/domain/services/i_store_rating.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_zmanim_widget.dart';
+import 'package:siddur_am_israel_chai/domain/services/rating_policy.dart';
 import 'package:siddur_am_israel_chai/domain/services/reminder_planner.dart';
 import 'package:siddur_am_israel_chai/domain/services/widget_calendar.dart';
 import 'package:siddur_am_israel_chai/domain/services/widget_schedule.dart';
@@ -23,6 +29,50 @@ final appInfoProvider = Provider<IAppInfo>((ref) => const AppInfo());
 
 final screenAwakeProvider =
     Provider<IScreenAwake>((ref) => const ScreenAwake());
+
+// ── Rating ───────────────────────────────────────────────────────────────────
+
+final storeRatingProvider =
+    Provider<IStoreRating>((ref) => const StoreRating());
+
+final ratingRepositoryProvider = Provider<IRatingRepository>(
+  (ref) => RatingRepositoryImpl(ref.watch(sharedPreferencesProvider)),
+);
+
+/// Follows the use of the app and asks for a rating when [RatingPolicy] allows.
+class RatingRequests {
+  const RatingRequests(this._ref);
+
+  final Ref _ref;
+
+  DateTime get _now => _ref.read(readClockProvider)();
+
+  void _update(RatingHistory Function(RatingHistory) change) {
+    final repository = _ref.read(ratingRepositoryProvider);
+    repository.save(change(repository.load()));
+  }
+
+  void used() => _update((h) => h.used(_now));
+
+  void read() => _update((h) => h.read(_now));
+
+  void contacted() => _update((h) => h.contacted(_now));
+
+  bool get mayAsk =>
+      _ref.read(storeRatingProvider).isOffered &&
+      const RatingPolicy().mayAsk(
+        _ref.read(ratingRepositoryProvider).load(),
+        now: _now,
+        inIsrael: _ref.read(effectiveCityProvider).inIsrael,
+      );
+
+  void ask() {
+    _update((h) => h.askedAt(_now));
+    _ref.read(storeRatingProvider).ask();
+  }
+}
+
+final ratingRequestsProvider = Provider<RatingRequests>(RatingRequests.new);
 
 // ── Reminders ────────────────────────────────────────────────────────────────
 

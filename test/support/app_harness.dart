@@ -12,6 +12,7 @@ import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
 import 'package:siddur_am_israel_chai/domain/entities/widget_content.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_notification_scheduler.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_screen_awake.dart';
+import 'package:siddur_am_israel_chai/domain/services/i_store_rating.dart';
 import 'package:siddur_am_israel_chai/domain/services/i_zmanim_widget.dart';
 import 'package:siddur_am_israel_chai/presentation/app.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/device_providers.dart';
@@ -70,6 +71,23 @@ class FakeZmanimWidget implements IZmanimWidget {
 
 final homeWidget = FakeZmanimWidget();
 
+class FakeStoreRating implements IStoreRating {
+  int asked = 0;
+  int opened = 0;
+
+  @override
+  bool get isOffered => true;
+
+  @override
+  Future<void> ask() async => asked++;
+
+  @override
+  Future<void> openStorePage() async => opened++;
+}
+
+/// A new one for every [pumpApp].
+var storeRating = FakeStoreRating();
+
 /// Loads the bundled fonts. Call from `setUpAll`.
 Future<void> loadAppFonts() async {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -127,6 +145,7 @@ Future<void> pumpApp(
   // Cached asset futures belong to the previous test's zone and never finish.
   rootBundle.clear();
   notifications = FakeNotifications();
+  storeRating = FakeStoreRating();
   SharedPreferences.setMockInitialValues(settings);
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(
@@ -138,6 +157,7 @@ Future<void> pumpApp(
           screenAwakeProvider.overrideWithValue(screenAwake),
           notificationSchedulerProvider.overrideWithValue(notifications),
           zmanimWidgetProvider.overrideWithValue(homeWidget),
+          storeRatingProvider.overrideWithValue(storeRating),
           devDateTimeOverrideProvider.overrideWith((ref) => now),
         ],
         child: const SmartSiddurApp(),

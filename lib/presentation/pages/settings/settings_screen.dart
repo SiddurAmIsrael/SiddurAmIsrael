@@ -142,6 +142,7 @@ Future<void> _writeToUs(
   } on Exception {
     // No mail app is set up.
   }
+  ref.read(ratingRequestsProvider).contacted();
   if (opened) return;
   await Clipboard.setData(const ClipboardData(text: AppConfig.contactEmail));
   messenger.showSnackBar(SnackBar(content: Text(s.t('contact_copied'))));
@@ -448,6 +449,13 @@ class SettingsScreen extends ConsumerWidget {
                     fontSize: 16, color: context.colors.textSecondary),
               ),
             ),
+            if (ref.watch(storeRatingProvider).isOffered)
+              ListTile(
+                leading: Icon(Icons.star_outline, color: context.colors.primary),
+                title: Text(s.t('rate_app')),
+                subtitle: Text(s.t('rate_app_note')),
+                onTap: () => ref.read(storeRatingProvider).openStorePage(),
+              ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
               child: Text(
