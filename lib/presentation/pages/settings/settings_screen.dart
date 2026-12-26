@@ -12,6 +12,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'package:siddur_am_israel_chai/core/data/cities.dart';
 import 'package:siddur_am_israel_chai/domain/entities/avot_season.dart';
+import 'package:siddur_am_israel_chai/domain/entities/page_design.dart';
 import 'package:siddur_am_israel_chai/domain/entities/city.dart';
 import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
@@ -31,7 +32,6 @@ import 'package:siddur_am_israel_chai/presentation/pages/settings/prayer_font_sc
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/color_theme.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_dimens.dart';
-import 'package:siddur_am_israel_chai/presentation/theme/prayer_font.dart';
 
 /// Bottom sheet to choose the city used for the calendar's zmanim.
 Future<void> _pickCity(
@@ -170,7 +170,7 @@ class SettingsScreen extends ConsumerWidget {
     final candleMinutes = ref.watch(candleLightingMinutesProvider);
     final havdalahTime = ref.watch(havdalahTimeProvider);
     final fontFactor = ref.watch(fontSizeFactorProvider);
-    final font = PrayerFont.byName(ref.watch(prayerFontProvider));
+    final font = ref.watch(prayerFontInUseProvider);
     final showLabels = ref.watch(showSegmentLabelsProvider);
     final city = ref.watch(selectedCityProvider);
     final locationMode = ref.watch(locationModeProvider);
@@ -422,6 +422,23 @@ class SettingsScreen extends ConsumerWidget {
                   color: context.colors.background,
                 ),
                 child: PrayerFontSample(font, size: 22 * fontFactor),
+              ),
+            ),
+            ListTile(
+              leading: Icon(Icons.auto_stories_outlined,
+                  color: context.colors.primary),
+              title: Text(s.t('page_design')),
+              subtitle:
+                  Text(s.t('design_${ref.watch(pageDesignProvider).name}')),
+              trailing:
+                  Icon(Icons.chevron_right, color: context.colors.primary),
+              onTap: () => _pickOne(
+                context,
+                ref,
+                options: PageDesign.values,
+                current: ref.read(pageDesignProvider),
+                label: (d) => s.t('design_${d.name}'),
+                onChosen: ref.read(pageDesignProvider.notifier).set,
               ),
             ),
             ListTile(

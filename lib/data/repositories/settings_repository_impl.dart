@@ -1,6 +1,7 @@
 import 'package:siddur_am_israel_chai/data/datasources/local/settings_local_datasource.dart';
 import 'package:siddur_am_israel_chai/domain/entities/city.dart';
 import 'package:siddur_am_israel_chai/domain/entities/avot_season.dart';
+import 'package:siddur_am_israel_chai/domain/entities/page_design.dart';
 import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
@@ -169,10 +170,18 @@ class SettingsRepositoryImpl implements ISettingsRepository {
   Future<void> setColorTheme(String value) => _ds.writeColorTheme(value);
 
   @override
-  String getPrayerFont() => _ds.readPrayerFont() ?? 'notoSerif';
+  String getPrayerFont() => _ds.readPrayerFont() ?? '';
 
   @override
   Future<void> setPrayerFont(String value) => _ds.writePrayerFont(value);
+
+  @override
+  PageDesign getPageDesign() =>
+      PageDesign.values.asNameMap()[_ds.readPageDesign()] ?? PageDesign.regular;
+
+  @override
+  Future<void> setPageDesign(PageDesign value) =>
+      _ds.writePageDesign(value.name);
 
   @override
   bool getKeepScreenOn() => _ds.readKeepScreenOn() ?? true;

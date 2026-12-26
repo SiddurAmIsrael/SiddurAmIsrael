@@ -13,7 +13,7 @@ import 'package:flutter/rendering.dart';
   void visit(RenderObject node) {
     if (found != null) return;
     if (node is RenderParagraph) {
-      final start = node.text.toPlainText().indexOf(words);
+      final start = node.text.toPlainText().replaceAll('\n', ' ').indexOf(words);
       if (start >= 0) {
         final boxes = node.getBoxesForSelection(
           TextSelection(baseOffset: start, extentOffset: start + 1),

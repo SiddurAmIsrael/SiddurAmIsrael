@@ -1,4 +1,5 @@
 import 'package:siddur_am_israel_chai/domain/entities/avot_season.dart';
+import 'package:siddur_am_israel_chai/domain/entities/page_design.dart';
 import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
 import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
@@ -71,9 +72,13 @@ abstract class ISettingsRepository {
   String getColorTheme();
   Future<void> setColorTheme(String value);
 
-  /// Name of the font of the prayer text ('notoSerif' by default).
+  /// Name of the font of the prayer text (empty until one is chosen).
   String getPrayerFont();
   Future<void> setPrayerFont(String value);
+
+  /// How the prayers are set (regular by default).
+  PageDesign getPageDesign();
+  Future<void> setPageDesign(PageDesign value);
 
   /// Whether the screen stays on while the app is open (default true).
   bool getKeepScreenOn();

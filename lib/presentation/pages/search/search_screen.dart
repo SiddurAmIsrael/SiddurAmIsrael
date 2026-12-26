@@ -440,7 +440,7 @@ class _Result extends ConsumerWidget {
                       ),
                       _snippet(
                         colors,
-                        PrayerFont.byName(ref.watch(prayerFontProvider))
+                        ref.watch(prayerFontInUseProvider)
                             .forText(text),
                       ),
                     ],

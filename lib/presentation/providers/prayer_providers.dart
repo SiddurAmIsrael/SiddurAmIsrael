@@ -19,6 +19,7 @@ import 'package:siddur_am_israel_chai/data/repositories/sukkot_korbanot_reposito
 import 'package:siddur_am_israel_chai/domain/entities/assembled_segment.dart';
 import 'package:siddur_am_israel_chai/domain/entities/day_flags.dart';
 import 'package:siddur_am_israel_chai/domain/entities/avot_season.dart';
+import 'package:siddur_am_israel_chai/domain/entities/page_design.dart';
 import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/entities/omer_day.dart';
 import 'package:siddur_am_israel_chai/domain/entities/prayer_zmanim.dart';
@@ -42,6 +43,7 @@ import 'package:siddur_am_israel_chai/domain/services/city_clock.dart';
 import 'package:siddur_am_israel_chai/domain/services/tikkun_chatzot.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.dart';
+import 'package:siddur_am_israel_chai/presentation/theme/prayer_font.dart';
 
 // ── Dev date/time override (debug builds only) ───────────────────────────────
 
@@ -354,7 +356,17 @@ final colorThemeProvider =
   ),
 );
 
-/// Name of the font of the prayer text.
+/// How the prayers are set.
+final pageDesignProvider =
+    NotifierProvider<_PersistentNotifier<PageDesign>, PageDesign>(
+  () => _PersistentNotifier<PageDesign>(
+    read: (r) => r.getPageDesign(),
+    write: (r, v) => r.setPageDesign(v),
+  ),
+);
+
+/// Name of the font chosen for the prayer text, empty until one is. See
+/// [prayerFontInUseProvider].
 final prayerFontProvider =
     NotifierProvider<_PersistentNotifier<String>, String>(
   () => _PersistentNotifier<String>(
@@ -362,6 +374,15 @@ final prayerFontProvider =
     write: (r, v) => r.setPrayerFont(v),
   ),
 );
+
+/// The font of the prayer text: the one chosen, or that of the design.
+final prayerFontInUseProvider = Provider<PrayerFont>((ref) {
+  final chosen = ref.watch(prayerFontProvider);
+  final isSiddur = ref.watch(pageDesignProvider) == PageDesign.siddur;
+  return chosen.isEmpty && isSiddur
+      ? PrayerFont.frankRuhl
+      : PrayerFont.byName(chosen);
+});
 
 /// Whether the screen stays on while the app is open.
 final keepScreenOnProvider = NotifierProvider<_PersistentNotifier<bool>, bool>(

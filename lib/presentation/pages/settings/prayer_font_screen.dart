@@ -14,7 +14,7 @@ class PrayerFontScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(appStringsProvider);
-    final current = PrayerFont.byName(ref.watch(prayerFontProvider));
+    final current = ref.watch(prayerFontInUseProvider);
     final factor = ref.watch(fontSizeFactorProvider);
 
     return Directionality(
