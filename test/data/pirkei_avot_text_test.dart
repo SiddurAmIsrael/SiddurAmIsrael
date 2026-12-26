@@ -51,8 +51,8 @@ void main() {
       expect(common.join(), isNot(contains('רִבִּי ')));
       // Chapter 6 also has "my master" as an address, which is not a title.
       expect(mizrach.join(), isNot(contains('רַבִּי אוֹמֵר')));
-      // The first chapter names no Rabbi.
-      if (c > 1) expect(mizrach.join(), contains('רִבִּי '));
+      // Chapters 1 and 5 name no Rabbi.
+      if (c != 1 && c != 5) expect(mizrach.join(), contains('רִבִּי '));
     }
   });
 
