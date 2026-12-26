@@ -24,7 +24,11 @@ void main() {
   ]) async {
     final out = await assembler.assemble(
       templateId: template,
-      userContext: UserContext(nusach: 'chabad', activeFlags: flags),
+      userContext: UserContext(
+        nusach: 'chabad',
+        gender: flags.contains('gender_female') ? Gender.female : Gender.male,
+        activeFlags: flags,
+      ),
     );
     return [for (final s in out) (s.id, letters(s.resolvedText))];
   }
@@ -183,6 +187,23 @@ void main() {
       expect(t, contains('סברי מרנן ברוך אתה'));
       expect(t, isNot(contains('מרנן ורב')));
     }
+  });
+
+  test('women: as printed, with a note on שעשני כרצונו', () async {
+    final women = await segments('shacharit_chabad', ['gender_female']);
+    final said = {for (final s in women) s.$1: s.$2};
+    expect(said['shelo_asani_goy'], endsWith('שלא עשני גוי'));
+    expect(said['shelo_asani_eved'], endsWith('שלא עשני עבד'));
+    expect(said, isNot(contains('sheasani_kirtzono')));
+    expect(said, isNot(contains('shelo_asani_ishah')));
+    expect(said['sheasani_kirtzono_note'], contains('מסורת משפחתן'));
+    expect(await ids('shacharit_chabad', ['gender_male']),
+        isNot(contains('sheasani_kirtzono_note')));
+  });
+
+  test('Kiddush of Rosh Hashanah', () async {
+    expect(await text('yom_tov_kiddush_chabad'),
+        contains('את יום הזכרון הזה את יום טוב מקרא קדש הזה יום זכרון תרועה'));
   });
 
   test('Hoshanot follow the day of the festival, not of the week', () async {

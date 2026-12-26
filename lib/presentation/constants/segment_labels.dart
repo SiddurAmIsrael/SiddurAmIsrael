@@ -63,6 +63,7 @@ const _segmentLabels = <String, String>{
   'shelo_asani_eved': '',
   'shelo_asani_ishah': '',
   'sheasani_kirtzono': '',
+  'sheasani_kirtzono_note': '',
   'pokeach_ivrim': '',
   'malbish_arumim': '',
   'matir_asurim': '',

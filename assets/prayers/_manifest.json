@@ -992,7 +992,9 @@
       "hoshanot_day_4": "assets/prayers/shacharit/acharei_amidah/nusach/chabad/hoshanot/hoshanot_day_4.json",
       "hoshanot_day_5": "assets/prayers/shacharit/acharei_amidah/nusach/chabad/hoshanot/hoshanot_day_5.json",
       "hoshanot_day_6": "assets/prayers/shacharit/acharei_amidah/nusach/chabad/hoshanot/hoshanot_day_6.json",
-      "hoshanot_hoshana_rabba": "assets/prayers/shacharit/acharei_amidah/nusach/chabad/hoshanot/hoshanot_hoshana_rabba.json"
+      "hoshanot_hoshana_rabba": "assets/prayers/shacharit/acharei_amidah/nusach/chabad/hoshanot/hoshanot_hoshana_rabba.json",
+      "sheasani_kirtzono_note": "assets/prayers/shacharit/lifnei_hatfila/nusach/chabad/sheasani_kirtzono_note.json",
+      "yt_rosh_hashanah": "assets/prayers/home/nusach/chabad/yt_rosh_hashanah.json"
     }
   },
   "templates": {

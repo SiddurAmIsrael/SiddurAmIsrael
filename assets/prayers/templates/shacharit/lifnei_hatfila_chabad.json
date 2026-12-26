@@ -100,6 +100,13 @@
       "exclude_flags": []
     },
     {
+      "segment_id": "sheasani_kirtzono_note",
+      "condition_flags": [
+        "gender_female"
+      ],
+      "exclude_flags": []
+    },
+    {
       "segment_id": "hamaavir_sheinah",
       "condition_flags": [],
       "exclude_flags": []
