@@ -22,7 +22,9 @@ import 'package:siddur_am_israel_chai/presentation/pages/settings/sick_prayer_sc
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/device_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
+import 'package:siddur_am_israel_chai/presentation/pages/settings/color_theme_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
+import 'package:siddur_am_israel_chai/presentation/theme/color_theme.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_dimens.dart';
 
 /// Bottom sheet to choose the city used for the calendar's zmanim.
@@ -394,6 +396,15 @@ class SettingsScreen extends ConsumerWidget {
                 onChanged: (v) =>
                     ref.read(themeModeProvider.notifier).set(v ?? 'light'),
               ),
+            ListTile(
+              leading: const _ColorDots(),
+              title: Text(s.t('color_theme')),
+              subtitle: Text(s.t(
+                  'colors_${ColorTheme.byName(ref.watch(colorThemeProvider)).name}')),
+              trailing: Icon(Icons.chevron_right, color: context.colors.primary),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                  builder: (_) => const ColorThemeScreen())),
+            ),
             const SizedBox(height: 8),
             _SectionHeader(title: s.t('section_language')),
             for (final l in AppLanguage.values)
@@ -576,6 +587,27 @@ class _SectionHeader extends StatelessWidget {
           fontWeight: FontWeight.w800,
         ),
       ),
+    );
+  }
+}
+
+/// The colours in use, beside the tile that changes them.
+class _ColorDots extends StatelessWidget {
+  const _ColorDots();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Container(
+      width: 36,
+      height: 36,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: colors.primary,
+        shape: BoxShape.circle,
+        border: Border.all(color: colors.border, width: 3),
+      ),
+      child: CircleAvatar(radius: 7, backgroundColor: colors.onPrimary),
     );
   }
 }

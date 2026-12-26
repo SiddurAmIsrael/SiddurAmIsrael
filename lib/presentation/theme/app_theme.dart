@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
+import 'package:siddur_am_israel_chai/presentation/theme/color_theme.dart';
 
-/// The app-wide theme: white pages with navy ink, and a dark version for the
-/// night.
+/// The app-wide theme in the colours the user chose: white pages, and a dark
+/// version for the night.
 abstract final class AppTheme {
   static const String uiFont = 'Assistant';
 
@@ -20,13 +21,15 @@ abstract final class AppTheme {
     );
   }
 
-  static ThemeData light() => _build(AppColors.light, Brightness.light);
+  static ThemeData light([ColorTheme colors = ColorTheme.israel]) =>
+      _build(colors.light, Brightness.light);
 
-  static ThemeData dark() => _build(AppColors.dark, Brightness.dark);
+  static ThemeData dark([ColorTheme colors = ColorTheme.israel]) =>
+      _build(colors.dark, Brightness.dark);
 
   static ThemeData _build(AppColors colors, Brightness brightness) {
     final scheme = ColorScheme.fromSeed(
-      seedColor: AppColors.light.primary,
+      seedColor: colors.primary,
       brightness: brightness,
       primary: colors.primary,
       onPrimary: colors.onPrimary,

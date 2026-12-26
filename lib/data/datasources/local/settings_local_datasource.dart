@@ -93,6 +93,10 @@ class SettingsLocalDatasource {
   String? readThemeMode() => _prefs.getString(_kThemeMode);
   Future<void> writeThemeMode(String v) => _prefs.setString(_kThemeMode, v);
 
+  static const _kColorTheme = 'v1.settings.color_theme';
+  String? readColorTheme() => _prefs.getString(_kColorTheme);
+  Future<void> writeColorTheme(String v) => _prefs.setString(_kColorTheme, v);
+
   static const _kKeepScreenOn = 'v1.settings.keep_screen_on';
   bool? readKeepScreenOn() => _prefs.getBool(_kKeepScreenOn);
   Future<void> writeKeepScreenOn(bool v) => _prefs.setBool(_kKeepScreenOn, v);

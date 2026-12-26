@@ -154,6 +154,12 @@ class SettingsRepositoryImpl implements ISettingsRepository {
   Future<void> setThemeMode(String value) => _ds.writeThemeMode(value);
 
   @override
+  String getColorTheme() => _ds.readColorTheme() ?? 'israel';
+
+  @override
+  Future<void> setColorTheme(String value) => _ds.writeColorTheme(value);
+
+  @override
   bool getKeepScreenOn() => _ds.readKeepScreenOn() ?? true;
 
   @override

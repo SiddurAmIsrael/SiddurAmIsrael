@@ -62,6 +62,10 @@ abstract class ISettingsRepository {
   String getThemeMode();
   Future<void> setThemeMode(String value);
 
+  /// Name of the chosen colour set ('israel' by default).
+  String getColorTheme();
+  Future<void> setColorTheme(String value);
+
   /// Whether the screen stays on while the app is open (default true).
   bool getKeepScreenOn();
   Future<void> setKeepScreenOn(bool value);

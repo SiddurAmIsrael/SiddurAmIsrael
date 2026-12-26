@@ -7,6 +7,7 @@ import 'package:siddur_am_israel_chai/presentation/i18n/app_locale.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_theme.dart';
+import 'package:siddur_am_israel_chai/presentation/theme/color_theme.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/dev_overlay.dart';
 
 class SmartSiddurApp extends ConsumerWidget {
@@ -17,6 +18,7 @@ class SmartSiddurApp extends ConsumerWidget {
     // Interface language drives the framework chrome's locale & direction.
     // Prayer texts remain Hebrew/RTL regardless (enforced per prayer screen).
     final language = ref.watch(appLanguageEnumProvider);
+    final colors = ColorTheme.byName(ref.watch(colorThemeProvider));
     return MaterialApp(
       title: 'סידור חכם',
       debugShowCheckedModeBanner: false,
@@ -27,8 +29,8 @@ class SmartSiddurApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: AppLanguage.supportedLocales,
-      theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
+      theme: AppTheme.light(colors),
+      darkTheme: AppTheme.dark(colors),
       themeMode: ThemeMode.values.byName(ref.watch(themeModeProvider)),
       home: const DevOverlay(child: AppShell()),
     );

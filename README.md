@@ -54,7 +54,7 @@ the person praying. All texts ship inside the app; nothing is collected or sent.
   off by default, and none is sent on Shabbat or Yom Tov.
 - Widgets: the next zman, Shabbat and Yom Tov, and today in the calendar on the iPhone home
   screen; the next zman on the lock screen (iOS 16). Android has the next zman only.
-- Light and dark appearance, a screen that stays on, and an interface in Hebrew, English,
+- Twelve colour sets, light and dark appearance, a screen that stays on, and an interface in Hebrew, English,
   Russian and French. Prayer texts are always Hebrew.
 
 ## Getting started
