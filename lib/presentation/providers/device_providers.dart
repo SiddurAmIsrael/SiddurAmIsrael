@@ -67,6 +67,8 @@ class RatingRequests {
         inIsrael: _ref.read(effectiveCityProvider).inIsrael,
       );
 
+  void answered() => _update((h) => h.answered(_now));
+
   void ask() {
     _update((h) => h.askedAt(_now));
     _ref.read(storeRatingProvider).ask();
@@ -74,6 +76,28 @@ class RatingRequests {
 }
 
 final ratingRequestsProvider = Provider<RatingRequests>(RatingRequests.new);
+
+/// Whether the settings invite to rate the app: until it is answered once.
+class RatingInvitationNotifier extends Notifier<bool> {
+  @override
+  bool build() =>
+      ref.watch(storeRatingProvider).isOffered &&
+      ref.watch(ratingRepositoryProvider).load().invitationAnswered == null;
+
+  void close() {
+    ref.read(ratingRequestsProvider).answered();
+    state = false;
+  }
+
+  void accept() {
+    close();
+    ref.read(storeRatingProvider).openStorePage();
+  }
+}
+
+final ratingInvitationProvider =
+    NotifierProvider<RatingInvitationNotifier, bool>(
+        RatingInvitationNotifier.new);
 
 // ── Reminders ────────────────────────────────────────────────────────────────
 

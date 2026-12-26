@@ -12,8 +12,7 @@ void main() {
       '{"name":"רחל בת לאה","year":5783,"month":12,"day":7,"adar":"both"}]';
 
   Future<void> openScreen(WidgetTester tester) async {
-    await tester.tap(tab('הגדרות'));
-    await settle(tester);
+    await openSettings(tester, 'התפילה שלי');
     final row = find.widgetWithText(ListTile, 'יארצייט');
     await tester.dragUntilVisible(
         row, find.byType(ListView).hitTestable(), const Offset(0, -150));

@@ -187,6 +187,20 @@ Finder tab(String label) => find.descendant(
   matching: find.text(label),
 );
 
+/// Opens the settings, or one [part] of them.
+Future<void> openSettings(WidgetTester tester, [String? part]) async {
+  await tester.tap(tab('הגדרות'));
+  await settle(tester);
+  if (part == null) return;
+  final row = find.widgetWithText(ListTile, part);
+  await tester.scrollUntilVisible(row, 100,
+      scrollable: find.byType(Scrollable).hitTestable().first);
+  await tester.ensureVisible(row);
+  await settle(tester);
+  await tester.tap(row);
+  await settle(tester);
+}
+
 /// Scrolls the menu on screen until [target] is built and visible.
 Future<void> scrollTo(WidgetTester tester, Finder target) async {
   final list = find

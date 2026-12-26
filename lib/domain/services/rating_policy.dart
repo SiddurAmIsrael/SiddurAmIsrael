@@ -30,6 +30,7 @@ class RatingPolicy {
         !within(_afterContact, history.lastContact) &&
         history.asked.length < _mostRequests &&
         !within(_betweenRequests, history.asked.lastOrNull) &&
+        !within(_betweenRequests, history.invitationAnswered) &&
         _isOrdinaryTime(now, inIsrael);
   }
 

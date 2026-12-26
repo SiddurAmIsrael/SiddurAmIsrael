@@ -115,8 +115,7 @@ void main() {
         now: _now,
         size: const Size(390, 3600),
         settings: {'v1.settings.seen_banner': true});
-    await tester.tap(tab('הגדרות'));
-    await settle(tester);
+    await openSettings(tester, 'טקסט וקריאה');
     expect(
         find.descendant(
             of: find.widgetWithText(ListTile, 'תצוגת התפילה'),

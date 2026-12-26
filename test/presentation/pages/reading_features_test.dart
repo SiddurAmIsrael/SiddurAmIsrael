@@ -47,7 +47,7 @@ void main() {
   final roshChodesh = DateTime(2027, 2, 8, 9); // 1 Adar I
 
   ProviderContainer containerOf(WidgetTester tester) =>
-      ProviderScope.containerOf(tester.element(find.byType(NavigationBar)));
+      ProviderScope.containerOf(tester.element(find.byType(NavigationBar, skipOffstage: false)));
 
   Future<void> openTile(WidgetTester tester, String title) async {
     final tile = find.widgetWithText(MenuTile, title);
@@ -387,16 +387,7 @@ void main() {
   group('reminders', () {
     Future<void> openReminders(WidgetTester tester) async {
       await pumpApp(tester, now: thursday);
-      await tester.tap(tab('הגדרות'));
-      await settle(tester);
-      final tile = find.widgetWithText(ListTile, 'תזכורות');
-      await tester.scrollUntilVisible(tile, 200,
-          scrollable: find.byType(Scrollable).first);
-      // The middle of the screen is clear of the menu below.
-      await Scrollable.ensureVisible(tester.element(tile), alignment: 0.5);
-      await settle(tester);
-      await tester.tap(tile);
-      await settle(tester);
+      await openSettings(tester, 'תזכורות');
     }
 
     testWidgets('turning one on schedules it, turning it off clears it',
@@ -454,8 +445,7 @@ void main() {
       return null;
     });
     await pumpApp(tester, now: thursday, size: const Size(390, 2900));
-    await tester.tap(tab('הגדרות'));
-    await settle(tester);
+    await openSettings(tester, 'קשר ומידע');
     await tester.tap(find.text('שליחת הערות, תיקונים והצעות'));
     await settle(tester);
     expect(copied, AppConfig.contactEmail);
@@ -477,8 +467,7 @@ void main() {
     await pumpApp(tester, now: thursday, size: const Size(390, 2900), settings: {
       'v1.settings.nusach': 'ashkenaz',
     });
-    await tester.tap(tab('הגדרות'));
-    await settle(tester);
+    await openSettings(tester, 'קשר ומידע');
     await tester.tap(find.text('שליחת הערות, תיקונים והצעות'));
     await settle(tester);
     expect(opened!.path, AppConfig.contactEmail);
@@ -498,8 +487,7 @@ void main() {
     await pumpApp(tester, now: thursday, size: const Size(390, 2900), settings: {
       'v1.settings.location_city': 'london',
     });
-    await tester.tap(tab('הגדרות'));
-    await settle(tester);
+    await openSettings(tester, 'מקום וזמנים');
     const remark = 'בחו״ל, לא לפני צאת הכוכבים';
     expect(find.textContaining(remark), findsNothing);
     containerOf(tester)
@@ -512,8 +500,7 @@ void main() {
 
   testWidgets('the day of Purim is chosen beside the city', (tester) async {
     await pumpApp(tester, now: thursday, size: const Size(390, 1900));
-    await tester.tap(tab('הגדרות'));
-    await settle(tester);
+    await openSettings(tester, 'מקום וזמנים');
     await shot(tester, 'settings_all');
     await tester.tap(find.widgetWithText(ListTile, 'פורים'));
     await settle(tester);

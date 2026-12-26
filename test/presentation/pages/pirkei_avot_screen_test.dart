@@ -47,8 +47,7 @@ void main() {
     // After Shavuot, in Edot HaMizrach.
     await pumpApp(tester,
         now: DateTime(2026, 6, 10, 13), size: const Size(390, 3400));
-    await tester.tap(tab('הגדרות'));
-    await settle(tester);
+    await openSettings(tester, 'התפילה שלי');
     expect(find.text('מפסח עד שבועות'), findsOneWidget);
     await tester.tap(find.text('פרקי אבות בשבת'));
     await settle(tester);
@@ -56,6 +55,8 @@ void main() {
     await settle(tester);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('v1.settings.avot_season'), 'untilRoshHashana');
+    await tester.tap(find.byType(BackButton).hitTestable());
+    await settle(tester);
     await open(tester);
     expect(find.text('לשבת הקרובה'), findsOneWidget);
   });

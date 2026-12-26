@@ -93,11 +93,10 @@ void main() {
   testWidgets('a font is chosen in the settings, kept and used in a prayer',
       (tester) async {
     await pumpApp(tester, now: DateTime(2026, 12, 24, 13));
-    await tester.tap(find.byType(NavigationDestination).last);
-    await settle(tester);
+    await openSettings(tester, 'טקסט וקריאה');
     final tile = find.widgetWithText(ListTile, 'גופן התפילה');
     await tester.dragUntilVisible(
-        tile, find.byType(ListView).hitTestable(), const Offset(0, -200));
+        tile, find.byType(ListView).hitTestable().last, const Offset(0, -200));
     await settle(tester);
     await tester.tap(tile);
     await settle(tester);
@@ -112,6 +111,8 @@ void main() {
     await tester.tap(find.byType(BackButton).last);
     await settle(tester);
     await shot(tester, 'fonts_2_settings');
+    await tester.tap(find.byType(BackButton).hitTestable());
+    await settle(tester);
 
     await tester.tap(find.byType(NavigationDestination).first);
     await settle(tester);
@@ -136,11 +137,10 @@ void main() {
         'v1.settings.prayer_font': 'cardo',
       },
     );
-    await tester.tap(find.byType(NavigationDestination).last);
-    await settle(tester);
+    await openSettings(tester, 'טקסט וקריאה');
     final tile = find.widgetWithText(ListTile, 'גופן התפילה');
     await tester.dragUntilVisible(
-        tile, find.byType(ListView).hitTestable(), const Offset(0, -150));
+        tile, find.byType(ListView).hitTestable().last, const Offset(0, -150));
     await settle(tester);
     await tester.tap(tile);
     await settle(tester);

@@ -78,7 +78,7 @@ void main() {
     await tester.scrollUntilVisible(
       row,
       150,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find.byType(Scrollable).hitTestable().first,
     );
     await tester.ensureVisible(row);
     await settle(tester);
@@ -91,8 +91,7 @@ void main() {
     final container = ProviderScope.containerOf(
       tester.element(find.byType(NavigationBar)),
     );
-    await tester.tap(tab('הגדרות'));
-    await settle(tester);
+    await openSettings(tester, 'התפילה שלי');
 
     await openSetting(tester, 'תפילה לחולים');
     await tester.enterText(find.byType(TextField), 'משה בן שרה');
@@ -105,6 +104,9 @@ void main() {
     await tester.tap(find.byType(BackButton));
     await settle(tester);
 
+    await tester.tap(find.byType(BackButton));
+    await settle(tester);
+    await openSettings(tester, 'מקום וזמנים');
     await openSetting(tester, 'הדלקת נרות');
     await shot(tester, 'settings_candles');
     await tester.tap(find.text('30 דקות לפני השקיעה'));
