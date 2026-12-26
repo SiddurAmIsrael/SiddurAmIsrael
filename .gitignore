@@ -74,3 +74,6 @@ mockups/
 /em_tr_*.json
 /em_by_*.json
 dedup_audit.txt
+
+# The built website
+site/dist/

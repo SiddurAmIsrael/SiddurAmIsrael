@@ -21,6 +21,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - name: Test the website
+        run: node --test site/site.test.mjs
+
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
