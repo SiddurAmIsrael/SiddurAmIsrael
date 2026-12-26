@@ -203,5 +203,26 @@ def screens():
             raise SystemExit("some screenshots failed")
 
 
+def links():
+    info, version = state()
+    failed = []
+    jobs = [("appInfoLocalizations", f"/v1/appInfos/{info}/appInfoLocalizations", "privacyPolicyUrl", "privacy"),
+            ("appStoreVersionLocalizations",
+             f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations", "supportUrl", "support")]
+    for kind, path, field, page in jobs:
+        for item in pages(path):
+            lang = FOLDER[item["attributes"]["locale"]]
+            url = f"https://sidduramisrael.com/{'' if lang == 'he' else lang + '/'}{page}/"
+            assert requests.get(url, timeout=30).status_code == 200, url
+            try:
+                patch(kind, item, {field: url})
+            except RuntimeError:
+                failed.append((item["attributes"]["locale"], field))
+        for item in pages(path):
+            print("NOW", item["attributes"]["locale"], item["attributes"][field])
+    if failed:
+        raise SystemExit(f"failed: {failed}")
+
+
 if __name__ == "__main__":
-    {"backup": backup, "texts": texts, "screens": screens}[sys.argv[1]]()
+    {"backup": backup, "texts": texts, "screens": screens, "links": links}[sys.argv[1]]()
