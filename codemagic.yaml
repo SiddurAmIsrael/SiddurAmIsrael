@@ -10,22 +10,13 @@ workflows:
     environment:
       vars:
         BUNDLE_ID: "com.sidduramisrael.app"
-        FASTLANE_SKIP_UPDATE_CHECK: "1"
-        FASTLANE_HIDE_CHANGELOG: "1"
+        VERSION: "2.1.0"
       xcode: latest
     scripts:
       - name: Read what is in App Store Connect
         script: |
           set -e
-          fastlane --version | tail -1
-          python3 ci/asc_key.py /tmp/key.json
-          mkdir -p backup
-          fastlane deliver download_metadata --api_key_path /tmp/key.json -a "$BUNDLE_ID" --app_version 2.1.0 -m backup/metadata --force
-          # Contact details of the review are not needed.
-          rm -rf backup/metadata/review_information
-          fastlane deliver download_screenshots --api_key_path /tmp/key.json -a "$BUNDLE_ID" --app_version 2.1.0 -w backup/screenshots --force || echo "NO SCREENSHOTS"
-          rm -f /tmp/key.json
-          find backup -type f | sort
-          zip -qr store-backup.zip backup
+          python3 -m venv /tmp/v && /tmp/v/bin/pip -q install pyjwt cryptography requests
+          /tmp/v/bin/python ci/asc.py backup
     artifacts:
-      - store-backup.zip
+      - store-backup.json
