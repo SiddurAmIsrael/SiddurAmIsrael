@@ -1,0 +1,11 @@
+{
+  "id": "birkat_ilanot_ashkenaz",
+  "name": "ברכת האילנות",
+  "segments": [
+    {
+      "segment_id": "ilanot_blessing",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

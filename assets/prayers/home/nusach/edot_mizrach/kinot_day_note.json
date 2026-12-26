@@ -1,0 +1,23 @@
+{
+  "id": "kinot_day_note",
+  "sections": [
+    {
+      "text": [
+        "סדר הקינות הוא כמנהג עדות המזרח הנפוץ,",
+        "ויש קהילות שמנהגן שונה."
+      ],
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": [
+        "הבתים שבסוגריים הם דברי נחמה,",
+        "ובחלק מהקהילות נוהגים לדלג עליהם."
+      ],
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    }
+  ]
+}

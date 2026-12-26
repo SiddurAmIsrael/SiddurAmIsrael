@@ -1,0 +1,91 @@
+{
+  "id": "kinot_night_edot_mizrach",
+  "name": "קינות לליל תשעה באב",
+  "segments": [
+    {
+      "segment_id": "kinot_night_note",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_n01",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_n02",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_n03",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_n04",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_n05",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_n06",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_n07",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_n08",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_n09",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_n10",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_n11",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_n12",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_n13",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_n14",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_n15",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_n16",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

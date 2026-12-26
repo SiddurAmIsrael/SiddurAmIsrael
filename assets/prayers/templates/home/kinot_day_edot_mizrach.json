@@ -1,0 +1,216 @@
+{
+  "id": "kinot_day_edot_mizrach",
+  "name": "קינות ליום תשעה באב",
+  "segments": [
+    {
+      "segment_id": "kinot_day_note",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d01",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d02",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d03",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d04",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d05",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d06",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d07",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d08",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d09",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d10",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d11",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d12",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d13",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d14",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d15",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d16",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d17",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d18",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d19",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d20",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d21",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d22",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d23",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d24",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d25",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d26",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d27",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d28",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d29",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d30",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d31",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d32",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d33",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d34",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d35",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d36",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d37",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d38",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d39",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d40",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_mizrach_d41",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

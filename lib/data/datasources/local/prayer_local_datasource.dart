@@ -58,12 +58,16 @@ class PrayerLocalDatasource {
     return _normalizeTextFields(json);
   }
 
+  /// Lines are joined with a space, unless a line ends its own row, as in verse.
+  static String _joinLines(List<dynamic> lines) =>
+      lines.cast<String>().join(' ').replaceAll('\n ', '\n');
+
   static Map<String, dynamic> _normalizeTextFields(Map<String, dynamic> json) {
     final result = Map<String, dynamic>.from(json);
     for (final key in ['text', 'default_text']) {
       final value = result[key];
       if (value is List) {
-        result[key] = (value as List<dynamic>).map((e) => e as String).join(' ');
+        result[key] = _joinLines(value as List<dynamic>);
       }
     }
     if (result['variants'] is Map) {
@@ -71,7 +75,7 @@ class PrayerLocalDatasource {
       for (final k in variants.keys.toList()) {
         final value = variants[k];
         if (value is List) {
-          variants[k] = (value as List<dynamic>).map((e) => e as String).join(' ');
+          variants[k] = _joinLines(value as List<dynamic>);
         }
       }
       result['variants'] = variants;

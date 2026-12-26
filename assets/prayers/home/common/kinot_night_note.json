@@ -1,0 +1,14 @@
+{
+  "id": "kinot_night_note",
+  "sections": [
+    {
+      "text": [
+        "אחרי תפילת ערבית קוראים את מגילת איכה,",
+        "ואחריה אומרים קינות אלה. יושבים על הארץ או על מושב נמוך."
+      ],
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    }
+  ]
+}

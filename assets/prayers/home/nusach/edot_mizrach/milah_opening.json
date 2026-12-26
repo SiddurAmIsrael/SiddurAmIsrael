@@ -1,0 +1,119 @@
+{
+  "id": "milah_opening",
+  "sections": [
+    {
+      "text": "כשמביאים התינוק לבית הכנסת עומדים כל הקהל ואומרים:",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": "בָּרוּךְ הַבָּא בְּשֵׁם יְהֹוָה:\n",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": "וכשלוקח אבי הבן את התינוק בידיו אומר:",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": [
+        "שָׂשׂ אָנֹכִי עַל־אִמְרָתֶךָ כְּמוֹצֵא שָׁלָל רָב:",
+        "זִבְחֵי אֱלֹהִים רוּחַ נִשְׁבָּרָה לֵב־נִשְׁבָּר וְנִדְכֶּה אֱלֹהִים לֹא תִבְזֶה:",
+        "הֵיטִיבָה בִרְצוֹנְךָ אֶת־צִיּוֹן תִּבְנֶה חוֹמוֹת יְרוּשָׁלִָם:",
+        "אָז תַּחְפֹּץ זִבְחֵי־צֶדֶק עוֹלָה וְכָלִיל אָז יַעֲלוּ עַל־מִזְבַּחֲךָ פָרִים:\n"
+      ],
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": "ואחר כך יאמר אבי הבן:",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": "אַשְׁרֵי תִּבְחַר וּתְקָרֵב יִשְׁכֹּן חֲצֵרֶיךָ.\n",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": "ועונים העומדים:",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": "נִשְׂבְּעָה בְּטוּב בֵּיתֶךָ קְדֹשׁ הֵיכָלֶךָ:\n",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": "בארץ ישראל נוהגים להוסיף פסוקים אלה:",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": [
+        "אִם־אֶשְׁכָּחֵךְ יְרוּשָׁלִָם תִּשְׁכַּח יְמִינִי:",
+        "תִּדְבַּק־לְשׁוֹנִי לְחִכִּי אִם־לֹא אֶזְכְּרֵכִי אִם־לֹא אַעֲלֶה אֶת־יְרוּשָׁלִַם עַל רֹאשׁ שִׂמְחָתִי:\n"
+      ],
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": "ואחר כך יאמר:",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": "שְׁמַע יִשְׂרָאֵל יְהֹוָה אֱלֹהֵינוּ יְהֹוָה אֶחָד:\n",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": [
+        "יְהֹוָה מֶלֶךְ, יְהֹוָה מָלָךְ יְהֹוָה יִמְלֹךְ לְעֹלָם וָעֶד:",
+        "<rubric>ב' פעמים</rubric>\n"
+      ],
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": "אָנָּא יְהֹוָה הוֹשִׁיעָה נָּא <rubric>ב' פעמים</rubric>\n",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": "אָנָּא יְהֹוָה הַצְלִיחָה נָא: <rubric>ב' פעמים</rubric>\n",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": "אומר אבי הבן:",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": "הֲרֵינִי מְמַנֶּה אוֹתְךָ שָׁלִיח לָמוּל אֶת־בְּנִי:\n",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": "ואומר אבי הבן:",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": "בִּרְשׁוּת מוֹרַי וְרַבּוֹתַי:",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

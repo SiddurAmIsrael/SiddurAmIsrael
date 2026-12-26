@@ -1,0 +1,31 @@
+{
+  "id": "eicha",
+  "name": "מגילת איכה",
+  "segments": [
+    {
+      "segment_id": "eicha_1",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "eicha_2",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "eicha_3",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "eicha_4",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "eicha_5",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

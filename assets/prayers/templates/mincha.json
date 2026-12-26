@@ -30,6 +30,34 @@
       ]
     },
     {
+      "segment_id": "tisha_beav_mincha_note",
+      "condition_flags": [
+        "tisha_beav_mincha",
+        "gender_male"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": [
+        "ashkenaz",
+        "sfard",
+        "chabad"
+      ]
+    },
+    {
+      "segment_id": "seder_tefillin",
+      "condition_flags": [
+        "tisha_beav_mincha",
+        "gender_male"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": [
+        "ashkenaz",
+        "sfard",
+        "chabad"
+      ]
+    },
+    {
       "segment_id": "korbanot_mincha",
       "condition_flags": [],
       "exclude_flags": [],

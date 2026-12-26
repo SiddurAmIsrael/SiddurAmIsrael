@@ -23,7 +23,7 @@ class HalachicCalendarService implements ICalendarFlagProvider {
     _addTachanunFlags(cal, date, context, flags);
     _addLamenatzeachFlag(context, flags);
     _addAsaretYemeiTeshuva(cal, flags);
-    _addAvinoMalkeinu(flags);
+    _addAvinoMalkeinu(context, flags);
     _addYaalehVeyavo(flags);
     _addAlHaNisim(flags);
     _addMizmorLetodahFlag(context, flags);
@@ -105,7 +105,6 @@ class HalachicCalendarService implements ICalendarFlagProvider {
         !flags.contains(DayFlag.roshChodesh) &&
         !flags.contains(DayFlag.chanukah) &&
         !flags.contains(DayFlag.purim) &&
-        !flags.contains(DayFlag.shushanPurim) &&
         !flags.contains(DayFlag.cholHamoedPesach) &&
         !flags.contains(DayFlag.cholHamoedSukkot) &&
         !flags.contains(DayFlag.fastDay)) {
@@ -128,11 +127,9 @@ class HalachicCalendarService implements ICalendarFlagProvider {
         !flags.contains(DayFlag.roshChodesh)) {
       flags.add(DayFlag.kriatHatorahChanukah);
     }
-    // Purim Torah reading. Already gated by purim flag (which respects
-    // UserContext.purimDate); shushanPurim also gets a reading in walled
-    // cities. We fire on either to match standard practice.
-    if (flags.contains(DayFlag.purim) ||
-        flags.contains(DayFlag.shushanPurim)) {
+    // Purim Torah reading, on the day the user keeps (UserContext.purimDate).
+    // On the other day the reading is that of an ordinary day.
+    if (flags.contains(DayFlag.purim)) {
       flags.add(DayFlag.kriatHatorahPurim);
     }
 
@@ -407,7 +404,9 @@ class HalachicCalendarService implements ICalendarFlagProvider {
 
     // ladavid_season: Elul (all days) + 1–10 Tishri
     if (m == JewishDate.ELUL) f.add(DayFlag.ladavid_season);
-    if (m == JewishDate.TISHREI && d <= 10) f.add(DayFlag.ladavid_season);
+    // In Chabad until after Hoshana Rabbah (Siddur of the Alter Rebbe).
+    final lastDay = ctx.nusach == 'chabad' ? 21 : 10;
+    if (m == JewishDate.TISHREI && d <= lastDay) f.add(DayFlag.ladavid_season);
 
     // erev_shabbat: Friday
     if (date.weekday == DateTime.friday) f.add(DayFlag.erevShabbat);
@@ -642,9 +641,29 @@ class HalachicCalendarService implements ICalendarFlagProvider {
   // ── 3. Lamenatzeach ───────────────────────────────────────────────────────
 
   void _addLamenatzeachFlag(UserContext ctx, Set<String> f) {
-    // All nusachim: skip Lamenatzeach on any day that skips Tachanun.
-    // (Edot HaMizrach explicitly mirrors Tachanun; Ashkenaz/Sfard effectively the same.)
-    if (f.contains(DayFlag.skipTachanun)) f.add(DayFlag.skipLamenatzeach);
+    if (!f.contains(DayFlag.skipTachanun)) return;
+    // Ashkenaz says it also on days without Tachanun, but for these: Rema
+    // O.C. 131:1, 604:2 (Erev Yom Kippur) and 697:1 (Purim Katan). The other
+    // nusachim leave it out with Tachanun.
+    const ashkenazSkips = {
+      DayFlag.roshChodesh,
+      DayFlag.chanukah,
+      DayFlag.purim,
+      DayFlag.shushanPurim,
+      DayFlag.purimKatan,
+      DayFlag.shushanPurimKatan,
+      DayFlag.erevPesach,
+      DayFlag.erevYomKippur,
+      DayFlag.tishaBaav,
+      DayFlag.cholHamoedPesach,
+      DayFlag.cholHamoedSukkot,
+    };
+    final isPurimElsewhere = f.contains(NoTachanunReason.purim.flag);
+    if (ctx.nusach != 'ashkenaz' ||
+        isPurimElsewhere ||
+        f.any(ashkenazSkips.contains)) {
+      f.add(DayFlag.skipLamenatzeach);
+    }
   }
 
   // ── 4. Aseret Yemei Teshuva text additions ────────────────────────────────
@@ -661,15 +680,21 @@ class HalachicCalendarService implements ICalendarFlagProvider {
 
   // ── 5. Avinu Malkeinu ─────────────────────────────────────────────────────
 
-  void _addAvinoMalkeinu(Set<String> f) {
+  void _addAvinoMalkeinu(UserContext ctx, Set<String> f) {
     final isAyt = f.contains(DayFlag.asaretYemeiTeshuva);
     final isFast = f.contains(DayFlag.fastDay);
     final isShabbat = f.contains(DayFlag.shabbat);
     final isYomKippur = f.contains(DayFlag.yomKippur);
     final isTishaBaav = f.contains(DayFlag.tishaBaav);
 
+    // Nor on Erev Yom Kippur, unless Yom Kippur is on Shabbat, when it will not
+    // be said then (Rema O.C. 604:2).
+    final isLeftOut = f.contains(DayFlag.erevYomKippur) &&
+        !f.contains(DayFlag.erevShabbat) &&
+        ctx.nusach != 'edot_mizrach';
+
     // Tisha B'Av: NOT said, even though it's a fast day (Halachic exception).
-    if ((isAyt || isFast) && !isShabbat && !isTishaBaav) {
+    if ((isAyt || isFast) && !isShabbat && !isTishaBaav && !isLeftOut) {
       f.add(DayFlag.avinoMalkeinu);
     }
     // Yom Kippur: always said, even on Shabbat
@@ -720,6 +745,12 @@ class HalachicCalendarService implements ICalendarFlagProvider {
   // ── 9. Tefillin on Chol HaMoed ────────────────────────────────────────────
 
   void _addTefillinFlag(UserContext ctx, Set<String> f) {
+    // On Tisha B'Av they are put on at Mincha (O.C. 555:1). In Edot HaMizrach
+    // customs differ, so there they are left in Shacharit.
+    if (f.contains(DayFlag.tishaBaav) && ctx.nusach != 'edot_mizrach') {
+      f.add(DayFlag.skipTefillin);
+      return;
+    }
     final isCholHaMoed = f.contains(DayFlag.cholHamoedPesach) ||
         f.contains(DayFlag.cholHamoedSukkot);
     if (!isCholHaMoed) return;
@@ -762,7 +793,6 @@ class HalachicCalendarService implements ICalendarFlagProvider {
         f.contains(DayFlag.fastDay) ||
         f.contains(DayFlag.chanukah) ||
         f.contains(DayFlag.purim) ||
-        f.contains(DayFlag.shushanPurim) ||
         f.contains(DayFlag.cholHamoedPesach) ||
         f.contains(DayFlag.cholHamoedSukkot) ||
         f.contains(DayFlag.shabbat) ||

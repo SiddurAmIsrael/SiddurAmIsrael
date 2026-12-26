@@ -1,0 +1,211 @@
+{
+  "id": "kinot_day_chabad",
+  "name": "קינות ליום תשעה באב",
+  "segments": [
+    {
+      "segment_id": "kinot_day_note",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_06",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_07",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_08",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_09",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_10",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_11",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_12",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_13",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_14",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_15",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_16",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_17",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_18",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_19",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_20",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_21",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_22",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_23",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_24",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_25",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_26",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_27",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_28",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_29",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_30",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_31",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_32",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_33",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_34",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_35",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_36",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_37",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_38",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_39",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_40",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_41",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_42",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_43",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_44",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_45",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

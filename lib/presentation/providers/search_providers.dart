@@ -17,6 +17,7 @@ const tehillimPrayers = ['tehillim_before', 'tehillim_after'];
 /// Blessings whose text is one for every nusach.
 const _common = {
   'borei_nefashot',
+  'eicha',
   'eruv_tavshilin',
   'sukkah_blessing',
   ...tehillimPrayers,

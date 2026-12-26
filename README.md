@@ -40,7 +40,9 @@ the person praying. All texts ship inside the app; nothing is collected or sent.
 - Yom Tov: Eruv Tavshilin, night Kiddush (with Rosh Hashanah and Motzaei Shabbat), day
   Kiddush, Leshev BaSukkah.
 - Pirkei Avot, with the chapter of the week from Pesach to Shavuot or to Rosh Hashanah, by custom.
-- Occasions: Tefilat HaDerech, lightning and thunder, HaGomel, Sheva Berachot.
+- Occasions: Tefilat HaDerech, lightning and thunder, HaGomel, Sheva Berachot, Brit Milah.
+- Through the year: Chanukah candles, the blessing on the trees, the search for chametz and its removal,
+  Megillat Eicha, and the Kinot of the night and day of Tisha B'Av.
 
 **Tehillim**
 - The whole book, by day of the month, by day of the week or by chapter.
@@ -59,7 +61,7 @@ the person praying. All texts ship inside the app; nothing is collected or sent.
   before, and Tehillim by name. The names stay on the device.
 - iPhone and iPad: on an iPad the menu is at the side, prayers keep a comfortable line length, and
   the calendar shows the day beside its month.
-- Twelve colour sets, light and dark appearance, a screen that stays on, and an interface in Hebrew, English,
+- Thirteen colour sets, light and dark appearance, a screen that stays on, and an interface in Hebrew, English,
   Russian, French and Spanish. Prayer texts are always Hebrew.
 
 ## Website
@@ -228,7 +230,8 @@ calendar and never around prayer, on Shabbat, Yom Tov or a fast (see `RatingPoli
 
 - The prayers of Shabbat and Yom Tov are not included.
 - The Selichot of fast days in Nusach Chabad are not included; a note is shown instead.
-- On Tisha B'Av, Nachem is said at Mincha, but Kinot and the shortened Shacharit are missing.
+- On Tisha B'Av the shortened Shacharit is not shown. The Kinot are under Blessings, not inside the prayer.
+- When 15 Adar is a Shabbat, the Megillah of Jerusalem on Friday is not shown (next in 5805).
 - With GPS, being in Eretz Yisrael is decided by a rectangle that also covers nearby areas
   across the borders. Choosing a city is exact.
 - Reminders and the widget are planned ahead for a few weeks, so the app has to be opened
@@ -240,6 +243,12 @@ Comments and corrections: [admin@sidduramisrael.com](mailto:admin@sidduramisrael
 
 - Pirkei Avot: the *Shaliehsaboo* siddur of Edot HaMizrach, CC0, from Sefaria, compared with
   *Siddur Sefard* there.
+- Kinot: Hebrew [Wikisource](https://he.wikisource.org), CC BY-SA 4.0: the order of Ashkenaz (also for Sfard and
+  Chabad), compared with the copy on Sefaria, and the order of Edot HaMizrach. Edited. Eicha and the readings
+  of Tisha B'Av: *Miqra according to the Masorah*, CC BY-SA.
+- Brit Milah, Chanukah, the search for chametz and the blessing on the trees: for Ashkenaz the *Metsudah
+  Siddur*, CC BY; for Sfard *Siddur Sefard* (Torat Emet), CC BY-NC; for Edot HaMizrach the *Shaliehsaboo*
+  siddur, CC0; for Chabad, and for the search for chametz in Edot HaMizrach, Hebrew Wikisource, CC BY-SA. Edited.
 - Tehillim: the source and licence are shown at the bottom of the Tehillim screen.
 - Candle lighting, Friday night, Kiddush, Eruv Tavshilin, Havdalah, bedtime Shema, Kiddush Levana and the
   blessings for occasions: based on the

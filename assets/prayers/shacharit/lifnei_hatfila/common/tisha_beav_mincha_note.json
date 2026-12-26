@@ -1,0 +1,11 @@
+{
+  "id": "tisha_beav_mincha_note",
+  "sections": [
+    {
+      "text": "בתשעה באב מתעטפים בטלית ומניחים תפילין עכשיו, ומברכים עליהם.",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    }
+  ]
+}

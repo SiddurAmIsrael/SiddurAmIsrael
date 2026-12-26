@@ -536,9 +536,19 @@
         "fast_day",
         "with_minyan"
       ],
-      "exclude_flags": [],
+      "exclude_flags": [
+        "tisha_beav"
+      ],
       "optional": false,
       "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_tisha_beav",
+      "condition_flags": [
+        "tisha_beav",
+        "with_minyan"
+      ],
+      "exclude_flags": []
     },
     {
       "sub_template_id": "chatzi_kaddish",
@@ -547,6 +557,92 @@
         "with_minyan"
       ],
       "exclude_flags": []
+    },
+    {
+      "segment_id": "haftarah_bracha_lifnei",
+      "condition_flags": [
+        "tisha_beav",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "haftarah_tisha_beav",
+      "condition_flags": [
+        "tisha_beav",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "haftarah_bracha_acharei_1",
+      "condition_flags": [
+        "tisha_beav",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "haftarah_bracha_acharei_2",
+      "condition_flags": [
+        "tisha_beav",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "haftarah_bracha_acharei_3",
+      "condition_flags": [
+        "tisha_beav",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tisha_beav_kinot_note",
+      "condition_flags": [
+        "tisha_beav"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "megillah_brachot_lifnei_shnei",
+      "condition_flags": [
+        "purim",
+        "service_shacharit"
+      ],
+      "exclude_flags": [
+        "purim_second_day"
+      ]
+    },
+    {
+      "segment_id": "megillah_esther",
+      "condition_flags": [
+        "purim",
+        "service_shacharit"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "megillah_bracha_acharei",
+      "condition_flags": [
+        "purim",
+        "service_shacharit",
+        "with_minyan"
+      ],
+      "exclude_flags": [
+        "purim_second_day"
+      ]
+    },
+    {
+      "segment_id": "arur_haman_em",
+      "condition_flags": [
+        "purim",
+        "service_shacharit"
+      ],
+      "exclude_flags": [
+        "purim_second_day"
+      ]
     },
     {
       "segment_id": "yehi_chasdecha",

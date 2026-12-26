@@ -131,5 +131,43 @@ void main() {
       final r = reminder(DateTime(2027, 10, 3, 12));
       expect((r.at.month, r.at.day), (10, 1));
     });
+
+    test('is planned for the whole coming year, beside the daily ones', () {
+      final now = DateTime(2026, 12, 27, 9);
+      final all = [
+        for (final month in [HebrewDate.adar, HebrewDate.sivan, HebrewDate.elul])
+          died(12, month, 5780),
+      ];
+      final plan = const ReminderPlanner().plan(
+        city: cityById('jerusalem'),
+        now: now,
+        nusach: 'ashkenaz',
+        settings: ReminderSettings(enabled: ReminderKind.values.toSet()),
+        yahrzeits: all,
+      );
+      expect(plan.length, ReminderPlanner.maxReminders);
+      final yearly = plan.where((r) => r.kind == ReminderKind.yahrzeit);
+      expect(yearly.length, 3);
+      expect(yearly.last.at.difference(now).inDays, greaterThan(200));
+      for (var i = 1; i < plan.length; i++) {
+        expect(plan[i].at.isBefore(plan[i - 1].at), isFalse);
+      }
+    });
+
+    test('leaves room for the daily ones when there are many', () {
+      final plan = const ReminderPlanner().plan(
+        city: cityById('jerusalem'),
+        now: DateTime(2026, 12, 27, 9),
+        nusach: 'ashkenaz',
+        settings: const ReminderSettings(
+            enabled: {ReminderKind.mincha, ReminderKind.yahrzeit}),
+        yahrzeits: [
+          for (var day = 1; day <= 29; day++) died(day, HebrewDate.sivan, 5780),
+        ],
+      );
+      expect(plan.length, lessThanOrEqualTo(ReminderPlanner.maxReminders));
+      expect(plan.where((r) => r.kind == ReminderKind.mincha).length,
+          greaterThan(30));
+    });
   });
 }

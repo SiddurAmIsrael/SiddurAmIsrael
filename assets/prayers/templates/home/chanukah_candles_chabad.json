@@ -1,0 +1,21 @@
+{
+  "id": "chanukah_candles_chabad",
+  "name": "נרות חנוכה",
+  "segments": [
+    {
+      "segment_id": "chanukah_rules",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "chanukah_blessings",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "hanerot_halalu",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

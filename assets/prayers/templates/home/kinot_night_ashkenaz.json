@@ -1,0 +1,36 @@
+{
+  "id": "kinot_night_ashkenaz",
+  "name": "קינות לליל תשעה באב",
+  "segments": [
+    {
+      "segment_id": "kinot_night_note",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_01",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_02",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_03",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_04",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kinah_05",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}
