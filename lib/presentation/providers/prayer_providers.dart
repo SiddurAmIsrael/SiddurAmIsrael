@@ -18,6 +18,7 @@ import 'package:siddur_am_israel_chai/data/repositories/settings_repository_impl
 import 'package:siddur_am_israel_chai/data/repositories/sukkot_korbanot_repository_impl.dart';
 import 'package:siddur_am_israel_chai/domain/entities/assembled_segment.dart';
 import 'package:siddur_am_israel_chai/domain/entities/day_flags.dart';
+import 'package:siddur_am_israel_chai/domain/entities/avot_season.dart';
 import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/entities/omer_day.dart';
 import 'package:siddur_am_israel_chai/domain/entities/prayer_zmanim.dart';
@@ -299,6 +300,15 @@ final candleLightingMinutesProvider =
   () => _PersistentNotifier<int?>(
     read: (r) => r.getCandleLightingMinutes(),
     write: (r, v) => r.setCandleLightingMinutes(v),
+  ),
+);
+
+/// Null follows the custom of the nusach.
+final avotSeasonProvider =
+    NotifierProvider<_PersistentNotifier<AvotSeason?>, AvotSeason?>(
+  () => _PersistentNotifier<AvotSeason?>(
+    read: (r) => r.getAvotSeason(),
+    write: (r, v) => r.setAvotSeason(v),
   ),
 );
 

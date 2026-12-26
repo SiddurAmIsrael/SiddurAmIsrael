@@ -594,4 +594,14 @@ const _segmentLabels = <String, String>{
   'tehillim_after_prayer': 'בימות החול',
   'tehillim_after_shabbat': 'בשבת וביום טוב',
   'tikkun_opening': '',
+
+  // ── Pirkei Avot ──
+  'avot_opening': '',
+  'avot_1': 'פרק ראשון',
+  'avot_2': 'פרק שני',
+  'avot_3': 'פרק שלישי',
+  'avot_4': 'פרק רביעי',
+  'avot_5': 'פרק חמישי',
+  'avot_6': 'פרק שישי',
+  'avot_closing': '',
 };

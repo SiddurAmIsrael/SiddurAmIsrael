@@ -5,6 +5,7 @@ import 'package:siddur_am_israel_chai/domain/entities/assembled_segment.dart';
 import 'package:siddur_am_israel_chai/domain/entities/prayer_search.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
 import 'package:siddur_am_israel_chai/presentation/layout/page_width.dart';
+import 'package:siddur_am_israel_chai/presentation/pages/avot/pirkei_avot_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/prayers/prayer_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/berachot_catalog.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/menu_tile.dart';
@@ -36,6 +37,17 @@ class BerachotScreen extends ConsumerWidget {
                     subtitle: s.t('${key}_sub'),
                     icon: icon,
                     onTap: () => openPrayer(context, s.t(key), content),
+                  ),
+                if (heading == 'group_shabbat')
+                  MenuTile(
+                    title: s.t('pirkei_avot'),
+                    subtitle: s.t('pirkei_avot_sub'),
+                    icon: Icons.menu_book_outlined,
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const PirkeiAvotScreen(),
+                      ),
+                    ),
                   ),
               ],
             ),

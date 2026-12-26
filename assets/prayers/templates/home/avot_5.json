@@ -1,0 +1,21 @@
+{
+  "id": "avot_5",
+  "name": "פרקי אבות",
+  "segments": [
+    {
+      "segment_id": "avot_opening",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "avot_5",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "avot_closing",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}
