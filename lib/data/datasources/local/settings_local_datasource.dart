@@ -107,6 +107,10 @@ class SettingsLocalDatasource {
   String? readPrayerFont() => _prefs.getString(_kPrayerFont);
   Future<void> writePrayerFont(String v) => _prefs.setString(_kPrayerFont, v);
 
+  static const _kPageDesign = 'v1.settings.page_design';
+  String? readPageDesign() => _prefs.getString(_kPageDesign);
+  Future<void> writePageDesign(String v) => _prefs.setString(_kPageDesign, v);
+
   static const _kKeepScreenOn = 'v1.settings.keep_screen_on';
   bool? readKeepScreenOn() => _prefs.getBool(_kKeepScreenOn);
   Future<void> writeKeepScreenOn(bool v) => _prefs.setBool(_kKeepScreenOn, v);

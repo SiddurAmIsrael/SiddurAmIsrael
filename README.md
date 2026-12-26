@@ -61,6 +61,8 @@ the person praying. All texts ship inside the app; nothing is collected or sent.
   before, and Tehillim by name. The names stay on the device.
 - iPhone and iPad: on an iPad the menu is at the side, prayers keep a comfortable line length, and
   the calendar shows the day beside its month.
+- The prayers can be set as in a printed siddur: headings between rules, large opening words, and a
+  double frame on an iPad.
 - Thirteen colour sets, light and dark appearance, a screen that stays on, and an interface in Hebrew, English,
   Russian, French and Spanish. Prayer texts are always Hebrew.
 

@@ -3,6 +3,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:siddur_am_israel_chai/core/utils/hebrew_formatter.dart';
+import 'package:siddur_am_israel_chai/domain/entities/page_design.dart';
 import 'package:siddur_am_israel_chai/domain/entities/assembled_segment.dart';
 import 'package:siddur_am_israel_chai/domain/entities/reading_position.dart';
 import 'package:siddur_am_israel_chai/domain/entities/tehillim.dart';
@@ -18,6 +19,7 @@ import 'package:siddur_am_israel_chai/presentation/theme/app_theme.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/prayer_font.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/prayer_text_widget.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/reader_controls.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/siddur_page.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/words_finder.dart';
 
 /// Psalm 119 has eight verses for each letter of the alphabet.
@@ -221,7 +223,7 @@ class _TehillimReaderScreenState extends ConsumerState<TehillimReaderScreen> {
               error: (_, _) => Center(child: Text(s.t('tehillim_error'))),
               data: (b) => NotificationListener<ScrollEndNotification>(
                 onNotification: _onScrollEnd,
-                child: _text(b, s),
+                child: SiddurPage(child: _text(b, s)),
               ),
             ),
           ),
@@ -382,7 +384,8 @@ class _Passage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final factor = ref.watch(fontSizeFactorProvider);
-    final font = PrayerFont.byName(ref.watch(prayerFontProvider));
+    final font = ref.watch(prayerFontInUseProvider);
+    final isSiddur = ref.watch(pageDesignProvider) == PageDesign.siddur;
     final verses = [
       for (final (number, text) in book.versesOf(passage))
         (number, font.write(text)),
@@ -391,7 +394,17 @@ class _Passage extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (showsChapter)
+        if (showsChapter && isSiddur)
+          Padding(
+            padding: const EdgeInsets.only(top: 18, bottom: 6),
+            child: SiddurHeading(
+              'פרק ${HebrewFormatter.toHebrewNumeral(passage.chapter)}',
+              fontFamily: font.family,
+              size: 27 * factor,
+              color: context.colors.prayerText,
+            ),
+          )
+        else if (showsChapter)
           _Heading(
             'פרק ${HebrewFormatter.toHebrewNumeral(passage.chapter)}',
             size: 20 * factor,
@@ -403,13 +416,15 @@ class _Passage extends ConsumerWidget {
                 factor, font),
           ]
         else
-          _verses(context, verses, factor, font),
+          _verses(context, verses, factor, font,
+              opens: isSiddur && showsChapter),
       ],
     );
   }
 
   Widget _verses(BuildContext context, List<(int, String)> verses,
-      double factor, PrayerFont font) {
+      double factor, PrayerFont font,
+      {bool opens = false}) {
     return Text.rich(
       TextSpan(children: [
         for (final (i, (number, text)) in verses.indexed) ...[
@@ -420,7 +435,19 @@ class _Passage extends ConsumerWidget {
               color: context.colors.textSecondary,
             ),
           ),
-          TextSpan(text: i == verses.length - 1 ? text : '$text\n'),
+          if (opens && i == 0) ...[
+            TextSpan(
+              text: text.split(' ').first,
+              style: TextStyle(
+                fontSize: 22 * factor * 1.7,
+                fontWeight: FontWeight.w700,
+                height: 1,
+              ),
+            ),
+            TextSpan(text: text.substring(text.split(' ').first.length)),
+          ] else
+            TextSpan(text: text),
+          if (i < verses.length - 1) const TextSpan(text: '\n'),
         ],
       ]),
       textDirection: TextDirection.rtl,

@@ -20,6 +20,7 @@ import 'package:siddur_am_israel_chai/presentation/widgets/reader_controls.dart'
 import 'package:siddur_am_israel_chai/presentation/widgets/section_progress.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/section_stepper.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/settings_reminder_banner.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/siddur_page.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/today_card.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/words_finder.dart';
 
@@ -265,101 +266,103 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> {
         children: [
           SettingsReminderBanner(onOpenSettings: widget.onOpenSettings),
           Expanded(
-            child: NotificationListener<ScrollEndNotification>(
-              onNotification: _onScrollEnd,
-              child: CustomScrollView(
-                controller: _scrollController,
-                slivers: [
-                  SliverAppBar(
-                    pinned: true,
-                    title: Text(widget.title),
-                    actions: [
-                      IconButton(
-                        icon: const Icon(Icons.explore_outlined),
-                        tooltip: strings.t('compass_tooltip'),
-                        onPressed: () => Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => const CompassScreen(),
+            child: SiddurPage(
+              child: NotificationListener<ScrollEndNotification>(
+                onNotification: _onScrollEnd,
+                child: CustomScrollView(
+                  controller: _scrollController,
+                  slivers: [
+                    SliverAppBar(
+                      pinned: true,
+                      title: Text(widget.title),
+                      actions: [
+                        IconButton(
+                          icon: const Icon(Icons.explore_outlined),
+                          tooltip: strings.t('compass_tooltip'),
+                          onPressed: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const CompassScreen(),
+                            ),
                           ),
                         ),
-                      ),
-                    ],
-                    bottom: entries.length < 2
-                        ? null
-                        : SectionStepper(
-                            labels: [for (final e in entries) e.label],
-                            progress: _progress,
-                            onSelected: (i) => _jumpTo(entries[i]),
-                          ),
-                  ),
-                  SliverPadding(
-                    padding: pageInsets(context),
-                    sliver: SliverToBoxAdapter(
-                      child: HalachicHeader(
-                        isMaariv: widget.service == PrayerService.maariv,
-                      ),
+                      ],
+                      bottom: entries.length < 2
+                          ? null
+                          : SectionStepper(
+                              labels: [for (final e in entries) e.label],
+                              progress: _progress,
+                              onSelected: (i) => _jumpTo(entries[i]),
+                            ),
                     ),
-                  ),
-                  if (prayerAsync.valueOrNull case final segments?)
                     SliverPadding(
                       padding: pageInsets(context),
                       sliver: SliverToBoxAdapter(
-                        child: TodayCard(
-                          segments: segments,
-                          service: widget.service,
+                        child: HalachicHeader(
+                          isMaariv: widget.service == PrayerService.maariv,
                         ),
                       ),
                     ),
-                  prayerAsync.when(
-                    // Inline toggles change a watched provider → the prayer
-                    // FutureProvider RELOADS (dependency change), not just
-                    // refreshes. skipLoadingOnReload keeps the previous
-                    // content visible so the SliverList is never replaced by
-                    // the loading spinner — which is what reset scroll to top.
-                    skipLoadingOnReload: true,
-                    skipLoadingOnRefresh: true,
-                    loading: () => SliverFillRemaining(
-                      child: Center(
-                        child: CircularProgressIndicator(
-                          color: context.colors.primary,
-                        ),
-                      ),
-                    ),
-                    error: (err, _) => SliverFillRemaining(
-                      child: Center(
-                        child: Padding(
-                          padding: const EdgeInsets.all(24),
-                          child: Text(
-                            'שגיאה בטעינת התפילה\n$err',
-                            textAlign: TextAlign.center,
-                            textDirection: TextDirection.rtl,
-                            style: TextStyle(color: context.colors.error),
+                    if (prayerAsync.valueOrNull case final segments?)
+                      SliverPadding(
+                        padding: pageInsets(context),
+                        sliver: SliverToBoxAdapter(
+                          child: TodayCard(
+                            segments: segments,
+                            service: widget.service,
                           ),
                         ),
                       ),
-                    ),
-                    data: (_) {
-                      final items = _cachedItems!;
-                      // Truly eager: a Column inside SliverToBoxAdapter keeps
-                      // EVERY child (and its nav GlobalKey) in the element
-                      // tree at all times — unlike SliverList, which is lazy
-                      // and only builds children near the viewport. This is
-                      // required so Scrollable.ensureVisible can always reach
-                      // any nav target accurately, regardless of distance.
-                      return SliverToBoxAdapter(
-                        child: Padding(
-                          padding: pageInsets(context),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              for (final item in items) item.build(context),
-                            ],
+                    prayerAsync.when(
+                      // Inline toggles change a watched provider → the prayer
+                      // FutureProvider RELOADS (dependency change), not just
+                      // refreshes. skipLoadingOnReload keeps the previous
+                      // content visible so the SliverList is never replaced by
+                      // the loading spinner — which is what reset scroll to top.
+                      skipLoadingOnReload: true,
+                      skipLoadingOnRefresh: true,
+                      loading: () => SliverFillRemaining(
+                        child: Center(
+                          child: CircularProgressIndicator(
+                            color: context.colors.primary,
                           ),
                         ),
-                      );
-                    },
-                  ),
-                ],
+                      ),
+                      error: (err, _) => SliverFillRemaining(
+                        child: Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(24),
+                            child: Text(
+                              'שגיאה בטעינת התפילה\n$err',
+                              textAlign: TextAlign.center,
+                              textDirection: TextDirection.rtl,
+                              style: TextStyle(color: context.colors.error),
+                            ),
+                          ),
+                        ),
+                      ),
+                      data: (_) {
+                        final items = _cachedItems!;
+                        // Truly eager: a Column inside SliverToBoxAdapter keeps
+                        // EVERY child (and its nav GlobalKey) in the element
+                        // tree at all times — unlike SliverList, which is lazy
+                        // and only builds children near the viewport. This is
+                        // required so Scrollable.ensureVisible can always reach
+                        // any nav target accurately, regardless of distance.
+                        return SliverToBoxAdapter(
+                          child: Padding(
+                            padding: pageInsets(context),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                for (final item in items) item.build(context),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

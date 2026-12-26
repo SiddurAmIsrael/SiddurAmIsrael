@@ -2068,6 +2068,27 @@ const Map<String, Map<String, String>> _table = {
     'fr': 'À Cha\'harit, après la lecture de la Torah',
     'es': 'En Shajarit, después de la lectura de la Torá',
   },
+  'page_design': {
+    'he': 'תצוגת התפילה',
+    'en': 'Prayer layout',
+    'ru': 'Оформление молитв',
+    'fr': 'Mise en page des prières',
+    'es': 'Diseño de los rezos',
+  },
+  'design_regular': {
+    'he': 'רגיל',
+    'en': 'Regular',
+    'ru': 'Обычное',
+    'fr': 'Normale',
+    'es': 'Normal',
+  },
+  'design_siddur': {
+    'he': 'כמו סידור',
+    'en': 'Like a siddur',
+    'ru': 'Как в сидуре',
+    'fr': 'Comme un siddour',
+    'es': 'Como un sidur',
+  },
 };
 
 /// Resolves framework-UI strings for the active interface language.
