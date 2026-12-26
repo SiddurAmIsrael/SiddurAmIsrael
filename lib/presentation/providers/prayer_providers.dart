@@ -329,6 +329,15 @@ final themeModeProvider =
   ),
 );
 
+/// Name of the chosen colour set.
+final colorThemeProvider =
+    NotifierProvider<_PersistentNotifier<String>, String>(
+  () => _PersistentNotifier<String>(
+    read: (r) => r.getColorTheme(),
+    write: (r, v) => r.setColorTheme(v),
+  ),
+);
+
 /// Whether the screen stays on while the app is open.
 final keepScreenOnProvider = NotifierProvider<_PersistentNotifier<bool>, bool>(
   () => _PersistentNotifier<bool>(
