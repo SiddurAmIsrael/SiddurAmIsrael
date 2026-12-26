@@ -6,7 +6,7 @@ import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.da
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const nusachim = ['ashkenaz', 'sfard', 'edot_mizrach'];
+  const nusachim = ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad'];
 
   Future<ProviderContainer> containerAt(DateTime now, String nusach) async {
     SharedPreferences.setMockInitialValues({});

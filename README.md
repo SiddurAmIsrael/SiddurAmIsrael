@@ -20,7 +20,7 @@ the person praying. All texts ship inside the app; nothing is collected or sent.
 ## Features
 
 **Prayers**
-- Weekday Shacharit, Mincha and Maariv in three nusachim: Ashkenaz, Sfard, Edot HaMizrach.
+- Weekday Shacharit, Mincha and Maariv in four nusachim: Ashkenaz, Sfard, Edot HaMizrach, Chabad.
 - Rosh Chodesh, Chol HaMoed, Chanukah, Purim, fast days, Sefirat HaOmer, Hoshanot and
   weekday Torah readings are added on their dates.
 - Names of the sick, kept on the device, can be added to the blessing of healing.
@@ -208,6 +208,7 @@ Jerusalem and 20 elsewhere.
 ## Limitations
 
 - The prayers of Shabbat and Yom Tov are not included.
+- The Selichot of fast days in Nusach Chabad are not included; a note is shown instead.
 - On Tisha B'Av, Nachem is said at Mincha, but Kinot and the shortened Shacharit are missing.
 - With GPS, being in Eretz Yisrael is decided by a rectangle that also covers nearby areas
   across the borders. Choosing a city is exact.
@@ -228,6 +229,10 @@ Comments and corrections: [admin@sidduramisrael.com](mailto:admin@sidduramisrael
   *Shaliehsaboo Edition*, CC0, for Edot HaMizrach.
 - Prayers before and after Tehillim, and the order of Tikkun Chatzot in Ashkenaz and Sfard: based on Hebrew
   [Wikisource](https://he.wikisource.org), CC BY-SA 4.0. Edited.
+- Nusach Chabad: the *Weekday Siddur Chabad* of Hebrew Wikisource, CC BY-SA 4.0, by way of
+  Sefaria, compared with the transcription there of *Siddur Torah Or* (Schulzinger Bros.,
+  1940). Edited. Kiddush, Havdalah, candle lighting, HaGomel and Hoshanot were compared
+  with *Siddur Torah Or*. Tikkun Chatzot and the Kiddush of Yom Tov are as in Sfard.
 - Fonts: Assistant and Noto Serif Hebrew. Menu icons: see
   [the licence](assets/fonts/NavIcons-LICENSE.txt).
 

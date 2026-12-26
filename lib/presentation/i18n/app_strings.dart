@@ -359,6 +359,12 @@ const Map<String, Map<String, String>> _table = {
     'ru': 'Эдот а-Мизрах',
     'fr': 'Edot HaMizrah',
   },
+  'nusach_chabad': {
+    'he': 'חב״ד',
+    'en': 'Chabad',
+    'ru': 'Хабад',
+    'fr': 'Habad',
+  },
   'section_davener': {
     'he': 'מתפלל/ת',
     'en': 'Worshipper',
@@ -956,10 +962,10 @@ const Map<String, Map<String, String>> _table = {
     'fr': 'C\'est la dernière nuit ce mois-ci',
   },
   'text_credits': {
-    'he': 'חלק מהתפילות והברכות מבוססות על סידור מצודה (1981), CC BY, ועל סידורים נוספים מאתר ספריא. התפילות לפני ואחרי תהילים וסדר תיקון חצות (אשכנז וספרד) מבוססים על ויקיטקסט, CC BY-SA 4.0. הנוסח והניקוד נערכו.',
-    'en': 'Some prayers and blessings are based on the Metsudah Siddur (1981), CC BY, and other siddurim from Sefaria. The prayers before and after Tehillim and the order of Tikkun Chatzot (Ashkenaz and Sfard) are based on Hebrew Wikisource, CC BY-SA 4.0. Texts and vowels were edited.',
-    'ru': 'Часть молитв и благословений основана на сидуре Metsudah (1981), CC BY, и других сидурах с сайта Sefaria. Молитвы до и после Теилим и порядок Тикун хацот (Ашкеназ и Сфарад) — на Викитеке, CC BY-SA 4.0. Тексты и огласовки отредактированы.',
-    'fr': 'Certaines prières et bénédictions sont tirées du Metsudah Siddur (1981), CC BY, et d\'autres siddourim de Sefaria. Les prières avant et après les Tehilim et l\'ordre du Tikoun Hatsot (Ashkénaze et Sfard) viennent de Wikisource en hébreu, CC BY-SA 4.0. Textes et voyelles édités.',
+    'he': 'חלק מהתפילות והברכות מבוססות על סידור מצודה (1981), CC BY, ועל סידורים נוספים מאתר ספריא. התפילות לפני ואחרי תהילים וסדר תיקון חצות (אשכנז וספרד) מבוססים על ויקיטקסט, CC BY-SA 4.0. נוסח חב״ד מבוסס על סידור חב״ד לימות החול מוויקיטקסט, CC BY-SA 4.0, מתוך ספריא. הנוסח והניקוד נערכו.',
+    'en': 'Some prayers and blessings are based on the Metsudah Siddur (1981), CC BY, and other siddurim from Sefaria. The prayers before and after Tehillim and the order of Tikkun Chatzot (Ashkenaz and Sfard) are based on Hebrew Wikisource, CC BY-SA 4.0. The Chabad nusach is based on the Weekday Siddur Chabad of Hebrew Wikisource, CC BY-SA 4.0, by way of Sefaria. Texts and vowels were edited.',
+    'ru': 'Часть молитв и благословений основана на сидуре Metsudah (1981), CC BY, и других сидурах с сайта Sefaria. Молитвы до и после Теилим и порядок Тикун хацот (Ашкеназ и Сфарад) — на Викитеке, CC BY-SA 4.0. Нусах Хабад — на будничном сидуре Хабад из Викитеки, CC BY-SA 4.0, через Sefaria. Тексты и огласовки отредактированы.',
+    'fr': 'Certaines prières et bénédictions sont tirées du Metsudah Siddur (1981), CC BY, et d\'autres siddourim de Sefaria. Les prières avant et après les Tehilim et l\'ordre du Tikoun Hatsot (Ashkénaze et Sfard) viennent de Wikisource en hébreu, CC BY-SA 4.0. Le rite Habad vient du Siddour Habad de semaine de Wikisource, CC BY-SA 4.0, par Sefaria. Textes et voyelles édités.',
   },
   'section_reading': {
     'he': 'קריאה',

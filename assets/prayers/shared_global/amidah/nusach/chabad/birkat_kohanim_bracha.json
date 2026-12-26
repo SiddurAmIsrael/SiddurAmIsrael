@@ -1,0 +1,80 @@
+{
+  "id": "birkat_kohanim_bracha",
+  "sections": [
+    {
+      "text": [
+        "בָּרוּךְ אַתָּה יְהֹוָה אֱלֹהֵֽינוּ מֶֽלֶךְ הָעוֹלָם",
+        "אֲשֶׁר קִדְּשָׁנוּ בִּקְדֻשָּׁתוֹ שֶׁל אַהֲרֹן",
+        "וְצִוָּנוּ לְבָרֵךְ אֶת עַמּוֹ יִשְׂרָאֵל בְּאַהֲבָה:"
+      ],
+      "condition_flags": [],
+      "exclude_flags": [
+        "ein_kohanim",
+        "no_nesiat_kapayim"
+      ]
+    },
+    {
+      "text": [
+        "יְבָרֶכְךָ יְהֹוָה וְיִשְׁמְרֶֽךָ:",
+        "(אמן)"
+      ],
+      "condition_flags": [],
+      "exclude_flags": [
+        "ein_kohanim",
+        "no_nesiat_kapayim"
+      ]
+    },
+    {
+      "text": [
+        "יְבָרֶכְךָ יְהֹוָה וְיִשְׁמְרֶֽךָ:",
+        "(אמן)"
+      ],
+      "condition_flags": [
+        "ein_kohanim"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "text": [
+        "יָאֵר יְהֹוָה פָּנָיו אֵלֶֽיךָ וִיחֻנֶּֽךָּ:",
+        "(אמן)"
+      ],
+      "condition_flags": [],
+      "exclude_flags": [
+        "ein_kohanim",
+        "no_nesiat_kapayim"
+      ]
+    },
+    {
+      "text": [
+        "יָאֵר יְהֹוָה פָּנָיו אֵלֶֽיךָ וִיחֻנֶּֽךָּ:",
+        "(אמן)"
+      ],
+      "condition_flags": [
+        "ein_kohanim"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "text": [
+        "יִשָּׂא יְהֹוָה פָּנָיו אֵלֶֽיךָ וְיָשֵׂם לְךָ שָׁלוֹם:",
+        "(אמן)"
+      ],
+      "condition_flags": [],
+      "exclude_flags": [
+        "ein_kohanim",
+        "no_nesiat_kapayim"
+      ]
+    },
+    {
+      "text": [
+        "יִשָּׂא יְהֹוָה פָּנָיו אֵלֶֽיךָ וְיָשֵׂם לְךָ שָׁלוֹם:",
+        "(אמן)"
+      ],
+      "condition_flags": [
+        "ein_kohanim"
+      ],
+      "exclude_flags": []
+    }
+  ]
+}

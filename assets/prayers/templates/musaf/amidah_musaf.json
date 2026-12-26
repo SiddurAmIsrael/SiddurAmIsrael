@@ -59,7 +59,8 @@
       "exclude_flags": [],
       "allowed_nusach": [
         "sfard",
-        "edot_mizrach"
+        "edot_mizrach",
+        "chabad"
       ],
       "group_id": "kedushah"
     },

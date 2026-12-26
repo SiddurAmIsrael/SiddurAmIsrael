@@ -1,0 +1,36 @@
+{
+  "id": "kiddush_chabad",
+  "name": "ליל שבת וקידוש",
+  "segments": [
+    {
+      "segment_id": "shalom_aleichem",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "eshet_chayil",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "birkat_habanim",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kiddush_night_opening",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kiddush_vayechulu",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kiddush_bracha",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

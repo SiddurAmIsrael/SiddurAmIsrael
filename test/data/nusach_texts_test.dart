@@ -57,7 +57,7 @@ void main() {
   });
 
   test('every nusach has the whole of Hodu and the closing verses', () async {
-    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad']) {
       final text = await shacharit(nusach);
       for (final phrase in [
         'ומשפטי פיהו',
@@ -77,7 +77,7 @@ void main() {
   });
 
   test('Psalm 130 is added in the Ten Days only', () async {
-    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad']) {
       const psalm = 'ממעמקים קראתיך';
       expect(await shacharit(nusach), isNot(contains(psalm)));
       expect(
@@ -103,7 +103,7 @@ void main() {
     });
 
     test('Kaddish DeRabbanan says יהא שלמא once', () async {
-      for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+      for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad']) {
         final text = await prayer('kaddish_derabanan', nusach);
         expect(
           'יהא שלמא רבא מן שמיא'.allMatches(text),
@@ -201,7 +201,7 @@ void main() {
       }
     }
 
-    const nuscachim = ['ashkenaz', 'sfard', 'edot_mizrach'];
+    const nuscachim = ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad'];
 
     test('Friday night runs from Shalom Aleichem to the Kiddush', () async {
       for (final nusach in nuscachim) {
@@ -258,7 +258,9 @@ void main() {
         expectOrder(
           await prayer('hagomel_$nusach', nusach),
           [
-            'הגומל לחיבים טובות שגמלני כל טוב',
+            nusach == 'chabad'
+                ? 'הגומל לחיבים טובות שגמלני טוב'
+                : 'הגומל לחיבים טובות שגמלני כל טוב',
             nusach == 'edot_mizrach' ? 'האל שגמלך כל טוב' : 'מי שגמלך טוב',
             'הוא יגמלך כל טוב סלה',
           ],

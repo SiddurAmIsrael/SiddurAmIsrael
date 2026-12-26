@@ -1,0 +1,628 @@
+{
+  "id": "shacharit_acharei_amidah_chabad",
+  "name": "shacharit_acharei_amidah_chabad",
+  "segments": [
+    {
+      "sub_template_id": "tachanun_chabad",
+      "condition_flags": [],
+      "exclude_flags": [
+        "skip_tachanun"
+      ]
+    },
+    {
+      "segment_id": "selichot_chabad_note",
+      "condition_flags": [
+        "fast_day",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "chatzi_kaddish",
+      "condition_flags": [
+        "with_minyan"
+      ],
+      "exclude_flags": [
+        "skip_tachanun",
+        "full_hallel",
+        "half_hallel"
+      ]
+    },
+    {
+      "segment_id": "lulav_bracha",
+      "condition_flags": [
+        "lulav_day"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "hallel",
+      "condition_flags": [
+        "full_hallel"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "hallel_half",
+      "condition_flags": [
+        "half_hallel"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "hallel_rc_psukim",
+      "condition_flags": [
+        "rosh_chodesh"
+      ],
+      "exclude_flags": [],
+      "optional": true
+    },
+    {
+      "segment_id": "hoshanot_day_2",
+      "condition_flags": [
+        "sukkot_day_2",
+        "hoshanot_day",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "hoshanot_day_3",
+      "condition_flags": [
+        "sukkot_day_3",
+        "hoshanot_day",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "hoshanot_day_4",
+      "condition_flags": [
+        "sukkot_day_4",
+        "hoshanot_day",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "hoshanot_day_5",
+      "condition_flags": [
+        "sukkot_day_5",
+        "hoshanot_day",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "hoshanot_day_6",
+      "condition_flags": [
+        "sukkot_day_6",
+        "hoshanot_day",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "hoshanot_hoshana_rabba",
+      "condition_flags": [
+        "sukkot_day_7",
+        "hoshanot_day",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "sub_template_id": "kaddish_titkabal",
+      "condition_flags": [
+        "hallel_with_musaf",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "chatzi_kaddish",
+      "condition_flags": [
+        "full_hallel",
+        "kriat_hatorah",
+        "with_minyan"
+      ],
+      "exclude_flags": [
+        "musaf_content"
+      ]
+    },
+    {
+      "sub_template_id": "chatzi_kaddish",
+      "condition_flags": [
+        "purim",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "shir_shel_yom",
+      "condition_flags": [
+        "hallel_with_musaf"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "hoshienu",
+      "condition_flags": [
+        "hallel_with_musaf"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "barchi_nafshi",
+      "condition_flags": [
+        "hallel_with_musaf",
+        "rosh_chodesh"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "kaddish_yatom",
+      "condition_flags": [
+        "hallel_with_musaf",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "ladavid",
+      "condition_flags": [
+        "hallel_with_musaf",
+        "ladavid_season"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "kaddish_yatom",
+      "condition_flags": [
+        "hallel_with_musaf",
+        "ladavid_season",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "el_erech_apayim",
+      "condition_flags": [
+        "kriat_hatorah"
+      ],
+      "exclude_flags": [
+        "rosh_chodesh",
+        "chanukah",
+        "purim",
+        "shushan_purim",
+        "purim_katan",
+        "shushan_purim_katan",
+        "erev_pesach",
+        "tisha_beav",
+        "chol_hamoed_pesach",
+        "chol_hamoed_sukkot"
+      ]
+    },
+    {
+      "segment_id": "kriat_hatorah_hotzaah",
+      "condition_flags": [
+        "kriat_hatorah",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kriat_hatorah_shacharit",
+      "condition_flags": [
+        "kriat_hatorah",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kriat_hatorah_reading_text",
+      "condition_flags": [
+        "kriat_hatorah_mon_thu",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_rc",
+      "condition_flags": [
+        "kriat_hatorah_rc",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_chm_pesach_day_2",
+      "condition_flags": [
+        "pesach_day_2",
+        "chol_hamoed_pesach",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_chm_pesach_day_3",
+      "condition_flags": [
+        "pesach_day_3",
+        "chol_hamoed_pesach",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_chm_pesach_day_3",
+      "condition_flags": [
+        "pesach_day_4",
+        "chol_hamoed_pesach",
+        "with_minyan",
+        "pesach_yt1_thursday"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_chm_pesach_day_4",
+      "condition_flags": [
+        "pesach_day_4",
+        "chol_hamoed_pesach",
+        "with_minyan"
+      ],
+      "exclude_flags": [
+        "pesach_yt1_thursday"
+      ],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_chm_pesach_day_4",
+      "condition_flags": [
+        "pesach_day_5",
+        "chol_hamoed_pesach",
+        "with_minyan",
+        "pesach_yt1_thursday"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_chm_pesach_day_5",
+      "condition_flags": [
+        "pesach_day_5",
+        "chol_hamoed_pesach",
+        "with_minyan"
+      ],
+      "exclude_flags": [
+        "pesach_yt1_thursday"
+      ],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_chm_pesach_day_6",
+      "condition_flags": [
+        "pesach_day_6",
+        "chol_hamoed_pesach",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_chm_sukkot_day_2",
+      "condition_flags": [
+        "sukkot_day_2",
+        "chol_hamoed_sukkot",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_chm_sukkot_day_3",
+      "condition_flags": [
+        "sukkot_day_3",
+        "chol_hamoed_sukkot",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_chm_sukkot_day_4",
+      "condition_flags": [
+        "sukkot_day_4",
+        "chol_hamoed_sukkot",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_chm_sukkot_day_5",
+      "condition_flags": [
+        "sukkot_day_5",
+        "chol_hamoed_sukkot",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_chm_sukkot_day_6",
+      "condition_flags": [
+        "sukkot_day_6",
+        "chol_hamoed_sukkot",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_chm_sukkot_day_7",
+      "condition_flags": [
+        "sukkot_day_7",
+        "chol_hamoed_sukkot",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_rc_tevet",
+      "condition_flags": [
+        "rc_tevet",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_chanukah_day_1",
+      "condition_flags": [
+        "chanukah_day_1",
+        "kriat_hatorah_chanukah",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_chanukah_day_2",
+      "condition_flags": [
+        "chanukah_day_2",
+        "kriat_hatorah_chanukah",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_chanukah_day_3",
+      "condition_flags": [
+        "chanukah_day_3",
+        "kriat_hatorah_chanukah",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_chanukah_day_4",
+      "condition_flags": [
+        "chanukah_day_4",
+        "kriat_hatorah_chanukah",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_chanukah_day_5",
+      "condition_flags": [
+        "chanukah_day_5",
+        "kriat_hatorah_chanukah",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_chanukah_day_6",
+      "condition_flags": [
+        "chanukah_day_6",
+        "kriat_hatorah_chanukah",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_chanukah_day_7",
+      "condition_flags": [
+        "chanukah_day_7",
+        "kriat_hatorah_chanukah",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_chanukah_day_8",
+      "condition_flags": [
+        "chanukah_day_8",
+        "kriat_hatorah_chanukah",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_purim",
+      "condition_flags": [
+        "kriat_hatorah_purim",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_fast_day",
+      "condition_flags": [
+        "fast_day",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "sub_template_id": "chatzi_kaddish",
+      "condition_flags": [
+        "kriat_hatorah",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "hagbahah",
+      "condition_flags": [
+        "kriat_hatorah"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "megillah_brachot_lifnei",
+      "condition_flags": [
+        "purim",
+        "service_shacharit"
+      ],
+      "exclude_flags": [
+        "purim_second_day"
+      ]
+    },
+    {
+      "segment_id": "megillah_esther",
+      "condition_flags": [
+        "purim",
+        "service_shacharit"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "megillah_bracha_acharei",
+      "condition_flags": [
+        "purim",
+        "service_shacharit",
+        "with_minyan"
+      ],
+      "exclude_flags": [
+        "purim_second_day"
+      ]
+    },
+    {
+      "segment_id": "shoshanat_yaakov",
+      "condition_flags": [
+        "purim",
+        "service_shacharit"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "ashrei",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "lamenatzeach",
+      "condition_flags": [],
+      "exclude_flags": [
+        "skip_lamenatzeach"
+      ]
+    },
+    {
+      "segment_id": "uva_letzion",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "uva_letzion_block",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "kaddish_titkabal",
+      "condition_flags": [
+        "with_minyan"
+      ],
+      "exclude_flags": [
+        "musaf_content"
+      ]
+    },
+    {
+      "segment_id": "kriat_hatorah_hachnasah",
+      "condition_flags": [
+        "kriat_hatorah",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "chatzi_kaddish",
+      "condition_flags": [
+        "musaf_content",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "musaf_chabad",
+      "condition_flags": [
+        "musaf_content"
+      ],
+      "exclude_flags": []
+    }
+  ]
+}

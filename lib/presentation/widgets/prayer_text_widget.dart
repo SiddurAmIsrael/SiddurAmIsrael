@@ -306,10 +306,11 @@ class _PrayerInlineToggle extends ConsumerWidget {
       if (types.contains(MeeinType.mezonot) && nusach == 'edot_mizrach')
         eyChip('מזונות מארץ ישראל', mezonotEy,
             (v) => ref.read(meeinMezonotEyProvider.notifier).set(v)),
-      if (types.contains(MeeinType.gefen))
+      // Chabad has one wording for wine and fruit, wherever they grew.
+      if (types.contains(MeeinType.gefen) && nusach != 'chabad')
         eyChip('יין מארץ ישראל', gefenEy,
             (v) => ref.read(meeinGefenEyProvider.notifier).set(v)),
-      if (types.contains(MeeinType.perot))
+      if (types.contains(MeeinType.perot) && nusach != 'chabad')
         eyChip('פירות מארץ ישראל', perotEy,
             (v) => ref.read(meeinPerotEyProvider.notifier).set(v)),
     ];

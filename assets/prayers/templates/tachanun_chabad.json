@@ -1,0 +1,76 @@
+{
+  "id": "tachanun_chabad",
+  "name": "תחנון",
+  "segments": [
+    {
+      "segment_id": "vidui_intro",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "ashamnu",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "sarnu",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "el_erech_apayim_intro",
+      "condition_flags": [
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "yud_gimel_midot",
+      "condition_flags": [
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tachanun_ledavid",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "vehu_rachum",
+      "condition_flags": [
+        "monday_thursday",
+        "service_shacharit"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tachanun_monday_thursday_addition",
+      "condition_flags": [
+        "monday_thursday",
+        "service_shacharit"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "shomer_yisrael",
+      "condition_flags": [
+        "monday_thursday",
+        "service_shacharit"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "avinu_malkeinu",
+      "condition_flags": [
+        "avinu_malkeinu"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tachanun_vaanachnu",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

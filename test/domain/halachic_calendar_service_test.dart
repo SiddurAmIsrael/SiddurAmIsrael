@@ -116,6 +116,19 @@ void main() {
       gender: Gender.female,
     );
 
+    test('Chabad has no Tachanun until the end of Tishrei', () {
+      const chabad = UserContext(nusach: 'chabad', isInIsrael: true);
+      // 27 and 29 Tishrei 5785, and 3 Cheshvan.
+      for (final day in [DateTime(2024, 10, 29), DateTime(2024, 10, 31)]) {
+        expect(service.flagsFor(day, chabad).flags,
+            contains(DayFlag.skipTachanun));
+        expect(service.flagsFor(day, ctx).flags,
+            isNot(contains(DayFlag.skipTachanun)));
+      }
+      expect(service.flagsFor(DateTime(2024, 11, 4), chabad).flags,
+          isNot(contains(DayFlag.skipTachanun)));
+    });
+
     // ── Kriat HaTorah (Mon/Thu upcoming parashah) ────────────────────────────
     group('kriat hatorah mon/thu', () {
       test('regular Monday emits kriat_hatorah_mon_thu + upcoming parashah', () {

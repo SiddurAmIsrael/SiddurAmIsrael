@@ -638,7 +638,7 @@ final shacharitContextProvider = Provider<UserContext>((ref) {
     // Male-only — women do not wear a tallit gadol in Orthodox Halacha.
     if (isMale &&
         wearsTallitGadol &&
-        (baseCtx.nusach == 'ashkenaz' || baseCtx.nusach == 'sfard'))
+        baseCtx.nusach != 'edot_mizrach')
       DayFlag.wearsTallitGadol,
     ..._kohanimFlags(baseCtx, einKohanim),
   ];
@@ -728,7 +728,7 @@ final maarivProvider = FutureProvider<List<AssembledSegment>>((ref) {
   if (night.isMotzaeiShabbat) {
     extra.add(DayFlag.motzaeiShabbat);
     // For A/S: check if a blocking Yom Tov falls in the next week.
-    if (baseCtx.nusach == 'ashkenaz' || baseCtx.nusach == 'sfard') {
+    if (baseCtx.nusach != 'edot_mizrach') {
       final check = _viHiNoamYomTovCheck(night.evening, baseCtx.isInIsrael);
       if (check.onWeekday) extra.add(DayFlag.yomTovNextWeek);
       if (check.onShabbat) extra.add('yom_tov_next_shabbat');
@@ -786,6 +786,8 @@ final birkatHamazonProvider =
           flags.contains(DayFlag.purim) ||
           mealType == MealType.britMilah)
       : (flags.contains(DayFlag.roshChodesh) ||
+          // Chabad: on every day that has Musaf.
+          (baseCtx.nusach == 'chabad' && flags.contains(DayFlag.musafDay)) ||
           flags.contains(DayFlag.cholHamoedPesach) ||
           flags.contains(DayFlag.cholHamoedSukkot));
   if (migdol) extra.add(DayFlag.migdolWord);

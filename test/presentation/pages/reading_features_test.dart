@@ -57,7 +57,7 @@ void main() {
   }
 
   group('blessings', () {
-    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad']) {
       testWidgets('$nusach: every entry opens with text', (tester) async {
         await pumpApp(tester,
             now: thursday, settings: {'v1.settings.nusach': nusach});

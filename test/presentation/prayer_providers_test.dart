@@ -66,7 +66,7 @@ void main() {
 
   test('Avinu Malkeinu at Mincha of Taanit Esther, unless Purim is next',
       () async {
-    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad']) {
       for (final (day, isSaid) in [
         (DateTime(2025, 3, 13, 14), false), // 13 Adar
         (DateTime(2024, 3, 21, 14), true), // brought forward to 11 Adar II

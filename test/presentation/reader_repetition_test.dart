@@ -12,7 +12,7 @@ import '../support/app_harness.dart';
 void main() {
   setUpAll(loadAppFonts);
 
-  const nuschaot = ['ashkenaz', 'sfard', 'edot_mizrach'];
+  const nuschaot = ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad'];
   final weekday = DateTime(2026, 12, 23, 9);
   final roshChodesh = DateTime(2027, 2, 8, 9);
   final fast = DateTime(2027, 7, 22, 9);
