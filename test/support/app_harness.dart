@@ -7,7 +7,6 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
 import 'package:siddur_am_israel_chai/domain/entities/widget_content.dart';
@@ -73,11 +72,13 @@ final homeWidget = FakeZmanimWidget();
 /// Loads the bundled fonts. Call from `setUpAll`.
 Future<void> loadAppFonts() async {
   TestWidgetsFlutterBinding.ensureInitialized();
-  // The app must render without a network: every font is a bundled asset.
-  GoogleFonts.config.allowRuntimeFetching = false;
   await _loadFont('Assistant', [
     for (final w in ['Regular', 'SemiBold', 'Bold', 'ExtraBold'])
       'assets/fonts/Assistant-$w.ttf',
+  ]);
+  await _loadFont('NotoSerifHebrew', [
+    for (final w in ['Regular', 'Bold'])
+      'assets/fonts/NotoSerifHebrew-$w.ttf',
   ]);
   await _loadFont('NavIcons', ['assets/fonts/NavIcons.ttf']);
   await _loadFont('MaterialIcons', ['fonts/MaterialIcons-Regular.otf']);

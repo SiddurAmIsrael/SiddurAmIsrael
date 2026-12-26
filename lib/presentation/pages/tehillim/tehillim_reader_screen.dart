@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'package:siddur_am_israel_chai/core/utils/hebrew_formatter.dart';
 import 'package:siddur_am_israel_chai/domain/entities/assembled_segment.dart';
@@ -413,7 +412,8 @@ class _Passage extends ConsumerWidget {
         ],
       ]),
       textDirection: TextDirection.rtl,
-      style: GoogleFonts.notoSerifHebrew(
+      style: TextStyle(
+        fontFamily: AppTheme.prayerFont,
         fontSize: 22 * factor,
         height: 1.6,
         color: context.colors.prayerText,

@@ -105,15 +105,29 @@ class CalendarService {
 
     // ── Candle lighting / Havdalah (erev + Shabbat/Yom Tov) ──
     final shabbatZmanim = <ZmanEntry>[];
-    final isErev = day.weekday == DateTime.friday || jc.isErevYomTov();
-    if (isErev) {
+    // Holy: work is forbidden. Not Chol HaMoed, Chanukah or Purim, which
+    // kosher_dart also counts as Yom Tov.
+    final isHoly = isShabbat || jc.isYomTovAssurBemelacha();
+    final tomorrow = JewishCalendar.fromDateTime(
+      DateTime(day.year, day.month, day.day + 1, 12),
+    )..inIsrael = city.inIsrael;
+    final entersYomTov = tomorrow.isYomTovAssurBemelacha();
+    // On Shabbat or Yom Tov candles for a Yom Tov night wait for nightfall; for
+    // Shabbat they are lit before sunset also when Friday is Yom Tov.
+    if (day.weekday == DateTime.friday || (entersYomTov && !isHoly)) {
       shabbatZmanim.add(ZmanEntry(
         'הדלקת נרות',
         zc.getCandleLighting(),
         note: '${city.candleLightingMinutes} ד׳',
       ));
     }
-    if (isShabbat || isYomTov) {
+    if (isHoly && entersYomTov && day.weekday != DateTime.friday) {
+      shabbatZmanim.add(ZmanEntry(
+        'הדלקת נרות',
+        HavdalahTime.degrees8Point5.on(zc, inIsrael: city.inIsrael),
+        note: 'אחרי צאת הכוכבים',
+      ));
+    } else if (isHoly && day.weekday != DateTime.friday) {
       final stars =
           HavdalahTime.degrees8Point5.on(zc, inIsrael: city.inIsrael);
       for (final custom in {city.havdalah, HavdalahTime.minutes72}) {
@@ -124,7 +138,7 @@ class CalendarService {
           note: switch (custom) {
             HavdalahTime.degrees8Point5 => '8.5°',
             HavdalahTime.minutes72 => 'רבינו תם',
-            _ when time == stars => '8.5°',
+            _ when !city.inIsrael && time == stars => '8.5°',
             _ => '${custom.minutesAfterSunset} ד׳',
           },
         ));

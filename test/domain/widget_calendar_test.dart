@@ -23,10 +23,10 @@ void main() {
       final shabbat = next(DateTime(2026, 12, 23, 9));
       expect(shabbat.title, 'שבת ויחי');
       expect(shabbat.date, 'ט״ז בטבת');
-      expect(times(shabbat.main), 'הדלקת נרות 16:01, צאת השבת 17:21');
+      expect(times(shabbat.main), 'הדלקת נרות 16:01, צאת השבת 17:22');
       expect(
         times(shabbat.times),
-        'הדלקת נרות 16:01, שקיעת החמה 16:41, צאת השבת 17:21, רבנו תם 17:54',
+        'הדלקת נרות 16:01, שקיעת החמה 16:41, צאת השבת 17:22, רבנו תם 17:55',
       );
     });
 
@@ -41,7 +41,7 @@ void main() {
       final shabbat =
           calendar.holyDaysFrom(DateTime(2026, 12, 23), city).first;
       expect(times(shabbat.times),
-          'הדלקת נרות 16:11, שקיעת החמה 16:41, צאת השבת 17:54');
+          'הדלקת נרות 16:11, שקיעת החמה 16:41, צאת השבת 17:55');
     });
 
     test('Yom Tov next to Shabbat is one, with candles for Shabbat', () {

@@ -76,6 +76,54 @@ void main() {
     }
   });
 
+  // Shulchan Aruch, Orach Chaim 66 (Berachot 14b): אמת is joined to Shema and not repeated.
+  test('אמת is said once between Shema and ויציב', () async {
+    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+      final text = await shacharit(nusach);
+      expect(text, contains('יהוה אלהיכם אמת ויציב ונכון'), reason: nusach);
+      expect(text, isNot(contains('אמת ויציב ונכון אמת')), reason: nusach);
+      expect(text, isNot(contains('אמת אמת')), reason: nusach);
+    }
+  });
+
+  test('with Musaf: one Psalm of the day, the Torah back before Musaf',
+      () async {
+    const days = {
+      'Rosh Chodesh': ['rosh_chodesh', 'half_hallel', 'kriat_hatorah_rc'],
+      'Chol HaMoed': ['chol_hamoed_sukkot', 'full_hallel'],
+    };
+    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+      for (final MapEntry(key: day, value: flags) in days.entries) {
+        final segments = await assembler.assemble(
+          templateId: 'shacharit_$nusach',
+          userContext: UserContext(nusach: nusach, activeFlags: [
+            'with_minyan',
+            'service_shacharit',
+            'day_monday',
+            'kriat_hatorah',
+            'musaf_day',
+            'musaf_content',
+            'hallel_with_musaf',
+            'skip_tachanun',
+            ...flags,
+          ]),
+        );
+        final ids = [for (final s in segments) s.id];
+        final reason = '$nusach $day';
+        int count(String id) => ids.where((i) => i == id).length;
+        expect(count('shir_shel_yom_monday'), 1, reason: reason);
+        expect(count('kriat_hatorah_hachnasah'), 1, reason: reason);
+        final back = ids.indexOf('kriat_hatorah_hachnasah');
+        expect(back, greaterThan(ids.indexOf('uva_letzion')), reason: reason);
+        expect(
+          back,
+          lessThan(ids.indexWhere((i) => i.startsWith('musaf_'))),
+          reason: reason,
+        );
+      }
+    }
+  });
+
   test('Psalm 130 is added in the Ten Days only', () async {
     for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
       const psalm = 'ממעמקים קראתיך';

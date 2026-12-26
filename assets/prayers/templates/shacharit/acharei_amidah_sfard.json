@@ -682,6 +682,15 @@
       "allowed_nusach": []
     },
     {
+      "segment_id": "kriat_hatorah_hachnasah",
+      "condition_flags": [
+        "kriat_hatorah",
+        "musaf_content",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
       "sub_template_id": "kaddish_titkabal",
       "condition_flags": [
         "with_minyan"
