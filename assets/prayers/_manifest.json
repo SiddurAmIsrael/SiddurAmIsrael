@@ -913,7 +913,7 @@
       "birchot_hatorah_vehaarev": "assets/prayers/shacharit/lifnei_hatfila/nusach/chabad/birchot_hatorah_vehaarev.json",
       "birkat_kohanim_bracha": "assets/prayers/shared_global/amidah/nusach/chabad/birkat_kohanim_bracha.json",
       "candles_shabbat": "assets/prayers/home/nusach/chabad/candles_shabbat.json",
-      "candles_yom_kippur": "assets/prayers/home/nusach/sfard/candles_yom_kippur.json",
+      "candles_yom_kippur": "assets/prayers/home/nusach/chabad/candles_yom_kippur.json",
       "candles_yom_tov": "assets/prayers/home/nusach/chabad/candles_yom_tov.json",
       "el_erech_apayim": "assets/prayers/shacharit/acharei_amidah/nusach/chabad/el_erech_apayim.json",
       "elokai_neshama": "assets/prayers/shacharit/lifnei_hatfila/nusach/chabad/elokai_neshama.json",
@@ -994,7 +994,11 @@
       "hoshanot_day_6": "assets/prayers/shacharit/acharei_amidah/nusach/chabad/hoshanot/hoshanot_day_6.json",
       "hoshanot_hoshana_rabba": "assets/prayers/shacharit/acharei_amidah/nusach/chabad/hoshanot/hoshanot_hoshana_rabba.json",
       "sheasani_kirtzono_note": "assets/prayers/shacharit/lifnei_hatfila/nusach/chabad/sheasani_kirtzono_note.json",
-      "yt_rosh_hashanah": "assets/prayers/home/nusach/chabad/yt_rosh_hashanah.json"
+      "yt_rosh_hashanah": "assets/prayers/home/nusach/chabad/yt_rosh_hashanah.json",
+      "yt_kiddush": "assets/prayers/home/nusach/chabad/yt_kiddush.json",
+      "yt_shehecheyanu": "assets/prayers/home/nusach/chabad/yt_shehecheyanu.json",
+      "lulav_bracha": "assets/prayers/shacharit/acharei_amidah/nusach/chabad/lulav_bracha.json",
+      "megillah_brachot_lifnei": "assets/prayers/shacharit/acharei_amidah/nusach/chabad/megillah_brachot_lifnei.json"
     }
   },
   "templates": {

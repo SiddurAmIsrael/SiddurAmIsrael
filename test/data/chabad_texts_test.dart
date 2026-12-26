@@ -201,6 +201,30 @@ void main() {
         isNot(contains('sheasani_kirtzono_note')));
   });
 
+  test('Kiddush of the festivals', () async {
+    final kiddush = await text('yom_tov_kiddush_chabad');
+    for (final festival in [
+      'חג המצות הזה ואת יום טוב מקרא קדש הזה זמן חרותנו',
+      'חג השבועות הזה ואת יום טוב מקרא קדש הזה זמן מתן תורתנו',
+      'חג הסכות הזה ואת יום טוב מקרא קדש הזה זמן שמחתנו',
+    ]) {
+      expect(kiddush, contains(festival));
+    }
+    expect(kiddush, isNot(contains('מרנן ורבותי')));
+  });
+
+  test('שהחיינו is said with לִזמן', () async {
+    for (final template in ['yom_tov_kiddush_chabad', 'candle_lighting_chabad']) {
+      final all = await assembler.assemble(
+        templateId: template,
+        userContext: const UserContext(nusach: 'chabad'),
+      );
+      final said = [for (final s in all) s.resolvedText].join();
+      expect(said, contains('לִזְמַן הַזֶּה'));
+      expect(said, isNot(contains('לַזְּמַן')));
+    }
+  });
+
   test('Kiddush of Rosh Hashanah', () async {
     expect(await text('yom_tov_kiddush_chabad'),
         contains('את יום הזכרון הזה את יום טוב מקרא קדש הזה יום זכרון תרועה'));
