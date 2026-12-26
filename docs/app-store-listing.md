@@ -175,7 +175,7 @@ Found a mistake, or have an idea? Write to us from Settings.
 
 **Name (≤30):**
 ```
-Сидур Ам Исраэль
+Siddur Am Israel
 ```
 
 **Subtitle (≤30):**
@@ -253,7 +253,7 @@ Found a mistake, or have an idea? Write to us from Settings.
 
 **Name (≤30):**
 ```
-Siddour Am Israël
+Siddur Am Israel
 ```
 
 **Subtitle (≤30):**
@@ -333,7 +333,7 @@ Apple has two Spanish localizations, Spain (`es-ES`) and Mexico (`es-MX`); the s
 
 **Name (≤30):**
 ```
-Sidur Am Israel
+Siddur Am Israel
 ```
 
 **Subtitle (≤30):**
