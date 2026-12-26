@@ -1,0 +1,36 @@
+{
+  "id": "chanukah_candles_sfard",
+  "name": "נרות חנוכה",
+  "segments": [
+    {
+      "segment_id": "chanukah_rules",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "chanukah_blessings",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "hanerot_halalu",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "maoz_tzur",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "chanukah_psalm_30",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "chanukah_psalm_91",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

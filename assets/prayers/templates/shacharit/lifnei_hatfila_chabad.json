@@ -142,11 +142,21 @@
       "exclude_flags": []
     },
     {
+      "segment_id": "tisha_beav_tefillin_note",
+      "condition_flags": [
+        "tisha_beav",
+        "gender_male"
+      ],
+      "exclude_flags": []
+    },
+    {
       "segment_id": "inline_toggle_tallit_gadol",
       "condition_flags": [
         "gender_male"
       ],
-      "exclude_flags": []
+      "exclude_flags": [
+        "tisha_beav"
+      ]
     },
     {
       "segment_id": "birkat_tzitzit_katan",
@@ -154,7 +164,8 @@
         "gender_male"
       ],
       "exclude_flags": [
-        "wears_tallit_gadol"
+        "wears_tallit_gadol",
+        "tisha_beav"
       ]
     },
     {
@@ -163,7 +174,9 @@
         "wears_tallit_gadol",
         "gender_male"
       ],
-      "exclude_flags": []
+      "exclude_flags": [
+        "tisha_beav"
+      ]
     },
     {
       "segment_id": "seder_tefillin",

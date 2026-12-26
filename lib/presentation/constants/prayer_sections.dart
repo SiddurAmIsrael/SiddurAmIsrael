@@ -2,6 +2,8 @@
 /// folded.
 library;
 
+import 'package:siddur_am_israel_chai/presentation/constants/segment_labels.dart';
+
 const groupTitles = <String, String>{
   'kedushah': 'קדושה (בחזרת הש״ץ)',
   'anenu_shliach_tzibur': 'עננו (שליח הציבור)',
@@ -102,5 +104,13 @@ PrayerSection? findPrayerSection(String id, int occurrence, Set<String> satisfie
     if (spec.group.isNotEmpty) satisfiedGroups.add(spec.group);
     return spec;
   }
+  if (occurrence == 0 && _everyPart.hasMatch(id)) {
+    return PrayerSection(id, segmentLabel(id));
+  }
   return null;
 }
+
+/// Books and orders each part of which is looked for by its own heading.
+final _everyPart = RegExp(
+  r'^(kinah|eicha|chametz|milah)_|^(hanerot_halalu|maoz_tzur|chanukah_blessings)$',
+);

@@ -5,6 +5,9 @@ import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 /// white page and a night palette on a dark one.
 enum ColorTheme {
   israel,
+
+  /// Plain black on white, as in print.
+  blackWhite(ink: 0xFF000000, tint: 0xFF7A7A7A, night: 0xFFFFFFFF),
   green(ink: 0xFF0B5A33, tint: 0xFF0B7A43, night: 0xFF8FD6AE),
   yellowBlack(
     ink: 0xFF151515,

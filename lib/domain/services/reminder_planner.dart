@@ -26,7 +26,12 @@ class ReminderPlanner {
   static const maxReminders = 60;
   static const _maxDays = 45;
 
-  /// The coming reminders in order, for as many days as fit.
+  /// A yahrzeit comes once a year, so those of the whole year are planned ahead:
+  /// the app may stay closed for months. These places are kept for them.
+  static const _maxYahrzeits = 20;
+
+  /// The coming reminders in order: the daily ones for as many days as fit, and
+  /// the yahrzeits of the coming year.
   List<Reminder> plan({
     required City city,
     required DateTime now,
@@ -43,20 +48,25 @@ class ReminderPlanner {
         ? _yahrzeits(city, now, lead, yahrzeits, nusach)
         : const <Reminder>[];
 
+    final yearly = remembered.where((r) => r.at.isAfter(now)).toList()
+      ..sort((a, b) => a.at.compareTo(b.at));
+    final kept = yearly.take(_maxYahrzeits).toList();
+    final room = maxReminders - kept.length;
+
     final result = <Reminder>[];
-    for (var i = 0; i < _maxDays && result.length < maxReminders; i++) {
+    for (var i = 0; i < _maxDays && result.length < room; i++) {
       final day = _Day(city, _shift(now, i), prayerZmanim);
       final reminders = [
         for (final kind in settings.enabled)
           if (_ofDay(kind, day, lead) case final reminder?) reminder,
         ...levana.where((r) => _isSameDay(r.at, day.date)),
-        ...remembered.where((r) => _isSameDay(r.at, day.date)),
       ]..sort((a, b) => a.at.compareTo(b.at));
       result.addAll(
         reminders.where((r) => r.at.isAfter(now) && !day.isHolyAt(r.at)),
       );
     }
-    return result.take(maxReminders).toList();
+    return [...result.take(room), ...kept]
+      ..sort((a, b) => a.at.compareTo(b.at));
   }
 
   Reminder? _ofDay(ReminderKind kind, _Day day, Duration lead) {

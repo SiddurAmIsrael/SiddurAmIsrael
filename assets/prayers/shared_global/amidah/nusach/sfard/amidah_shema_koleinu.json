@@ -26,7 +26,8 @@
         "פּוֹדֶה וּמַצִּיל בְּכָל עֵת צָרָה וְצוּקָה:"
       ],
       "condition_flags": [
-        "fast_day"
+        "fast_day",
+        "service_mincha"
       ],
       "exclude_flags": []
     },

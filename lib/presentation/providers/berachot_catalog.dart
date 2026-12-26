@@ -117,6 +117,46 @@ final List<(String heading, List<BerachaItem> items)> berachotGroups = [
         Icons.favorite_outline,
         nusachPrayerProvider('sheva_brachot'),
       ),
+      (
+        'brit_milah',
+        Icons.child_friendly_outlined,
+        nusachPrayerProvider('brit_milah'),
+      ),
+    ],
+  ),
+  (
+    'group_year',
+    [
+      (
+        'chanukah_candles',
+        Icons.local_fire_department_outlined,
+        nusachPrayerProvider('chanukah_candles'),
+      ),
+      (
+        'birkat_ilanot',
+        Icons.local_florist_outlined,
+        nusachPrayerProvider('birkat_ilanot'),
+      ),
+      (
+        'chametz',
+        Icons.search_outlined,
+        nusachPrayerProvider('chametz'),
+      ),
+      (
+        'eicha',
+        Icons.menu_book_outlined,
+        commonPrayerProvider('eicha'),
+      ),
+      (
+        'kinot_night',
+        Icons.nights_stay_outlined,
+        nusachPrayerProvider('kinot_night'),
+      ),
+      (
+        'kinot_day',
+        Icons.wb_twilight_outlined,
+        nusachPrayerProvider('kinot_day'),
+      ),
     ],
   ),
 ];

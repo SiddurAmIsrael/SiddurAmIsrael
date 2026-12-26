@@ -1,0 +1,21 @@
+{
+  "id": "chametz_edot_mizrach",
+  "name": "בדיקת חמץ וביעורו",
+  "segments": [
+    {
+      "segment_id": "chametz_night",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "chametz_morning",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "chametz_shabbat",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

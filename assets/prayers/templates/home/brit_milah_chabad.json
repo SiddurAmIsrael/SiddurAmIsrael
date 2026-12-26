@@ -1,0 +1,21 @@
+{
+  "id": "brit_milah_chabad",
+  "name": "סדר ברית מילה",
+  "segments": [
+    {
+      "segment_id": "milah_opening",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "milah_blessings",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "milah_closing",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

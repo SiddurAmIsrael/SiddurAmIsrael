@@ -244,9 +244,11 @@ flutter:
     # Home, night and Tehillim prayers
     - assets/prayers/templates/home/
     - assets/prayers/home/common/
+    - assets/prayers/home/common/kinot/
     - assets/prayers/home/nusach/ashkenaz/
     - assets/prayers/home/nusach/sfard/
     - assets/prayers/home/nusach/edot_mizrach/
+    - assets/prayers/home/nusach/edot_mizrach/kinot/
     - assets/prayers/home/nusach/chabad/
 
     # Purim

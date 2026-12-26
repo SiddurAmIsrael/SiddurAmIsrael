@@ -15,7 +15,9 @@
         "fast_day",
         "with_minyan"
       ],
-      "exclude_flags": []
+      "exclude_flags": [
+        "tisha_beav"
+      ]
     },
     {
       "sub_template_id": "chatzi_kaddish",
@@ -212,7 +214,8 @@
         "erev_pesach",
         "tisha_beav",
         "chol_hamoed_pesach",
-        "chol_hamoed_sukkot"
+        "chol_hamoed_sukkot",
+        "no_tachanun_purim"
       ]
     },
     {
@@ -514,9 +517,19 @@
         "fast_day",
         "with_minyan"
       ],
-      "exclude_flags": [],
+      "exclude_flags": [
+        "tisha_beav"
+      ],
       "optional": false,
       "allowed_nusach": []
+    },
+    {
+      "segment_id": "kriah_tisha_beav",
+      "condition_flags": [
+        "tisha_beav",
+        "with_minyan"
+      ],
+      "exclude_flags": []
     },
     {
       "sub_template_id": "chatzi_kaddish",
@@ -530,6 +543,53 @@
       "segment_id": "hagbahah",
       "condition_flags": [
         "kriat_hatorah"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "haftarah_bracha_lifnei",
+      "condition_flags": [
+        "tisha_beav",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "haftarah_tisha_beav",
+      "condition_flags": [
+        "tisha_beav",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "haftarah_bracha_acharei_1",
+      "condition_flags": [
+        "tisha_beav",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "haftarah_bracha_acharei_2",
+      "condition_flags": [
+        "tisha_beav",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "haftarah_bracha_acharei_3",
+      "condition_flags": [
+        "tisha_beav",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tisha_beav_kinot_note",
+      "condition_flags": [
+        "tisha_beav"
       ],
       "exclude_flags": []
     },

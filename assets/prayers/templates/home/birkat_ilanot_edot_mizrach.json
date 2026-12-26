@@ -1,0 +1,21 @@
+{
+  "id": "birkat_ilanot_edot_mizrach",
+  "name": "ברכת האילנות",
+  "segments": [
+    {
+      "segment_id": "ilanot_opening",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "ilanot_blessing",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "ilanot_closing",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}
