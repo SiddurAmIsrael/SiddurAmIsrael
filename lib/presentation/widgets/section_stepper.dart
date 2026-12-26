@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import 'package:siddur_am_israel_chai/presentation/layout/page_width.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/section_progress.dart';
 
@@ -80,7 +81,7 @@ class _SectionStepperState extends State<SectionStepper> {
       child: SingleChildScrollView(
         controller: _controller,
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: pageInsets(context, padding: const EdgeInsets.symmetric(horizontal: 20)),
         child: ValueListenableBuilder<SectionProgress>(
           valueListenable: widget.progress,
           builder: (context, progress, _) => Row(

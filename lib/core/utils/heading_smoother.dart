@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 /// Shortest signed way, in degrees `(-180, 180]`, from [from] to [to].
@@ -71,3 +72,37 @@ Stream<double?> dropDropouts(Stream<double?> readings) {
     return r != null || !hasReading;
   });
 }
+
+/// Says `null` when [readings] stay silent for [patience] from the start, as on
+/// a device without a magnetometer. Later silence only means that nothing moved.
+Stream<double?> nullWhenSilent(
+  Stream<double?> readings, {
+  Duration patience = const Duration(seconds: 6),
+}) {
+  late final StreamController<double?> out;
+  StreamSubscription<double?>? source;
+  Timer? timer;
+  out = StreamController<double?>(
+    onListen: () {
+      timer = Timer(patience, () => out.add(null));
+      source = readings.listen(
+        (r) {
+          timer?.cancel();
+          out.add(r);
+        },
+        onError: out.addError,
+        onDone: out.close,
+      );
+    },
+    onCancel: () {
+      timer?.cancel();
+      return source?.cancel();
+    },
+  );
+  return out.stream;
+}
+
+/// Whether an iOS [heading] stands for "true north unknown". Core Location
+/// reports -1, and flutter_compass then adds the turn of the screen to it.
+bool isUnknownNorth(double heading) =>
+    const [-1.0, -91.0, 89.0, 179.0].contains(heading);

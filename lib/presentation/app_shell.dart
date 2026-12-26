@@ -8,6 +8,7 @@ import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
 import 'package:siddur_am_israel_chai/domain/entities/widget_content.dart';
 import 'package:siddur_am_israel_chai/domain/services/service_time_resolver.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/layout/page_width.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/berachot/berachot_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/calendar/calendar_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/prayers/prayer_menu_screen.dart';
@@ -20,6 +21,7 @@ import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_icons.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_theme.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/reader_controls.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/side_menu.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/tab_label_size.dart';
 
 /// Top-level shell with 5 bottom tabs:
@@ -210,38 +212,79 @@ class _AppShellState extends ConsumerState<AppShell> {
       SettingsScreen(onBack: () => _goTo(_previousIndex)),
     ];
 
+    final tabs = [
+      for (final (icon, label) in [
+        (AppIcons.prayers, 'tab_prayers'),
+        (AppIcons.berachot, 'tab_berachot'),
+        (AppIcons.tehillim, 'tab_tehillim'),
+        (AppIcons.calendar, 'tab_calendar'),
+        (AppIcons.settings, 'tab_settings'),
+      ])
+        (icon, s.t(label)),
+    ];
+    final isBeside = hasSideMenu(MediaQuery.sizeOf(context));
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: AppTheme.systemBars(Theme.of(context).brightness),
       child: Scaffold(
         body: SafeArea(
-          bottom: false,
-          child: Listener(
-            onPointerDown: (_) {
-              if (_quietTimer != null) _waitForQuiet();
-            },
-            child: IndexedStack(index: _currentIndex, children: screens),
+          bottom: isBeside,
+          child: LayoutBuilder(
+            builder: (context, box) => Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (isBeside)
+                  SideMenu(
+                    selected: _currentIndex,
+                    onSelected: _onTapTab,
+                    tabs: tabs,
+                  ),
+                // The key keeps the open page when the iPad is turned.
+                Expanded(
+                  key: const ValueKey('page'),
+                  child: _PageArea(
+                    width: box.maxWidth - (isBeside ? SideMenu.width : 0),
+                    child: Listener(
+                      onPointerDown: (_) {
+                        if (_quietTimer != null) _waitForQuiet();
+                      },
+                      child:
+                          IndexedStack(index: _currentIndex, children: screens),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
-        bottomNavigationBar: DecoratedBox(
+        bottomNavigationBar: isBeside ? null : DecoratedBox(
           decoration: BoxDecoration(
             border: Border(top: BorderSide(color: context.colors.border)),
           ),
           child: _TabBar(
             selected: _currentIndex,
             onSelected: _onTapTab,
-            tabs: [
-              for (final (icon, label) in [
-                (AppIcons.prayers, 'tab_prayers'),
-                (AppIcons.berachot, 'tab_berachot'),
-                (AppIcons.tehillim, 'tab_tehillim'),
-                (AppIcons.calendar, 'tab_calendar'),
-                (AppIcons.settings, 'tab_settings'),
-              ])
-                (icon, s.t(label)),
-            ],
+            tabs: tabs,
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Tells the pages the width they really have, beside the menu.
+class _PageArea extends StatelessWidget {
+  const _PageArea({required this.width, required this.child});
+
+  final double width;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final window = MediaQuery.of(context);
+    return MediaQuery(
+      data: window.copyWith(size: Size(width, window.size.height)),
+      child: child,
     );
   }
 }

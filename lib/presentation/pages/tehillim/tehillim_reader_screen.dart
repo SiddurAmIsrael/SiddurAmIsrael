@@ -8,6 +8,7 @@ import 'package:siddur_am_israel_chai/domain/entities/reading_position.dart';
 import 'package:siddur_am_israel_chai/domain/entities/tehillim.dart';
 import 'package:siddur_am_israel_chai/domain/entities/tehillim_progress.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/layout/page_width.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/berachot/berachot_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.dart';
@@ -225,7 +226,7 @@ class _TehillimReaderScreenState extends ConsumerState<TehillimReaderScreen> {
             ),
           ),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            padding: pageInsets(context, padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6)),
             decoration: BoxDecoration(
               border: Border(top: BorderSide(color: context.colors.border)),
             ),
@@ -282,14 +283,20 @@ class _TehillimReaderScreenState extends ConsumerState<TehillimReaderScreen> {
       slivers: [
         // Slivers before the centre are laid out upwards.
         if (!opensOnPrayer)
-          SliverList.builder(
-            itemCount: before.length,
-            itemBuilder: (_, i) => before[before.length - 1 - i],
+          SliverPadding(
+            padding: pageInsets(context),
+            sliver: SliverList.builder(
+              itemCount: before.length,
+              itemBuilder: (_, i) => before[before.length - 1 - i],
+            ),
           ),
-        SliverList.builder(
+        SliverPadding(
           key: _center,
-          itemCount: after.length,
-          itemBuilder: (_, i) => after[i],
+          padding: pageInsets(context),
+          sliver: SliverList.builder(
+            itemCount: after.length,
+            itemBuilder: (_, i) => after[i],
+          ),
         ),
       ],
     );

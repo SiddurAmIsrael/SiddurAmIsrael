@@ -1,7 +1,7 @@
 name: siddur_am_israel_chai
 description: סידור עם ישראל — אפליקציית תפילה חכמה לאייפון
 publish_to: 'none'
-version: 2.1.0+10
+version: 2.2.0+11
 
 environment:
   sdk: ^3.8.0

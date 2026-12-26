@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:siddur_am_israel_chai/domain/entities/assembled_segment.dart';
+import 'package:siddur_am_israel_chai/presentation/layout/page_width.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/prayer_text_widget.dart';
 
@@ -30,7 +31,7 @@ class PassageScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(title)),
       body: ListView(
-        padding: const EdgeInsets.only(bottom: 24),
+        padding: pageInsets(context, padding: const EdgeInsets.only(bottom: 24)),
         children: [
           Container(
             margin: const EdgeInsets.fromLTRB(20, 8, 20, 8),

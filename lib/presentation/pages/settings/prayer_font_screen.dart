@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/layout/page_width.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/prayer_font.dart';
@@ -21,7 +22,7 @@ class PrayerFontScreen extends ConsumerWidget {
       child: Scaffold(
         appBar: AppBar(title: Text(s.t('prayer_font'))),
         body: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          padding: pageInsets(context, padding: const EdgeInsets.fromLTRB(16, 8, 16, 24)),
           children: [
             for (final font in PrayerFont.values)
               _FontCard(

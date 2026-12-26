@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:siddur_am_israel_chai/core/utils/heading_smoother.dart';
 
@@ -59,5 +61,28 @@ void main() {
       () async {
     expect(await dropDropouts(Stream.fromIterable([null, 10, null, 12])).toList(),
         [null, 10, 12]);
+  });
+
+  test('a device without a magnetometer is told apart from a still one',
+      () async {
+    const patience = Duration(milliseconds: 40);
+    final never = StreamController<double?>();
+    expect(await nullWhenSilent(never.stream, patience: patience).first, null);
+
+    final still = StreamController<double?>();
+    final seen = <double?>[];
+    final sub =
+        nullWhenSilent(still.stream, patience: patience).listen(seen.add);
+    still.add(120);
+    await Future<void>.delayed(patience * 3);
+    expect(seen, [120]);
+    await sub.cancel();
+  });
+
+  test('an unknown north is recognised however the screen is turned', () {
+    for (final turn in [0, 90, 180, -90]) {
+      expect(isUnknownNorth(-1.0 + turn), isTrue);
+    }
+    expect(isUnknownNorth(89.4), isFalse);
   });
 }

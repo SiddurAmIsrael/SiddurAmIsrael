@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_compass/flutter_compass.dart';
+import 'package:siddur_am_israel_chai/core/utils/heading_smoother.dart';
 
 /// Streams the device heading from the magnetometer.
 ///
@@ -20,6 +21,8 @@ class CompassDatasource {
         final heading = event.heading;
         // Core Location reports -1 while true north is unknown; passing it on
         // would swing the arrow to north for a moment.
-        return Platform.isIOS && heading == -1 ? null : heading;
+        return Platform.isIOS && heading != null && isUnknownNorth(heading)
+            ? null
+            : heading;
       });
 }

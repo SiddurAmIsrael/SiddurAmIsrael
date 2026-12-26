@@ -8,6 +8,7 @@ import 'package:siddur_am_israel_chai/core/utils/geo_bearing.dart';
 import 'package:siddur_am_israel_chai/core/utils/heading_smoother.dart';
 import 'package:siddur_am_israel_chai/domain/entities/city.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/layout/page_width.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/compass_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/direction_ring.dart';
@@ -113,9 +114,9 @@ class _CompassViewState extends State<_CompassView>
     return LayoutBuilder(
       builder: (context, box) {
         final ring = math.min(
-            320.0, math.min(box.maxWidth - 56, box.maxHeight * 0.55));
+            hasTwoColumns(context) ? 420.0 : 320.0, math.min(box.maxWidth - 56, box.maxHeight * 0.55));
         return SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
+          padding: pageInsets(context, padding: const EdgeInsets.fromLTRB(20, 24, 20, 24)),
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: box.maxHeight - 48),
             child: Column(

@@ -56,6 +56,8 @@ the person praying. All texts ship inside the app; nothing is collected or sent.
   screen; the next zman on the lock screen (iOS 16). Android has the next zman only.
 - Yahrzeits: the Hebrew date in every year, with leap years by custom, a reminder the evening
   before, and Tehillim by name. The names stay on the device.
+- iPhone and iPad: on an iPad the menu is at the side, prayers keep a comfortable line length, and
+  the calendar shows the day beside its month.
 - Twelve colour sets, light and dark appearance, a screen that stays on, and an interface in Hebrew, English,
   Russian, French and Spanish. Prayer texts are always Hebrew.
 

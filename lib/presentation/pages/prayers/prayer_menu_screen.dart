@@ -6,6 +6,7 @@ import 'package:siddur_am_israel_chai/domain/entities/assembled_segment.dart';
 import 'package:siddur_am_israel_chai/domain/entities/prayer_search.dart';
 import 'package:siddur_am_israel_chai/domain/services/service_time_resolver.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/layout/page_width.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/compass/compass_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/prayers/prayer_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/settings/yahrzeits_screen.dart';
@@ -59,7 +60,7 @@ class PrayerMenuScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: context.colors.background,
       body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+        padding: pageInsets(context, padding: const EdgeInsets.fromLTRB(24, 16, 24, 24)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

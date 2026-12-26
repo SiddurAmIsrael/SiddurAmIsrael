@@ -17,6 +17,7 @@ import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 import 'package:siddur_am_israel_chai/presentation/constants/app_config.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_locale.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/layout/page_width.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/settings/reminders_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/settings/sick_prayer_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/settings/yahrzeits_screen.dart';
@@ -190,6 +191,7 @@ class SettingsScreen extends ConsumerWidget {
           title: Text(s.t('tab_settings')),
         ),
         body: ListView(
+          padding: pageInsets(context, padding: const EdgeInsets.only(bottom: 24)),
           children: [
             _SectionHeader(title: s.t('section_nusach')),
             RadioListTile<String>(

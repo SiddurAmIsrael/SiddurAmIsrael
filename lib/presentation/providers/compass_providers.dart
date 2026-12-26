@@ -17,7 +17,7 @@ final headingProvider = StreamProvider.autoDispose<double?>((ref) {
   final stream = ref.watch(compassDatasourceProvider).headingStream();
   return stream == null
       ? Stream<double?>.value(null)
-      : dropDropouts(stream);
+      : dropDropouts(nullWhenSilent(stream));
 });
 
 /// Location used for the compass.

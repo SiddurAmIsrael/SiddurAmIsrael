@@ -8,6 +8,7 @@ import 'package:siddur_am_israel_chai/domain/entities/tehillim_dedication.dart';
 import 'package:siddur_am_israel_chai/domain/entities/yahrzeit.dart';
 import 'package:siddur_am_israel_chai/domain/services/yahrzeit_calendar.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/layout/page_width.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/tehillim/tehillim_reader_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/device_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
@@ -82,7 +83,7 @@ class YahrzeitsScreen extends ConsumerWidget {
       child: Scaffold(
         appBar: AppBar(title: Text(s.t('yahrzeits'))),
         body: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+          padding: pageInsets(context, padding: const EdgeInsets.fromLTRB(20, 12, 20, 24)),
           children: [
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
