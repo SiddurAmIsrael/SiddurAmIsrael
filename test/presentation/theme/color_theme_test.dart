@@ -71,20 +71,20 @@ void main() {
     await settle(tester);
     await shot(tester, 'themes_2_choice');
 
-    await tester.tap(find.text('בית״ר ירושלים'));
+    await tester.tap(find.text('צהוב ושחור'));
     await settle(tester);
-    await shot(tester, 'themes_3_beitar');
-    final colors = Theme.of(tester.element(find.text('בית״ר ירושלים')))
+    await shot(tester, 'themes_3_yellow');
+    final colors = Theme.of(tester.element(find.text('צהוב ושחור')))
         .extension<AppColors>()!;
-    expect(colors.primary, ColorTheme.beitarJerusalem.light.primary);
+    expect(colors.primary, ColorTheme.yellowBlack.light.primary);
     expect(
       (await SharedPreferences.getInstance())
           .getString('v1.settings.color_theme'),
-      'beitarJerusalem',
+      'yellowBlack',
     );
     await tester.tap(find.byType(BackButton).last);
     await settle(tester);
-    await shot(tester, 'themes_4_settings_beitar');
+    await shot(tester, 'themes_4_settings_yellow');
   });
 
   testWidgets('the choice fits a small phone with large text, by night',

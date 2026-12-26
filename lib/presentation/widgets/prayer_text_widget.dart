@@ -7,7 +7,7 @@ import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 import 'package:siddur_am_israel_chai/presentation/constants/segment_labels.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
-import 'package:siddur_am_israel_chai/presentation/theme/app_theme.dart';
+import 'package:siddur_am_israel_chai/presentation/theme/prayer_font.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/rich_prayer_text.dart';
 
 // Optional segments that should start EXPANDED (open accordion by default).
@@ -441,8 +441,11 @@ class PrayerTextWidget extends ConsumerWidget {
     final factor = ref.watch(fontSizeFactorProvider);
     final showLabels = ref.watch(showSegmentLabelsProvider);
     final label = segmentLabel(segment.id);
+    final font = PrayerFont.byName(ref.watch(prayerFontProvider))
+        .forText(segment.resolvedText);
+    final bodyText = font.write(segment.resolvedText);
     final bodyStyle = TextStyle(
-      fontFamily: AppTheme.prayerFont,
+      fontFamily: font.family,
       fontSize: 22 * factor,
       height: 1.5,
       color: context.colors.prayerText,
@@ -452,6 +455,7 @@ class PrayerTextWidget extends ConsumerWidget {
       final tile = _OptionalSegmentTile(
         label: label,
         factor: factor,
+        bodyText: bodyText,
         bodyStyle: bodyStyle,
         segment: segment,
         initiallyExpanded:
@@ -506,7 +510,7 @@ class PrayerTextWidget extends ConsumerWidget {
             const SizedBox(height: 8),
           ],
           if (segment.resolvedText.isNotEmpty)
-            RichPrayerText(text: segment.resolvedText, style: bodyStyle),
+            RichPrayerText(text: bodyText, style: bodyStyle),
           if (segment.id == 'sefirat_haomer_day_count') _OmerSummary(factor: factor),
           SizedBox(height: noTrailing ? 2
               : _extraBottomPadding.contains(segment.id) ? 36
@@ -526,6 +530,7 @@ class _OptionalSegmentTile extends ConsumerStatefulWidget {
   const _OptionalSegmentTile({
     required this.label,
     required this.factor,
+    required this.bodyText,
     required this.bodyStyle,
     required this.segment,
     this.initiallyExpanded = false,
@@ -533,6 +538,7 @@ class _OptionalSegmentTile extends ConsumerStatefulWidget {
 
   final String label;
   final double factor;
+  final String bodyText;
   final TextStyle bodyStyle;
   final AssembledSegment segment;
   final bool initiallyExpanded;
@@ -614,7 +620,7 @@ class _OptionalSegmentTileState extends ConsumerState<_OptionalSegmentTile> {
           ),
           children: [
             RichPrayerText(
-              text: widget.segment.resolvedText,
+              text: widget.bodyText,
               style: widget.bodyStyle,
             ),
             const SizedBox(height: 8),

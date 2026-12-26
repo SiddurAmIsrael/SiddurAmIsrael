@@ -160,6 +160,12 @@ class SettingsRepositoryImpl implements ISettingsRepository {
   Future<void> setColorTheme(String value) => _ds.writeColorTheme(value);
 
   @override
+  String getPrayerFont() => _ds.readPrayerFont() ?? 'notoSerif';
+
+  @override
+  Future<void> setPrayerFont(String value) => _ds.writePrayerFont(value);
+
+  @override
   bool getKeepScreenOn() => _ds.readKeepScreenOn() ?? true;
 
   @override

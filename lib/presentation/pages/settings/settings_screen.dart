@@ -23,9 +23,11 @@ import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.
 import 'package:siddur_am_israel_chai/presentation/providers/device_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/settings/color_theme_screen.dart';
+import 'package:siddur_am_israel_chai/presentation/pages/settings/prayer_font_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/color_theme.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_dimens.dart';
+import 'package:siddur_am_israel_chai/presentation/theme/prayer_font.dart';
 
 /// Bottom sheet to choose the city used for the calendar's zmanim.
 Future<void> _pickCity(
@@ -163,6 +165,7 @@ class SettingsScreen extends ConsumerWidget {
     final candleMinutes = ref.watch(candleLightingMinutesProvider);
     final havdalahTime = ref.watch(havdalahTimeProvider);
     final fontFactor = ref.watch(fontSizeFactorProvider);
+    final font = PrayerFont.byName(ref.watch(prayerFontProvider));
     final showLabels = ref.watch(showSegmentLabelsProvider);
     final city = ref.watch(selectedCityProvider);
     final locationMode = ref.watch(locationModeProvider);
@@ -375,13 +378,17 @@ class SettingsScreen extends ConsumerWidget {
                   borderRadius: BorderRadius.circular(8),
                   color: context.colors.background,
                 ),
-                child: Text(
-                  'מוֹדֶה אֲנִי לְפָנֶיךָ מֶלֶךְ חַי וְקַיָּם שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי בְּחֶמְלָה רַבָּה אֱמוּנָתֶךָ:',
-                  textDirection: TextDirection.rtl,
-                  textAlign: TextAlign.right,
-                  style: TextStyle(fontSize: 22 * fontFactor),
-                ),
+                child: PrayerFontSample(font, size: 22 * fontFactor),
               ),
+            ),
+            ListTile(
+              leading: Icon(Icons.text_fields, color: context.colors.primary),
+              title: Text(s.t('prayer_font')),
+              subtitle: Text(s.t('font_${font.name}')),
+              trailing:
+                  Icon(Icons.chevron_right, color: context.colors.primary),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                  builder: (_) => const PrayerFontScreen())),
             ),
             _SectionHeader(title: s.t('section_display')),
             for (final mode in const [

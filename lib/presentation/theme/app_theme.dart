@@ -9,9 +9,6 @@ import 'package:siddur_am_israel_chai/presentation/theme/color_theme.dart';
 abstract final class AppTheme {
   static const String uiFont = 'Assistant';
 
-  /// The font of the prayer text.
-  static const String prayerFont = 'NotoSerifHebrew';
-
   /// Status-bar icons that read on the page of [brightness].
   static SystemUiOverlayStyle systemBars(Brightness brightness) {
     final icons =
