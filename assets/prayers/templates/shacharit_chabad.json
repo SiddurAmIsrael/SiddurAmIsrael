@@ -1,0 +1,36 @@
+{
+  "id": "shacharit_chabad",
+  "name": "שחרית",
+  "segments": [
+    {
+      "sub_template_id": "shacharit_lifnei_hatfila_chabad",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "shacharit_pesukei_dezimra_chabad",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "shacharit_birkot_kriat_shema_chabad",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "amidah",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "shacharit_acharei_amidah_chabad",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "shacharit_sof_hatfila_chabad",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

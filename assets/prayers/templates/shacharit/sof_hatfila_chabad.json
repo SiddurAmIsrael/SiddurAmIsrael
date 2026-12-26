@@ -1,0 +1,125 @@
+{
+  "id": "shacharit_sof_hatfila_chabad",
+  "name": "shacharit_sof_hatfila_chabad",
+  "segments": [
+    {
+      "segment_id": "tefila_ledavid_ps86",
+      "condition_flags": [],
+      "exclude_flags": [
+        "skip_tachanun",
+        "musaf_content"
+      ]
+    },
+    {
+      "segment_id": "beit_yaakov",
+      "condition_flags": [],
+      "exclude_flags": [
+        "musaf_content"
+      ]
+    },
+    {
+      "sub_template_id": "shir_shel_yom",
+      "condition_flags": [],
+      "exclude_flags": [
+        "hallel_with_musaf"
+      ]
+    },
+    {
+      "segment_id": "hoshienu",
+      "condition_flags": [],
+      "exclude_flags": [
+        "hallel_with_musaf"
+      ]
+    },
+    {
+      "sub_template_id": "kaddish_yatom",
+      "condition_flags": [
+        "with_minyan"
+      ],
+      "exclude_flags": [
+        "hallel_with_musaf"
+      ]
+    },
+    {
+      "segment_id": "ladavid",
+      "condition_flags": [
+        "ladavid_season"
+      ],
+      "exclude_flags": [
+        "hallel_with_musaf"
+      ]
+    },
+    {
+      "sub_template_id": "kaddish_yatom",
+      "condition_flags": [
+        "ladavid_season",
+        "with_minyan"
+      ],
+      "exclude_flags": [
+        "hallel_with_musaf"
+      ]
+    },
+    {
+      "segment_id": "ein_keloheinu",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "pitum_haketoreh",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tana_devei_eliyahu",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "amar_rabbi_elazar",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "kaddish_derabanan",
+      "condition_flags": [
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "aleinu",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "aleinu_al_ken",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "kaddish_yatom",
+      "condition_flags": [
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "al_tira",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "shofar_elul",
+      "condition_flags": [
+        "elul"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "shesh_zechirot",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "optional": true
+    }
+  ]
+}

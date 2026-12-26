@@ -5,11 +5,12 @@ import 'package:siddur_am_israel_chai/domain/entities/calendar_day.dart';
 import 'package:siddur_am_israel_chai/domain/entities/city.dart';
 import 'package:siddur_am_israel_chai/data/datasources/device/location_datasource.dart';
 import 'package:siddur_am_israel_chai/domain/services/calendar_service.dart';
+import 'package:siddur_am_israel_chai/domain/services/city_clock.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 
-/// Today at local noon (stable for date arithmetic).
-DateTime calendarToday() {
-  final n = DateTime.now();
+/// Today in [city], at noon (stable for date arithmetic).
+DateTime calendarToday(City city) {
+  final n = city.local(DateTime.now());
   return DateTime(n.year, n.month, n.day, 12);
 }
 
@@ -52,11 +53,13 @@ final _placeProvider = Provider<City>((ref) {
 });
 
 /// Gregorian date whose Hebrew month is displayed in the grid (default today).
-final calendarAnchorProvider = StateProvider<DateTime>((ref) => calendarToday());
+final calendarAnchorProvider = StateProvider<DateTime>(
+    (ref) => calendarToday(ref.read(effectiveCityProvider)));
 
 /// The day whose full info is shown below the grid (default today).
 final calendarSelectedDayProvider =
-    StateProvider<DateTime>((ref) => calendarToday());
+    StateProvider<DateTime>(
+        (ref) => calendarToday(ref.read(effectiveCityProvider)));
 
 /// Full info (Hebrew date, holidays, Daf, all zmanim) for a day at the
 /// selected city. The upcoming-events list is always measured from today,
@@ -65,5 +68,5 @@ final calendarDayProvider = Provider.family<CalendarDay, DateTime>((ref, date) {
   final city = ref.watch(effectiveCityProvider);
   return ref
       .watch(calendarDayServiceProvider)
-      .dayFor(date, city, upcomingBase: calendarToday());
+      .dayFor(date, city, upcomingBase: calendarToday(city));
 });

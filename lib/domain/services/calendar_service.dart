@@ -5,6 +5,7 @@ import 'package:siddur_am_israel_chai/core/utils/hebrew_formatter.dart';
 import 'package:siddur_am_israel_chai/domain/entities/calendar_day.dart';
 import 'package:siddur_am_israel_chai/domain/entities/city.dart';
 import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
+import 'package:siddur_am_israel_chai/domain/services/city_clock.dart';
 import 'package:siddur_am_israel_chai/domain/services/havdalah_calculator.dart';
 import 'package:siddur_am_israel_chai/domain/services/prayer_zmanim_service.dart';
 
@@ -183,8 +184,8 @@ class CalendarService {
       isYomTov: isYomTov,
       parsha: parsha,
       dafYomi: dafYomi,
-      zmanim: zmanim,
-      shabbatZmanim: shabbatZmanim,
+      zmanim: [for (final z in zmanim) z.at(city.local)],
+      shabbatZmanim: [for (final z in shabbatZmanim) z.at(city.local)],
       shabbatNotes: shabbatNotes,
       extraInfo: extraInfo,
       upcoming: upcoming,

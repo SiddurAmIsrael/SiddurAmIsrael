@@ -212,6 +212,13 @@ class SettingsScreen extends ConsumerWidget {
               onChanged: (v) =>
                   ref.read(nusachProvider.notifier).set(v ?? 'ashkenaz'),
             ),
+            RadioListTile<String>(
+              value: 'chabad',
+              groupValue: nusach,
+              title: Text(s.t('nusach_chabad')),
+              onChanged: (v) =>
+                  ref.read(nusachProvider.notifier).set(v ?? 'chabad'),
+            ),
             _SectionHeader(title: s.t('section_davener')),
             SwitchListTile(
               title: Text(s.t('i_am_woman')),

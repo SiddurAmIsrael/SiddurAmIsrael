@@ -39,7 +39,7 @@ void main() {
   }
 
   void stubSegmentForAllNusachim(String id, {String text = 'default'}) {
-    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad']) {
       stubNusachSegment(
         nusach,
         id,

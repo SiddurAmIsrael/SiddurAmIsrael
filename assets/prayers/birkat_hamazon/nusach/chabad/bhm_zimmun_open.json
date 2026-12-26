@@ -1,0 +1,38 @@
+{
+  "id": "bhm_zimmun_open",
+  "sections": [
+    {
+      "text": "המברך:",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": "הַב לָן וְנִבְרִיךְ:",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": "המסובים עונים:",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": "יְהִי שֵׁם יְהֹוָה מְבֹרָךְ מֵעַתָּה וְעַד־עוֹלָם:",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": "המברך חוזר:",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "is_rubric": true
+    },
+    {
+      "text": "יְהִי שֵׁם יְהֹוָה מְבֹרָךְ מֵעַתָּה וְעַד־עוֹלָם:",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

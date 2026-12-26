@@ -303,6 +303,7 @@ abstract final class DayFlag {
   static const nusachAshkenaz = 'nusach_ashkenaz';
   static const nusachSfard = 'nusach_sfard';
   static const nusachEdotMizrach = 'nusach_edot_mizrach';
+  static const nusachChabad = 'nusach_chabad';
 
   // pesach_yt1_thursday: YT1 of Pesach falls on Thursday. In this case
   // Shabbat falls at pesachDay 3 (= 17 Nisan), so CHM Pesach readings

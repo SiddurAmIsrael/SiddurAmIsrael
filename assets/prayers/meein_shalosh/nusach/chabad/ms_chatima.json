@@ -1,0 +1,72 @@
+{
+  "id": "ms_chatima",
+  "sections": [
+    {
+      "text": "בָּרוּךְ אַתָּה יְהֹוָה, עַל הָאָֽרֶץ",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": "וְעַל הַמִּחְיָה",
+      "condition_flags": [
+        "ms_mezonot",
+        "ms_gefen"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "text": "וְעַל הַמִּחְיָה",
+      "condition_flags": [
+        "ms_mezonot",
+        "ms_perot"
+      ],
+      "exclude_flags": [
+        "ms_gefen"
+      ]
+    },
+    {
+      "text": "וְעַל הַמִּחְיָה:",
+      "condition_flags": [
+        "ms_mezonot"
+      ],
+      "exclude_flags": [
+        "ms_gefen",
+        "ms_perot"
+      ]
+    },
+    {
+      "text": "וְעַל פְּרִי הַגָּֽפֶן",
+      "condition_flags": [
+        "ms_gefen",
+        "ms_perot"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "text": "וְעַל פְּרִי הַגָּֽפֶן:",
+      "condition_flags": [
+        "ms_gefen"
+      ],
+      "exclude_flags": [
+        "ms_perot"
+      ]
+    },
+    {
+      "text": "וְהַפֵּרוֹת:",
+      "condition_flags": [
+        "ms_gefen",
+        "ms_perot"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "text": "וְעַל הַפֵּרוֹת:",
+      "condition_flags": [
+        "ms_perot"
+      ],
+      "exclude_flags": [
+        "ms_gefen"
+      ]
+    }
+  ]
+}

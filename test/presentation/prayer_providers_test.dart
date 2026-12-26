@@ -55,8 +55,7 @@ void main() {
           .overrideWithValue(await SharedPreferences.getInstance()),
       currentLocationProvider.overrideWith((ref) => cityById('new_york')),
       // Noon in New York, when it is already night in Jerusalem.
-      devDateTimeOverrideProvider
-          .overrideWith((ref) => DateTime.utc(2026, 12, 23, 17).toLocal()),
+      sessionNowProvider.overrideWith((ref) => DateTime.utc(2026, 12, 23, 17)),
     ]);
     addTearDown(container.dispose);
     await container.read(currentLocationProvider.future);
@@ -66,7 +65,7 @@ void main() {
 
   test('Avinu Malkeinu at Mincha of Taanit Esther, unless Purim is next',
       () async {
-    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad']) {
       for (final (day, isSaid) in [
         (DateTime(2025, 3, 13, 14), false), // 13 Adar
         (DateTime(2024, 3, 21, 14), true), // brought forward to 11 Adar II

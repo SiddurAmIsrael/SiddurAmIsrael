@@ -57,7 +57,7 @@ void main() {
   });
 
   test('every nusach has the whole of Hodu and the closing verses', () async {
-    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad']) {
       final text = await shacharit(nusach);
       for (final phrase in [
         'ומשפטי פיהו',
@@ -78,7 +78,12 @@ void main() {
 
   // Shulchan Aruch, Orach Chaim 66 (Berachot 14b): אמת is joined to Shema and not repeated.
   test('אמת is said once between Shema and ויציב', () async {
-    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+    for (final nusach in [
+      'ashkenaz',
+      'sfard',
+      'edot_mizrach',
+      'chabad',
+    ]) {
       final text = await shacharit(nusach);
       expect(text, contains('יהוה אלהיכם אמת ויציב ונכון'), reason: nusach);
       expect(text, isNot(contains('אמת ויציב ונכון אמת')), reason: nusach);
@@ -92,7 +97,12 @@ void main() {
       'Rosh Chodesh': ['rosh_chodesh', 'half_hallel', 'kriat_hatorah_rc'],
       'Chol HaMoed': ['chol_hamoed_sukkot', 'full_hallel'],
     };
-    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+    for (final nusach in [
+      'ashkenaz',
+      'sfard',
+      'edot_mizrach',
+      'chabad',
+    ]) {
       for (final MapEntry(key: day, value: flags) in days.entries) {
         final segments = await assembler.assemble(
           templateId: 'shacharit_$nusach',
@@ -124,8 +134,48 @@ void main() {
     }
   });
 
+  test('Sfard: the whole of the Musaf blessing of Rosh Chodesh', () async {
+    const flags = ['rosh_chodesh', 'musaf_day', 'musaf_content'];
+    const end = 'ויהי החדש הזה סוף וקץ לכל צרותינו תחלה וראש';
+    expect(
+      await prayer('musaf_sfard', 'sfard', flags),
+      contains('לחיים טובים ולשלום למחילת חטא ולסליחת עון $end'),
+    );
+    expect(
+      await prayer('musaf_sfard', 'sfard', [...flags, 'leap_keferat_pashay']),
+      contains('למחילת חטא ולסליחת עון ולכפרת פשע $end'),
+    );
+  });
+
+  test('every nusach asks forgiveness in Musaf of Rosh Chodesh', () async {
+    for (final nusach in [
+      'ashkenaz',
+      'sfard',
+      'edot_mizrach',
+      'chabad',
+    ]) {
+      expect(
+        await prayer('musaf_$nusach', nusach,
+            ['rosh_chodesh', 'musaf_day', 'musaf_content']),
+        contains('ולסליחת עון'),
+        reason: nusach,
+      );
+    }
+  });
+
+  test('Sfard: Hallel ends in its own wording', () async {
+    for (final hallel in ['full_hallel', 'half_hallel']) {
+      final sfard = await shacharit('sfard', [hallel]);
+      expect(sfard, contains('יהללוך יהוה אלהינו על כל מעשיך'));
+      expect(sfard, contains('ויפארו וישוררו וירוממו'));
+      final ashkenaz = await shacharit('ashkenaz', [hallel]);
+      expect(ashkenaz, contains('יהללוך יהוה אלהינו כל מעשיך'));
+      expect(sfard, isNot(contains('יהללוך יהוה אלהינו כל מעשיך')));
+    }
+  });
+
   test('Psalm 130 is added in the Ten Days only', () async {
-    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad']) {
       const psalm = 'ממעמקים קראתיך';
       expect(await shacharit(nusach), isNot(contains(psalm)));
       expect(
@@ -151,7 +201,7 @@ void main() {
     });
 
     test('Kaddish DeRabbanan says יהא שלמא once', () async {
-      for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+      for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad']) {
         final text = await prayer('kaddish_derabanan', nusach);
         expect(
           'יהא שלמא רבא מן שמיא'.allMatches(text),
@@ -249,7 +299,7 @@ void main() {
       }
     }
 
-    const nuscachim = ['ashkenaz', 'sfard', 'edot_mizrach'];
+    const nuscachim = ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad'];
 
     test('Friday night runs from Shalom Aleichem to the Kiddush', () async {
       for (final nusach in nuscachim) {
@@ -306,7 +356,9 @@ void main() {
         expectOrder(
           await prayer('hagomel_$nusach', nusach),
           [
-            'הגומל לחיבים טובות שגמלני כל טוב',
+            nusach == 'chabad'
+                ? 'הגומל לחיבים טובות שגמלני טוב'
+                : 'הגומל לחיבים טובות שגמלני כל טוב',
             nusach == 'edot_mizrach' ? 'האל שגמלך כל טוב' : 'מי שגמלך טוב',
             'הוא יגמלך כל טוב סלה',
           ],

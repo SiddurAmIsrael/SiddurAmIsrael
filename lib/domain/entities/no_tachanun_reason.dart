@@ -19,6 +19,7 @@ enum NoTachanunReason {
   erevYomKippur,
   yomKippur,
   afterYomKippur,
+  endOfTishrei,
   cholHamoed,
   yomTov,
   isruChag;

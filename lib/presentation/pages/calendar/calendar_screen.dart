@@ -6,6 +6,7 @@ import 'package:siddur_am_israel_chai/core/calendar/hebrew_date.dart';
 import 'package:siddur_am_israel_chai/core/utils/hebrew_formatter.dart';
 import 'package:siddur_am_israel_chai/core/utils/time_formatter.dart';
 import 'package:siddur_am_israel_chai/domain/entities/calendar_day.dart';
+import 'package:siddur_am_israel_chai/domain/services/city_clock.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/day_timeline_providers.dart';
@@ -39,7 +40,7 @@ class CalendarScreen extends ConsumerWidget {
     final anchor = ref.watch(calendarAnchorProvider);
     final selected = ref.watch(calendarSelectedDayProvider);
     final now = ref.watch(displayNowProvider);
-    final today = calendarToday();
+    final today = calendarToday(city);
 
     // ── Displayed Hebrew month derived from the anchor date ──
     final anchorJc = JewishCalendar.fromDateTime(anchor)
@@ -112,7 +113,13 @@ class CalendarScreen extends ConsumerWidget {
                 strings: ref.watch(appStringsProvider),
               ),
               const SizedBox(height: 20),
-              _dayInfo(context, info, city.name),
+              _dayInfo(
+                context,
+                info,
+                city.differsFromPhone(now)
+                    ? '${city.name}, לפי השעון שם'
+                    : city.name,
+              ),
             ],
           ),
         ),

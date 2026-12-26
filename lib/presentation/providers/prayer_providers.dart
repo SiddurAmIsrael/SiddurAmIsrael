@@ -37,6 +37,7 @@ import 'package:siddur_am_israel_chai/domain/services/nesiat_kapayim.dart';
 import 'package:siddur_am_israel_chai/domain/services/prayer_assembler.dart';
 import 'package:siddur_am_israel_chai/domain/services/prayer_zmanim_service.dart';
 import 'package:siddur_am_israel_chai/domain/services/service_time_resolver.dart';
+import 'package:siddur_am_israel_chai/domain/services/city_clock.dart';
 import 'package:siddur_am_israel_chai/domain/services/tikkun_chatzot.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.dart';
@@ -51,13 +52,14 @@ final devDateTimeOverrideProvider = StateProvider<DateTime?>(
   // Wipe the override on every hot-restart so it never pollutes a new session.
 );
 
-// Convenience: resolves the effective "now" across all providers.
+// Convenience: resolves the effective "now" across all providers, on the clock
+// of the chosen city: there it may be another hour, and another day.
 DateTime _effectiveNow(Ref ref) {
   if (kDebugMode) {
     final override = ref.watch(devDateTimeOverrideProvider);
-    if (override != null) return override;
+    if (override != null) return ref.watch(effectiveCityProvider).when(override);
   }
-  return ref.watch(sessionNowProvider);
+  return ref.watch(effectiveCityProvider).local(ref.watch(sessionNowProvider));
 }
 
 /// When the content on screen was last brought up to date. The app may stay in
@@ -155,7 +157,11 @@ final effectiveNowProvider = Provider<DateTime>((ref) => _effectiveNow(ref));
 /// The exact time of an event, for stamping it. Unlike [effectiveNowProvider]
 /// it is read, never watched, so it is always fresh.
 final readClockProvider = Provider<DateTime Function()>(
-  (ref) => () => ref.read(devDateTimeOverrideProvider) ?? DateTime.now(),
+  (ref) => () {
+    final city = ref.read(effectiveCityProvider);
+    final override = ref.read(devDateTimeOverrideProvider);
+    return override == null ? city.local(DateTime.now()) : city.when(override);
+  },
 );
 
 /// Zmanim for the morning service — computed for the current civil date at the
@@ -656,7 +662,7 @@ final shacharitContextProvider = Provider<UserContext>((ref) {
     // Male-only — women do not wear a tallit gadol in Orthodox Halacha.
     if (isMale &&
         wearsTallitGadol &&
-        (baseCtx.nusach == 'ashkenaz' || baseCtx.nusach == 'sfard'))
+        baseCtx.nusach != 'edot_mizrach')
       DayFlag.wearsTallitGadol,
     ..._kohanimFlags(baseCtx, einKohanim),
   ];
@@ -746,7 +752,7 @@ final maarivProvider = FutureProvider<List<AssembledSegment>>((ref) {
   if (night.isMotzaeiShabbat) {
     extra.add(DayFlag.motzaeiShabbat);
     // For A/S: check if a blocking Yom Tov falls in the next week.
-    if (baseCtx.nusach == 'ashkenaz' || baseCtx.nusach == 'sfard') {
+    if (baseCtx.nusach != 'edot_mizrach') {
       final check = _viHiNoamYomTovCheck(night.evening, baseCtx.isInIsrael);
       if (check.onWeekday) extra.add(DayFlag.yomTovNextWeek);
       if (check.onShabbat) extra.add('yom_tov_next_shabbat');
@@ -804,6 +810,8 @@ final birkatHamazonProvider =
           flags.contains(DayFlag.purim) ||
           mealType == MealType.britMilah)
       : (flags.contains(DayFlag.roshChodesh) ||
+          // Chabad: on every day that has Musaf.
+          (baseCtx.nusach == 'chabad' && flags.contains(DayFlag.musafDay)) ||
           flags.contains(DayFlag.cholHamoedPesach) ||
           flags.contains(DayFlag.cholHamoedSukkot));
   if (migdol) extra.add(DayFlag.migdolWord);

@@ -1,0 +1,63 @@
+{
+  "id": "kiddush_levana_chabad",
+  "name": "ברכת הלבנה",
+  "segments": [
+    {
+      "segment_id": "kl_opening",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kl_bracha",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kl_greeting",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kl_verses",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kl_tana",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kl_lamnatzeach",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "aleinu",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "aleinu_al_ken",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "kaddish_yatom",
+      "condition_flags": [
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "al_tira",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "kl_end",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
 Notice noticeOf(Reminder reminder, AppStrings strings) {
   final kind = reminder.kind.name;
   final special = reminder.isSpecial ? '_special' : '';
-  final deadline = reminder.deadline?.toLocal();
+  final deadline = reminder.deadline;
   final time = deadline == null
       ? ''
       : '${deadline.hour.toString().padLeft(2, '0')}:'

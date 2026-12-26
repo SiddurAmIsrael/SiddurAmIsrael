@@ -7,7 +7,7 @@ import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.da
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const nuscachim = ['ashkenaz', 'sfard', 'edot_mizrach'];
+  const nuscachim = ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad'];
 
   String letters(String text) => text
       .replaceAll('־', ' ')
@@ -93,6 +93,9 @@ void main() {
         expect(ten, isNot(contains(firstOfSeven)));
         if (nusach == 'edot_mizrach') {
           expect(ten, contains('אבי הבן'));
+        } else if (nusach == 'chabad') {
+          // Its siddur adds only the blessings near the end.
+          expect(ten, contains('אבי הילד ואמו'));
         } else {
           expect(ten, contains('נודה לשמך בתוך אמוני'));
           expect(ten, contains('אבי הילד ואמו'));

@@ -34,7 +34,7 @@ class HalachicCalendarService implements ICalendarFlagProvider {
     _addHallelFlags(cal, flags);
     _addLulavDayFlag(flags);
     _addGenderAndIsrael(context, flags);
-    _addLeapKeferatPashay(cal, flags);
+    _addLeapKeferatPashay(cal, context, flags);
 
     // Sefirat HaOmer day: kosher_dart returns 1..49 during the count
     // (16 Nisan through 5 Sivan), or -1 outside that window.
@@ -520,7 +520,7 @@ class HalachicCalendarService implements ICalendarFlagProvider {
     UserContext context,
     Set<String> f,
   ) {
-    final today = _noTachanunReason(cal, f);
+    final today = _noTachanunReason(cal, f, context);
     if (today != null) {
       f.addAll([DayFlag.skipTachanun, today.flag]);
       return;
@@ -554,7 +554,7 @@ class HalachicCalendarService implements ICalendarFlagProvider {
     final flags = <String>{};
     _addDayIdentification(cal, next, context, flags);
     _addSeasonFlags(cal, next, context, flags);
-    final reason = _noTachanunReason(cal, flags);
+    final reason = _noTachanunReason(cal, flags, context);
     const saidBefore = {
       NoTachanunReason.erevRoshHashanah,
       NoTachanunReason.erevYomKippur,
@@ -565,7 +565,11 @@ class HalachicCalendarService implements ICalendarFlagProvider {
 
   /// Why [cal] has no Tachanun all day, or null when it is said. The most
   /// particular reason comes first.
-  NoTachanunReason? _noTachanunReason(JewishCalendar cal, Set<String> f) {
+  NoTachanunReason? _noTachanunReason(
+    JewishCalendar cal,
+    Set<String> f,
+    UserContext context,
+  ) {
     final m = cal.getJewishMonth();
     final d = cal.getJewishDayOfMonth();
     final yomTov = cal.getYomTovIndex();
@@ -610,6 +614,12 @@ class HalachicCalendarService implements ICalendarFlagProvider {
     // Between Yom Kippur and Sukkot.
     if (m == JewishDate.TISHREI && d >= 11 && d <= 14) {
       return NoTachanunReason.afterYomKippur;
+    }
+
+    // Chabad: from Erev Yom Kippur to the end of Tishrei (Siddur Torah Or,
+    // after Ashrei of Shacharit).
+    if (context.nusach == 'chabad' && m == JewishDate.TISHREI && d > 14) {
+      return NoTachanunReason.endOfTishrei;
     }
 
     // Until 12 Sivan, when the offerings of Shavuot could still be brought
@@ -794,15 +804,17 @@ class HalachicCalendarService implements ICalendarFlagProvider {
 
   // ── 11a. Leap-year ולכפרת פשע (Rosh Chodesh Musaf) ──────────────────────────
 
-  void _addLeapKeferatPashay(JewishCalendar cal, Set<String> f) {
+  void _addLeapKeferatPashay(
+      JewishCalendar cal, UserContext context, Set<String> f) {
     if (!cal.isJewishLeapYear()) return;
     // Months in which ולכפרת פשע is said in a leap year:
-    // Cheshvan (8) through Nisan (1): months 8,9,10,11,12,13 + 1.
+    // Cheshvan (8) through Nisan (1): months 8,9,10,11,12,13 + 1. In Chabad
+    // only until Adar II.
     final m = cal.getJewishMonth();
     final leapMonths = {
       JewishDate.CHESHVAN, JewishDate.KISLEV, JewishDate.TEVES,
       JewishDate.SHEVAT, JewishDate.ADAR, JewishDate.ADAR_II,
-      JewishDate.NISSAN,
+      if (context.nusach != 'chabad') JewishDate.NISSAN,
     };
     if (leapMonths.contains(m)) f.add(DayFlag.leapKeferatPashay);
   }

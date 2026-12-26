@@ -126,7 +126,7 @@ class _AppShellState extends ConsumerState<AppShell> {
         _prayersNavKey.currentState?.popUntil((r) => r.isFirst);
         _goTo(_prayersIdx);
       case WidgetTarget.calendar:
-        final today = calendarToday();
+        final today = calendarToday(ref.read(effectiveCityProvider));
         ref.read(calendarAnchorProvider.notifier).state = today;
         ref.read(calendarSelectedDayProvider.notifier).state = today;
         _goTo(_calendarIdx);

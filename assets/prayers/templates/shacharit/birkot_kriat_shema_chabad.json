@@ -1,0 +1,40 @@
+{
+  "id": "shacharit_birkot_kriat_shema_chabad",
+  "name": "shacharit_birkot_kriat_shema_chabad",
+  "segments": [
+    {
+      "sub_template_id": "chatzi_kaddish",
+      "condition_flags": [
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "barchu",
+      "condition_flags": [
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "yotzer_or",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "ahavat_olam",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "shema",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "emet_veyatziv",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

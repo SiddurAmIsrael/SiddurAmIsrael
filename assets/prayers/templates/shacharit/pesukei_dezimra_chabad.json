@@ -1,0 +1,100 @@
+{
+  "id": "shacharit_pesukei_dezimra_chabad",
+  "name": "shacharit_pesukei_dezimra_chabad",
+  "segments": [
+    {
+      "segment_id": "hodu",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "psalm_030",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "hashem_melech",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "psalm_067",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "baruch_sheamar",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "mizmor_letodah",
+      "condition_flags": [],
+      "exclude_flags": [
+        "skip_mizmor_letodah"
+      ]
+    },
+    {
+      "segment_id": "yehi_kevod",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "ashrei",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "psalm_146",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "psalm_147",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "psalm_148",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "psalm_149",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "psalm_150",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "baruch_hashem_leolam",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "vayevarech_david",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "az_yashir",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "yishtabach",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "psalm_130",
+      "condition_flags": [
+        "aseret_yemei_teshuva"
+      ],
+      "exclude_flags": []
+    }
+  ]
+}

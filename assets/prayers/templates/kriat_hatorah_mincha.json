@@ -32,7 +32,8 @@
       "optional": false,
       "allowed_nusach": [
         "ashkenaz",
-        "sfard"
+        "sfard",
+        "chabad"
       ]
     },
     {
@@ -42,7 +43,8 @@
       "optional": false,
       "allowed_nusach": [
         "ashkenaz",
-        "sfard"
+        "sfard",
+        "chabad"
       ]
     },
     {
@@ -52,7 +54,8 @@
       "optional": false,
       "allowed_nusach": [
         "ashkenaz",
-        "sfard"
+        "sfard",
+        "chabad"
       ]
     },
     {
@@ -62,7 +65,8 @@
       "optional": false,
       "allowed_nusach": [
         "ashkenaz",
-        "sfard"
+        "sfard",
+        "chabad"
       ]
     },
     {
@@ -72,7 +76,8 @@
       "optional": false,
       "allowed_nusach": [
         "ashkenaz",
-        "sfard"
+        "sfard",
+        "chabad"
       ]
     },
     {

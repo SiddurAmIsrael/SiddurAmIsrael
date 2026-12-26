@@ -17,6 +17,7 @@ struct Zman: Decodable, Hashable {
     let formatter = DateFormatter()
     formatter.locale = Locale(identifier: "en_GB")
     formatter.dateFormat = "H:mm"
+    formatter.timeZone = SharedContent.timeZone
     return formatter.string(from: date)
   }
 }
@@ -47,6 +48,12 @@ enum SharedContent {
   static func list<T: Decodable>(_ key: String) -> [T] {
     let stored = UserDefaults(suiteName: appGroup)?.string(forKey: key) ?? "[]"
     return (try? JSONDecoder().decode([T].self, from: Data(stored.utf8))) ?? []
+  }
+
+  /// The clock of the chosen city, or that of the phone.
+  static var timeZone: TimeZone {
+    let name = UserDefaults(suiteName: appGroup)?.string(forKey: "timeZone") ?? ""
+    return TimeZone(identifier: name) ?? .current
   }
 
   static var place: String {

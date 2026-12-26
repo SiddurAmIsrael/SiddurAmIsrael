@@ -2,6 +2,7 @@ import 'package:kosher_dart/kosher_dart.dart';
 
 import 'package:siddur_am_israel_chai/domain/entities/city.dart';
 import 'package:siddur_am_israel_chai/domain/entities/day_timeline.dart';
+import 'package:siddur_am_israel_chai/domain/services/city_clock.dart';
 import 'package:siddur_am_israel_chai/domain/services/prayer_zmanim_service.dart';
 import 'package:siddur_am_israel_chai/domain/services/service_time_resolver.dart';
 
@@ -49,10 +50,11 @@ class DayTimelineService {
 
   SunTimes sunTimes({required City city, required DateTime date}) {
     final zc = _calendar(city, date);
+    DateTime? here(DateTime? t) => t == null ? null : city.local(t);
     return SunTimes(
-      sunrise: zc.getSunrise(),
-      chatzot: zc.getChatzos(),
-      sunset: zc.getSunset(),
+      sunrise: here(zc.getSunrise()),
+      chatzot: here(zc.getChatzos()),
+      sunset: here(zc.getSunset()),
     );
   }
 
@@ -73,7 +75,7 @@ class DayTimelineService {
       ZmanKind.sunset: prayer.sunset,
       ZmanKind.tzeit: prayer.tzeit,
       ZmanKind.chatzotNight: prayer.chatzotNight,
-    }.nonNulls;
+    }.nonNulls.map((kind, time) => MapEntry(kind, city.local(time)));
   }
 
   /// Whether candles are lit before sunset today. When today is itself Shabbat

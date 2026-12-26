@@ -1,0 +1,268 @@
+{
+  "id": "shacharit_lifnei_hatfila_chabad",
+  "name": "shacharit_lifnei_hatfila_chabad",
+  "segments": [
+    {
+      "segment_id": "modeh_ani",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "al_netilat_yadayim",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "asher_yatzar",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "elokai_neshama",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "birkot_hashachar_header",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "hanoten_lasechvi",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "pokeach_ivrim",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "matir_asurim",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "zokef_kefufim",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "malbish_arumim",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "hanoten_layaef_koach",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "rokea_haaretz",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "hamechin_mitzedei_gever",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "sheasah_li_kol_tzorki",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "ozer_yisrael",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "oter_yisrael",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "shelo_asani_goy",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "shelo_asani_eved",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "shelo_asani_ishah",
+      "condition_flags": [
+        "gender_male"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "sheasani_kirtzono_note",
+      "condition_flags": [
+        "gender_female"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "hamaavir_sheinah",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "yehi_ratzon_shelo_yavo",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "birchot_hatorah_la_asok",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "birchot_hatorah_vehaarev",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "birchot_hatorah_natan_torah",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "birchot_hatorah_pesukim",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "elu_devarim",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "inline_toggle_tallit_gadol",
+      "condition_flags": [
+        "gender_male"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "birkat_tzitzit_katan",
+      "condition_flags": [
+        "gender_male"
+      ],
+      "exclude_flags": [
+        "wears_tallit_gadol"
+      ]
+    },
+    {
+      "segment_id": "seder_tzitzit_gadol",
+      "condition_flags": [
+        "wears_tallit_gadol",
+        "gender_male"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "seder_tefillin",
+      "condition_flags": [
+        "gender_male"
+      ],
+      "exclude_flags": [
+        "skip_tefillin"
+      ]
+    },
+    {
+      "segment_id": "hareini_mekabel",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "ma_tovu",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "adon_olam",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "akeidah",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "optional": true
+    },
+    {
+      "segment_id": "akeidah_yehi_ratzon",
+      "condition_flags": [],
+      "exclude_flags": [
+        "skip_tachanun"
+      ],
+      "optional": true
+    },
+    {
+      "segment_id": "leolam_yehe_adam",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "optional": true
+    },
+    {
+      "segment_id": "korbanot_tamid",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "optional": true
+    },
+    {
+      "segment_id": "korbanot_ketoret_header",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "group_id": "ketoret_group"
+    },
+    {
+      "segment_id": "korbanot_ketoret",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "group_id": "ketoret_group"
+    },
+    {
+      "segment_id": "korbanot_pitum_header",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "group_id": "pitum_group"
+    },
+    {
+      "segment_id": "korbanot_pitum",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "group_id": "pitum_group"
+    },
+    {
+      "segment_id": "korbanot_eizehu_header",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "group_id": "eizehu_group"
+    },
+    {
+      "segment_id": "korbanot_eizehu",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "group_id": "eizehu_group"
+    },
+    {
+      "segment_id": "korbanot_conclusion",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "optional": true
+    },
+    {
+      "sub_template_id": "kaddish_derabanan",
+      "condition_flags": [
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    }
+  ]
+}

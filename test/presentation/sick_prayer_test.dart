@@ -44,7 +44,7 @@ void main() {
     return segments.singleWhere((s) => s.id == 'amidah_refuah').resolvedText;
   }
 
-  for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+  for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad']) {
     test('$nusach: the sick are named in the blessing of healing', () async {
       final silent = await refuah(nusach);
       expect(

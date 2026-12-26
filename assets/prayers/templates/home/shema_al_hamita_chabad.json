@@ -1,0 +1,92 @@
+{
+  "id": "shema_al_hamita_chabad",
+  "name": "קריאת שמע על המיטה",
+  "segments": [
+    {
+      "segment_id": "bed_ribono",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "bed_hashkiveinu",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "bed_shema",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "bed_yaalzu",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "vidui_intro",
+      "condition_flags": [],
+      "exclude_flags": [
+        "skip_tachanun"
+      ]
+    },
+    {
+      "segment_id": "ashamnu",
+      "condition_flags": [],
+      "exclude_flags": [
+        "skip_tachanun"
+      ]
+    },
+    {
+      "segment_id": "sarnu",
+      "condition_flags": [],
+      "exclude_flags": [
+        "skip_tachanun"
+      ]
+    },
+    {
+      "segment_id": "bed_ma_nomar",
+      "condition_flags": [],
+      "exclude_flags": [
+        "skip_tachanun"
+      ]
+    },
+    {
+      "segment_id": "bed_mitot",
+      "condition_flags": [],
+      "exclude_flags": [
+        "skip_tachanun"
+      ],
+      "optional": true
+    },
+    {
+      "segment_id": "bed_ana_bekoach",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "tc_psalm_51",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "psalm_121",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "bed_gad",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "bed_ribon",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "bed_hamapil",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

@@ -143,6 +143,7 @@ final widgetContentProvider = Provider<WidgetContent>((ref) {
   final calendar = WidgetCalendar(flags: ref.watch(calendarServiceProvider));
   return WidgetContent(
     place: city.name,
+    timeZone: city.timeZone,
     zmanim: const WidgetSchedule().build(
       city: city,
       now: now,

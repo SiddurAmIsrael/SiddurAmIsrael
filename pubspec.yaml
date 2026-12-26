@@ -168,13 +168,16 @@ flutter:
     - assets/prayers/shacharit/lifnei_hatfila/nusach/ashkenaz/
     - assets/prayers/shacharit/lifnei_hatfila/nusach/sfard/
     - assets/prayers/shacharit/lifnei_hatfila/nusach/edot_mizrach/
+    - assets/prayers/shacharit/lifnei_hatfila/nusach/chabad/
     - assets/prayers/shacharit/pesukei_dezimra/common/
     - assets/prayers/shacharit/pesukei_dezimra/nusach/ashkenaz/
     - assets/prayers/shacharit/pesukei_dezimra/nusach/sfard/
     - assets/prayers/shacharit/pesukei_dezimra/nusach/edot_mizrach/
+    - assets/prayers/shacharit/pesukei_dezimra/nusach/chabad/
     - assets/prayers/shacharit/birkot_kriat_shema/nusach/ashkenaz/
     - assets/prayers/shacharit/birkot_kriat_shema/nusach/sfard/
     - assets/prayers/shacharit/birkot_kriat_shema/nusach/edot_mizrach/
+    - assets/prayers/shacharit/birkot_kriat_shema/nusach/chabad/
     - assets/prayers/shacharit/acharei_amidah/common/
     - assets/prayers/shacharit/acharei_amidah/common/hoshanot/
     - assets/prayers/shacharit/acharei_amidah/common/torah_reading/
@@ -183,11 +186,14 @@ flutter:
     - assets/prayers/shacharit/acharei_amidah/nusach/sfard/
     - assets/prayers/shacharit/acharei_amidah/nusach/edot_mizrach/
     - assets/prayers/shacharit/acharei_amidah/nusach/edot_mizrach/hoshanot/
+    - assets/prayers/shacharit/acharei_amidah/nusach/chabad/hoshanot/
+    - assets/prayers/shacharit/acharei_amidah/nusach/chabad/
     - assets/prayers/shacharit/sof_hatfila/common/
     - assets/prayers/shacharit/sof_hatfila/common/tehillim_gra/
     - assets/prayers/shacharit/sof_hatfila/nusach/ashkenaz/
     - assets/prayers/shacharit/sof_hatfila/nusach/sfard/
     - assets/prayers/shacharit/sof_hatfila/nusach/edot_mizrach/
+    - assets/prayers/shacharit/sof_hatfila/nusach/chabad/
 
     # Mincha
     - assets/prayers/mincha/acharei_amidah/common/
@@ -195,6 +201,7 @@ flutter:
     - assets/prayers/mincha/lifnei_mincha/nusach/edot_mizrach/
     - assets/prayers/mincha/lifnei_mincha/nusach/ashkenaz/
     - assets/prayers/mincha/lifnei_mincha/nusach/sfard/
+    - assets/prayers/mincha/lifnei_mincha/nusach/chabad/
     - assets/prayers/mincha/acharei_amidah/nusach/ashkenaz/
     - assets/prayers/mincha/acharei_amidah/nusach/sfard/
     - assets/prayers/mincha/acharei_amidah/nusach/edot_mizrach/
@@ -203,10 +210,12 @@ flutter:
     - assets/prayers/maariv/lifnei_maariv/common/
     - assets/prayers/maariv/lifnei_maariv/nusach/sfard/
     - assets/prayers/maariv/lifnei_maariv/nusach/edot_mizrach/
+    - assets/prayers/maariv/lifnei_maariv/nusach/chabad/
     - assets/prayers/maariv/birkot_kriat_shema/common/
     - assets/prayers/maariv/birkot_kriat_shema/nusach/ashkenaz/
     - assets/prayers/maariv/birkot_kriat_shema/nusach/sfard/
     - assets/prayers/maariv/birkot_kriat_shema/nusach/edot_mizrach/
+    - assets/prayers/maariv/birkot_kriat_shema/nusach/chabad/
     - assets/prayers/maariv/sefirat_haomer/
     - assets/prayers/maariv/sefirat_haomer/common/
     - assets/prayers/maariv/sefirat_haomer/nusach/ashkenaz/
@@ -216,18 +225,21 @@ flutter:
     # Birkat HaMazon (Berachot)
     - assets/prayers/birkat_hamazon/common/
     - assets/prayers/birkat_hamazon/nusach/edot_mizrach/
+    - assets/prayers/birkat_hamazon/nusach/chabad/
 
     # Berachah Me'ein Shalosh (Berachot)
     - assets/prayers/meein_shalosh/common/
     - assets/prayers/meein_shalosh/nusach/ashkenaz/
     - assets/prayers/meein_shalosh/nusach/sfard/
     - assets/prayers/meein_shalosh/nusach/edot_mizrach/
+    - assets/prayers/meein_shalosh/nusach/chabad/
 
     # Tefilat HaDerech (Berachot)
     - assets/prayers/tefilat_haderech/common/
     - assets/prayers/tefilat_haderech/nusach/ashkenaz/
     - assets/prayers/tefilat_haderech/nusach/sfard/
     - assets/prayers/tefilat_haderech/nusach/edot_mizrach/
+    - assets/prayers/tefilat_haderech/nusach/chabad/
 
     # Home, night and Tehillim prayers
     - assets/prayers/templates/home/
@@ -235,6 +247,7 @@ flutter:
     - assets/prayers/home/nusach/ashkenaz/
     - assets/prayers/home/nusach/sfard/
     - assets/prayers/home/nusach/edot_mizrach/
+    - assets/prayers/home/nusach/chabad/
 
     # Purim
     - assets/prayers/purim/common/
@@ -248,6 +261,7 @@ flutter:
     - assets/prayers/musaf/amidah/nusach/ashkenaz/
     - assets/prayers/musaf/amidah/nusach/sfard/
     - assets/prayers/musaf/amidah/nusach/edot_mizrach/
+    - assets/prayers/musaf/amidah/nusach/chabad/
     - assets/prayers/musaf/sukkot/
 
     # Shared (multi-prayer segments)
@@ -255,18 +269,22 @@ flutter:
     - assets/prayers/shared_global/nusach/ashkenaz/
     - assets/prayers/shared_global/nusach/sfard/
     - assets/prayers/shared_global/nusach/edot_mizrach/
+    - assets/prayers/shared_global/nusach/chabad/
     - assets/prayers/shared_global/amidah/common/
     - assets/prayers/shared_global/amidah/nusach/ashkenaz/
     - assets/prayers/shared_global/amidah/nusach/sfard/
     - assets/prayers/shared_global/amidah/nusach/edot_mizrach/
+    - assets/prayers/shared_global/amidah/nusach/chabad/
     - assets/prayers/shared_global/kaddish/common/
     - assets/prayers/shared_global/kaddish/nusach/ashkenaz/
     - assets/prayers/shared_global/kaddish/nusach/sfard/
     - assets/prayers/shared_global/kaddish/nusach/edot_mizrach/
+    - assets/prayers/shared_global/kaddish/nusach/chabad/
     - assets/prayers/shared_global/tachanun/common/
     - assets/prayers/shared_global/tachanun/nusach/ashkenaz/
     - assets/prayers/shared_global/tachanun/nusach/sfard/
     - assets/prayers/shared_global/tachanun/nusach/edot_mizrach/
+    - assets/prayers/shared_global/tachanun/nusach/chabad/
 
 # ─────────────────────────────────────────────────────────────────────────────
 # LAUNCHER ICONS CONFIGURATION (Root-level, no indentation)

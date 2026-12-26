@@ -135,6 +135,17 @@
       ]
     },
     {
+      "sub_template_id": "tachanun_chabad",
+      "condition_flags": [],
+      "exclude_flags": [
+        "skip_tachanun"
+      ],
+      "allowed_nusach": [
+        "chabad"
+      ],
+      "optional": false
+    },
+    {
       "segment_id": "avinu_malkeinu",
       "condition_flags": [
         "avinu_malkeinu",
@@ -253,6 +264,29 @@
       ]
     },
     {
+      "segment_id": "ladavid",
+      "condition_flags": [
+        "ladavid_season"
+      ],
+      "exclude_flags": [],
+      "allowed_nusach": [
+        "chabad"
+      ],
+      "optional": false
+    },
+    {
+      "sub_template_id": "kaddish_yatom",
+      "condition_flags": [
+        "ladavid_season",
+        "with_minyan"
+      ],
+      "exclude_flags": [],
+      "allowed_nusach": [
+        "chabad"
+      ],
+      "optional": false
+    },
+    {
       "segment_id": "aleinu",
       "condition_flags": [],
       "exclude_flags": [],
@@ -275,7 +309,8 @@
       "optional": false,
       "allowed_nusach": [
         "ashkenaz",
-        "sfard"
+        "sfard",
+        "chabad"
       ]
     },
     {
@@ -301,6 +336,15 @@
       "allowed_nusach": [
         "sfard"
       ]
+    },
+    {
+      "segment_id": "al_tira",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "allowed_nusach": [
+        "chabad"
+      ],
+      "optional": false
     }
   ]
 }

@@ -4,6 +4,7 @@ import 'package:siddur_am_israel_chai/domain/entities/city.dart';
 import 'package:siddur_am_israel_chai/domain/entities/havdalah_time.dart';
 import 'package:siddur_am_israel_chai/domain/entities/prayer_zmanim.dart';
 import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
+import 'package:siddur_am_israel_chai/domain/services/city_clock.dart';
 import 'package:siddur_am_israel_chai/domain/services/havdalah_calculator.dart';
 import 'package:siddur_am_israel_chai/domain/services/kiddush_levana_window.dart';
 import 'package:siddur_am_israel_chai/domain/services/prayer_zmanim_service.dart';
@@ -97,8 +98,8 @@ class ReminderPlanner {
       final window = KiddushLevanaWindow.of(year, month,
           waitsSevenDays: waitsSevenDays);
       final nights = <_Day>[
-        for (var d = _shift(window.start.toLocal(), 0);
-            !d.isAfter(_shift(window.end.toLocal(), 0));
+        for (var d = _shift(city.local(window.start), 0);
+            !d.isAfter(_shift(city.local(window.end), 0));
             d = _shift(d, 1))
           _Day(city, d, prayerZmanim),
       ].where((n) {
@@ -188,13 +189,15 @@ class _Day {
   /// Before Shabbat or Yom Tov; null when today is itself holy, as candles
   /// are then not lit before sunset.
   late final DateTime? candleLighting =
-      isNextHoly && !isHoly ? _sun.getCandleLighting() : null;
+      isNextHoly && !isHoly ? _here(_sun.getCandleLighting()) : null;
 
   /// When Shabbat or Yom Tov ends by the user's custom; on other days, the
   /// stricter nightfall.
-  late final DateTime? havdalah =
+  late final DateTime? havdalah = _here(
       (isHoly ? city.havdalah : HavdalahTime.degrees8Point5)
-          .on(_sun, inIsrael: city.inIsrael);
+          .on(_sun, inIsrael: city.inIsrael));
+
+  DateTime? _here(DateTime? t) => t == null ? null : city.local(t);
 
   bool isHolyAt(DateTime time) {
     if (isHoly) {

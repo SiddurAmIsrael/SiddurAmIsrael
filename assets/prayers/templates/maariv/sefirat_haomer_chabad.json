@@ -1,0 +1,41 @@
+{
+  "id": "sefirat_haomer_chabad",
+  "name": "ספירת העומר",
+  "segments": [
+    {
+      "segment_id": "sefirat_haomer_header",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "sefirat_haomer_bracha",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "sefirat_haomer_day_count",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "sefirat_haomer_harachaman",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "sefirat_haomer_lamenatzeach",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "sefirat_haomer_ana_bekoach",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "sefirat_haomer_ribono_shel_olam",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

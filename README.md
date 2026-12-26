@@ -20,7 +20,7 @@ the person praying. All texts ship inside the app; nothing is collected or sent.
 ## Features
 
 **Prayers**
-- Weekday Shacharit, Mincha and Maariv in three nusachim: Ashkenaz, Sfard, Edot HaMizrach.
+- Weekday Shacharit, Mincha and Maariv in four nusachim: Ashkenaz, Sfard, Edot HaMizrach, Chabad.
 - Rosh Chodesh, Chol HaMoed, Chanukah, Purim, fast days, Sefirat HaOmer, Hoshanot and
   weekday Torah readings are added on their dates.
 - Names of the sick, kept on the device, can be added to the blessing of healing.
@@ -203,7 +203,7 @@ in the poskim. See [CLAUDE.md](CLAUDE.md) for the full contribution rules.
 Zmanim follow the Gra for Shema and prayer. Nightfall is shown 18 minutes after sunset in
 Israel and at 7.083° elsewhere. Shabbat ends at 8.5°; a custom of fixed minutes can be chosen,
 but outside Israel it never comes before 8.5°. Candles are lit 40 minutes before sunset in
-Jerusalem and 20 elsewhere.
+Jerusalem and 20 elsewhere. Times are on the clock of the chosen city, whatever that of the phone.
 
 A rating is asked for with the system's own window, at most once a year and twice in all, only in the
 calendar and never around prayer, on Shabbat, Yom Tov or a fast (see `RatingPolicy`).
@@ -211,11 +211,10 @@ calendar and never around prayer, on Shabbat, Yom Tov or a fast (see `RatingPoli
 ## Limitations
 
 - The prayers of Shabbat and Yom Tov are not included.
+- The Selichot of fast days in Nusach Chabad are not included; a note is shown instead.
 - On Tisha B'Av, Nachem is said at Mincha, but Kinot and the shortened Shacharit are missing.
 - With GPS, being in Eretz Yisrael is decided by a rectangle that also covers nearby areas
   across the borders. Choosing a city is exact.
-- Times are shown by the clock of the phone, so for a city in another time zone they are those
-  of the place where the phone is.
 - Reminders and the widget are planned ahead for a few weeks, so the app has to be opened
   from time to time.
 
@@ -233,6 +232,10 @@ Comments and corrections: [admin@sidduramisrael.com](mailto:admin@sidduramisrael
   *Shaliehsaboo Edition*, CC0, for Edot HaMizrach.
 - Prayers before and after Tehillim, and the order of Tikkun Chatzot in Ashkenaz and Sfard: based on Hebrew
   [Wikisource](https://he.wikisource.org), CC BY-SA 4.0. Edited.
+- Nusach Chabad: the *Weekday Siddur Chabad* of Hebrew Wikisource, CC BY-SA 4.0, by way of
+  Sefaria, compared with the transcription there of *Siddur Torah Or* (Schulzinger Bros.,
+  1940). Edited. Kiddush, Havdalah, candle lighting, HaGomel and Hoshanot were compared
+  with *Siddur Torah Or*. Tikkun Chatzot is as in Sfard.
 - Fonts: Assistant, Noto Serif Hebrew, Frank Ruhl Libre, David Libre, Cardo, Noto Sans Hebrew, Alef and
   Noto Rashi Hebrew, under the SIL Open Font License (texts in `assets/fonts/`). Menu icons: see
   [the licence](assets/fonts/NavIcons-LICENSE.txt).

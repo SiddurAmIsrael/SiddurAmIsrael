@@ -11,6 +11,7 @@ import org.json.JSONArray
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.TimeZone
 
 /**
  * Shows the next halachic time and the one after it. The app writes the times of the coming two
@@ -28,6 +29,8 @@ class ZmanimWidgetProvider : HomeWidgetProvider() {
     ) {
         val coming = comingZmanim(widgetData.getString("zmanim", null))
         val clock = SimpleDateFormat("HH:mm", Locale.US)
+        // The clock of the chosen city, or that of the phone.
+        widgetData.getString("timeZone", null)?.let { clock.timeZone = TimeZone.getTimeZone(it) }
 
         val views = RemoteViews(context.packageName, R.layout.zmanim_widget).apply {
             setOnClickPendingIntent(

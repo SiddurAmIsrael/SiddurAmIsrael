@@ -42,7 +42,7 @@ void main() {
 
   group('Me\'ein Shalosh — structure', () {
     test('all three nusach templates resolve every segment', () async {
-      for (final n in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+      for (final n in ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad']) {
         final segs = await build(n, ['ms_mezonot']);
         final ids = segs.map((s) => s.id).toList();
         expect(ids, containsAll(['ms_opening', 'ms_eretz', 'ms_kiatah', 'ms_chatima']),
@@ -158,7 +158,7 @@ void main() {
         );
 
     test('all nusachim resolve main blessing + additions accordion', () async {
-      for (final n in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+      for (final n in ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad']) {
         final segs = await thd(n);
         final ids = segs.map((s) => s.id).toList();
         expect(ids, contains('thd_main'), reason: n);

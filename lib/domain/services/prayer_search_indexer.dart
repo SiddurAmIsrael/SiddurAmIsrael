@@ -37,6 +37,7 @@ class PrayerSearchIndexer {
     DayFlag.nusachAshkenaz,
     DayFlag.nusachSfard,
     DayFlag.nusachEdotMizrach,
+    DayFlag.nusachChabad,
   };
 
   /// Set by the reader, inside the prayer or in the settings.

@@ -235,6 +235,13 @@
       "exclude_flags": []
     },
     {
+      "segment_id": "hoshienu",
+      "condition_flags": [
+        "hallel_with_musaf"
+      ],
+      "exclude_flags": []
+    },
+    {
       "segment_id": "barchi_nafshi",
       "condition_flags": [
         "hallel_with_musaf",
@@ -680,6 +687,14 @@
       "exclude_flags": [],
       "optional": true,
       "allowed_nusach": []
+    },
+    {
+      "segment_id": "beit_yaakov_verses",
+      "condition_flags": [
+        "musaf_content"
+      ],
+      "exclude_flags": [],
+      "optional": true
     },
     {
       "segment_id": "kriat_hatorah_hachnasah",

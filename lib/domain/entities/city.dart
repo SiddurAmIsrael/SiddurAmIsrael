@@ -13,6 +13,7 @@ class City {
     required this.elevation,
     required this.candleLightingMinutes,
     required this.inIsrael,
+    this.timeZone,
     this.havdalah = HavdalahTime.degrees8Point5,
   });
 
@@ -39,6 +40,10 @@ class City {
   /// and Chol HaMoed length in the calendar.
   final bool inIsrael;
 
+  /// Name of the time zone, such as `'Europe/London'`. Null for the place where
+  /// the phone is, whose clock is that of the phone.
+  final String? timeZone;
+
   final HavdalahTime havdalah;
 
   /// The same place with the user's own customs. A null [candleMinutes] keeps
@@ -52,6 +57,7 @@ class City {
         elevation: elevation,
         candleLightingMinutes: candleMinutes ?? candleLightingMinutes,
         inIsrael: inIsrael,
+        timeZone: timeZone,
         havdalah: havdalah,
       );
 }

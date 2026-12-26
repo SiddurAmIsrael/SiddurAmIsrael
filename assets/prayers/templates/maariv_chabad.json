@@ -1,0 +1,258 @@
+{
+  "id": "maariv_chabad",
+  "name": "מעריב",
+  "segments": [
+    {
+      "segment_id": "maariv_opening",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "chatzi_kaddish",
+      "condition_flags": [
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "barchu",
+      "condition_flags": [
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "maariv_aravim",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "maariv_ahavat_olam",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "shema",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "emet_veemunh",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "hashkivenu",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "chatzi_kaddish",
+      "condition_flags": [
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "amidah",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "kaddish_titkabal",
+      "condition_flags": [
+        "with_minyan"
+      ],
+      "exclude_flags": [
+        "motzaei_shabbat"
+      ]
+    },
+    {
+      "sub_template_id": "kaddish_titkabal",
+      "condition_flags": [
+        "purim",
+        "motzaei_shabbat",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "megillah_brachot_lifnei",
+      "condition_flags": [
+        "purim"
+      ],
+      "exclude_flags": [
+        "purim_second_day"
+      ]
+    },
+    {
+      "segment_id": "megillah_esther",
+      "condition_flags": [
+        "purim"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "megillah_bracha_acharei",
+      "condition_flags": [
+        "purim",
+        "with_minyan"
+      ],
+      "exclude_flags": [
+        "purim_second_day"
+      ]
+    },
+    {
+      "segment_id": "shoshanat_yaakov",
+      "condition_flags": [
+        "purim"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "vihi_noam_before_psalm",
+      "condition_flags": [
+        "purim",
+        "motzaei_shabbat"
+      ],
+      "exclude_flags": [
+        "yom_tov_next_week",
+        "tisha_beav"
+      ]
+    },
+    {
+      "segment_id": "psalm_091",
+      "condition_flags": [
+        "purim",
+        "motzaei_shabbat"
+      ],
+      "exclude_flags": [
+        "yom_tov_next_week",
+        "tisha_beav"
+      ]
+    },
+    {
+      "segment_id": "vihi_noam_after_psalm",
+      "condition_flags": [
+        "purim"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "kaddish_yatom",
+      "condition_flags": [
+        "purim",
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "kaddish_titkabal",
+      "condition_flags": [
+        "motzaei_shabbat",
+        "yom_tov_next_week",
+        "with_minyan"
+      ],
+      "exclude_flags": [
+        "purim"
+      ]
+    },
+    {
+      "sub_template_id": "kaddish_titkabal",
+      "condition_flags": [
+        "motzaei_shabbat",
+        "tisha_beav",
+        "with_minyan"
+      ],
+      "exclude_flags": [
+        "yom_tov_next_week"
+      ]
+    },
+    {
+      "sub_template_id": "chatzi_kaddish",
+      "condition_flags": [
+        "motzaei_shabbat",
+        "with_minyan"
+      ],
+      "exclude_flags": [
+        "yom_tov_next_week",
+        "tisha_beav",
+        "purim"
+      ]
+    },
+    {
+      "segment_id": "vihi_noam_before_psalm",
+      "condition_flags": [
+        "motzaei_shabbat"
+      ],
+      "exclude_flags": [
+        "yom_tov_next_week",
+        "tisha_beav",
+        "purim"
+      ]
+    },
+    {
+      "segment_id": "psalm_091",
+      "condition_flags": [
+        "motzaei_shabbat"
+      ],
+      "exclude_flags": [
+        "yom_tov_next_week",
+        "tisha_beav",
+        "purim"
+      ]
+    },
+    {
+      "segment_id": "vihi_noam_after_psalm",
+      "condition_flags": [
+        "motzaei_shabbat"
+      ],
+      "exclude_flags": [
+        "yom_tov_next_week",
+        "tisha_beav",
+        "purim"
+      ]
+    },
+    {
+      "sub_template_id": "kaddish_titkabal",
+      "condition_flags": [
+        "motzaei_shabbat",
+        "with_minyan"
+      ],
+      "exclude_flags": [
+        "yom_tov_next_week",
+        "tisha_beav",
+        "purim"
+      ]
+    },
+    {
+      "sub_template_id": "sefirat_haomer_chabad",
+      "condition_flags": [
+        "omer_period"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "aleinu",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "aleinu_al_ken",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "sub_template_id": "kaddish_yatom",
+      "condition_flags": [
+        "with_minyan"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "segment_id": "al_tira",
+      "condition_flags": [],
+      "exclude_flags": []
+    }
+  ]
+}

@@ -40,7 +40,7 @@ void main() {
         (h) => h.passage.prayerId == prayer && h.passage.segmentId == segment,
       );
 
-  for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+  for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad']) {
     test('$nusach: words are found where they are said today', () async {
       final hits = (await searchOf(nusach, weekday)).find('מודים אנחנו');
       for (final prayer in ['shacharit', 'mincha', 'maariv']) {

@@ -341,7 +341,7 @@ void main() {
   group('Tachanun exclusion', () {
     test('tachanun is absent for all nusachim when skip_tachanun is active',
         () async {
-      for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+      for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad']) {
         final result = await assembler.assemble(
           templateId: 'mincha',
           userContext:
@@ -354,7 +354,7 @@ void main() {
     });
 
     test('tachanun is present when skip_tachanun is NOT active', () async {
-      for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach']) {
+      for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad']) {
         final result = await assembler.assemble(
           templateId: 'mincha',
           userContext: UserContext(nusach: nusach),

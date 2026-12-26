@@ -55,6 +55,7 @@ String _reasonLabel(NoTachanunReason reason) => switch (reason) {
       NoTachanunReason.erevYomKippur => 'ערב יום כיפור',
       NoTachanunReason.yomKippur => 'יום כיפור',
       NoTachanunReason.afterYomKippur => 'בין יום כיפור לסוכות',
+      NoTachanunReason.endOfTishrei => 'עד סוף חודש תשרי',
       NoTachanunReason.cholHamoed => 'חול המועד',
       NoTachanunReason.yomTov => 'יום טוב',
       NoTachanunReason.isruChag => 'אסרו חג',

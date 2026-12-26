@@ -1,0 +1,31 @@
+{
+  "id": "ms_kiatah",
+  "sections": [
+    {
+      "text": "כִּי אַתָּה יְהֹוָה טוֹב וּמֵטִיב לַכֹּל, וְנוֹדֶה לְךָ עַל הָאָֽרֶץ",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
+      "text": "וְעַל הַמִּחְיָה",
+      "condition_flags": [
+        "ms_mezonot"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "text": "וְעַל פְּרִי הַגָּֽפֶן",
+      "condition_flags": [
+        "ms_gefen"
+      ],
+      "exclude_flags": []
+    },
+    {
+      "text": "וְעַל הַפֵּרוֹת",
+      "condition_flags": [
+        "ms_perot"
+      ],
+      "exclude_flags": []
+    }
+  ]
+}

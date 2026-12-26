@@ -57,6 +57,7 @@ class OmerDay {
       case 'ashkenaz':
         return textAshkenaz;
       case 'sfard':
+      case 'chabad':
         return textSfard;
       case 'edot_mizrach':
         return textEdotMizrach;

@@ -24,7 +24,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// templates existed on disk but were unregistered in the manifest and the
 /// fallback path pointed at the wrong directory.
 void main() {
-  const nuschaot = ['ashkenaz', 'sfard', 'edot_mizrach'];
+  const nuschaot = ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad'];
   final root = Directory.current.path;
 
   Map<String, dynamic> readJson(String relPath) =>
@@ -131,7 +131,9 @@ void main() {
             ? ['ashkenaz']
             : id.endsWith('_sfard')
                 ? ['sfard']
-                : nuschaot;
+                : id.endsWith('_chabad')
+                    ? ['chabad']
+                    : nuschaot;
     visit(id, ns, 'ROOT');
   }
 
