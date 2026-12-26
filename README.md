@@ -230,7 +230,8 @@ Comments and corrections: [admin@sidduramisrael.com](mailto:admin@sidduramisrael
   *Shaliehsaboo Edition*, CC0, for Edot HaMizrach.
 - Prayers before and after Tehillim, and the order of Tikkun Chatzot in Ashkenaz and Sfard: based on Hebrew
   [Wikisource](https://he.wikisource.org), CC BY-SA 4.0. Edited.
-- Fonts: Assistant and Noto Serif Hebrew. Menu icons: see
+- Fonts: Assistant, Noto Serif Hebrew, Frank Ruhl Libre, David Libre, Cardo, Noto Sans Hebrew, Alef and
+  Noto Rashi Hebrew, under the SIL Open Font License (texts in `assets/fonts/`). Menu icons: see
   [the licence](assets/fonts/NavIcons-LICENSE.txt).
 
 The original code was developed by **Refael Gamliel** (רפאל גמליאל) —

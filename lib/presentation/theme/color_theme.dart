@@ -5,22 +5,22 @@ import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 /// white page and a night palette on a dark one.
 enum ColorTheme {
   israel,
-  maccabiHaifa(ink: 0xFF0B5A33, tint: 0xFF0B7A43, night: 0xFF8FD6AE),
-  beitarJerusalem(
+  green(ink: 0xFF0B5A33, tint: 0xFF0B7A43, night: 0xFF8FD6AE),
+  yellowBlack(
     ink: 0xFF151515,
     onInk: 0xFFFFD91A,
     tint: 0xFFFFD21A,
     night: 0xFFFFD91A,
   ),
-  maccabiTelAviv(
+  blueYellow(
     ink: 0xFF0A3C99,
     onInk: 0xFFFFE21A,
     tint: 0xFFFFDC1A,
     night: 0xFFFFE04A,
     nightTint: 0xFF2F62D6,
   ),
-  hapoel(ink: 0xFFB3131B, tint: 0xFFD0222B, night: 0xFFFFA8A5),
-  bneiYehuda(
+  red(ink: 0xFFB3131B, tint: 0xFFD0222B, night: 0xFFFFA8A5),
+  orangeBlack(
     ink: 0xFF1C1713,
     onInk: 0xFFFF9A2E,
     tint: 0xFFFF8A1F,

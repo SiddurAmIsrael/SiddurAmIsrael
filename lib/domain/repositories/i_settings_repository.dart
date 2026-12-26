@@ -66,6 +66,10 @@ abstract class ISettingsRepository {
   String getColorTheme();
   Future<void> setColorTheme(String value);
 
+  /// Name of the font of the prayer text ('notoSerif' by default).
+  String getPrayerFont();
+  Future<void> setPrayerFont(String value);
+
   /// Whether the screen stays on while the app is open (default true).
   bool getKeepScreenOn();
   Future<void> setKeepScreenOn(bool value);

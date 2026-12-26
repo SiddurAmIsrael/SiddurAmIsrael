@@ -338,6 +338,15 @@ final colorThemeProvider =
   ),
 );
 
+/// Name of the font of the prayer text.
+final prayerFontProvider =
+    NotifierProvider<_PersistentNotifier<String>, String>(
+  () => _PersistentNotifier<String>(
+    read: (r) => r.getPrayerFont(),
+    write: (r, v) => r.setPrayerFont(v),
+  ),
+);
+
 /// Whether the screen stays on while the app is open.
 final keepScreenOnProvider = NotifierProvider<_PersistentNotifier<bool>, bool>(
   () => _PersistentNotifier<bool>(

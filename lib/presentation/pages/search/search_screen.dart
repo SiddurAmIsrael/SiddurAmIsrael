@@ -19,7 +19,7 @@ import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.da
 import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/search_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
-import 'package:siddur_am_israel_chai/presentation/theme/app_theme.dart';
+import 'package:siddur_am_israel_chai/presentation/theme/prayer_font.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/day_timeline_view.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/menu_tile.dart';
 
@@ -365,7 +365,7 @@ class _Nothing extends StatelessWidget {
 }
 
 /// A found passage, with the words marked.
-class _Result extends StatelessWidget {
+class _Result extends ConsumerWidget {
   const _Result({
     required this.icon,
     required this.title,
@@ -388,7 +388,7 @@ class _Result extends StatelessWidget {
   static const _wordsBefore = 3;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.colors;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
@@ -435,7 +435,11 @@ class _Result extends StatelessWidget {
                           color: colors.textSecondary,
                         ),
                       ),
-                      _snippet(colors),
+                      _snippet(
+                        colors,
+                        PrayerFont.byName(ref.watch(prayerFontProvider))
+                            .forText(text),
+                      ),
                     ],
                   ),
                 ),
@@ -447,7 +451,7 @@ class _Result extends StatelessWidget {
     );
   }
 
-  Widget _snippet(AppColors colors) {
+  Widget _snippet(AppColors colors, PrayerFont font) {
     final m = mark;
     var from = 0;
     if (m != null) {
@@ -461,16 +465,16 @@ class _Result extends StatelessWidget {
         children: [
           if (from > 0) const TextSpan(text: '…'),
           if (m == null)
-            TextSpan(text: text)
+            TextSpan(text: font.write(text))
           else ...[
-            TextSpan(text: text.substring(from, m.start)),
+            TextSpan(text: font.write(text.substring(from, m.start))),
             TextSpan(
-              text: text.substring(m.start, m.end),
+              text: font.write(text.substring(m.start, m.end)),
               style: TextStyle(
                 backgroundColor: colors.seasonal.withValues(alpha: 0.22),
               ),
             ),
-            TextSpan(text: text.substring(m.end)),
+            TextSpan(text: font.write(text.substring(m.end))),
           ],
         ],
       ),
@@ -478,7 +482,7 @@ class _Result extends StatelessWidget {
       overflow: TextOverflow.ellipsis,
       textDirection: TextDirection.rtl,
       style: TextStyle(
-        fontFamily: AppTheme.prayerFont,
+        fontFamily: font.family,
         fontSize: 18,
         height: 1.5,
         color: colors.prayerText,

@@ -16,6 +16,7 @@ import 'package:siddur_am_israel_chai/domain/services/i_zmanim_widget.dart';
 import 'package:siddur_am_israel_chai/presentation/app.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/device_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
+import 'package:siddur_am_israel_chai/presentation/theme/prayer_font.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/menu_tile.dart';
 
 /// Set DESIGN_SHOTS to a directory to save a PNG of each screen.
@@ -76,10 +77,11 @@ Future<void> loadAppFonts() async {
     for (final w in ['Regular', 'SemiBold', 'Bold', 'ExtraBold'])
       'assets/fonts/Assistant-$w.ttf',
   ]);
-  await _loadFont('NotoSerifHebrew', [
-    for (final w in ['Regular', 'Bold'])
-      'assets/fonts/NotoSerifHebrew-$w.ttf',
-  ]);
+  for (final font in PrayerFont.values) {
+    await _loadFont(font.family, [
+      for (final w in ['Regular', 'Bold']) 'assets/fonts/${font.family}-$w.ttf',
+    ]);
+  }
   await _loadFont('NavIcons', ['assets/fonts/NavIcons.ttf']);
   await _loadFont('MaterialIcons', ['fonts/MaterialIcons-Regular.otf']);
 }

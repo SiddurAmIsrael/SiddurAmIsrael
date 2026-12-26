@@ -14,6 +14,7 @@ import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.d
 import 'package:siddur_am_israel_chai/presentation/providers/tehillim_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_theme.dart';
+import 'package:siddur_am_israel_chai/presentation/theme/prayer_font.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/prayer_text_widget.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/reader_controls.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/words_finder.dart';
@@ -374,7 +375,11 @@ class _Passage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final factor = ref.watch(fontSizeFactorProvider);
-    final verses = book.versesOf(passage);
+    final font = PrayerFont.byName(ref.watch(prayerFontProvider));
+    final verses = [
+      for (final (number, text) in book.versesOf(passage))
+        (number, font.write(text)),
+    ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -387,17 +392,17 @@ class _Passage extends ConsumerWidget {
         if (passage.chapter == _alphabeticPsalm)
           for (var i = 0; i < verses.length; i += _versesPerLetter) ...[
             _Heading(_letterOf(verses[i].$1), size: 18 * factor),
-            _verses(
-                context, verses.skip(i).take(_versesPerLetter).toList(), factor),
+            _verses(context, verses.skip(i).take(_versesPerLetter).toList(),
+                factor, font),
           ]
         else
-          _verses(context, verses, factor),
+          _verses(context, verses, factor, font),
       ],
     );
   }
 
-  Widget _verses(
-      BuildContext context, List<(int, String)> verses, double factor) {
+  Widget _verses(BuildContext context, List<(int, String)> verses,
+      double factor, PrayerFont font) {
     return Text.rich(
       TextSpan(children: [
         for (final (i, (number, text)) in verses.indexed) ...[
@@ -413,7 +418,7 @@ class _Passage extends ConsumerWidget {
       ]),
       textDirection: TextDirection.rtl,
       style: TextStyle(
-        fontFamily: AppTheme.prayerFont,
+        fontFamily: font.family,
         fontSize: 22 * factor,
         height: 1.6,
         color: context.colors.prayerText,
