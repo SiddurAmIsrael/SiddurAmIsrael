@@ -1,4 +1,6 @@
-"""App Store Connect: read the texts and screenshots of a version (read only)."""
+"""App Store Connect: read the texts and screenshots of a version.
+
+Never uploads a build and never submits for review."""
 import json
 import os
 import sys
@@ -89,5 +91,49 @@ def backup():
     json.dump(out, open("store-backup.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
+PRIVACY = "https://sidduramisrael.github.io/SiddurAmIsrael/privacy-policy.html"
+SUPPORT = "https://github.com/SiddurAmIsrael/SiddurAmIsrael"
+
+
+def patch(kind, item, attributes):
+    now = {k: item["attributes"].get(k) for k in attributes}
+    if now == attributes:
+        return
+    call("PATCH", f"/v1/{kind}/{item['id']}",
+         {"data": {"type": kind, "id": item["id"], "attributes": attributes}})
+    print("updated", kind, item["attributes"]["locale"], [k for k in attributes if now[k] != attributes[k]])
+
+
+def texts():
+    wanted = json.load(open("ci/store/texts.json", encoding="utf-8"))
+    info, version = state()
+    failed = []
+    for item in pages(f"/v1/appInfos/{info}/appInfoLocalizations"):
+        t = wanted[item["attributes"]["locale"]]
+        try:
+            patch("appInfoLocalizations", item,
+                  {"name": t["name"], "subtitle": t["subtitle"], "privacyPolicyUrl": PRIVACY})
+        except RuntimeError:
+            failed.append(item["attributes"]["locale"])
+    for item in pages(f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations"):
+        t = wanted[item["attributes"]["locale"]]
+        try:
+            patch("appStoreVersionLocalizations", item,
+                  {**{k: t[k] for k in ("description", "keywords", "promotionalText", "whatsNew")},
+                   "supportUrl": SUPPORT})
+        except RuntimeError:
+            failed.append(item["attributes"]["locale"])
+    print("--- read again")
+    for path, keys in ((f"/v1/appInfos/{info}/appInfoLocalizations", ("name", "subtitle")),
+                       (f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations",
+                        ("description", "keywords", "promotionalText", "whatsNew"))):
+        for item in pages(path):
+            a = item["attributes"]
+            wrong = [k for k in keys if (a.get(k) or "") != wanted[a["locale"]][k]]
+            print(a["locale"], "OK" if not wrong else ("DIFFERENT", wrong))
+    if failed:
+        raise SystemExit(f"failed: {failed}")
+
+
 if __name__ == "__main__":
-    {"backup": backup}[sys.argv[1]]()
+    {"backup": backup, "texts": texts}[sys.argv[1]]()
