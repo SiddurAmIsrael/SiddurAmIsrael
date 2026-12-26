@@ -192,9 +192,9 @@ Siddur Am Israel
 ```
 Откройте и молитесь.
 
-Сидур Ам Исраэль знает, какой сегодня день и который час, и сразу открывает нужную молитву в вашем нусахе. Яале ве-Яво, Аль ха-Нисим, Анену и Сфират ха-Омер уже стоят на своём месте, в свой день.
+Сидур Ам Исраэль знает, какой сегодня день и который час, и сразу открывает нужную молитву в вашем нусахе. Яале ве-Яво, Аль а-Нисим, Анену и Сфират а-Омер уже стоят на своём месте, в свой день.
 
-Без рекламы, без регистрации, без интернета. Ортодоксальный сидур на будние дни: Ашкеназ, Сфард, Эдот ха-Мизрах и Хабад.
+Без рекламы, без регистрации, без интернета. Ортодоксальный сидур на будние дни: Ашкеназ, Сфард, Эдот а-Мизрах и Хабад.
 
 Молитвы даны на иврите с огласовками, меню — на русском.
 
@@ -203,14 +203,14 @@ Siddur Am Israel
 А если сегодня особенный день, строка в начале молитвы подскажет, чем именно.
 
 ВСЕ БЛАГОСЛОВЕНИЯ В ОДНОМ МЕСТЕ
-Биркат ха-Мазон, Меэйн Шалош и Борэ Нефашот. Шма перед сном, дорожная молитва, Кидуш Левана, ха-Гомель и Шева Брахот.
+Биркат а-Мазон, Меэйн Шалош и Борэ Нефашот. Шма перед сном, дорожная молитва, Кидуш Левана, а-Гомель и Шева Брахот.
 Для Шабата и праздника дома: отделение халы, зажигание свечей, Шалом Алейхем, Эшет Хаиль, благословение детей, Кидуш и Авдала.
 
 ТЕИЛИМ НА КАЖДЫЙ ДЕНЬ
-По дням месяца, по дням недели или по главам. Тикун ха-Клали и Теилим по имени: об исцелении или в память о близких. Отмечайте прочитанное, пока не завершите всю книгу.
+По дням месяца, по дням недели или по главам. Тикун а-Клали и Теилим по имени: об исцелении или в память о близких. Отмечайте прочитанное, пока не завершите всю книгу.
 
 ВСЁ ВОВРЕМЯ
-Зманим для вашего места и еврейский календарь с началом и исходом Шабата. Напоминания о Шма, Минхе, свечах, Сфират ха-Омер и Кидуш Левана — только если вы их включите, и никогда в Шабат и праздники.
+Зманим для вашего места и еврейский календарь с началом и исходом Шабата. Напоминания о Шма, Минхе, свечах, Сфират а-Омер и Кидуш Левана — только если вы их включите, и никогда в Шабат и праздники.
 Ближайшее время видно и на главном экране, и на экране блокировки.
 
 ПАМЯТЬ О БЛИЗКИХ
@@ -417,14 +417,14 @@ Llegó el nusaj Jabad, y no vino solo:
 
 ## Screenshots
 
-Portrait, RGB without an alpha channel: 1320×2868 for "Dynamic Island (large display)", and the
-same pictures resized to 1206×2622 for "Dynamic Island (medium display)". The app is iPhone-only, so
-no iPad set is needed. Make them with
+Ten pictures in each of the five languages. Portrait, RGB without an alpha channel: 1320×2868 for
+"Dynamic Island (large display)", and the same pictures resized to 1206×2622 for "Dynamic Island
+(medium display)". The app is iPhone-only, so no iPad set is needed. Make them with
 `STORE_SHOTS=build/store flutter test test/store_screenshots_test.dart`, again for every
-release that changes the design.
+release that changes the design. The Russian ones also need `STORE_FONTS`, see the test.
 
 ## Header image
 
-[header-he.png](app-store/header-he.png) and [header-en.png](app-store/header-en.png), 3840×1646,
-go under **Header and Search Results → Header**. Optional. Leave **Search Results** empty, so that
-the screenshots are shown there.
+`app-store/header-<language>.png`, 3840×1646, go under **Header and Search Results → Header**.
+Optional. The sentence is the subtitle. Leave **Search Results** empty, so that the screenshots are
+shown there. The sources are the HTML files next to them; they use the pictures in `build/store`.

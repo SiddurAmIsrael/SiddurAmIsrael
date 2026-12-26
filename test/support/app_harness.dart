@@ -89,12 +89,23 @@ class FakeStoreRating implements IStoreRating {
 var storeRating = FakeStoreRating();
 
 /// Loads the bundled fonts. Call from `setUpAll`.
-Future<void> loadAppFonts() async {
+/// [uiFontsDir] replaces the interface font with the files of a folder.
+Future<void> loadAppFonts({String? uiFontsDir}) async {
   TestWidgetsFlutterBinding.ensureInitialized();
-  await _loadFont('Assistant', [
+  final assistant = [
     for (final w in ['Regular', 'SemiBold', 'Bold', 'ExtraBold'])
-      'assets/fonts/Assistant-$w.ttf',
-  ]);
+      'Assistant-$w.ttf',
+  ];
+  if (uiFontsDir == null) {
+    await _loadFont('Assistant', [for (final f in assistant) 'assets/fonts/$f']);
+  } else {
+    final loader = FontLoader('Assistant');
+    for (final f in assistant) {
+      final bytes = File('$uiFontsDir/$f').readAsBytesSync();
+      loader.addFont(Future.value(ByteData.sublistView(bytes)));
+    }
+    await loader.load();
+  }
   for (final font in PrayerFont.values) {
     await _loadFont(font.family, [
       for (final w in ['Regular', 'Bold']) 'assets/fonts/${font.family}-$w.ttf',
