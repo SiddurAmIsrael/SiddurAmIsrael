@@ -16,12 +16,12 @@ description**; its graphics are in [play-store/](play-store/).
 
 **כותרת משנה (Subtitle, ≤30):**
 ```
-סידור אורתודוקסי לא מקוון
+סידור ותהילים, בלי פרסומות
 ```
 
 **טקסט קידום (Promotional Text, ≤170):**
 ```
-חדש: נוסח חב״ד, יארצייט עם תזכורת, ערכות צבעים וגופנים לבחירה, וממשק בספרדית. סידור לימות החול בארבעה נוסחים, ללא אינטרנט וללא פרסומות.
+חדש: נוסח חב״ד, תזכורת ליארצייט, וצבעים וגופנים לבחירתכם. הסידור שלכם, גם בלי אינטרנט ותמיד בלי פרסומות.
 ```
 
 **תיאור קצר — Google Play (Short description, ≤80):**
@@ -31,65 +31,59 @@ description**; its graphics are in [play-store/](play-store/).
 
 **תיאור (Description, ≤4000):**
 ```
-סידור עם ישראל הוא סידור אורתודוקסי לימות החול שפועל ללא אינטרנט ומתאים את עצמו לרגע: התפילה, הנוסח וההוספות לפי התאריך, השעה והמקום.
+פותחים, ומתפללים.
 
-תפילות
-• ארבעה נוסחים: אשכנז, ספרד, עדות המזרח וחב״ד
-• שחרית, מנחה וערבית. האפליקציה נפתחת ישר בתפילה של השעה
-• ראש חודש, חול המועד, חנוכה, פורים, צומות, ספירת העומר והושענות משתלבים בתאריכם
-• שורה בראש התפילה אומרת מה מיוחד היום, וההוספות מודגשות בצבע בתוך הטקסט
-• קריאת התורה לשני וחמישי ולימים המיוחדים של ימות החול
-• שמות החולים שתרשמו משתלבים בברכת רפאנו. השמות נשמרים במכשיר בלבד
+סידור עם ישראל יודע איזה יום היום ומה השעה, ופותח לכם את התפילה המתאימה בנוסח שלכם. יעלה ויבוא, על הניסים, עננו וספירת העומר כבר מופיעים במקומם, ביום שלהם.
+
+בלי פרסומות, בלי הרשמה ובלי אינטרנט. סידור אורתודוקסי לימות החול, באשכנז, ספרד, עדות המזרח וחב״ד.
+
+מתפללים בנחת
+טקסט מנוקד וברור, בגודל, בגופן ובצבעים שנוחים לכם. הטקסט יכול לגלול לבד בקצב שלכם, והמסך נשאר דולק. עצרתם באמצע? ממשיכים בדיוק מאותו מקום.
+ואם משהו מיוחד היום, שורה אחת בראש התפילה תגיד לכם מה.
+
+כל הברכות במקום אחד
+ברכת המזון, מעין שלוש ובורא נפשות. קריאת שמע על המיטה, תפילת הדרך, ברכת הלבנה, הגומל ושבע ברכות.
+לשבת ולחג בבית: הפרשת חלה, הדלקת נרות, שלום עליכם, אשת חיל, ברכת הבנים, קידוש והבדלה.
+
+תהילים לכל עת
+לפי היום בחודש, לפי היום בשבוע או לפי פרק. תיקון הכללי, ותהילים לפי שם, לרפואה או לעילוי נשמה. מסמנים מה קראתם, עד שמסיימים את הספר.
+
+לא מפספסים את הזמן
+זמני היום לפי המקום שלכם, ולוח שנה עברי עם כניסת שבת ויציאתה. תזכורות לקריאת שמע, למנחה, לנרות, לספירת העומר ולברכת הלבנה, רק אם תבחרו, ואף פעם לא בשבת ובחג.
+הזמן הבא מחכה לכם גם במסך הבית ובמסך הנעילה.
+
+זוכרים את היקרים לכם
+רושמים יארצייט פעם אחת. האפליקציה מוצאת את התאריך העברי בכל שנה, מזכירה בערב שלפני להדליק נר, ופותחת תהילים לפי השם.
+אפשר לרשום גם שמות של חולים, והם ישתלבו בברכת רפאנו.
+
+ועוד
 • חיפוש מילים בתפילות, בברכות ובתהילים, גם בלי ניקוד
-• עצרתם באמצע? אפשר להמשיך מאותו מקום
-• גלילה אוטומטית במהירות שתבחרו, ומסך שנשאר דולק
-
-ברכות
-• ברכת המזון, ברכה מעין שלוש ובורא נפשות
-• קריאת שמע על המיטה, תיקון חצות וברכת הלבנה
-• לשבת: הפרשת חלה, הדלקת נרות, שלום עליכם, אשת חיל, ברכת הבנים, קידוש והבדלה
-• לחג: עירוב תבשילין, קידוש ליל יום טוב וראש השנה, קידוש היום ולישב בסוכה
-• תפילת הדרך, ברקים ורעמים, ברכת הגומל ושבע ברכות
-
-תהילים
-• כל הספר, לפי ימי החודש, ימי השבוע או פרקים
-• תיקון הכללי, ותפילות לפני ואחרי
-• תהילים לפי שם, לרפואה או לעילוי נשמה
-• סימון הפרקים שנקראו, עד סיום הספר
-
-זמנים וכלים
-• ציר של זמני היום, ולוח שנה עברי עם זמני שבת ויום טוב לפי מנהג המקום
-• יארצייט: התאריך העברי בכל שנה, תזכורת בערב שלפני ותהילים לפי השם
-• תזכורות לסוף זמן קריאת שמע, מנחה, הדלקת נרות, ספירת העומר וברכת הלבנה. התזכורות לא נשלחות בשבת ובחג
-• ווידג'טים למסך הבית: הזמן הבא, שבת וחג, והיום בלוח. הזמן הבא גם במסך הנעילה
-• מצפן להר הבית מכל מקום בעולם
-
-נוח לקריאה
-• טקסט מנוקד וברור, בשבעה גופנים ובגודל שתבחרו
-• שתים עשרה ערכות צבעים, במצב בהיר או כהה
+• מצפן להר הבית, מכל מקום בעולם
 • ממשק בעברית, אנגלית, רוסית, צרפתית וספרדית
 
-ללא פרסומות, ללא חשבון, ללא מעקב וללא איסוף מידע.
-
-לתשומת לבכם: תפילות שבת ויום טוב אינן כלולות.
+הפרטיות שלכם
+אין חשבון, אין מעקב ואין איסוף מידע. השמות שתרשמו נשארים במכשיר שלכם.
 
 ויהי רצון שיתקבלו תפילותיכם.
 ```
 
 **מילות מפתח (Keywords, ≤100, comma-separated):**
 ```
-תפילה,שחרית,מנחה,ערבית,תהילים,קידוש,הבדלה,ברכת המזון,אשכנז,ספרד,מזרח,חבד,זמני היום,עומר,יארצייט
+סידור,תפילה,זמני היום,שחרית,מנחה,ערבית,קידוש,הבדלה,ברכת המזון,אשכנז,ספרד,מזרח,חבד,עומר,יארצייט,שבת
 ```
 
 **מה חדש (What's New):**
 ```
-• נוסח חב״ד: תפילות ימות החול, ברכות, קידוש והושענות
-• יארצייט: רושמים את התאריך, והאפליקציה מוצאת אותו בכל שנה, מזכירה בערב שלפני ופותחת תהילים לפי השם
-• שתים עשרה ערכות צבעים
-• שישה גופנים חדשים לתפילה, ובהם פרנק ריהל, דוד וכתב רש״י
-• ממשק בספרדית
-• הזמנים מוצגים לפי השעון של העיר שבחרתם, גם כשהטלפון באזור זמן אחר
-• תיקונים: ראש חודש בנוסח ספרד, וזמני הבדלה והדלקת נרות בלוח
+נוסח חב״ד הגיע, ואיתו עוד הרבה:
+
+• נוסח חב״ד לימות החול, עם הברכות, הקידוש וההושענות
+• יארצייט: רושמים תאריך פעם אחת, ומקבלים תזכורת בכל שנה בערב שלפני
+• 12 ערכות צבעים ו־6 גופנים חדשים, ובהם פרנק ריהל, דוד וכתב רש״י
+• בחרתם עיר בחו״ל? הזמנים מוצגים לפי השעון שלה
+• האפליקציה מדברת גם ספרדית
+• תיקנו את ראש חודש בנוסח ספרד, ואת זמני ההבדלה והנרות בלוח
+
+מצאתם טעות או יש לכם רעיון? כתבו לנו מתוך ההגדרות.
 ```
 
 ---
@@ -103,12 +97,12 @@ Siddur Am Israel
 
 **Subtitle (≤30):**
 ```
-Offline Orthodox Siddur
+Siddur and Tehillim, no ads
 ```
 
 **Promotional Text (≤170):**
 ```
-New: nusach Chabad, yahrzeits with a reminder, colours and fonts to choose from, and Spanish. A weekday siddur in four nusachim, offline and ad-free.
+New: nusach Chabad, yahrzeit reminders, and colours and fonts to make it yours. Your siddur, with or without internet, and never any ads.
 ```
 
 **Short description — Google Play (≤80):**
@@ -118,65 +112,61 @@ Orthodox siddur in four nusachim, adapted to the day and time. Fully offline.
 
 **Description (≤4000):**
 ```
-Siddur Am Israel is an Orthodox weekday siddur that works offline and adapts to the moment: the service, the nusach and the additions for today's date, time and place.
+Open it, and daven.
 
-PRAYERS
-• Four nusachim: Ashkenaz, Sfard, Edot HaMizrach and Chabad
-• Shacharit, Mincha and Maariv. The app opens on the prayer of the hour
-• Rosh Chodesh, Chol HaMoed, Chanukah, Purim, fast days, Sefirat HaOmer and Hoshanot appear on their dates
-• A line at the top tells you what is special today, and the additions are coloured in the text
-• Torah readings for Mondays, Thursdays and special weekdays
-• Names of the sick you enter are added to the blessing of healing. They stay on your device
-• Search for words in the prayers, blessings and Tehillim, without vowels
-• Stopped in the middle? Continue from the same place
-• Automatic scrolling at your pace, and a screen that stays on
+Siddur Am Israel knows what day it is and what time it is, and opens the right prayer in your nusach. Yaaleh VeYavo, Al HaNissim, Aneinu and Sefirat HaOmer are already in their place, on their day.
 
-BLESSINGS
-• Birkat HaMazon, Me'ein Shalosh and Borei Nefashot
-• Bedtime Shema, Tikkun Chatzot and Kiddush Levana
-• For Shabbat: separating challah, candle lighting, Shalom Aleichem, Eshet Chayil, blessing the children, Kiddush and Havdalah
-• For Yom Tov: Eruv Tavshilin, Kiddush for the festivals and Rosh Hashanah, and Leshev BaSukkah
-• Tefilat HaDerech, lightning and thunder, Birkat HaGomel and Sheva Berachot
+No ads, no sign-up, no internet needed. An Orthodox siddur for weekdays, in Ashkenaz, Sfard, Edot HaMizrach and Chabad.
 
-TEHILLIM
-• The whole book, by day of the month, day of the week or chapter
-• Tikkun HaKlali, and the prayers before and after
-• Tehillim by name, for healing or in memory
-• Mark the chapters you have read until you finish the book
+The prayers are in Hebrew, with full vowels. The menus are in English.
 
-TIMES AND TOOLS
-• A timeline of the day's zmanim, and a Hebrew calendar with Shabbat and Yom Tov times by your custom
-• Yahrzeits: the Hebrew date in every year, a reminder the evening before, and Tehillim by name
-• Reminders for Shema, Mincha, candle lighting, Sefirat HaOmer and Kiddush Levana, never sent on Shabbat or Yom Tov
-• Home-screen widgets: the next time, Shabbat and Yom Tov, and today in the calendar. The next time is also on the lock screen
-• A compass towards Har HaBayit from anywhere in the world
+DAVEN AT EASE
+Clear text in the size, font and colours that suit you. It can scroll by itself at your pace, and the screen stays on. Stopped in the middle? Pick up exactly where you left off.
+And when something is special today, one line at the top of the prayer tells you what.
 
-EASY TO READ
-• Clear, fully vowelized text, in seven fonts and the size you choose
-• Twelve colour sets, light or dark
-• Interface in Hebrew, English, Russian, French and Spanish
+EVERY BLESSING IN ONE PLACE
+Birkat HaMazon, Me'ein Shalosh and Borei Nefashot. Bedtime Shema, Tefilat HaDerech, Kiddush Levana, HaGomel and Sheva Berachot.
+For Shabbat and Yom Tov at home: separating challah, candle lighting, Shalom Aleichem, Eshet Chayil, blessing the children, Kiddush and Havdalah.
 
-No ads, no account, no tracking, no data collected.
+TEHILLIM FOR EVERY MOMENT
+By day of the month, day of the week, or chapter. Tikkun HaKlali, and Tehillim by name, for healing or in memory. Mark what you have read until you finish the whole book.
 
-Please note: the Shabbat and Yom Tov services are not included.
+NEVER MISS THE TIME
+Zmanim for where you are, and a Hebrew calendar that shows when Shabbat begins and ends. Reminders for Shema, Mincha, candles, Sefirat HaOmer and Kiddush Levana, only if you want them, and never on Shabbat or Yom Tov.
+The next zman is also waiting on your home screen and lock screen.
+
+REMEMBER THE PEOPLE YOU LOVE
+Enter a yahrzeit once. The app finds the Hebrew date every year, reminds you the evening before to light a candle, and opens Tehillim by name.
+You can also add the names of people who are ill, and they become part of the blessing for healing.
+
+AND MORE
+• Search for any words in the prayers, blessings and Tehillim, no vowels needed
+• A compass to Har HaBayit, from anywhere in the world
+• Menus in Hebrew, English, Russian, French and Spanish
+
+YOUR PRIVACY
+No account, no tracking, no data collected. The names you enter stay on your device.
 
 May your prayers be answered.
 ```
 
 **Keywords (≤100, comma-separated):**
 ```
-tefila,tehillim,psalms,kiddush,havdalah,jewish,shacharit,mincha,maariv,chabad,nusach,zmanim,yahrzeit
+siddur,prayer,zmanim,brachot,shacharit,mincha,maariv,psalms,kiddush,havdalah,chabad,nusach,jewish
 ```
 
 **What's New:**
 ```
-• Nusach Chabad: the weekday prayers, blessings, Kiddush and Hoshanot
-• Yahrzeits: enter the date, and the app finds it in every year, reminds you the evening before and opens Tehillim by name
-• Twelve colour sets
-• Six new fonts for the prayers, among them Frank Ruhl, David and Rashi script
-• An interface in Spanish
-• Times follow the clock of the city you chose, even when the phone is in another time zone
-• Corrections: Rosh Chodesh in nusach Sfard, and Havdalah and candle times in the calendar
+Nusach Chabad is here, and it brought company:
+
+• Nusach Chabad for weekdays, with the blessings, Kiddush and Hoshanot
+• Yahrzeits: enter the date once, and get a reminder the evening before, every year
+• 12 colour sets and 6 new fonts, including Frank Ruhl, David and Rashi script
+• Chose a city abroad? Its times now follow its own clock
+• The app now speaks Spanish too
+• We corrected Rosh Chodesh in nusach Sfard, and the Havdalah and candle times in the calendar
+
+Found a mistake, or have an idea? Write to us from Settings.
 ```
 
 ---
@@ -185,82 +175,76 @@ tefila,tehillim,psalms,kiddush,havdalah,jewish,shacharit,mincha,maariv,chabad,nu
 
 **Name (≤30):**
 ```
-Сидур Ам Исраэль
+Siddur Am Israel
 ```
 
 **Subtitle (≤30):**
 ```
-Ортодоксальный сидур офлайн
+Сидур и Теилим без рекламы
 ```
 
 **Promotional Text (≤170):**
 ```
-Новое: нусах Хабад, йорцайт с напоминанием, цвета и шрифты на выбор, испанский интерфейс. Будничный сидур в четырёх нусахах, без интернета и без рекламы.
+Новое: нусах Хабад, напоминания о йорцайте, цвета и шрифты на ваш вкус. Ваш сидур всегда под рукой: без интернета и без рекламы.
 ```
 
 **Description (≤4000):**
 ```
-Сидур Ам Исраэль — ортодоксальный будничный сидур. Он работает без интернета и подстраивается под момент: молитва, нусах и вставки соответствуют дате, времени и месту.
+Откройте и молитесь.
 
-Тексты молитв приведены на иврите. Интерфейс переведён на русский.
+Сидур Ам Исраэль знает, какой сегодня день и который час, и сразу открывает нужную молитву в вашем нусахе. Яале ве-Яво, Аль ха-Нисим, Анену и Сфират ха-Омер уже стоят на своём месте, в свой день.
 
-МОЛИТВЫ
-• Четыре нусаха: Ашкеназ, Сфард, Эдот ха-Мизрах и Хабад
-• Шахарит, Минха и Маарив. Приложение открывается на молитве текущего часа
-• Рош Ходеш, Холь ха-Моэд, Ханука, Пурим, посты, Сфират ха-Омер и Ошанот появляются в свои дни
-• Строка вверху сообщает, что особенного сегодня, а вставки выделены цветом в тексте
-• Чтение Торы для понедельника, четверга и особых будних дней
-• Имена больных, которые вы запишете, добавляются в благословение об исцелении. Они хранятся только на устройстве
+Без рекламы, без регистрации, без интернета. Ортодоксальный сидур на будние дни: Ашкеназ, Сфард, Эдот ха-Мизрах и Хабад.
+
+Молитвы даны на иврите с огласовками, меню — на русском.
+
+МОЛИТЕСЬ СПОКОЙНО
+Чёткий текст: размер, шрифт и цвета выбираете вы. Текст может прокручиваться сам в вашем темпе, а экран не гаснет. Прервались? Продолжите ровно с того же места.
+А если сегодня особенный день, строка в начале молитвы подскажет, чем именно.
+
+ВСЕ БЛАГОСЛОВЕНИЯ В ОДНОМ МЕСТЕ
+Биркат ха-Мазон, Меэйн Шалош и Борэ Нефашот. Шма перед сном, дорожная молитва, Кидуш Левана, ха-Гомель и Шева Брахот.
+Для Шабата и праздника дома: отделение халы, зажигание свечей, Шалом Алейхем, Эшет Хаиль, благословение детей, Кидуш и Авдала.
+
+ТЕИЛИМ НА КАЖДЫЙ ДЕНЬ
+По дням месяца, по дням недели или по главам. Тикун ха-Клали и Теилим по имени: об исцелении или в память о близких. Отмечайте прочитанное, пока не завершите всю книгу.
+
+ВСЁ ВОВРЕМЯ
+Зманим для вашего места и еврейский календарь с началом и исходом Шабата. Напоминания о Шма, Минхе, свечах, Сфират ха-Омер и Кидуш Левана — только если вы их включите, и никогда в Шабат и праздники.
+Ближайшее время видно и на главном экране, и на экране блокировки.
+
+ПАМЯТЬ О БЛИЗКИХ
+Запишите йорцайт один раз. Приложение само найдёт еврейскую дату в каждом году, накануне вечером напомнит зажечь свечу и откроет Теилим по имени.
+Можно записать и имена больных: они войдут в благословение об исцелении.
+
+И ЕЩЁ
 • Поиск слов в молитвах, благословениях и Теилим, без огласовок
-• Остановились посередине? Продолжите с того же места
-• Автоматическая прокрутка в удобном темпе и экран, который не гаснет
-
-БЛАГОСЛОВЕНИЯ
-• Биркат ха-Мазон, Меэйн Шалош и Борэ Нефашот
-• Шма перед сном, Тикун Хацот и Кидуш Левана
-• К Шабату: отделение халы, зажигание свечей, Шалом Алейхем, Эшет Хаиль, благословение детей, Кидуш и Авдала
-• К Йом Тову: Эрув Тавшилин, Кидуш праздников и Рош ха-Шана, Лешев ба-Сука
-• Дорожная молитва, молния и гром, Биркат ха-Гомель и Шева Брахот
-
-ТЕИЛИМ
-• Вся книга: по дням месяца, по дням недели или по главам
-• Тикун ха-Клали, молитвы до и после чтения
-• Теилим по имени, об исцелении или в память
-• Отметки прочитанных глав до завершения книги
-
-ВРЕМЯ И ИНСТРУМЕНТЫ
-• Шкала времён дня и еврейский календарь со временем Шабата и Йом Това по вашему обычаю
-• Йорцайт: дата по еврейскому календарю на каждый год, напоминание накануне вечером и Теилим по имени
-• Напоминания о Шма, Минхе, свечах, Сфират ха-Омер и Кидуш Левана. Они никогда не приходят в Шабат и Йом Тов
-• Виджеты: ближайшее время, Шабат и праздник, сегодня в календаре. Ближайшее время есть и на экране блокировки
 • Компас к Храмовой горе из любой точки мира
+• Меню на иврите, английском, русском, французском и испанском
 
-УДОБНО ЧИТАТЬ
-• Чёткий текст с огласовками, семь шрифтов и любой размер
-• Двенадцать цветовых наборов, светлый и тёмный режим
-• Интерфейс на иврите, английском, русском, французском и испанском
-
-Без рекламы, без учётной записи, без слежения и без сбора данных.
-
-Обратите внимание: молитвы Шабата и Йом Това не включены.
+ВАШИ ДАННЫЕ — ТОЛЬКО ВАШИ
+Нет учётной записи, нет слежения, нет сбора данных. Имена, которые вы запишете, остаются на вашем устройстве.
 
 Да будут приняты ваши молитвы.
 ```
 
 **Keywords (≤100, comma-separated):**
 ```
-молитва,теилим,псалмы,кидуш,авдала,шахарит,минха,маарив,хабад,ашкеназ,нусах,йорцайт,омер,шабат,тора
+сидур,молитва,брахот,псалмы,шахарит,минха,маарив,кидуш,авдала,хабад,нусах,йорцайт,шабат,омер,зманим
 ```
 
 **What's New:**
 ```
-• Нусах Хабад: молитвы будней, благословения, Кидуш и Ошанот
-• Йорцайт: запишите дату, и приложение найдёт её в каждом году, напомнит накануне вечером и откроет Теилим по имени
-• Двенадцать цветовых наборов
-• Шесть новых шрифтов для молитвы, среди них Франк-Рюль, Давид и шрифт Раши
-• Интерфейс на испанском языке
-• Время показывается по часам выбранного города, даже если телефон в другом часовом поясе
-• Исправления: Рош Ходеш в нусахе Сфард, время Авдалы и свечей в календаре
+Встречайте нусах Хабад, и не только:
+
+• Нусах Хабад на будние дни, с благословениями, Кидушем и Ошанот
+• Йорцайт: запишите дату один раз, и каждый год накануне вечером придёт напоминание
+• 12 цветовых наборов и 6 новых шрифтов, среди них Франк-Рюль, Давид и шрифт Раши
+• Выбрали город в другой стране? Время показано по его часам
+• Приложение теперь говорит и по-испански
+• Исправлены Рош Ходеш в нусахе Сфард и время Авдалы и свечей в календаре
+
+Нашли ошибку или есть идея? Напишите нам из настроек.
 ```
 
 ---
@@ -269,82 +253,76 @@ tefila,tehillim,psalms,kiddush,havdalah,jewish,shacharit,mincha,maariv,chabad,nu
 
 **Name (≤30):**
 ```
-Siddour Am Israël
+Siddur Am Israel
 ```
 
 **Subtitle (≤30):**
 ```
-Siddour orthodoxe hors ligne
+Siddour et Tehilim, sans pub
 ```
 
 **Promotional Text (≤170):**
 ```
-Nouveau : rite Habad, yahrzeit avec rappel, couleurs et polices au choix, interface en espagnol. Un siddour de semaine en quatre rites, hors ligne et sans publicité.
+Nouveau : le rite Habad, le rappel des yahrzeits, des couleurs et des polices à votre goût. Votre siddour, même sans internet et toujours sans publicité.
 ```
 
 **Description (≤4000):**
 ```
-Siddour Am Israël est un siddour orthodoxe de semaine qui fonctionne sans internet et s'adapte au moment : l'office, le rite et les ajouts selon la date, l'heure et le lieu.
+Ouvrez, et priez.
 
-Les textes des prières sont en hébreu. L'interface est traduite en français.
+Siddour Am Israël sait quel jour on est et quelle heure il est, et vous ouvre la bonne prière dans votre rite. Yaalé Veyavo, Al HaNissim, Anénou et Sefirat HaOmer sont déjà à leur place, le jour voulu.
 
-PRIÈRES
-• Quatre rites : Ashkenaz, Sfard, Edot HaMizrah et Habad
-• Chaharit, Minha et Arvit. L'application s'ouvre sur la prière de l'heure
-• Roch Hodech, Hol HaMoed, Hanouka, Pourim, les jeûnes, Sefirat HaOmer et les Hochaanot apparaissent à leur date
-• Une ligne en haut indique ce qui est particulier aujourd'hui, et les ajouts sont en couleur dans le texte
-• La lecture de la Torah du lundi, du jeudi et des jours de semaine particuliers
-• Les noms des malades que vous inscrivez s'ajoutent à la bénédiction de la guérison. Ils restent sur votre appareil
-• Recherche de mots dans les prières, les bénédictions et les Tehilim, sans voyelles
-• Interrompu au milieu ? Reprenez au même endroit
-• Défilement automatique à votre rythme, et un écran qui reste allumé
+Sans publicité, sans inscription, sans internet. Un siddour orthodoxe pour les jours de semaine, selon les rites Ashkenaz, Sfard, Edot HaMizrah et Habad.
 
-BÉNÉDICTIONS
-• Birkat HaMazon, Meein Chaloch et Boré Nefachot
-• Chema du coucher, Tikoun Hatsot et Kiddouch Levana
-• Pour Chabbat : prélèvement de la halla, allumage des bougies, Chalom Alekhem, Echet Hayil, bénédiction des enfants, Kiddouch et Havdala
-• Pour Yom Tov : Erouv Tavchiline, Kiddouch des fêtes et de Roch Hachana, Lechev BaSoukka
-• Prière du voyage, éclairs et tonnerre, Birkat HaGomel et Cheva Berakhot
+Les prières sont en hébreu, avec les voyelles. Les menus sont en français.
 
-TEHILIM
-• Tout le livre, par jour du mois, jour de la semaine ou chapitre
-• Tikoun HaKlali, et les prières avant et après
-• Tehilim par nom, pour la guérison ou à la mémoire d'un défunt
-• Marquez les chapitres lus jusqu'à la fin du livre
+PRIEZ L'ESPRIT TRANQUILLE
+Un texte clair, avec la taille, la police et les couleurs qui vous conviennent. Il peut défiler tout seul, à votre rythme, et l'écran reste allumé. Vous avez été interrompu ? Reprenez exactement où vous en étiez.
+Et si le jour a quelque chose de particulier, une ligne en haut de la prière vous le dit.
 
-HORAIRES ET OUTILS
-• Les horaires du jour, et un calendrier hébraïque avec les heures de Chabbat et de Yom Tov selon votre coutume
-• Yahrzeit : la date hébraïque chaque année, un rappel la veille au soir et les Tehilim par nom
-• Rappels pour le Chema, Minha, les bougies, Sefirat HaOmer et Kiddouch Levana, jamais envoyés Chabbat ni Yom Tov
-• Widgets : le prochain horaire, Chabbat et fêtes, et aujourd'hui dans le calendrier. Le prochain horaire figure aussi sur l'écran verrouillé
+TOUTES LES BÉNÉDICTIONS AU MÊME ENDROIT
+Birkat HaMazon, Meein Chaloch et Boré Nefachot. Chema du coucher, prière du voyage, Kiddouch Levana, HaGomel et Cheva Berakhot.
+Pour Chabbat et les fêtes à la maison : prélèvement de la halla, allumage des bougies, Chalom Alekhem, Echet Hayil, bénédiction des enfants, Kiddouch et Havdala.
+
+LES TEHILIM À TOUT MOMENT
+Par jour du mois, par jour de la semaine ou par chapitre. Le Tikoun HaKlali, et les Tehilim par nom, pour une guérison ou à la mémoire d'un proche. Cochez ce que vous avez lu, jusqu'à terminer le livre.
+
+NE LAISSEZ PLUS PASSER L'HEURE
+Les horaires du jour là où vous êtes, et un calendrier hébraïque avec l'entrée et la sortie de Chabbat. Des rappels pour le Chema, Minha, les bougies, Sefirat HaOmer et Kiddouch Levana, seulement si vous le souhaitez, et jamais Chabbat ni les jours de fête.
+Le prochain horaire vous attend aussi sur l'écran d'accueil et sur l'écran verrouillé.
+
+GARDEZ VIVANT LE SOUVENIR DE VOS PROCHES
+Inscrivez un yahrzeit une seule fois. L'application retrouve la date hébraïque chaque année, vous rappelle la veille au soir d'allumer une bougie, et ouvre les Tehilim par nom.
+Vous pouvez aussi inscrire les noms de malades : ils s'intègrent à la bénédiction de la guérison.
+
+ET AUSSI
+• La recherche de mots dans les prières, les bénédictions et les Tehilim, sans voyelles
 • Une boussole vers le Mont du Temple, partout dans le monde
+• Des menus en hébreu, anglais, russe, français et espagnol
 
-LECTURE CONFORTABLE
-• Un texte clair avec voyelles, sept polices et la taille de votre choix
-• Douze palettes de couleurs, mode clair ou sombre
-• Interface en hébreu, anglais, russe, français et espagnol
-
-Sans publicité, sans compte, sans suivi et sans collecte de données.
-
-À noter : les offices de Chabbat et de Yom Tov ne sont pas inclus.
+VOTRE VIE PRIVÉE
+Aucun compte, aucun suivi, aucune donnée collectée. Les noms que vous inscrivez restent sur votre appareil.
 
 Que vos prières soient exaucées.
 ```
 
 **Keywords (≤100, comma-separated):**
 ```
-tefila,tehilim,psaumes,kiddouch,havdala,juif,prière,chaharit,minha,arvit,habad,chabbat,yahrzeit
+siddour,sidour,tefila,prière,horaires,berakhot,psaumes,chaharit,kiddouch,havdala,habad,juif,chabbat
 ```
 
 **What's New:**
 ```
-• Le rite Habad : les prières de semaine, les bénédictions, le Kiddouch et les Hochaanot
-• Yahrzeit : inscrivez la date, et l'application la retrouve chaque année, vous la rappelle la veille au soir et ouvre les Tehilim par nom
-• Douze palettes de couleurs
-• Six nouvelles polices pour la prière, dont Frank Ruhl, David et l'écriture Rachi
-• Une interface en espagnol
-• Les horaires suivent l'heure de la ville choisie, même si le téléphone est dans un autre fuseau
-• Corrections : Roch Hodech dans le rite Sfard, heures de Havdala et des bougies dans le calendrier
+Le rite Habad est arrivé, et il n'est pas venu seul :
+
+• Le rite Habad pour les jours de semaine, avec les bénédictions, le Kiddouch et les Hochaanot
+• Yahrzeit : inscrivez la date une fois, et recevez un rappel chaque année, la veille au soir
+• 12 palettes de couleurs et 6 nouvelles polices, dont Frank Ruhl, David et l'écriture Rachi
+• Vous avez choisi une ville à l'étranger ? Les horaires suivent son heure locale
+• L'application parle aussi espagnol
+• Nous avons corrigé Roch Hodech dans le rite Sfard, et les heures de Havdala et des bougies dans le calendrier
+
+Une erreur, une idée ? Écrivez-nous depuis les réglages.
 ```
 
 ---
@@ -355,82 +333,76 @@ Apple has two Spanish localizations, Spain (`es-ES`) and Mexico (`es-MX`); the s
 
 **Name (≤30):**
 ```
-Sidur Am Israel
+Siddur Am Israel
 ```
 
 **Subtitle (≤30):**
 ```
-Sidur ortodoxo sin conexión
+Sidur y Tehilim sin anuncios
 ```
 
 **Promotional Text (≤170):**
 ```
-Nuevo: nusaj Jabad, yahrzeit con recordatorio, colores y letras a elegir, e interfaz en español. Sidur de días de semana en cuatro nusajim, sin internet ni publicidad.
+Nuevo: nusaj Jabad, recordatorio de yahrzeit, y colores y letras a su gusto. Su sidur de siempre, también sin internet y nunca con publicidad.
 ```
 
 **Description (≤4000):**
 ```
-Sidur Am Israel es un sidur ortodoxo para los días de semana que funciona sin internet y se adapta al momento: el rezo, el nusaj y los agregados según la fecha, la hora y el lugar.
+Abra, y rece.
 
-Los textos de los rezos están en hebreo. La interfaz está traducida al español.
+Sidur Am Israel sabe qué día es y qué hora es, y le abre el rezo que corresponde en su nusaj. Yaalé Veyavó, Al HaNisim, Anenu y Sefirat HaÓmer ya están en su lugar, en su día.
 
-REZOS
-• Cuatro nusajim: Ashkenaz, Sfard, Edot HaMizraj y Jabad
-• Shajarit, Minjá y Arvit. La aplicación se abre en el rezo de la hora
-• Rosh Jódesh, Jol HaMoed, Janucá, Purim, los ayunos, Sefirat HaÓmer y las Hoshanot aparecen en su fecha
-• Una línea arriba indica qué tiene de especial el día, y los agregados aparecen en color dentro del texto
-• Lectura de la Torá de lunes, jueves y días de semana especiales
-• Los nombres de los enfermos que anote se agregan a la bendición de la curación. Se guardan solo en su dispositivo
-• Búsqueda de palabras en los rezos, las bendiciones y Tehilim, sin vocales
-• ¿Se detuvo a la mitad? Continúe desde el mismo lugar
-• Desplazamiento automático a su ritmo y pantalla siempre encendida
+Sin publicidad, sin registro y sin internet. Un sidur ortodoxo para los días de semana, en Ashkenaz, Sfard, Edot HaMizraj y Jabad.
 
-BENDICIONES
-• Birkat HaMazón, Meein Shalosh y Boré Nefashot
-• Shemá antes de dormir, Tikún Jatzot y Kidush Levaná
-• Para Shabat: separación de la jalá, encendido de velas, Shalom Alejem, Eshet Jáil, bendición de los hijos, Kidush y Havdalá
-• Para Yom Tov: Eruv Tavshilín, Kidush de las festividades y de Rosh Hashaná, y Leshev BaSucá
-• Tefilat HaDérej, relámpagos y truenos, Birkat HaGomel y Sheva Berajot
+Los rezos están en hebreo, con vocales. Los menús están en español.
 
-TEHILIM
-• Todo el libro, por día del mes, día de la semana o capítulo
-• Tikún HaKlalí, y las plegarias antes y después
-• Tehilim por nombre, por la curación o en memoria
-• Marque los capítulos leídos hasta terminar el libro
+REZAR CON CALMA
+Un texto claro, con el tamaño, la letra y los colores que le resulten cómodos. Puede avanzar solo, a su ritmo, y la pantalla no se apaga. ¿Tuvo que parar? Siga justo donde se quedó.
+Y si el día tiene algo especial, una línea al comienzo del rezo se lo dice.
 
-HORARIOS Y HERRAMIENTAS
-• Los horarios del día y un calendario hebreo con las horas de Shabat y Yom Tov según su costumbre
-• Yahrzeit: la fecha hebrea de cada año, un recordatorio la tarde anterior y Tehilim por nombre
-• Recordatorios de Shemá, Minjá, velas, Sefirat HaÓmer y Kidush Levaná, que nunca se envían en Shabat ni en Yom Tov
-• Widgets: el próximo horario, Shabat y festividades, y hoy en el calendario. El próximo horario también en la pantalla bloqueada
-• Una brújula hacia el Monte del Templo desde cualquier lugar del mundo
+TODAS LAS BENDICIONES EN UN SOLO LUGAR
+Birkat HaMazón, Meein Shalosh y Boré Nefashot. Shemá antes de dormir, Tefilat HaDérej, Kidush Levaná, HaGomel y Sheva Berajot.
+Para Shabat y las fiestas en casa: separación de la jalá, encendido de velas, Shalom Alejem, Eshet Jáil, bendición de los hijos, Kidush y Havdalá.
 
-CÓMODO PARA LEER
-• Texto claro con vocales, siete tipos de letra y el tamaño que elija
-• Doce combinaciones de colores, modo claro u oscuro
-• Interfaz en hebreo, inglés, ruso, francés y español
+TEHILIM PARA CADA MOMENTO
+Por día del mes, por día de la semana o por capítulo. Tikún HaKlalí, y Tehilim por nombre, por una curación o en memoria de un ser querido. Marque lo que leyó hasta completar todo el libro.
 
-Sin publicidad, sin cuenta, sin seguimiento y sin recopilación de datos.
+QUE NO SE LE PASE LA HORA
+Los horarios del día según su lugar, y un calendario hebreo con la entrada y la salida de Shabat. Recordatorios de Shemá, Minjá, velas, Sefirat HaÓmer y Kidush Levaná, solo si usted los activa, y nunca en Shabat ni en las fiestas.
+El próximo horario también le espera en la pantalla de inicio y en la pantalla bloqueada.
 
-Tenga en cuenta: los rezos de Shabat y Yom Tov no están incluidos.
+RECORDAR A QUIENES QUEREMOS
+Anote un yahrzeit una sola vez. La aplicación encuentra la fecha hebrea cada año, le recuerda la tarde anterior que encienda una vela, y abre Tehilim por nombre.
+También puede anotar nombres de enfermos, y se incorporan a la bendición de la curación.
+
+Y ADEMÁS
+• Búsqueda de palabras en los rezos, las bendiciones y Tehilim, sin necesidad de vocales
+• Una brújula hacia el Monte del Templo, desde cualquier lugar del mundo
+• Menús en hebreo, inglés, ruso, francés y español
+
+SU PRIVACIDAD
+Sin cuenta, sin seguimiento y sin recopilación de datos. Los nombres que anote quedan en su dispositivo.
 
 Que sus plegarias sean recibidas.
 ```
 
 **Keywords (≤100, comma-separated):**
 ```
-tefila,tehilim,salmos,kidush,havdala,judio,rezo,shajarit,minja,arvit,jabad,shabat,yahrzeit,omer
+sidur,rezo,horarios,berajot,salmos,shajarit,minja,arvit,kidush,havdala,jabad,nusaj,judio,shabat
 ```
 
 **What's New:**
 ```
-• Nusaj Jabad: los rezos de días de semana, las bendiciones, el Kidush y las Hoshanot
-• Yahrzeit: anote la fecha, y la aplicación la encuentra cada año, se la recuerda la tarde anterior y abre Tehilim por nombre
-• Doce combinaciones de colores
-• Seis letras nuevas para el rezo, entre ellas Frank Ruhl, David y la escritura Rashi
-• Interfaz en español
-• Los horarios siguen el reloj de la ciudad elegida, aunque el teléfono esté en otra zona horaria
-• Correcciones: Rosh Jódesh en el nusaj Sfard, y las horas de Havdalá y de las velas en el calendario
+Llegó el nusaj Jabad, y no vino solo:
+
+• Nusaj Jabad para los días de semana, con las bendiciones, el Kidush y las Hoshanot
+• Yahrzeit: anote la fecha una vez, y reciba un recordatorio cada año, la tarde anterior
+• 12 combinaciones de colores y 6 letras nuevas, entre ellas Frank Ruhl, David y la escritura Rashi
+• ¿Eligió una ciudad en otro país? Los horarios siguen el reloj de esa ciudad
+• La aplicación ahora también habla español
+• Corregimos Rosh Jódesh en el nusaj Sfard, y las horas de Havdalá y de las velas en el calendario
+
+¿Encontró un error o tiene una idea? Escríbanos desde los ajustes.
 ```
 
 ---
