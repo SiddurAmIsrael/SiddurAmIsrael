@@ -1279,6 +1279,18 @@ const Map<String, Map<String, String>> _table = {
     'ru': 'Отправить замечания и предложения',
     'fr': 'Envoyer remarques et suggestions',
   },
+  'rate_app': {
+    'he': 'דירוג האפליקציה',
+    'en': 'Rate the app',
+    'ru': 'Оценить приложение',
+    'fr': 'Noter l\'application',
+  },
+  'rate_app_note': {
+    'he': 'נפתח ב־App Store',
+    'en': 'Opens the App Store',
+    'ru': 'Откроется App Store',
+    'fr': 'Ouvre l\'App Store',
+  },
   'contact_subject': {
     'he': 'הערה על סידור עם ישראל · גרסה {version} · נוסח {nusach}',
     'en': 'Siddur Am Israel: a comment · version {version} · {nusach}',

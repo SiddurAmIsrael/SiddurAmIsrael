@@ -47,15 +47,53 @@ class _AppShellState extends ConsumerState<AppShell> {
     onResume: () {
       _keepScreenOn(ref.read(keepScreenOnProvider));
       _refreshDate();
+      ref.read(ratingRequestsProvider).used();
+      _inTab.reset();
     },
-    onHide: _hideReader,
+    onHide: () {
+      _hideReader();
+      _leaveTab();
+    },
   );
+
+  // ── Request for a rating ──
+
+  /// Less than this in a tab is passing through, not reading.
+  static const _reading = Duration(minutes: 1);
+
+  /// How long the calendar rests untouched before a rating is asked for.
+  static const _quiet = Duration(seconds: 6);
+
+  final _inTab = Stopwatch()..start();
+  Timer? _quietTimer;
+
+  void _leaveTab() {
+    _quietTimer?.cancel();
+    _quietTimer = null;
+    final isReader = _currentIndex <= _tehillimIdx;
+    if (isReader && _inTab.elapsed >= _reading) {
+      ref.read(ratingRequestsProvider).read();
+    }
+    _inTab.reset();
+  }
+
+  /// Asks once the user lingers in the calendar without doing anything.
+  void _waitForQuiet() {
+    _quietTimer?.cancel();
+    _quietTimer = Timer(_quiet, () {
+      _quietTimer = null;
+      if (!mounted || ModalRoute.of(context)?.isCurrent == false) return;
+      final requests = ref.read(ratingRequestsProvider);
+      if (requests.mayAsk) requests.ask();
+    });
+  }
 
   @override
   void initState() {
     super.initState();
     _lifecycle; // starts listening
     _keepScreenOn(ref.read(keepScreenOnProvider));
+    ref.read(ratingRequestsProvider).used();
     _schedule(ref.read(noticesProvider));
     _updateWidget(ref.read(widgetContentProvider));
     _widgetTaps = ref.read(zmanimWidgetProvider).taps.listen(
@@ -67,6 +105,7 @@ class _AppShellState extends ConsumerState<AppShell> {
   @override
   void dispose() {
     _lifecycle.dispose();
+    _quietTimer?.cancel();
     _widgetTaps.cancel();
     super.dispose();
   }
@@ -123,6 +162,7 @@ class _AppShellState extends ConsumerState<AppShell> {
   void _goTo(int i) {
     if (i == _currentIndex) return;
     _hideReader();
+    _leaveTab();
     setState(() {
       _previousIndex = _currentIndex;
       _currentIndex = i;
@@ -148,6 +188,10 @@ class _AppShellState extends ConsumerState<AppShell> {
       }
     }
     _goTo(i);
+    // Not when a widget opened the calendar: then a time is being looked up.
+    if (i == _calendarIdx && ref.read(ratingRequestsProvider).mayAsk) {
+      _waitForQuiet();
+    }
   }
 
   @override
@@ -170,7 +214,12 @@ class _AppShellState extends ConsumerState<AppShell> {
       child: Scaffold(
         body: SafeArea(
           bottom: false,
-          child: IndexedStack(index: _currentIndex, children: screens),
+          child: Listener(
+            onPointerDown: (_) {
+              if (_quietTimer != null) _waitForQuiet();
+            },
+            child: IndexedStack(index: _currentIndex, children: screens),
+          ),
         ),
         bottomNavigationBar: DecoratedBox(
           decoration: BoxDecoration(
