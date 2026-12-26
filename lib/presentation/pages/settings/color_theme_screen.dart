@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/layout/page_width.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/color_theme.dart';
@@ -22,7 +23,7 @@ class ColorThemeScreen extends ConsumerWidget {
       child: Scaffold(
         appBar: AppBar(title: Text(s.t('color_theme'))),
         body: GridView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          padding: pageInsets(context, padding: const EdgeInsets.fromLTRB(16, 8, 16, 24), width: widePage),
           gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
             maxCrossAxisExtent: 220,
             mainAxisSpacing: 14,

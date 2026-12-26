@@ -6,6 +6,7 @@ import 'package:siddur_am_israel_chai/domain/entities/reading_position.dart';
 import 'package:siddur_am_israel_chai/domain/entities/tehillim.dart';
 import 'package:siddur_am_israel_chai/domain/entities/tehillim_progress.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/layout/page_width.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/berachot/berachot_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/tehillim/tehillim_names_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/tehillim/tehillim_reader_screen.dart';
@@ -50,7 +51,7 @@ class TehillimScreen extends ConsumerWidget {
       body: CustomScrollView(
         slivers: [
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+            padding: pageInsets(context, padding: const EdgeInsets.fromLTRB(20, 8, 20, 0), width: widePage),
             sliver: SliverList.list(children: [
               if (bookmark != null) ...[
                 MenuTile(
@@ -70,6 +71,7 @@ class TehillimScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 7),
               ],
+              TileColumns(rowGap: 12, children: [
               _PortionCard(
                 caption: s.t('tehillim_month'),
                 title: monthDay,
@@ -77,14 +79,15 @@ class TehillimScreen extends ConsumerWidget {
                 isPrimary: true,
                 onTap: () => _open(context, monthDay, month),
               ),
-              const SizedBox(height: 12),
               _PortionCard(
                 caption: s.t('tehillim_week'),
                 title: weekday,
                 portion: week,
                 onTap: () => _open(context, weekday, week),
               ),
+              ]),
               const SizedBox(height: 7),
+              TileColumns(children: [
               MenuTile(
                 title: s.t('tehillim_names'),
                 subtitle: s.t('tehillim_names_sub'),
@@ -113,6 +116,7 @@ class TehillimScreen extends ConsumerWidget {
                   onTap: () =>
                       openPrayer(context, s.t(id), commonPrayerProvider(id)),
                 ),
+              ]),
               MenuHeading(s.t('tehillim_chapters')),
               _Round(
                 progress: progress,
@@ -123,7 +127,7 @@ class TehillimScreen extends ConsumerWidget {
             ]),
           ),
           SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: pageInsets(context, padding: const EdgeInsets.symmetric(horizontal: 20), width: widePage),
             sliver: SliverGrid.builder(
               gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                 maxCrossAxisExtent: 72,
@@ -146,7 +150,7 @@ class TehillimScreen extends ConsumerWidget {
           if (book != null)
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.all(20),
+                padding: pageInsets(context, padding: const EdgeInsets.all(20), width: widePage),
                 child: Text(
                   '${book.source} (${book.license}). ${book.changes}.',
                   textDirection: TextDirection.rtl,

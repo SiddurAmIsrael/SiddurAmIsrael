@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:siddur_am_israel_chai/domain/entities/tehillim_dedication.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/layout/page_width.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
@@ -32,7 +33,7 @@ class SickPrayerScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(s.t('sick_prayer'))),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+        padding: pageInsets(context, padding: const EdgeInsets.fromLTRB(20, 12, 20, 24)),
         children: [
           SwitchListTile(
             contentPadding: EdgeInsets.zero,

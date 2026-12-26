@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/layout/page_width.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 
@@ -29,7 +30,7 @@ class SettingsReminderBanner extends ConsumerWidget {
     return Material(
       color: context.colors.surface,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        padding: pageInsets(context, padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10)),
         child: Directionality(
           textDirection: lang.direction,
           child: Row(

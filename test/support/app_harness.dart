@@ -19,6 +19,7 @@ import 'package:siddur_am_israel_chai/presentation/providers/device_providers.da
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/prayer_font.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/menu_tile.dart';
+import 'package:siddur_am_israel_chai/presentation/widgets/side_menu.dart';
 
 /// Set DESIGN_SHOTS to a directory to save a PNG of each screen.
 final String? _shotsDir = Platform.environment['DESIGN_SHOTS'];
@@ -178,9 +179,13 @@ Future<void> pumpApp(
   await settle(tester);
 }
 
-/// The bottom menu item called [label].
-Finder tab(String label) =>
-    find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
+/// The menu item called [label], in the bottom bar or in an iPad's side menu.
+Finder tab(String label) => find.descendant(
+  of: find.byWidgetPredicate(
+    (w) => w is NavigationBar || w is SideMenu,
+  ),
+  matching: find.text(label),
+);
 
 /// Scrolls the menu on screen until [target] is built and visible.
 Future<void> scrollTo(WidgetTester tester, Finder target) async {

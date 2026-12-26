@@ -9,6 +9,7 @@ import 'package:siddur_am_israel_chai/domain/entities/calendar_day.dart';
 import 'package:siddur_am_israel_chai/domain/entities/yahrzeit.dart';
 import 'package:siddur_am_israel_chai/domain/services/city_clock.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/layout/page_width.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/day_timeline_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
@@ -77,16 +78,26 @@ class CalendarScreen extends ConsumerWidget {
     ];
 
     final info = ref.watch(calendarDayProvider(selected));
+    // The day beside its month, where there is room for both.
+    final isWide = MediaQuery.sizeOf(context).width >= 900;
 
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
         backgroundColor: context.colors.background,
         body: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          padding: pageInsets(
+            context,
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+            width: isWide ? widePage : 600,
+          ),
+          child: Flex(
+            direction: isWide ? Axis.horizontal : Axis.vertical,
+            crossAxisAlignment: isWide
+                ? CrossAxisAlignment.start
+                : CrossAxisAlignment.stretch,
             children: [
+              _part(isWide, [
               _monthNav(
                 context,
                 ref,
@@ -108,7 +119,9 @@ class CalendarScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 10),
               _legend(context),
-              const SizedBox(height: 20),
+              ]),
+              SizedBox(width: isWide ? 48 : 0, height: isWide ? 0 : 20),
+              _part(isWide, [
               SunArc(
                 sun: ref.watch(sunTimesProvider(selected)),
                 now: _sameDay(selected, now) ? now : null,
@@ -123,6 +136,7 @@ class CalendarScreen extends ConsumerWidget {
                     : city.name,
                 ref.watch(yahrzeitsOnProvider(selected)),
               ),
+              ]),
             ],
           ),
         ),
@@ -131,6 +145,14 @@ class CalendarScreen extends ConsumerWidget {
   }
 
   // ── Month navigation row ──────────────────────────────────────────────────
+  Widget _part(bool isWide, List<Widget> children) {
+    final column = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: children,
+    );
+    return isWide ? Expanded(child: column) : column;
+  }
+
   // Fixed physical layout regardless of UI direction: the ‹ button on the
   // left always goes to the previous month, the › button on the right always
   // goes to the next month (universal calendar convention; in RTL a logical
@@ -577,8 +599,8 @@ class CalendarScreen extends ConsumerWidget {
               child: Row(
                 children: [
                   Expanded(
-                    child: RichText(
-                      text: TextSpan(
+                    child: Text.rich(
+                      TextSpan(
                         style: TextStyle(
                           fontSize: 17,
                           color: context.colors.textPrimary,
@@ -679,8 +701,8 @@ class CalendarScreen extends ConsumerWidget {
               child: Row(
                 children: [
                   Expanded(
-                    child: RichText(
-                      text: TextSpan(
+                    child: Text.rich(
+                      TextSpan(
                         style: TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.w700,

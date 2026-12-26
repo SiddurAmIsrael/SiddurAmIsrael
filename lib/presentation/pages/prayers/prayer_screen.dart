@@ -8,6 +8,7 @@ import 'package:siddur_am_israel_chai/domain/entities/reading_position.dart';
 import 'package:siddur_am_israel_chai/domain/services/service_time_resolver.dart';
 import 'package:siddur_am_israel_chai/presentation/constants/prayer_sections.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/layout/page_width.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/compass/compass_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.dart';
@@ -291,16 +292,22 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> {
                             onSelected: (i) => _jumpTo(entries[i]),
                           ),
                   ),
-                  SliverToBoxAdapter(
-                    child: HalachicHeader(
-                      isMaariv: widget.service == PrayerService.maariv,
+                  SliverPadding(
+                    padding: pageInsets(context),
+                    sliver: SliverToBoxAdapter(
+                      child: HalachicHeader(
+                        isMaariv: widget.service == PrayerService.maariv,
+                      ),
                     ),
                   ),
                   if (prayerAsync.valueOrNull case final segments?)
-                    SliverToBoxAdapter(
-                      child: TodayCard(
-                        segments: segments,
-                        service: widget.service,
+                    SliverPadding(
+                      padding: pageInsets(context),
+                      sliver: SliverToBoxAdapter(
+                        child: TodayCard(
+                          segments: segments,
+                          service: widget.service,
+                        ),
                       ),
                     ),
                   prayerAsync.when(
@@ -340,11 +347,14 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> {
                       // required so Scrollable.ensureVisible can always reach
                       // any nav target accurately, regardless of distance.
                       return SliverToBoxAdapter(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            for (final item in items) item.build(context),
-                          ],
+                        child: Padding(
+                          padding: pageInsets(context),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              for (final item in items) item.build(context),
+                            ],
+                          ),
                         ),
                       );
                     },
@@ -449,7 +459,7 @@ class _ReaderToolbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      padding: pageInsets(context, padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4)),
       decoration: BoxDecoration(
         color: context.colors.background,
         border: Border(top: BorderSide(color: context.colors.border)),

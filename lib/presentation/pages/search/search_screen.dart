@@ -10,6 +10,7 @@ import 'package:siddur_am_israel_chai/domain/services/service_time_resolver.dart
 import 'package:siddur_am_israel_chai/presentation/constants/search_titles.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_locale.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/layout/page_width.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/berachot/berachot_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/prayers/prayer_menu_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/search/passage_screen.dart';
@@ -158,7 +159,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     return ListView.builder(
       key: ValueKey(_last),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+      padding: pageInsets(context, padding: const EdgeInsets.fromLTRB(20, 0, 20, 24)),
       itemCount: rows.length,
       itemBuilder: (_, i) => rows[i],
     );
@@ -323,7 +324,7 @@ class _Suggestions extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: pageInsets(context, padding: const EdgeInsets.symmetric(horizontal: 20)),
       children: [
         MenuHeading(title),
         Wrap(
@@ -353,7 +354,7 @@ class _Nothing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.symmetric(horizontal: 20),
+    padding: pageInsets(context, padding: const EdgeInsets.symmetric(horizontal: 20)),
     children: [
       MenuHeading(strings.t('search_none')),
       Text(

@@ -93,7 +93,7 @@ else
       'GENERATE_INFOPLIST_FILE'     => 'NO',
       'CODE_SIGN_ENTITLEMENTS'      => "#{WIDGET}/AppGroup.entitlements",
       'SWIFT_VERSION'               => '5.0',
-      'TARGETED_DEVICE_FAMILY'      => '1',
+      'TARGETED_DEVICE_FAMILY'      => '1,2',
       'APPLICATION_EXTENSION_API_ONLY' => 'YES',
       'SKIP_INSTALL'                => 'YES'
     )

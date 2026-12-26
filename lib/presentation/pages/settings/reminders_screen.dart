@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:siddur_am_israel_chai/domain/entities/reminder.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/layout/page_width.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/device_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_theme.dart';
@@ -33,7 +34,7 @@ class RemindersScreen extends ConsumerWidget {
       child: Scaffold(
         appBar: AppBar(title: Text(s.t('reminders'))),
         body: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+          padding: pageInsets(context, padding: const EdgeInsets.fromLTRB(20, 8, 20, 24)),
           children: [
             for (final kind in ReminderKind.values)
               SwitchListTile(

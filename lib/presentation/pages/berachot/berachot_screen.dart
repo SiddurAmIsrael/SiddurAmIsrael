@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:siddur_am_israel_chai/domain/entities/assembled_segment.dart';
 import 'package:siddur_am_israel_chai/domain/entities/prayer_search.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/layout/page_width.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/prayers/prayer_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/berachot_catalog.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/menu_tile.dart';
@@ -23,17 +24,21 @@ class BerachotScreen extends ConsumerWidget {
         actions: const [SearchButton()],
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+        padding: pageInsets(context, padding: const EdgeInsets.fromLTRB(20, 0, 20, 24), width: widePage),
         children: [
           for (final (heading, items) in berachotGroups) ...[
             MenuHeading(s.t(heading), note: s.t('${heading}_note')),
-            for (final (key, icon, content) in items)
-              MenuTile(
-                title: s.t(key),
-                subtitle: s.t('${key}_sub'),
-                icon: icon,
-                onTap: () => openPrayer(context, s.t(key), content),
-              ),
+            TileColumns(
+              children: [
+                for (final (key, icon, content) in items)
+                  MenuTile(
+                    title: s.t(key),
+                    subtitle: s.t('${key}_sub'),
+                    icon: icon,
+                    onTap: () => openPrayer(context, s.t(key), content),
+                  ),
+              ],
+            ),
           ],
         ],
       ),
