@@ -49,6 +49,7 @@ workflows:
       vars:
         BUNDLE_ID: "com.sidduramisrael.app"
         VERSION: "2.2.0"
+        LOCALES: "he"
       xcode: latest
     scripts:
       - name: Upload the screenshots

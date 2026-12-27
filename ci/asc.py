@@ -192,7 +192,8 @@ def fill(job):
 def screens():
     _, version = state()
     jobs = [(l["id"], l["attributes"]["locale"], k)
-            for l in pages(f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations") for k in SIZES]
+            for l in pages(f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations") for k in SIZES
+            if l["attributes"]["locale"] in os.environ.get("LOCALES", ",".join(FOLDER)).split(",")]
     with ThreadPoolExecutor(6) as pool:
         if not all(list(pool.map(fill, jobs))):
             raise SystemExit("some screenshots failed")
