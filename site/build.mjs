@@ -10,14 +10,15 @@ export const MAIL = 'admin@sidduramisrael.com';
 const STORE = 'https://apps.apple.com/app/id6776970833';
 const PAGES = { home: '', support: 'support/', privacy: 'privacy/' };
 
-// [title colour, second colour] of the app's twelve sets, see color_theme.dart.
+// [title colour, second colour] of the app's sets, see color_theme.dart.
 const SETS = [
-  ['#102a63', '#9db0d8'], ['#0b5a33', '#0b7a43'], ['#151515', '#ffd21a'], ['#0a3c99', '#ffdc1a'],
+  ['#102a63', '#9db0d8'], ['#000000', '#7a7a7a'], ['#0b5a33', '#0b7a43'], ['#151515', '#ffd21a'], ['#0a3c99', '#ffdc1a'],
   ['#b3131b', '#d0222b'], ['#1c1713', '#ff8a1f'], ['#46502a', '#8a8f55'], ['#6e4b12', '#d9a93a'],
   ['#5a1f6e', '#2f8fd8'], ['#08606e', '#1fa5b5'], ['#8a3f1d', '#d98b4b'], ['#6b1230', '#7c8f3a'],
 ];
 
-const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// French puts a space before ? ! : ; and inside « »; the line must not break there.
+const esc = (s) => s.replace(/ (?=[?!:;»])|(?<=«) /g, '\u00a0').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const path = (code, page) => `/${code === 'he' ? '' : `${code}/`}${PAGES[page]}`;
 
 const phone = (t, name, alt, eager) =>
@@ -41,6 +42,10 @@ const home = (t) => `
 </section>
 <section class="band tint">
 ${t.features.map(([img, h, p]) => `<div class="row">${phone(t, img, h)}<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('\n')}
+</section>
+<section class="band ipad">
+  <div><h2>${esc(t.ipadTitle)}</h2><p>${esc(t.ipadText)}</p></div>
+  <div class="tablet"><img src="/img/${t.code}-ipad.webp" width="1200" height="1600" alt="${esc(t.ipadTitle)}" loading="lazy"></div>
 </section>
 <section class="colors">
   <div class="sets" aria-hidden="true">${SETS.map(([a, b]) => `<i style="background:${a};--t:${b}"></i>`).join('')}</div>
