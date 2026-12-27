@@ -95,10 +95,6 @@ def backup():
     json.dump(out, open("store-backup.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
-PRIVACY = "https://sidduramisrael.github.io/SiddurAmIsrael/privacy-policy.html"
-SUPPORT = "https://github.com/SiddurAmIsrael/SiddurAmIsrael"
-
-
 def patch(kind, item, attributes):
     now = {k: item["attributes"].get(k) for k in attributes}
     if now == attributes:
@@ -116,15 +112,14 @@ def texts():
         t = wanted[item["attributes"]["locale"]]
         try:
             patch("appInfoLocalizations", item,
-                  {"name": t["name"], "subtitle": t["subtitle"], "privacyPolicyUrl": PRIVACY})
+                  {"name": t["name"], "subtitle": t["subtitle"]})
         except RuntimeError:
             failed.append(item["attributes"]["locale"])
     for item in pages(f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations"):
         t = wanted[item["attributes"]["locale"]]
         try:
             patch("appStoreVersionLocalizations", item,
-                  {**{k: t[k] for k in ("description", "keywords", "promotionalText", "whatsNew")},
-                   "supportUrl": SUPPORT})
+                  {k: t[k] for k in ("description", "keywords", "promotionalText", "whatsNew")})
         except RuntimeError:
             failed.append(item["attributes"]["locale"])
     print("--- read again")
@@ -140,7 +135,7 @@ def texts():
 
 
 FOLDER = {"he": "he", "en-US": "en", "ru": "ru", "fr-FR": "fr", "es-ES": "es", "es-MX": "es"}
-SIZES = {"APP_IPHONE_67": None, "APP_IPHONE_61": (1206, 2622)}
+SIZES = {"APP_IPHONE_67": None, "APP_IPHONE_61": (1206, 2622), "APP_IPAD_PRO_3GEN_129": None}
 
 
 def picture(path, size):
@@ -166,7 +161,7 @@ def fill(job):
             "relationships": {"appStoreVersionLocalization": {"data": {
                 "type": "appStoreVersionLocalizations", "id": loc_id}}}}})["data"]["id"]
     ids = []
-    for f in sorted(Path("ci/store", FOLDER[locale]).glob("*.png")):
+    for f in sorted(Path("ci/store", "ipad" if "IPAD" in kind else "", FOLDER[locale]).glob("*.png")):
         data = picture(f, SIZES[kind])
         shot = call("POST", "/v1/appScreenshots", {"data": {
             "type": "appScreenshots", "attributes": {"fileName": f.name, "fileSize": len(data)},
