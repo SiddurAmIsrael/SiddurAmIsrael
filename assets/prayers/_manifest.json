@@ -564,6 +564,7 @@
       "kaddish_titkabal_paragraph": "assets/prayers/shared_global/kaddish/nusach/ashkenaz/kaddish_titkabal_paragraph.json",
       "kedushah": "assets/prayers/shared_global/amidah/nusach/ashkenaz/kedushah.json",
       "kedushah_ledorvador": "assets/prayers/shared_global/amidah/nusach/ashkenaz/kedushah_ledorvador.json",
+      "kedushah_musaf": "assets/prayers/musaf/amidah/nusach/ashkenaz/kedushah_musaf.json",
       "atah_hu_shehiktiruv": "assets/prayers/shacharit/sof_hatfila/nusach/ashkenaz/atah_hu_shehiktiruv.json",
       "korbanot": "assets/prayers/shacharit/lifnei_hatfila/nusach/ashkenaz/korbanot.json",
       "korbanot_tamid": "assets/prayers/shacharit/lifnei_hatfila/nusach/ashkenaz/korbanot_tamid.json",

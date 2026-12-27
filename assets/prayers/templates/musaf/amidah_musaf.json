@@ -32,6 +32,21 @@
         "with_minyan",
         "chazarat_hashatz"
       ],
+      "exclude_flags": [
+        "sukkot_day_7"
+      ],
+      "allowed_nusach": [
+        "ashkenaz"
+      ],
+      "group_id": "kedushah"
+    },
+    {
+      "segment_id": "kedushah_musaf",
+      "condition_flags": [
+        "with_minyan",
+        "chazarat_hashatz",
+        "sukkot_day_7"
+      ],
       "exclude_flags": [],
       "allowed_nusach": [
         "ashkenaz"
