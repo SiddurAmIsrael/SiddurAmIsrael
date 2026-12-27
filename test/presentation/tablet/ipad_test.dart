@@ -70,6 +70,30 @@ void main() {
     }
   });
 
+  for (final size in const [_mini, _pro]) {
+    testWidgets('long words of a tile stay inside it: ${size.width}',
+        (tester) async {
+      await pumpApp(tester, now: _now, size: size, settings: {
+        'v1.settings.seen_banner': true,
+        'v1.settings.app_language': 'es',
+      });
+      await tester.tap(tab('Berajot'));
+      await settle(tester);
+      final tiles = find.byType(MenuTile);
+      expect(tiles, findsWidgets);
+      for (final tile in tiles.evaluate()) {
+        final card = find.descendant(
+            of: find.byElementPredicate((e) => e == tile),
+            matching: find.byType(InkWell));
+        final texts = find.descendant(of: card, matching: find.byType(Text));
+        for (var i = 0; i < texts.evaluate().length; i++) {
+          expect(tester.getBottomLeft(texts.at(i)).dy,
+              lessThanOrEqualTo(tester.getBottomLeft(card).dy - 10));
+        }
+      }
+    });
+  }
+
   testWidgets('a line of prayer is never wider than the reading column',
       (tester) async {
     await pumpApp(tester, now: _now, size: _pro);
