@@ -22,31 +22,60 @@ class MenuTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final text = Theme.of(context).textTheme;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Material(
         color: colors.surface,
         borderRadius: BorderRadius.circular(14),
         clipBehavior: Clip.antiAlias,
-        child: ListTile(
-          contentPadding: const EdgeInsetsDirectional.fromSTEB(18, 6, 12, 6),
-          leading: Icon(icon, size: 28, color: colors.primary),
-          title: Text(
-            title,
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w800,
-              color: colors.textPrimary,
+        // Not a ListTile: that one measures its text as if the icon took no
+        // room, so in a row of equal tiles a long subtitle was cut.
+        child: Semantics(
+          button: true,
+          child: InkWell(
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: subtitle == null ? 68 : 80),
+              child: Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(18, 12, 12, 12),
+                child: Row(
+                  children: [
+                    Icon(icon, size: 28, color: colors.primary),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            title,
+                            style: text.bodyLarge!.copyWith(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800,
+                              color: colors.textPrimary,
+                            ),
+                          ),
+                          if (subtitle != null)
+                            Text(
+                              subtitle!,
+                              style: text.bodyMedium!.copyWith(
+                                fontSize: 16,
+                                color: colors.textSecondary,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    if (trailing != null) ...[
+                      const SizedBox(width: 16),
+                      trailing!,
+                    ],
+                  ],
+                ),
+              ),
             ),
           ),
-          subtitle: subtitle == null
-              ? null
-              : Text(
-                  subtitle!,
-                  style: TextStyle(fontSize: 16, color: colors.textSecondary),
-                ),
-          trailing: trailing,
-          onTap: onTap,
         ),
       ),
     );

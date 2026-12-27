@@ -202,6 +202,9 @@ class _Round extends StatelessWidget {
                       .t('tehillim_progress')
                       .replaceFirst('{read}', '${progress.read.length}')
                       .replaceFirst('{all}', '${TehillimBook.chapterCount}'),
+                  // The page is right to left; "9 of 150" is not.
+                  textDirection: strings.language.direction,
+                  textAlign: TextAlign.right,
                   style: style,
                 ),
               ),
