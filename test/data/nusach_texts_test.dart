@@ -459,4 +459,71 @@ void main() {
       }
     });
   });
+
+  group('Musaf of Hoshana Rabbah has the Kedushah of Yom Tov', () {
+    const words = {
+      'ashkenaz': [
+        'נעריצך ונקדישך כסוד שיח',
+        'קדוש קדוש קדוש',
+        'איה מקום כבודו לעמתם ברוך יאמרו',
+        'ברוך כבוד יהוה ממקומו',
+        'הוא יפן ברחמים ויחן עם המיחדים',
+        'שמע ישראל',
+        'והוא ישמיענו ברחמיו שנית לעיני כל חי להיות לכם לאלהים',
+        'אדיר אדירנו',
+        'ובדברי קדשך',
+        'ימלך יהוה לעולם',
+        'לדור ודור נגיד גדלך',
+      ],
+      'sfard': [
+        'כתר יתנו לך',
+        'קדוש קדוש קדוש',
+        'איה מקום כבודו להעריצו לעמתם משבחים ואומרים',
+        'ברוך כבוד יהוה ממקומו',
+        'הוא יפן ברחמיו לעמו ויחן עם המיחדים',
+        'שמע ישראל',
+        'הוא יושיענו ויגאלנו שנית וישמיענו ברחמיו',
+        'הן גאלתי אתכם אחרית כראשית',
+        'ובדברי קדשך',
+        'ימלך יהוה לעולם',
+        'לדור ודור נגיד גדלך',
+      ],
+    };
+    Future<String> musaf(String nusach, int day) => prayer(
+          'amidah_musaf',
+          nusach,
+          [
+            'chazarat_hashatz',
+            'chol_hamoed',
+            'chol_hamoed_sukkot',
+            'sukkot_day_$day',
+          ],
+        );
+
+    for (final MapEntry(key: nusach, value: parts) in words.entries) {
+      test(nusach, () async {
+        final rabbah = await musaf(nusach, 7);
+        var at = -1;
+        for (final part in parts) {
+          expect(rabbah.indexOf(part), greaterThan(at), reason: part);
+          at = rabbah.indexOf(part);
+        }
+        for (final once in ['קדוש קדוש קדוש', 'לעמתם', 'ימלך יהוה לעולם']) {
+          expect(once.allMatches(rabbah), hasLength(1), reason: once);
+        }
+
+        final cholHamoed = await musaf(nusach, 6);
+        expect(cholHamoed, isNot(contains('שמע ישראל')));
+        expect(cholHamoed, isNot(contains('נעריצך')));
+        expect('לעמתם'.allMatches(cholHamoed), hasLength(1));
+      });
+    }
+
+    test('edot_mizrach says that of Chol HaMoed', () async {
+      expect(
+        await musaf('edot_mizrach', 7),
+        isNot(contains('שמע ישראל')),
+      );
+    });
+  });
 }
