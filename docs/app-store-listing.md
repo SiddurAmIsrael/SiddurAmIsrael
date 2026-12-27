@@ -17,7 +17,7 @@ description**, and leaves out the line about iPhone and iPad; its graphics are i
 
 **כותרת משנה (Subtitle, ≤30):**
 ```
-סידור ותהילים, בלי פרסומות
+סידור ותהילים בלי פרסומות
 ```
 
 **טקסט קידום (Promotional Text, ≤170):**

@@ -142,7 +142,7 @@ void main() {
   }
 
   const tagline = {
-    AppLanguage.hebrew: 'סידור ותהילים,\nבלי פרסומות',
+    AppLanguage.hebrew: 'סידור ותהילים\nבלי פרסומות',
     AppLanguage.english: 'Siddur and Tehillim,\nno ads',
     AppLanguage.russian: 'Сидур и Теилим\nбез рекламы',
     AppLanguage.french: 'Siddour et Tehilim,\nsans pub',

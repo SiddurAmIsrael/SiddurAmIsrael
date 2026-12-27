@@ -50,7 +50,12 @@ p{max-width:62ch;text-wrap:pretty}
 .row .phone{width:min(100%,330px);justify-self:center;box-shadow:0 24px 50px #0b1f4d38}
 .row:nth-child(even) .phone{order:2}
 
-.sets{display:grid;grid-template-columns:repeat(12,1fr);height:clamp(120px,17vw,230px)}
+.ipad{display:grid;grid-template-columns:2fr 3fr;gap:clamp(28px,6vw,96px);align-items:center;padding-bottom:0}
+.ipad p{margin-top:18px;color:var(--soft);font-size:20px}
+.tablet{align-self:end;border:14px solid #08163a;border-bottom:0;border-radius:44px 44px 0 0;background:#08163a;overflow:hidden;aspect-ratio:1/1.05;box-shadow:0 24px 50px #0b1f4d38}
+.tablet img{width:100%;border-radius:30px 30px 0 0}
+
+.sets{display:grid;grid-template-columns:repeat(13,1fr);height:clamp(120px,17vw,230px)}
 .sets i{display:block;position:relative}
 .sets i::after{content:"";position:absolute;inset:auto 0 0;height:26%;background:var(--t)}
 .colors p{margin-top:14px;color:var(--soft);font-size:20px}
@@ -86,6 +91,9 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
   .nus{grid-template-columns:repeat(2,auto);justify-content:start;column-gap:36px}
   .row{grid-template-columns:1fr}
   .row .phone{order:2;width:min(82%,300px)}
-  .sets{grid-template-columns:repeat(6,1fr);height:200px}
+  .ipad{grid-template-columns:1fr}
+  .tablet{border-width:9px;border-radius:32px 32px 0 0}
+  .tablet img{border-radius:23px 23px 0 0}
+  .sets{height:110px}
   .top .brand{width:100%}
 }
