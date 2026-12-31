@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:siddur_am_israel_chai/presentation/pages/tehillim/tehillim_reader_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/prayer_font.dart';
 import 'package:siddur_am_israel_chai/presentation/widgets/rich_prayer_text.dart';
 
@@ -71,6 +72,38 @@ void main() {
         );
         await settle(tester);
         await shot(tester, 'divine_names_${design}_${font.name}');
+      });
+    }
+  }
+
+  for (final design in ['regular', 'siddur']) {
+    for (final areShown in [true, false]) {
+      testWidgets('Tehillim, $design, the Names shown: $areShown', (
+        tester,
+      ) async {
+        await pumpApp(
+          tester,
+          now: thursday,
+          settings: {
+            'v1.settings.show_divine_names': areShown,
+            'v1.settings.page_design': design,
+          },
+        );
+        await tester.tap(tab('תהילים'));
+        await settle(tester);
+        await tester.tap(find.text('היום בחודש'));
+        await settle(tester);
+        await shot(tester, 'tehillim_names_${design}_$areShown');
+        final psalms = find.byType(TehillimReaderScreen);
+        final names = RegExp('יהוה|אלהי|(?<![א-ת])אדני');
+        final all = [
+          for (final t in tester.widgetList<RichText>(
+            find.descendant(of: psalms, matching: find.byType(RichText)),
+          ))
+            t.text.toPlainText(),
+        ].join(' ').replaceAll(marks, '');
+        expect(names.hasMatch(all), areShown);
+        expect(all.contains('ה׳') && all.contains('אלקים'), !areShown);
       });
     }
   }

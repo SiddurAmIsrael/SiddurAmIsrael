@@ -385,10 +385,11 @@ class _Passage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final factor = ref.watch(fontSizeFactorProvider);
     final font = ref.watch(prayerFontInUseProvider);
+    final names = ref.watch(divineNamesProvider);
     final isSiddur = ref.watch(pageDesignProvider) == PageDesign.siddur;
     final verses = [
       for (final (number, text) in book.versesOf(passage))
-        (number, font.write(text)),
+        (number, font.write(names.write(text))),
     ];
 
     return Column(
