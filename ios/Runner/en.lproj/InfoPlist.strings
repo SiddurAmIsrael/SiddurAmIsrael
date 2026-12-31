@@ -1,3 +1,5 @@
-/* Home-screen app name — English (and default for non-Hebrew devices) */
+/* Home-screen app name and permission text: English (and default for devices in other languages) */
 "CFBundleDisplayName" = "Siddur Am Israel";
 "CFBundleName" = "Siddur Am Israel";
+"NSLocationWhenInUseUsageDescription" = "Your location is used to calculate the times of the day (sunrise, sunset, candle lighting) on your device only. It is not saved or shared.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Your location is used to calculate the times of the day (sunrise, sunset, candle lighting) on your device only. It is not saved or shared.";

@@ -1,0 +1,5 @@
+/* Home-screen app name and permission text: French */
+"CFBundleDisplayName" = "Siddur Am Israel";
+"CFBundleName" = "Siddur Am Israel";
+"NSLocationWhenInUseUsageDescription" = "Votre position sert à calculer les heures du jour (lever et coucher du soleil, allumage des bougies) sur votre appareil uniquement. Elle n’est ni enregistrée ni partagée.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Votre position sert à calculer les heures du jour (lever et coucher du soleil, allumage des bougies) sur votre appareil uniquement. Elle n’est ni enregistrée ni partagée.";

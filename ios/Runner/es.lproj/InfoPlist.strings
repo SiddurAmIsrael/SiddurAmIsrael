@@ -1,0 +1,5 @@
+/* Home-screen app name and permission text: Spanish */
+"CFBundleDisplayName" = "Siddur Am Israel";
+"CFBundleName" = "Siddur Am Israel";
+"NSLocationWhenInUseUsageDescription" = "Su ubicación se usa para calcular los horarios del día (salida y puesta del sol, encendido de velas) solo en su dispositivo. No se guarda ni se comparte.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Su ubicación se usa para calcular los horarios del día (salida y puesta del sol, encendido de velas) solo en su dispositivo. No se guarda ni se comparte.";

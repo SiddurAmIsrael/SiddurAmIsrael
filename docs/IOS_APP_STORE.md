@@ -148,7 +148,7 @@ kept for a new account. With `ENABLE_IOS_WIDGET: "false"` the builds leave the w
 - **Build minutes** → the `Static analysis & tests` step is the slowest; remove it from
   `codemagic.yaml` once you trust the pipeline, to conserve free-tier minutes.
 - The `ios/` project is **committed** in the repo. Bundle id, app name, the localized
-  home-screen name (`en.lproj` / `he.lproj`), and the privacy manifest are configured in
+  home-screen name (one `.lproj` folder per language), and the privacy manifest are configured in
   `ios/` + wired in by `ci/configure_ios.rb` at build time.
 - **App name**: home-screen label is localized — `Siddur Am Israel` (English / default)
   and `סידור עם ישראל` (Hebrew devices). Set both names again per-language in the App
