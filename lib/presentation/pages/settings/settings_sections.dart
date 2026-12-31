@@ -188,6 +188,13 @@ class TextSettingsPage extends ConsumerWidget {
               value: ref.watch(showSegmentLabelsProvider),
               onChanged: ref.read(showSegmentLabelsProvider.notifier).set,
             ),
+            SettingsSwitch(
+              icon: Icons.visibility_outlined,
+              title: s.t('show_divine_names'),
+              note: s.t('show_divine_names_sub'),
+              value: ref.watch(showDivineNamesProvider),
+              onChanged: ref.read(showDivineNamesProvider.notifier).set,
+            ),
           ],
         ),
         SettingsCard(

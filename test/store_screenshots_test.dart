@@ -364,6 +364,8 @@ void main() {
       SharedPreferences.setMockInitialValues({
         'v1.settings.app_language': language,
         'v1.settings.seen_banner': true,
+        // Out of respect, no holy Name in a picture that serves as an advert.
+        'v1.settings.show_divine_names': false,
         ...shot.settings,
       });
       final prefs = await SharedPreferences.getInstance();

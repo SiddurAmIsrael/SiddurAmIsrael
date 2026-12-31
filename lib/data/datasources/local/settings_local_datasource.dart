@@ -15,6 +15,7 @@ class SettingsLocalDatasource {
   static const _kFontSize = 'v1.settings.font_size_factor';
   static const _kSeenBanner = 'v1.settings.seen_banner';
   static const _kShowLabels = 'v1.settings.show_labels';
+  static const _kShowDivineNames = 'v1.settings.show_divine_names';
   static const _kExpandedSegments = 'v1.settings.expanded_segments';
   static const _kWearsTallitGadol = 'v1.settings.wears_tallit_gadol';
 
@@ -41,6 +42,10 @@ class SettingsLocalDatasource {
 
   bool? readShowLabels() => _prefs.getBool(_kShowLabels);
   Future<void> writeShowLabels(bool v) => _prefs.setBool(_kShowLabels, v);
+
+  bool? readShowDivineNames() => _prefs.getBool(_kShowDivineNames);
+  Future<void> writeShowDivineNames(bool v) =>
+      _prefs.setBool(_kShowDivineNames, v);
 
   /// Returns the set of optional segment IDs the user has chosen to keep open.
   Set<String> readExpandedSegments() {

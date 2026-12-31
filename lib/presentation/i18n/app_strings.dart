@@ -475,6 +475,20 @@ const Map<String, Map<String, String>> _table = {
     'fr': 'Afficher les titres de sections',
     'es': 'Mostrar títulos de las secciones',
   },
+  'show_divine_names': {
+    'he': 'הצגת השם המפורש',
+    'en': 'Show the holy Names',
+    'ru': 'Показывать Имена Всевышнего',
+    'fr': 'Afficher les Noms divins',
+    'es': 'Mostrar los Nombres sagrados',
+  },
+  'show_divine_names_sub': {
+    'he': 'כשכבוי, נכתב בתפילות ה׳ ואלקינו',
+    'en': 'When off, the prayers show ה׳ and אלקינו',
+    'ru': 'Если выключено, в молитвах пишется ה׳ и אלקינו',
+    'fr': 'Si désactivé, les prières affichent ה׳ et אלקינו',
+    'es': 'Si está desactivado, los rezos muestran ה׳ y אלקינו',
+  },
   'section_font': {
     'he': 'גודל גופן',
     'en': 'Font size',

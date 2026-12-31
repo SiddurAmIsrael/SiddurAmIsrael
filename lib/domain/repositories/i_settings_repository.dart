@@ -31,6 +31,10 @@ abstract class ISettingsRepository {
   bool getShowSegmentLabels();
   Future<void> setShowSegmentLabels(bool value);
 
+  /// Whether the holy Names are written in full in the texts.
+  bool getShowDivineNames();
+  Future<void> setShowDivineNames(bool value);
+
   Set<String> getExpandedSegments();
   Future<void> setExpandedSegments(Set<String> ids);
 

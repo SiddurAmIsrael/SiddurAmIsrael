@@ -447,7 +447,9 @@ class PrayerTextWidget extends ConsumerWidget {
     final font = ref.watch(prayerFontInUseProvider)
         .forText(segment.resolvedText);
     final isSiddur = ref.watch(pageDesignProvider) == PageDesign.siddur;
-    final written = font.write(segment.resolvedText);
+    final written = font.write(
+      ref.watch(divineNamesProvider).write(segment.resolvedText),
+    );
     final bodyText = isSiddur
         ? SiddurTypesetting.set(
             written,
@@ -588,7 +590,9 @@ class _OptionalSegmentTileState extends ConsumerState<_OptionalSegmentTile> {
   /// of the segment's resolved text as a preview.
   String get _headerText {
     if (widget.label.isNotEmpty) return widget.label;
-    final raw = widget.segment.resolvedText
+    final raw = ref
+        .watch(divineNamesProvider)
+        .write(widget.segment.resolvedText)
         .replaceAll(RegExp(r'<[^>]+>'), '') // strip tags
         .trim();
     final words = raw.split(RegExp(r'\s+')).where((w) => w.isNotEmpty);
