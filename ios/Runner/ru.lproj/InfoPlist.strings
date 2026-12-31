@@ -1,0 +1,5 @@
+/* Home-screen app name and permission text: Russian */
+"CFBundleDisplayName" = "Siddur Am Israel";
+"CFBundleName" = "Siddur Am Israel";
+"NSLocationWhenInUseUsageDescription" = "Местоположение используется для расчёта времён дня (восход, закат, зажигание свечей) только на вашем устройстве. Оно не сохраняется и не передаётся.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Местоположение используется для расчёта времён дня (восход, закат, зажигание свечей) только на вашем устройстве. Оно не сохраняется и не передаётся.";

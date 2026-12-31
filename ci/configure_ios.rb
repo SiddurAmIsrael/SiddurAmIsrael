@@ -7,7 +7,9 @@
 #
 # Registers:
 #   1. ios/Runner/PrivacyInfo.xcprivacy        — zero data collection / required-reason APIs
-#   2. ios/Runner/{en,he}.lproj/InfoPlist.strings — localized home-screen app name
+#   2. ios/Runner/<lang>.lproj/InfoPlist.strings — localized home-screen app name.
+#      The App Store lists the app's languages by these folders, so every language
+#      of the interface needs one (CFBundleLocalizations alone is not enough).
 #   3. ios/ZmanimWidget — the home-screen widget, only when ENABLE_IOS_WIDGET=true.
 #      It needs an App Group and a second bundle id in the Apple Developer portal
 #      (see docs/IOS_APP_STORE.md); without them signing would fail.
@@ -37,8 +39,9 @@ else
   puts 'Registered PrivacyInfo.xcprivacy.'
 end
 
-# 2) Localized app name (InfoPlist.strings: en + he) ---------------------------
-project.root_object.known_regions = (project.root_object.known_regions + %w[en he Base]).uniq
+# 2) Localized app name (InfoPlist.strings) -------------------------------------
+LANGUAGES = %w[en he ru fr es].freeze
+project.root_object.known_regions = (project.root_object.known_regions + LANGUAGES + %w[Base]).uniq
 
 if group.children.any? { |c| c.display_name == 'InfoPlist.strings' }
   puts 'InfoPlist.strings variant group already present.'
@@ -48,17 +51,17 @@ else
   variant.source_tree = '<group>'
   group << variant
 
-  { 'en' => 'en.lproj/InfoPlist.strings', 'he' => 'he.lproj/InfoPlist.strings' }.each do |lang, path|
+  LANGUAGES.each do |lang|
     ref = project.new(Xcodeproj::Project::Object::PBXFileReference)
     ref.name = lang
-    ref.path = path
+    ref.path = "#{lang}.lproj/InfoPlist.strings"
     ref.source_tree = '<group>'
     ref.last_known_file_type = 'text.plist.strings'
     variant << ref
   end
 
   resources.add_file_reference(variant) unless already_in_resources?(resources, 'InfoPlist.strings')
-  puts 'Registered localized InfoPlist.strings (en, he).'
+  puts "Registered localized InfoPlist.strings (#{LANGUAGES.join(', ')})."
 end
 
 # 3) Home-screen widget --------------------------------------------------------
