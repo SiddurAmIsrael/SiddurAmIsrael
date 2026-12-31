@@ -70,6 +70,10 @@ def state():
     versions = pages(f"/v1/apps/{app}/appStoreVersions?filter[platform]=IOS")
     for v in versions:
         print("version", v["attributes"]["versionString"], v["attributes"].get("appVersionState"))
+        if v["attributes"]["versionString"] == os.environ["VERSION"]:
+            b = call("GET", f"/v1/appStoreVersions/{v['id']}/build").get("data")
+            print("version build", b and b["attributes"]["version"], b and b["attributes"]["processingState"],
+                  v["attributes"].get("releaseType"))
     info = next(i for i in infos
                 if (i["attributes"].get("state") or i["attributes"].get("appStoreState")) in ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED"))
     version = next(v for v in versions if v["attributes"]["versionString"] == os.environ["VERSION"])
