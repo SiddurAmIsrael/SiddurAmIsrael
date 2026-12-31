@@ -10,7 +10,7 @@ workflows:
     environment:
       vars:
         BUNDLE_ID: "com.sidduramisrael.app"
-        VERSION: "2.2.0"
+        VERSION: "2.3.0"
       xcode: latest
     scripts:
       - name: Read what is in App Store Connect
@@ -30,7 +30,7 @@ workflows:
     environment:
       vars:
         BUNDLE_ID: "com.sidduramisrael.app"
-        VERSION: "2.2.0"
+        VERSION: "2.3.0"
       xcode: latest
     scripts:
       - name: Upload the texts
@@ -48,8 +48,7 @@ workflows:
     environment:
       vars:
         BUNDLE_ID: "com.sidduramisrael.app"
-        VERSION: "2.2.0"
-        LOCALES: "he"
+        VERSION: "2.3.0"
       xcode: latest
     scripts:
       - name: Upload the screenshots
@@ -67,7 +66,7 @@ workflows:
     environment:
       vars:
         BUNDLE_ID: "com.sidduramisrael.app"
-        VERSION: "2.2.0"
+        VERSION: "2.3.0"
       xcode: latest
     scripts:
       - name: Update the links
