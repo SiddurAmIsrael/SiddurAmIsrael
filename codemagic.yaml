@@ -37,6 +37,7 @@ workflows:
         script: |
           set -e
           python3 -m venv /tmp/v && /tmp/v/bin/pip -q install pyjwt cryptography requests
+          /tmp/v/bin/python ci/asc.py withdraw
           /tmp/v/bin/python ci/asc.py texts
 
   store-screens:

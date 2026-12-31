@@ -71,9 +71,35 @@ def state():
     for v in versions:
         print("version", v["attributes"]["versionString"], v["attributes"].get("appVersionState"))
     info = next(i for i in infos
-                if (i["attributes"].get("state") or i["attributes"].get("appStoreState")) == "PREPARE_FOR_SUBMISSION")
+                if (i["attributes"].get("state") or i["attributes"].get("appStoreState")) in ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED"))
     version = next(v for v in versions if v["attributes"]["versionString"] == os.environ["VERSION"])
     return info["id"], version
+
+
+def withdraw():
+    """Takes VERSION back from the queue of the review, only while it waits there."""
+    app = call("GET", f"/v1/apps?filter[bundleId]={os.environ['BUNDLE_ID']}")["data"][0]["id"]
+
+    def now():
+        return next(v for v in pages(f"/v1/apps/{app}/appStoreVersions?filter[platform]=IOS")
+                    if v["attributes"]["versionString"] == os.environ["VERSION"])
+
+    version = now()
+    print("before:", version["attributes"].get("appVersionState"))
+    if version["attributes"].get("appVersionState") != "WAITING_FOR_REVIEW":
+        return
+    found = pages(f"/v1/reviewSubmissions?filter[app]={app}&filter[platform]=IOS&filter[state]=WAITING_FOR_REVIEW")
+    assert len(found) == 1, len(found)
+    items = call("GET", f"/v1/reviewSubmissions/{found[0]['id']}/items?include=appStoreVersion")
+    assert [i["id"] for i in items.get("included", [])] == [version["id"]], items
+    call("PATCH", f"/v1/reviewSubmissions/{found[0]['id']}",
+         {"data": {"type": "reviewSubmissions", "id": found[0]["id"], "attributes": {"canceled": True}}})
+    for _ in range(30):
+        time.sleep(6)
+        state_now = now()["attributes"].get("appVersionState")
+        if state_now != "WAITING_FOR_REVIEW":
+            break
+    print("after:", state_now)
 
 
 def backup():
@@ -221,4 +247,4 @@ def links():
 
 
 if __name__ == "__main__":
-    {"backup": backup, "texts": texts, "screens": screens, "links": links}[sys.argv[1]]()
+    {"withdraw": withdraw, "backup": backup, "texts": texts, "screens": screens, "links": links}[sys.argv[1]]()
