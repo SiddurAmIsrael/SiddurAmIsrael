@@ -73,11 +73,12 @@ void main() {
         expect(wine.allMatches(three), hasLength(1));
       });
 
-      test('the wine is never lost, whatever is chosen', () async {
+      test('the wine is blessed with a zimmun only', () async {
         for (final zimmun in Zimmun.values) {
           for (final meal in MealType.values) {
             final all = await text(nusach, zimmun, meal);
-            expect(wine.allMatches(all), hasLength(1),
+            expect(wine.allMatches(all),
+                hasLength(zimmun == Zimmun.individual ? 0 : 1),
                 reason: '${zimmun.name} ${meal.name}');
             if (zimmun == Zimmun.individual) {
               expect(all, isNot(contains('שאכלנו משלו')), reason: meal.name);

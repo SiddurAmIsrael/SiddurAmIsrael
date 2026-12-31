@@ -79,18 +79,12 @@ description**, and leaves out the line about iPhone and iPad; its graphics are i
 
 **מה חדש (What's New):**
 ```
-הרבה חדש בגרסה הזו:
+חדש בגרסה הזו:
 
-• נוסח חב״ד לימות החול, עם הברכות, הקידוש, הסליחות וההושענות
-• תצוגה "כמו סידור", עם כותרות ומילות פתיחה גדולות כמו בסידור מודפס
-• אייפד: האפליקציה ממלאת את המסך, לאורך ולרוחב
-• פרקי אבות, עם הפרק של השבוע
-• תפילות לאורך השנה: נרות חנוכה, ברכת האילנות, בדיקת חמץ, ברית מילה, איכה וקינות
-• יארצייט: רושמים תאריך פעם אחת, ומקבלים תזכורת בכל שנה בערב שלפני
-• 13 ערכות צבעים ו־6 גופנים חדשים, ובהם פרנק ריהל, דוד וכתב רש״י
-• הגדרות מסודרות מחדש, וממשק גם בספרדית
-• בחרתם עיר בחו״ל? הזמנים מוצגים לפי השעון שלה
-• תיקנו את ראש חודש בנוסח ספרד, את סדר הצומות ופורים, ואת זמני ההבדלה והנרות בלוח
+• אפשר לבחור בהגדרות שבתפילות ייכתב ה׳ ואלקינו במקום השמות הקדושים. מי שלא משנה, הסידור נשאר כמו שהיה
+• קפיצה ישר לתחנון, לעטיפת טלית, לסליחות, לאבינו מלכנו, לנטילת לולב, להושענות, למגילת אסתר ולספירת העומר
+• בברכת המזון, הברכה על הכוס מופיעה רק כשיש זימון
+• בקשת הרשאת המיקום מופיעה עכשיו בשפת המכשיר
 
 מצאתם טעות או יש לכם רעיון? כתבו לנו מתוך ההגדרות.
 ```
@@ -170,18 +164,12 @@ siddur,prayer,zmanim,brachot,shacharit,mincha,maariv,psalms,kiddush,havdalah,cha
 
 **What's New:**
 ```
-There is a lot new in this version:
+New in this version:
 
-• Nusach Chabad for weekdays, with the blessings, Kiddush, Selichot and Hoshanot
-• A "Like a siddur" layout, with headings and large opening words as in a printed siddur
-• iPad: the app fills the screen, upright or on its side
-• Pirkei Avot, with the chapter of the week
-• Prayers through the year: Chanukah candles, the blessing on the trees, the search for chametz, Brit Milah, Eicha and Kinot
-• Yahrzeits: enter the date once, and get a reminder the evening before, every year
-• 13 colour sets and 6 new fonts, including Frank Ruhl, David and Rashi script
-• Settings in a clearer order, and menus in Spanish too
-• Chose a city abroad? Its times now follow its own clock
-• We corrected Rosh Chodesh in nusach Sfard, the order of the fasts and Purim, and the Havdalah and candle times in the calendar
+• In Settings you can choose to have ה׳ and אלקינו written in the prayers in place of the holy Names. If you change nothing, the siddur stays as it was
+• Jump straight to Tachanun, putting on the tallit, Selichot, Avinu Malkeinu, the lulav, Hoshanot, Megillat Esther and Sefirat HaOmer
+• In Birkat Hamazon, the blessing over the cup appears only when there is a zimmun
+• The request to use your location now appears in the language of your device
 
 Found a mistake, or have an idea? Write to us from Settings.
 ```
@@ -256,18 +244,12 @@ Siddur Am Israel
 
 **What's New:**
 ```
-В этой версии много нового:
+Новое в этой версии:
 
-• Нусах Хабад на будние дни, с благословениями, Кидушем, Слихот и Ошанот
-• Оформление «Как в сидуре»: заголовки и крупные начальные слова, как в печатном сидуре
-• iPad: приложение занимает весь экран, вертикально и горизонтально
-• Пиркей Авот с главой недели
-• Молитвы в течение года: ханукальные свечи, благословение на деревья, поиск хамеца, Брит Мила, Эйха и Кинот
-• Йорцайт: запишите дату один раз, и каждый год накануне вечером придёт напоминание
-• 13 цветовых наборов и 6 новых шрифтов, среди них Франк-Рюль, Давид и шрифт Раши
-• Настройки стали понятнее, а меню доступно и на испанском
-• Выбрали город в другой стране? Время показано по его часам
-• Исправлены Рош Ходеш в нусахе Сфард, порядок постов и Пурима, время Авдалы и свечей в календаре
+• В настройках можно выбрать, чтобы в молитвах вместо святых Имён было написано ה׳ и אלקינו. Если ничего не менять, сидур останется прежним
+• Быстрый переход к Таханун, облачению в талит, Слихот, Авину Малкейну, лулаву, Ошанот, Мегилат Эстер и Сфират а-Омер
+• В Биркат а-Мазон благословение на бокал появляется только при зимуне
+• Запрос на доступ к местоположению теперь показан на языке устройства
 
 Нашли ошибку или есть идея? Напишите нам из настроек.
 ```
@@ -342,18 +324,12 @@ siddour,sidour,tefila,prière,horaires,berakhot,psaumes,chaharit,kiddouch,havdal
 
 **What's New:**
 ```
-Beaucoup de nouveautés dans cette version :
+Nouveau dans cette version :
 
-• Le rite Habad pour les jours de semaine, avec les bénédictions, le Kiddouch, les Selihot et les Hochaanot
-• La mise en page « Comme un siddour », avec des titres et de grands mots d'ouverture, comme dans un siddour imprimé
-• iPad : l'application occupe tout l'écran, en portrait ou en paysage
-• Pirké Avot, avec le chapitre de la semaine
-• Les prières de l'année : bougies de Hanouka, bénédiction des arbres, recherche du hamets, Brit Mila, Eikha et Kinot
-• Yahrzeit : inscrivez la date une fois, et recevez un rappel chaque année, la veille au soir
-• 13 palettes de couleurs et 6 nouvelles polices, dont Frank Ruhl, David et l'écriture Rachi
-• Des réglages mieux rangés, et des menus aussi en espagnol
-• Vous avez choisi une ville à l'étranger ? Les horaires suivent son heure locale
-• Nous avons corrigé Roch Hodech dans le rite Sfard, l'ordre des jeûnes et de Pourim, et les heures de Havdala et des bougies dans le calendrier
+• Dans les réglages, vous pouvez choisir que les prières affichent ה׳ et אלקינו à la place des Noms divins. Si vous ne changez rien, le siddour reste comme avant
+• Accès direct à Tahanoun, à la mise du talit, aux Selihot, à Avinou Malkénou, au loulav, aux Hochaanot, à Meguilat Esther et à Sefirat HaOmer
+• Dans le Birkat Hamazon, la bénédiction sur la coupe n'apparaît que s'il y a un zimoun
+• La demande d'accès à la position s'affiche maintenant dans la langue de l'appareil
 
 Une erreur, une idée ? Écrivez-nous depuis les réglages.
 ```
@@ -430,18 +406,12 @@ sidur,rezo,horarios,berajot,salmos,shajarit,minja,arvit,kidush,havdala,jabad,nus
 
 **What's New:**
 ```
-Hay mucho nuevo en esta versión:
+Nuevo en esta versión:
 
-• Nusaj Jabad para los días de semana, con las bendiciones, el Kidush, las Selijot y las Hoshanot
-• El diseño «Como un sidur», con títulos y palabras iniciales grandes, como en un sidur impreso
-• iPad: la aplicación ocupa toda la pantalla, en vertical o en horizontal
-• Pirké Avot, con el capítulo de la semana
-• Rezos a lo largo del año: velas de Janucá, bendición de los árboles, búsqueda del jametz, Brit Milá, Eijá y Kinot
-• Yahrzeit: anote la fecha una vez, y reciba un recordatorio cada año, la tarde anterior
-• 13 combinaciones de colores y 6 letras nuevas, entre ellas Frank Ruhl, David y la escritura Rashi
-• Ajustes mejor ordenados, y menús también en español
-• ¿Eligió una ciudad en otro país? Los horarios siguen el reloj de esa ciudad
-• Corregimos Rosh Jódesh en el nusaj Sfard, el orden de los ayunos y de Purim, y las horas de Havdalá y de las velas en el calendario
+• En los ajustes puede elegir que en los rezos se escriba ה׳ y אלקינו en lugar de los Nombres sagrados. Si no cambia nada, el sidur queda como estaba
+• Acceso directo a Tajanún, a la colocación del talit, a Selijot, Avinu Malkeinu, el lulav, Hoshanot, Meguilat Ester y Sefirat HaOmer
+• En Birkat Hamazón, la bendición sobre la copa aparece solo cuando hay zimún
+• El pedido de acceso a la ubicación aparece ahora en el idioma del dispositivo
 
 ¿Encontró un error o tiene una idea? Escríbanos desde los ajustes.
 ```

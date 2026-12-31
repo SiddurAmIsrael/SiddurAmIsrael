@@ -85,6 +85,7 @@ void main() {
   test('Tachanun: the confession, Psalm 25 and Avinu Malkeinu', () async {
     final weekday = await ids('tachanun_chabad', ['service_shacharit']);
     expect(weekday, [
+      'tachanun_header',
       'vidui_intro',
       'ashamnu',
       'sarnu',

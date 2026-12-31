@@ -85,6 +85,13 @@ class SettingsRepositoryImpl implements ISettingsRepository {
   Future<void> setShowSegmentLabels(bool value) => _ds.writeShowLabels(value);
 
   @override
+  bool getShowDivineNames() => _ds.readShowDivineNames() ?? true;
+
+  @override
+  Future<void> setShowDivineNames(bool value) =>
+      _ds.writeShowDivineNames(value);
+
+  @override
   Set<String> getExpandedSegments() => _ds.readExpandedSegments();
 
   @override

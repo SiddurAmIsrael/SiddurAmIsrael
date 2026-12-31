@@ -260,7 +260,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     if (place == null) {
       _push(
         PassageScreen(
-          title: p.title,
+          title: ref.read(divineNamesProvider).write(p.title),
           source: source,
           note: note ?? '',
           segment: AssembledSegment(id: p.segmentId, resolvedText: p.fullText),
@@ -393,6 +393,8 @@ class _Result extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.colors;
+    final names = ref.watch(divineNamesProvider);
+    final m = mark;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Material(
@@ -412,7 +414,7 @@ class _Result extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
-                        title,
+                        names.write(title),
                         style: TextStyle(
                           fontSize: 19,
                           fontWeight: FontWeight.w800,
@@ -442,6 +444,13 @@ class _Result extends ConsumerWidget {
                         colors,
                         ref.watch(prayerFontInUseProvider)
                             .forText(text),
+                        names.write(text),
+                        m == null
+                            ? null
+                            : (
+                                start: names.offsetIn(text, m.start),
+                                end: names.offsetIn(text, m.end),
+                              ),
                       ),
                     ],
                   ),
@@ -454,8 +463,12 @@ class _Result extends ConsumerWidget {
     );
   }
 
-  Widget _snippet(AppColors colors, PrayerFont font) {
-    final m = mark;
+  static Widget _snippet(
+    AppColors colors,
+    PrayerFont font,
+    String text,
+    ({int start, int end})? m,
+  ) {
     var from = 0;
     if (m != null) {
       from = m.start;

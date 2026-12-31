@@ -40,6 +40,7 @@ import 'package:siddur_am_israel_chai/domain/services/prayer_assembler.dart';
 import 'package:siddur_am_israel_chai/domain/services/prayer_zmanim_service.dart';
 import 'package:siddur_am_israel_chai/domain/services/service_time_resolver.dart';
 import 'package:siddur_am_israel_chai/domain/services/city_clock.dart';
+import 'package:siddur_am_israel_chai/domain/services/divine_names.dart';
 import 'package:siddur_am_israel_chai/domain/services/tikkun_chatzot.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/reading_providers.dart';
@@ -293,6 +294,20 @@ final showSegmentLabelsProvider =
     read: (r) => r.getShowSegmentLabels(),
     write: (r, v) => r.setShowSegmentLabels(v),
   ),
+);
+
+final showDivineNamesProvider =
+    NotifierProvider<_PersistentNotifier<bool>, bool>(
+  () => _PersistentNotifier<bool>(
+    read: (r) => r.getShowDivineNames(),
+    write: (r, v) => r.setShowDivineNames(v),
+  ),
+);
+
+/// Writes the holy Names in the texts as the user chose. Every text of a prayer
+/// goes through it on its way to the screen.
+final divineNamesProvider = Provider<DivineNames>(
+  (ref) => DivineNames(areShown: ref.watch(showDivineNamesProvider)),
 );
 
 /// The user's candle-lighting custom in minutes before sunset; null follows the
