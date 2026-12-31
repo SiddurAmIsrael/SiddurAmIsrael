@@ -74,7 +74,7 @@ description**, and leaves out the line about iPhone and iPad; its graphics are i
 
 **מילות מפתח (Keywords, ≤100, comma-separated):**
 ```
-סידור,תפילה,זמני היום,שחרית,מנחה,ערבית,קידוש,הבדלה,ברכת המזון,אשכנז,ספרד,מזרח,חבד,עומר,יארצייט,שבת
+נוסח,תפילה,זמני היום,שחרית,מנחה,ערבית,קידוש,הבדלה,ברכת המזון,אשכנז,ספרד,מזרח,חבד,עומר,יארצייט,שבת
 ```
 
 **מה חדש (What's New):**
@@ -159,7 +159,7 @@ May your prayers be answered.
 
 **Keywords (≤100, comma-separated):**
 ```
-siddur,prayer,zmanim,brachot,shacharit,mincha,maariv,psalms,kiddush,havdalah,chabad,nusach,jewish
+yahrzeit,prayer,zmanim,brachot,shacharit,mincha,maariv,psalms,kiddush,havdalah,chabad,nusach,jewish
 ```
 
 **What's New:**
