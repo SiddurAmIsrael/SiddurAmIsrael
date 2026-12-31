@@ -255,6 +255,7 @@
     {
       "segment_id": "bhm_kos_bpg",
       "condition_flags": [
+        "zimmun_active",
         "meal_sheva_brachot"
       ],
       "exclude_flags": [
@@ -263,7 +264,9 @@
     },
     {
       "segment_id": "bhm_kos_bpg",
-      "condition_flags": [],
+      "condition_flags": [
+        "zimmun_active"
+      ],
       "exclude_flags": [
         "meal_sheva_brachot"
       ],

@@ -3,6 +3,11 @@
   "name": "תחנון",
   "segments": [
     {
+      "segment_id": "tachanun_header",
+      "condition_flags": [],
+      "exclude_flags": []
+    },
+    {
       "condition_flags": [
         "with_minyan"
       ],
