@@ -56,6 +56,39 @@ void main() {
     }
   });
 
+  test('before the Akeidah and the daily offering, in every nusach', () async {
+    const plea = 'זכרנו בזכרון טוב';
+    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad']) {
+      final text = await shacharit(nusach);
+      final opening = text.indexOf(plea);
+      expect(opening, isNonNegative, reason: nusach);
+      expect(opening, lessThan(text.indexOf('ויהי אחר הדברים האלה')));
+      final mercy = text.indexOf('שתרחם עלינו ותמח');
+      expect(mercy, isNonNegative, reason: nusach);
+      expect(mercy, lessThan(text.indexOf('צו את בני ישראל')));
+    }
+    expect(
+      await shacharit('edot_mizrach'),
+      allOf(
+        contains('$plea מלפניך ופקדנו'),
+        contains('ותמחול לנו את כל חטאתינו'),
+      ),
+    );
+  });
+
+  test('Edot HaMizrach says both prayers after the Akeidah', () async {
+    final text = await shacharit('edot_mizrach');
+    final places = [
+      'וישב אברהם בבאר שבע',
+      'תזכור לנו עקדתו של יצחק',
+      'רבונו של עולם כמו שכבש אברהם אבינו',
+      'ביתי בית תפלה יקרא לכל העמים',
+      'לעולם יהא אדם ירא שמים',
+    ].map(text.indexOf).toList();
+    expect(places, everyElement(isNonNegative));
+    expect(places, [...places]..sort());
+  });
+
   test('every nusach has the whole of Hodu and the closing verses', () async {
     for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad']) {
       final text = await shacharit(nusach);

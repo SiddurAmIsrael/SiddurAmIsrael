@@ -629,6 +629,7 @@
     "edot_mizrach": {
       "adon_olam": "assets/prayers/shacharit/lifnei_hatfila/nusach/edot_mizrach/adon_olam.json",
       "ahavat_olam": "assets/prayers/shared_global/nusach/edot_mizrach/ahavat_olam.json",
+      "akeidah": "assets/prayers/shacharit/lifnei_hatfila/nusach/edot_mizrach/akeidah.json",
       "akeidah_yehi_ratzon": "assets/prayers/shacharit/lifnei_hatfila/nusach/edot_mizrach/akeidah_yehi_ratzon.json",
       "al_netilat_yadayim": "assets/prayers/shacharit/lifnei_hatfila/nusach/edot_mizrach/al_netilat_yadayim.json",
       "aleinu": "assets/prayers/shared_global/nusach/edot_mizrach/aleinu.json",
