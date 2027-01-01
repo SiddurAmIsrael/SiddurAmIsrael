@@ -19,6 +19,13 @@ class SettingsLocalDatasource {
   static const _kExpandedSegments = 'v1.settings.expanded_segments';
   static const _kWearsTallitGadol = 'v1.settings.wears_tallit_gadol';
 
+  /// Whether no part of the app has saved anything yet.
+  bool get isEmpty => !_prefs.getKeys().any((key) => key.startsWith('v1.'));
+
+  static const _kSetupDone = 'v1.settings.setup_done';
+  bool? readSetupDone() => _prefs.getBool(_kSetupDone);
+  Future<void> writeSetupDone(bool v) => _prefs.setBool(_kSetupDone, v);
+
   String? readNusach() => _prefs.getString(_kNusach);
   Future<void> writeNusach(String v) => _prefs.setString(_kNusach, v);
 

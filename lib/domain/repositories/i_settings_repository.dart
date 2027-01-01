@@ -7,6 +7,13 @@ import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 /// Persistent user preferences. Backed by SharedPreferences in production;
 /// can be mocked in tests by providing an in-memory implementation.
 abstract class ISettingsRepository {
+  /// Whether the app has never saved anything on this device.
+  bool get isFirstLaunch;
+
+  /// False only from the first launch until the first-run setup is finished.
+  bool getIsSetupDone();
+  Future<void> setIsSetupDone(bool value);
+
   String getNusach();
   Future<void> setNusach(String value);
 

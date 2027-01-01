@@ -150,6 +150,7 @@ Future<void> pumpApp(
   required DateTime now,
   Size size = const Size(390, 844),
   Map<String, Object> settings = const {},
+  List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -171,6 +172,7 @@ Future<void> pumpApp(
           zmanimWidgetProvider.overrideWithValue(homeWidget),
           storeRatingProvider.overrideWithValue(storeRating),
           devDateTimeOverrideProvider.overrideWith((ref) => now),
+          ...overrides,
         ],
         child: const SmartSiddurApp(),
       ),

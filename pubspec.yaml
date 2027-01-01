@@ -151,6 +151,7 @@ flutter:
     - assets/fonts/Alef-OFL.txt
     - assets/fonts/NotoRashiHebrew-OFL.txt
     - assets/fonts/NavIcons-LICENSE.txt
+    - assets/images/app_icon.png
     - assets/tehillim/
     - assets/prayers/_manifest.json
     - assets/prayers/templates/

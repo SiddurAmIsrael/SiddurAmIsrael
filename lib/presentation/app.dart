@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:siddur_am_israel_chai/presentation/app_shell.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_locale.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
+import 'package:siddur_am_israel_chai/presentation/pages/setup/setup_screen.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_theme.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/color_theme.dart';
@@ -32,7 +33,9 @@ class SmartSiddurApp extends ConsumerWidget {
       theme: AppTheme.light(colors),
       darkTheme: AppTheme.dark(colors),
       themeMode: ThemeMode.values.byName(ref.watch(themeModeProvider)),
-      home: const DevOverlay(child: AppShell()),
+      home: ref.watch(isSetupDoneProvider)
+          ? const DevOverlay(child: AppShell())
+          : const SetupScreen(),
     );
   }
 }
