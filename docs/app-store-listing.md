@@ -84,6 +84,7 @@ description**, and leaves out the line about iPhone and iPad; its graphics are i
 • אפשר לבחור בהגדרות שבתפילות ייכתב ה׳ ואלקינו במקום השמות הקדושים. מי שלא משנה, הסידור נשאר כמו שהיה
 • הניקוד ברור יותר: סימן ההטעמה עומד עכשיו ליד התנועה, ולא עליה
 • למי שמתקין לראשונה: הגדרה קצרה של שפה, נוסח, מקום וגודל הטקסט
+• נוספו תפילות שלפני פרשת העקדה ואחריה ולפני פרשת התמיד. תודה למי שכתב לנו
 • קפיצה ישר לתחנון, לעטיפת טלית, לסליחות, לאבינו מלכנו, לנטילת לולב, להושענות, למגילת אסתר ולספירת העומר
 • בברכת המזון, הברכה על הכוס מופיעה רק כשיש זימון
 • בקשת הרשאת המיקום מופיעה עכשיו בשפת המכשיר
@@ -171,6 +172,7 @@ New in this version:
 • In Settings you can choose to have ה׳ and אלקינו written in the prayers in place of the holy Names. If you change nothing, the siddur stays as it was
 • Clearer vowels: the stress mark now stands beside the vowel, not on top of it
 • On a new installation, a short setup: language, nusach, place and text size
+• Added the prayers before and after the Akeidah and before the daily offering. Thank you to the user who wrote to us
 • Jump straight to Tachanun, putting on the tallit, Selichot, Avinu Malkeinu, the lulav, Hoshanot, Megillat Esther and Sefirat HaOmer
 • In Birkat Hamazon, the blessing over the cup appears only when there is a zimmun
 • The request to use your location now appears in the language of your device
@@ -253,6 +255,7 @@ Siddur Am Israel
 • В настройках можно выбрать, чтобы в молитвах вместо святых Имён было написано ה׳ и אלקינו. Если ничего не менять, сидур останется прежним
 • Огласовки читаются яснее: знак ударения теперь стоит рядом с огласовкой, а не поверх неё
 • При первой установке: короткая настройка языка, нусаха, места и размера текста
+• Добавлены молитвы до и после главы об Акеде и перед главой о ежедневной жертве. Спасибо пользователю, который нам написал
 • Быстрый переход к Таханун, облачению в талит, Слихот, Авину Малкейну, лулаву, Ошанот, Мегилат Эстер и Сфират а-Омер
 • В Биркат а-Мазон благословение на бокал появляется только при зимуне
 • Запрос на доступ к местоположению теперь показан на языке устройства
@@ -335,6 +338,7 @@ Nouveau dans cette version :
 • Dans les réglages, vous pouvez choisir que les prières affichent ה׳ et אלקינו à la place des Noms divins. Si vous ne changez rien, le siddour reste comme avant
 • Des voyelles plus lisibles : le signe de l'accent se place maintenant à côté de la voyelle, et non dessus
 • À la première installation, un court réglage : langue, rite, lieu et taille du texte
+• Ajout des prières avant et après la Akéda et avant le sacrifice quotidien. Merci à l'utilisateur qui nous a écrit
 • Accès direct à Tahanoun, à la mise du talit, aux Selihot, à Avinou Malkénou, au loulav, aux Hochaanot, à Meguilat Esther et à Sefirat HaOmer
 • Dans le Birkat Hamazon, la bénédiction sur la coupe n'apparaît que s'il y a un zimoun
 • La demande d'accès à la position s'affiche maintenant dans la langue de l'appareil
@@ -419,6 +423,7 @@ Nuevo en esta versión:
 • En los ajustes puede elegir que en los rezos se escriba ה׳ y אלקינו en lugar de los Nombres sagrados. Si no cambia nada, el sidur queda como estaba
 • Vocales más claras: la marca del acento está ahora junto a la vocal, y no encima de ella
 • En una instalación nueva, una configuración breve: idioma, nusaj, lugar y tamaño del texto
+• Se agregaron los rezos de antes y después de la Akedá y de antes de la ofrenda diaria. Gracias a quien nos escribió
 • Acceso directo a Tajanún, a la colocación del talit, a Selijot, Avinu Malkeinu, el lulav, Hoshanot, Meguilat Ester y Sefirat HaOmer
 • En Birkat Hamazón, la bendición sobre la copa aparece solo cuando hay zimún
 • El pedido de acceso a la ubicación aparece ahora en el idioma del dispositivo
