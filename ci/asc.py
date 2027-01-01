@@ -229,6 +229,106 @@ def screens():
             raise SystemExit("some screenshots failed")
 
 
+HEADER = "PRODUCT_PAGE_HEADER_ASSET"
+
+
+def header_placements(loc_id):
+    """The header of a localization: its placements, each with its image."""
+    d = call("GET", f"/v1/appStoreVersionLocalizations/{loc_id}/placements"
+                    f"?filter[placementType]={HEADER}&include=image&limit=50")
+    images = {i["id"]: i for i in d.get("included", []) if i["type"] == "appAssetLibraryImages"}
+    out = []
+    for p in d["data"]:
+        ref = (p.get("relationships", {}).get("image", {}) or {}).get("data")
+        out.append((p, images.get(ref["id"]) if ref else None))
+    return out
+
+
+def upload_header(library, lang):
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.open(f"ci/store/headers/header-{lang}.png").convert("RGB").save(buf, "PNG", optimize=True)
+    data = buf.getvalue()
+    image = call("POST", "/v1/appAssetLibraryImages", {"data": {
+        "type": "appAssetLibraryImages",
+        "attributes": {"fileName": f"header-{lang}.png", "fileSize": len(data),
+                       "category": "CREATIVE_ASSETS", "referenceName": f"Header {lang} {os.environ['VERSION']} b"},
+        "relationships": {"assetLibrary": {"data": {"type": "appAssetLibraries", "id": library}}}}})["data"]
+    for op in image["attributes"]["uploadOperations"]:
+        part = data[op["offset"]:op["offset"] + op["length"]]
+        requests.request(op["method"], op["url"], data=part, timeout=120,
+                         headers={h["name"]: h["value"] for h in op["requestHeaders"]}).raise_for_status()
+    call("PATCH", f"/v1/appAssetLibraryImages/{image['id']}", {"data": {
+        "type": "appAssetLibraryImages", "id": image["id"], "attributes": {"uploaded": True}}})
+    for _ in range(40):
+        image = call("GET", f"/v1/appAssetLibraryImages/{image['id']}")["data"]
+        if image["attributes"]["state"] not in ("AWAITING_UPLOAD", "UPLOAD_COMPLETE"):
+            break
+        time.sleep(6)
+    a = image["attributes"]
+    print("uploaded", lang, a["state"], a.get("specId"), a.get("stateDetails"), flush=True)
+    if a["state"] not in ("PREPARE_FOR_SUBMISSION", "COMPLETE"):
+        raise SystemExit("the header was not accepted")
+    return image
+
+
+def place(loc_id, group, image_id):
+    return call("POST", "/v1/appAssetLibraryPlacements", {"data": {
+        "type": "appAssetLibraryPlacements",
+        "attributes": {"placementType": HEADER, "placementGroup": group},
+        "relationships": {
+            "image": {"data": {"type": "appAssetLibraryImages", "id": image_id}},
+            "appStoreVersionLocalization": {"data": {"type": "appStoreVersionLocalizations", "id": loc_id}}}}})
+
+
+def headers():
+    _, version = state()
+    app = call("GET", f"/v1/apps?filter[bundleId]={os.environ['BUNDLE_ID']}")["data"][0]["id"]
+    library = call("GET", f"/v1/apps/{app}/assetLibrary")["data"]["id"]
+    locs = pages(f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations")
+    before = {}
+    for l in locs:
+        before[l["id"]] = header_placements(l["id"])
+        for p, image in before[l["id"]]:
+            a = image["attributes"] if image else {}
+            print("BEFORE", l["attributes"]["locale"], p["attributes"]["placementGroup"], p["attributes"]["state"],
+                  a.get("fileName"), a.get("specId"), flush=True)
+    found = [x for v in before.values() for x in v]
+    if not found or any(image is None for _, image in found):
+        raise SystemExit("no image header to replace: nothing was changed")
+    specs = {image["attributes"]["specId"] for _, image in found}
+    groups = sorted({p["attributes"]["placementGroup"] for p, _ in found})
+    langs = sorted(set(FOLDER.values()))
+    with ThreadPoolExecutor(5) as pool:
+        new = dict(zip(langs, pool.map(lambda x: upload_header(library, x), langs)))
+    if any(i["attributes"]["specId"] not in specs for i in new.values()):
+        raise SystemExit("another size than before: nothing was changed")
+    bad = False
+    for l in locs:
+        image_id = new[FOLDER[l["attributes"]["locale"]]]["id"]
+        old = {p["attributes"]["placementGroup"]: (p, i) for p, i in before[l["id"]]}
+        for group in groups:
+            if group in old:
+                call("DELETE", f"/v1/appAssetLibraryPlacements/{old[group][0]['id']}")
+            try:
+                place(l["id"], group, image_id)
+            except RuntimeError:
+                bad = True
+                if group in old:
+                    place(l["id"], group, old[group][1]["id"])
+                    print("put the former header back", l["attributes"]["locale"], group)
+    for l in locs:
+        now = header_placements(l["id"])
+        want = new[FOLDER[l["attributes"]["locale"]]]["id"]
+        ok = sorted(p["attributes"]["placementGroup"] for p, _ in now) == groups and all(
+            i and i["id"] == want for _, i in now)
+        bad |= not ok
+        print("NOW", l["attributes"]["locale"], [(p["attributes"]["placementGroup"], p["attributes"]["state"]) for p, _ in now],
+              "OK" if ok else "PROBLEM")
+    if bad:
+        raise SystemExit("some headers failed")
+
+
 def links():
     info, version = state()
     failed = []
@@ -251,4 +351,4 @@ def links():
 
 
 if __name__ == "__main__":
-    {"withdraw": withdraw, "backup": backup, "texts": texts, "screens": screens, "links": links}[sys.argv[1]]()
+    {"withdraw": withdraw, "backup": backup, "texts": texts, "screens": screens, "headers": headers, "links": links}[sys.argv[1]]()
