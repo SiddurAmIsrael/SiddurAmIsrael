@@ -20,6 +20,15 @@ class SettingsRepositoryImpl implements ISettingsRepository {
   static const _defaultFontSize = 1.0;
 
   @override
+  bool get isFirstLaunch => _ds.isEmpty;
+
+  @override
+  bool getIsSetupDone() => _ds.readSetupDone() ?? true;
+
+  @override
+  Future<void> setIsSetupDone(bool value) => _ds.writeSetupDone(value);
+
+  @override
   String getNusach() => _ds.readNusach() ?? _defaultNusach;
 
   @override

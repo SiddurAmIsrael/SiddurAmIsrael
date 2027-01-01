@@ -162,7 +162,7 @@ class TextSettingsPage extends ConsumerWidget {
       children: [
         SettingsCard(
           children: [
-            _TextSize(sampleFont: font),
+            TextSizeSetting(sampleFont: font),
             SettingsRow(
               icon: Icons.auto_stories_outlined,
               title: s.t('page_design'),
@@ -415,8 +415,8 @@ class AboutSettingsPage extends ConsumerWidget {
 }
 
 /// The size of the prayer text, with a sample of it.
-class _TextSize extends ConsumerWidget {
-  const _TextSize({required this.sampleFont});
+class TextSizeSetting extends ConsumerWidget {
+  const TextSizeSetting({super.key, required this.sampleFont});
 
   final PrayerFont sampleFont;
 

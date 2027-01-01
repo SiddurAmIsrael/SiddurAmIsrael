@@ -270,7 +270,8 @@ Comments and corrections: [admin@sidduramisrael.com](mailto:admin@sidduramisrael
 - Selichot of the Fast of Gedaliah: Hebrew Wikisource, CC BY-SA, by way of Sefaria: the rite of Lita for
   Ashkenaz and Chabad, that of Polin for Sfard. Edited.
 - Fonts: Assistant, Noto Serif Hebrew, Frank Ruhl Libre, David Libre, Cardo, Noto Sans Hebrew, Alef and
-  Noto Rashi Hebrew, under the SIL Open Font License (texts in `assets/fonts/`). Menu icons: see
+  Noto Rashi Hebrew, under the SIL Open Font License (texts in `assets/fonts/`). The prayer fonts were changed: two marks
+  under one letter stand side by side (`tools/fonts/marks_side_by_side.py`). Menu icons: see
   [the licence](assets/fonts/NavIcons-LICENSE.txt).
 
 The original code was developed by **Refael Gamliel** (רפאל גמליאל) —

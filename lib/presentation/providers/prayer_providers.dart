@@ -236,6 +236,14 @@ class _PersistentNotifier<T> extends Notifier<T> {
   }
 }
 
+/// Whether the app may open on the prayers, rather than on the first-run setup.
+final isSetupDoneProvider = NotifierProvider<_PersistentNotifier<bool>, bool>(
+  () => _PersistentNotifier<bool>(
+    read: (r) => r.getIsSetupDone(),
+    write: (r, v) => r.setIsSetupDone(v),
+  ),
+);
+
 final nusachProvider = NotifierProvider<_PersistentNotifier<String>, String>(
   () => _PersistentNotifier<String>(
     read: (r) => r.getNusach(),

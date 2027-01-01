@@ -27,9 +27,20 @@ enum AppLanguage {
 
   /// Resolves a stored code back to an [AppLanguage]; falls back to Hebrew.
   static AppLanguage fromCode(String? code) => AppLanguage.values.firstWhere(
-        (l) => l.code == code,
-        orElse: () => AppLanguage.hebrew,
-      );
+    (l) => l.code == code,
+    orElse: () => AppLanguage.hebrew,
+  );
+
+  /// The first of the languages of the device that the app speaks; English on a
+  /// device that has none of them.
+  static AppLanguage ofDevice(List<Locale> preferred) {
+    for (final locale in preferred) {
+      for (final language in AppLanguage.values) {
+        if (language.code == locale.languageCode) return language;
+      }
+    }
+    return AppLanguage.english;
+  }
 
   /// Locales advertised to [MaterialApp.supportedLocales].
   static List<Locale> get supportedLocales =>
