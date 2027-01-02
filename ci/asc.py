@@ -80,6 +80,21 @@ def state():
     return info["id"], version
 
 
+def create():
+    """Opens VERSION in the store when it does not exist yet."""
+    app = call("GET", f"/v1/apps?filter[bundleId]={os.environ['BUNDLE_ID']}")["data"][0]["id"]
+    versions = pages(f"/v1/apps/{app}/appStoreVersions?filter[platform]=IOS")
+    for v in versions:
+        print("version", v["attributes"]["versionString"], v["attributes"].get("appVersionState"))
+    if any(v["attributes"]["versionString"] == os.environ["VERSION"] for v in versions):
+        return
+    new = call("POST", "/v1/appStoreVersions", {"data": {
+        "type": "appStoreVersions",
+        "attributes": {"platform": "IOS", "versionString": os.environ["VERSION"], "releaseType": "AFTER_APPROVAL"},
+        "relationships": {"app": {"data": {"type": "apps", "id": app}}}}})
+    print("created", new["data"]["attributes"]["versionString"], new["data"]["attributes"].get("appVersionState"))
+
+
 def withdraw():
     """Takes VERSION back from the queue of the review, only while it waits there."""
     app = call("GET", f"/v1/apps?filter[bundleId]={os.environ['BUNDLE_ID']}")["data"][0]["id"]

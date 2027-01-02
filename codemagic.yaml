@@ -10,7 +10,7 @@ workflows:
     environment:
       vars:
         BUNDLE_ID: "com.sidduramisrael.app"
-        VERSION: "2.3.0"
+        VERSION: "2.3.1"
       xcode: latest
     scripts:
       - name: Read what is in App Store Connect
@@ -30,13 +30,14 @@ workflows:
     environment:
       vars:
         BUNDLE_ID: "com.sidduramisrael.app"
-        VERSION: "2.3.0"
+        VERSION: "2.3.1"
       xcode: latest
     scripts:
       - name: Upload the texts
         script: |
           set -e
           python3 -m venv /tmp/v && /tmp/v/bin/pip -q install pyjwt cryptography requests
+          /tmp/v/bin/python ci/asc.py create
           /tmp/v/bin/python ci/asc.py withdraw
           /tmp/v/bin/python ci/asc.py texts
 
@@ -49,7 +50,7 @@ workflows:
     environment:
       vars:
         BUNDLE_ID: "com.sidduramisrael.app"
-        VERSION: "2.3.0"
+        VERSION: "2.3.1"
       xcode: latest
     scripts:
       - name: Upload the screenshots
@@ -67,7 +68,7 @@ workflows:
     environment:
       vars:
         BUNDLE_ID: "com.sidduramisrael.app"
-        VERSION: "2.3.0"
+        VERSION: "2.3.1"
       xcode: latest
     scripts:
       - name: Upload the headers
@@ -85,7 +86,7 @@ workflows:
     environment:
       vars:
         BUNDLE_ID: "com.sidduramisrael.app"
-        VERSION: "2.3.0"
+        VERSION: "2.3.1"
       xcode: latest
     scripts:
       - name: Update the links
