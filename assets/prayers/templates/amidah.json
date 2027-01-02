@@ -26,7 +26,6 @@
     {
       "segment_id": "kedushah",
       "condition_flags": [
-        "with_minyan",
         "chazarat_hashatz"
       ],
       "exclude_flags": [],
@@ -35,7 +34,6 @@
     {
       "segment_id": "kedushah_ledorvador",
       "condition_flags": [
-        "with_minyan",
         "chazarat_hashatz"
       ],
       "exclude_flags": [],
@@ -83,7 +81,6 @@
       "segment_id": "anenu_shliach_tzibur",
       "condition_flags": [
         "fast_day",
-        "with_minyan",
         "chazarat_hashatz"
       ],
       "exclude_flags": [],
@@ -162,7 +159,6 @@
     {
       "segment_id": "modim_derabanan",
       "condition_flags": [
-        "with_minyan",
         "chazarat_hashatz"
       ],
       "exclude_flags": [],
@@ -179,7 +175,6 @@
       "sub_template_id": "nesiat_kapayim",
       "condition_flags": [
         "service_shacharit",
-        "with_minyan",
         "chazarat_hashatz"
       ],
       "exclude_flags": [],
@@ -190,7 +185,6 @@
       "condition_flags": [
         "fast_day",
         "service_mincha",
-        "with_minyan",
         "chazarat_hashatz"
       ],
       "exclude_flags": [
@@ -203,7 +197,6 @@
       "condition_flags": [
         "fast_day",
         "service_mincha",
-        "with_minyan",
         "chazarat_hashatz"
       ],
       "exclude_flags": [],
@@ -214,7 +207,6 @@
       "condition_flags": [
         "fast_day",
         "service_mincha",
-        "with_minyan",
         "chazarat_hashatz"
       ],
       "exclude_flags": [],
@@ -228,7 +220,6 @@
       "condition_flags": [
         "fast_day",
         "service_mincha",
-        "with_minyan",
         "chazarat_hashatz"
       ],
       "exclude_flags": [],

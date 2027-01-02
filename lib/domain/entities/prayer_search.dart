@@ -20,7 +20,7 @@ class SearchSource {
 }
 
 /// Why a passage is not in the prayer as it is read today.
-enum PassageAbsence { notToday, withMinyan, byChoice }
+enum PassageAbsence { notToday, byChoice }
 
 /// A place in a prayer: the [occurrence]th segment called [segmentId], where
 /// [words] stand.

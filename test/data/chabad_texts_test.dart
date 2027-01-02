@@ -89,13 +89,14 @@ void main() {
       'vidui_intro',
       'ashamnu',
       'sarnu',
+      'el_erech_apayim_intro',
+      'yud_gimel_midot',
       'tachanun_ledavid',
       'tachanun_vaanachnu',
     ]);
     final monday = await ids('tachanun_chabad', [
       'service_shacharit',
       'monday_thursday',
-      'with_minyan',
     ]);
     expect(monday, containsAllInOrder([
       'yud_gimel_midot',
@@ -113,7 +114,6 @@ void main() {
   test('on Rosh Chodesh the scroll goes back before Musaf', () async {
     final all = await ids('shacharit_chabad', [
       'service_shacharit',
-      'with_minyan',
       'rosh_chodesh',
       'skip_tachanun',
       'skip_lamenatzeach',
@@ -245,7 +245,7 @@ void main() {
     };
     Future<String> hoshanot(int day, [List<String> more = const []]) async {
       final all = await segments('shacharit_acharei_amidah_chabad',
-          ['with_minyan', 'hoshanot_day', 'sukkot_day_$day', ...more]);
+          ['hoshanot_day', 'sukkot_day_$day', ...more]);
       return all.singleWhere((s) => s.$1.startsWith('hoshanot')).$2
           .replaceAll('אום אני', 'אם אני');
     }
@@ -307,7 +307,7 @@ void main() {
   });
 
   group('Selichot of the fasts, inside Tachanun', () {
-    const inMinyan = ['service_shacharit', 'with_minyan', 'fast_day'];
+    const morning = ['service_shacharit', 'fast_day'];
 
     test('come after Psalm 25, or after והוא רחום, and before Avinu Malkeinu',
         () async {
@@ -318,7 +318,7 @@ void main() {
         ('fast_gedalia', 'selichot_gedalia_2'),
       ]) {
         final said = await ids('tachanun_chabad',
-            [...inMinyan, fast, 'avinu_malkeinu', 'monday_thursday']);
+            [...morning, fast, 'avinu_malkeinu', 'monday_thursday']);
         expect(
             said,
             containsAllInOrder([
@@ -334,7 +334,7 @@ void main() {
         expect(said, isNot(contains('shomer_yisrael')), reason: fast);
         // The confession was already said in Tachanun.
         expect(said.where((id) => id == 'ashamnu'), hasLength(1), reason: fast);
-        expect(await ids('tachanun_chabad', ['service_mincha', ...inMinyan, fast]
+        expect(await ids('tachanun_chabad', ['service_mincha', ...morning, fast]
               ..remove('service_shacharit')),
             isNot(contains('selichot_header')));
       }
@@ -363,7 +363,7 @@ void main() {
   });
 
   test('Hoshana Rabbah to the end, and the beating of the aravah', () async {
-    const day = ['sukkot_day_7', 'hoshanot_day', 'with_minyan', 'full_hallel',
+    const day = ['sukkot_day_7', 'hoshanot_day', 'full_hallel',
       'hallel_with_musaf', 'musaf_content'];
     final all = await segments('shacharit_acharei_amidah_chabad', day);
     final hoshanot =
@@ -443,8 +443,8 @@ void main() {
           .join(' '));
     }
 
-    const half = ['half_hallel', 'rosh_chodesh', 'with_minyan'];
-    const full = ['full_hallel', 'chanukah', 'with_minyan'];
+    const half = ['half_hallel', 'rosh_chodesh'];
+    const full = ['full_hallel', 'chanukah'];
     for (final flags in [half, full]) {
       final text = await hallel('chabad', flags);
       expect('יהללוך'.allMatches(text), hasLength(1));
@@ -465,7 +465,6 @@ void main() {
 
   test('Musaf of Hoshana Rabbah has the long Kedushah', () async {
     Future<String> kedushah(int day) async => (await segments('amidah_musaf', [
-          'with_minyan',
           'chazarat_hashatz',
           'chol_hamoed',
           'chol_hamoed_sukkot',

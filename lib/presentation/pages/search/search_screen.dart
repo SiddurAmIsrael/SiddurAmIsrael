@@ -226,7 +226,6 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     final note = switch (p.absence) {
       null => null,
       PassageAbsence.notToday => s.t('search_not_today'),
-      PassageAbsence.withMinyan => s.t('search_with_minyan'),
       PassageAbsence.byChoice => s.t('search_by_choice'),
     };
     return _Result(

@@ -99,12 +99,6 @@ class PrayerSettingsPage extends ConsumerWidget {
               ),
             ),
             SettingsSwitch(
-              icon: Icons.groups_outlined,
-              title: s.t('with_minyan'),
-              value: ref.watch(withMinyanProvider),
-              onChanged: ref.read(withMinyanProvider.notifier).set,
-            ),
-            SettingsSwitch(
               icon: Icons.person_outline,
               title: s.t('i_am_woman'),
               value: ref.watch(userGenderProvider) == Gender.female,

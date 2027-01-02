@@ -21,16 +21,8 @@ void main() {
   final roshChodesh = DateTime(2027, 2, 8, 11);
   final prayers = {'shacharit': shacharitProvider, 'mincha': minchaProvider};
 
-  Future<List<String>> ids(
-    String prayer,
-    String nusach,
-    DateTime now, {
-    required bool minyan,
-  }) async {
-    SharedPreferences.setMockInitialValues({
-      'v1.settings.nusach': nusach,
-      'v1.settings.with_minyan': minyan,
-    });
+  Future<List<String>> ids(String prayer, String nusach, DateTime now) async {
+    SharedPreferences.setMockInitialValues({'v1.settings.nusach': nusach});
     final prefs = await SharedPreferences.getInstance();
     final c = ProviderContainer(
       overrides: [
@@ -42,42 +34,28 @@ void main() {
     return [for (final s in await c.read(prayers[prayer]!.future)) s.id];
   }
 
-  // What Tachanun opens with: (with a minyan, alone, alone on a Thursday).
+  // What Tachanun opens with.
   const opening = {
-    'ashkenaz': ('vidui_intro', 'tachanun_nfilat_apayim', 'vehu_rachum'),
-    'sfard': (
-      'vidui_intro',
-      'tachanun_nfilat_apayim',
-      'tachanun_nfilat_apayim',
-    ),
-    'edot_mizrach': (
-      'vidui_yud_gimel_midot',
-      'tachanun_nfilat_apayim',
-      'tachanun_nfilat_apayim',
-    ),
-    'chabad': ('vidui_intro', 'vidui_intro', 'vidui_intro'),
+    'ashkenaz': 'vidui_intro',
+    'sfard': 'vidui_intro',
+    'edot_mizrach': 'vidui_yud_gimel_midot',
+    'chabad': 'vidui_intro',
   };
 
   for (final prayer in prayers.keys) {
     for (final MapEntry(key: nusach, value: first) in opening.entries) {
       test('$prayer, $nusach: the place is where Tachanun begins', () async {
-        for (final (day, minyan, expected) in [
-          (wednesday, true, first.$1),
-          (thursday, true, first.$1),
-          (wednesday, false, first.$2),
-          if (prayer == 'shacharit') (thursday, false, first.$3),
-        ]) {
-          final all = await ids(prayer, nusach, day, minyan: minyan);
-          final reason = '$day, minyan: $minyan';
+        for (final day in [wednesday, thursday]) {
+          final all = await ids(prayer, nusach, day);
           expect(
             all.where((id) => id == _anchor),
             hasLength(1),
-            reason: reason,
+            reason: '$day',
           );
-          expect(all[all.indexOf(_anchor) + 1], expected, reason: reason);
+          expect(all[all.indexOf(_anchor) + 1], first, reason: '$day');
         }
         expect(
-          await ids(prayer, nusach, roshChodesh, minyan: true),
+          await ids(prayer, nusach, roshChodesh),
           isNot(contains(_anchor)),
         );
       });
@@ -93,10 +71,7 @@ void main() {
       await pumpApp(
         tester,
         now: DateTime(2027, 1, 6, hour, 20),
-        settings: {
-          'v1.settings.nusach': 'sfard',
-          'v1.settings.with_minyan': true,
-        },
+        settings: {'v1.settings.nusach': 'sfard'},
       );
       // Through the list of the parts, as a reader does.
       await tester.tap(find.byIcon(Icons.format_list_bulleted));

@@ -8,9 +8,7 @@
       "exclude_flags": []
     },
     {
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [],
       "optional": false,
       "allowed_nusach": [],
@@ -26,7 +24,8 @@
     {
       "segment_id": "vehu_rachum",
       "condition_flags": [
-        "monday_thursday"
+        "monday_thursday",
+        "service_shacharit"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -35,7 +34,8 @@
     {
       "segment_id": "tachanun_monday_thursday_addition",
       "condition_flags": [
-        "monday_thursday"
+        "monday_thursday",
+        "service_shacharit"
       ],
       "exclude_flags": [],
       "optional": false,

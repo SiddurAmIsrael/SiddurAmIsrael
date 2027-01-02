@@ -64,10 +64,6 @@ abstract class UserContext with _$UserContext {
     // Slug of the upcoming Shabbat's parashah (combined → first single).
     // Used by the Mon/Thu Torah-reading post-processor.
     String? upcomingParshah,
-    // User is davening with a minyan. Drives the [DayFlag.withMinyan] flag,
-    // which gates Kaddish / Chazarat HaShatz / Kriat HaTorah / Barchu /
-    // Yud-Gimel Middot. Default true.
-    @Default(true) bool withMinyan,
     // The sick named in the blessing of healing when [DayFlag.prayForSick] is
     // active, as the user wrote them.
     @Default([]) List<String> sickNames,

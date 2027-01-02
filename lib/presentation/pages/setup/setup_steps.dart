@@ -150,9 +150,7 @@ class PrayerStep extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(appStringsProvider);
     final gender = ref.watch(userGenderProvider);
-    final withMinyan = ref.watch(withMinyanProvider);
     void setGender(Gender g) => ref.read(userGenderProvider.notifier).set(g);
-    void setMinyan(bool v) => ref.read(withMinyanProvider.notifier).set(v);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -172,24 +170,6 @@ class PrayerStep extends ConsumerWidget {
               'מוֹדָה אֲנִי',
               gender == Gender.female,
               () => setGender(Gender.female),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        _Group(s.t('setup_usually')),
-        SetupPair(
-          choices: [
-            (
-              s.t('setup_minyan'),
-              s.t('setup_minyan_sub'),
-              withMinyan,
-              () => setMinyan(true),
-            ),
-            (
-              s.t('setup_alone'),
-              s.t('setup_alone_sub'),
-              !withMinyan,
-              () => setMinyan(false),
             ),
           ],
         ),

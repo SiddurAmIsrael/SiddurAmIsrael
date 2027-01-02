@@ -31,11 +31,6 @@ void main() {
       expect(r.getIsInIsrael(), isTrue);
     });
 
-    test('withMinyan defaults to true', () async {
-      final r = await makeRepo();
-      expect(r.getWithMinyan(), isTrue);
-    });
-
     test('purimDate defaults to fourteenth', () async {
       final r = await makeRepo();
       expect(r.getPurimDate(), PurimDate.fourteenth);
@@ -69,12 +64,6 @@ void main() {
       final r = await makeRepo();
       await r.setIsInIsrael(false);
       expect(r.getIsInIsrael(), isFalse);
-    });
-
-    test('withMinyan', () async {
-      final r = await makeRepo();
-      await r.setWithMinyan(false);
-      expect(r.getWithMinyan(), isFalse);
     });
 
     test('purimDate', () async {

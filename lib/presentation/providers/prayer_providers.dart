@@ -265,13 +265,6 @@ final userGenderProvider =
   ),
 );
 
-final withMinyanProvider = NotifierProvider<_PersistentNotifier<bool>, bool>(
-  () => _PersistentNotifier<bool>(
-    read: (r) => r.getWithMinyan(),
-    write: (r, v) => r.setWithMinyan(v),
-  ),
-);
-
 final purimDateProvider =
     NotifierProvider<_PersistentNotifier<PurimDate>, PurimDate>(
   () => _PersistentNotifier<PurimDate>(
@@ -569,7 +562,6 @@ UserContext _contextFor(Ref ref, DateTime day) {
   final nusach = ref.watch(nusachProvider);
   final isInIsrael = ref.watch(isInIsraelProvider);
   final gender = ref.watch(userGenderProvider);
-  final withMinyan = ref.watch(withMinyanProvider);
   final purimDate = ref.watch(purimDateProvider);
   final service = ref.watch(calendarServiceProvider);
   final baseCtx = UserContext(
@@ -577,7 +569,6 @@ UserContext _contextFor(Ref ref, DateTime day) {
     isInIsrael: isInIsrael,
     gender: gender,
     purimDate: purimDate,
-    withMinyan: withMinyan,
   );
   final dayFlags = service.flagsFor(day, baseCtx);
   final sickNames = [
@@ -590,7 +581,6 @@ UserContext _contextFor(Ref ref, DateTime day) {
       nusach == 'edot_mizrach' && ref.watch(prayForOwnRecoveryProvider);
   final flags = <String>{
     ...dayFlags.flags,
-    if (withMinyan) DayFlag.withMinyan,
     if (sickNames.isNotEmpty) DayFlag.prayForSick,
     if (praysForRecovery) DayFlag.prayForRecovery,
   }.toList();

@@ -14,9 +14,7 @@
     },
     {
       "sub_template_id": "kaddish_titkabal",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": []
     },
     {
@@ -48,9 +46,7 @@
     },
     {
       "sub_template_id": "kaddish_yatom",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [],
       "optional": false,
       "allowed_nusach": []

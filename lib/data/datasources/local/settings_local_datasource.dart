@@ -10,7 +10,6 @@ class SettingsLocalDatasource {
   static const _kNusach = 'v1.settings.nusach';
   static const _kGender = 'v1.settings.gender';
   static const _kIsInIsrael = 'v1.settings.is_in_israel';
-  static const _kWithMinyan = 'v1.settings.with_minyan';
   static const _kPurimDate = 'v1.settings.purim_date';
   static const _kFontSize = 'v1.settings.font_size_factor';
   static const _kSeenBanner = 'v1.settings.seen_banner';
@@ -35,8 +34,6 @@ class SettingsLocalDatasource {
   bool? readIsInIsrael() => _prefs.getBool(_kIsInIsrael);
   Future<void> writeIsInIsrael(bool v) => _prefs.setBool(_kIsInIsrael, v);
 
-  bool? readWithMinyan() => _prefs.getBool(_kWithMinyan);
-  Future<void> writeWithMinyan(bool v) => _prefs.setBool(_kWithMinyan, v);
 
   String? readPurimDate() => _prefs.getString(_kPurimDate);
   Future<void> writePurimDate(String v) => _prefs.setString(_kPurimDate, v);

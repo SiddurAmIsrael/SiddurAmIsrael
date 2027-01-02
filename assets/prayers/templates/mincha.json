@@ -72,10 +72,17 @@
       "allowed_nusach": []
     },
     {
+      "segment_id": "tikon_tefilati",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": [
+        "edot_mizrach"
+      ]
+    },
+    {
       "sub_template_id": "chatzi_kaddish",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [],
       "optional": false,
       "allowed_nusach": []
@@ -83,8 +90,7 @@
     {
       "sub_template_id": "kriat_hatorah_mincha",
       "condition_flags": [
-        "fast_day",
-        "with_minyan"
+        "fast_day"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -100,8 +106,7 @@
     {
       "segment_id": "avinu_malkeinu",
       "condition_flags": [
-        "avinu_malkeinu",
-        "with_minyan"
+        "avinu_malkeinu"
       ],
       "exclude_flags": [
         "avinu_malkeinu_after_tachanun",
@@ -116,8 +121,7 @@
     {
       "segment_id": "avinu_malkeinu",
       "condition_flags": [
-        "avinu_malkeinu",
-        "with_minyan"
+        "avinu_malkeinu"
       ],
       "exclude_flags": [
         "avinu_malkeinu_after_tachanun",
@@ -177,7 +181,6 @@
       "segment_id": "avinu_malkeinu",
       "condition_flags": [
         "avinu_malkeinu",
-        "with_minyan",
         "avinu_malkeinu_after_tachanun"
       ],
       "exclude_flags": [
@@ -192,8 +195,7 @@
     {
       "segment_id": "avinu_malkeinu",
       "condition_flags": [
-        "avinu_malkeinu",
-        "with_minyan"
+        "avinu_malkeinu"
       ],
       "exclude_flags": [
         "no_tachanun_purim"
@@ -216,9 +218,7 @@
     },
     {
       "sub_template_id": "kaddish_titkabal",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [],
       "optional": false,
       "allowed_nusach": []
@@ -229,8 +229,7 @@
       "exclude_flags": [
         "erev_shabbat",
         "chol_hamoed_pesach",
-        "chol_hamoed_sukkot",
-        "skip_lamenatzeach"
+        "chol_hamoed_sukkot"
       ],
       "optional": false,
       "allowed_nusach": [
@@ -243,7 +242,8 @@
         "erev_shabbat"
       ],
       "exclude_flags": [
-        "skip_lamenatzeach"
+        "chol_hamoed_pesach",
+        "chol_hamoed_sukkot"
       ],
       "optional": false,
       "allowed_nusach": [
@@ -280,11 +280,10 @@
     },
     {
       "sub_template_id": "kaddish_yatom",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [
-        "skip_lamenatzeach"
+        "chol_hamoed_pesach",
+        "chol_hamoed_sukkot"
       ],
       "optional": false,
       "allowed_nusach": [
@@ -305,8 +304,7 @@
     {
       "sub_template_id": "kaddish_yatom",
       "condition_flags": [
-        "ladavid_season",
-        "with_minyan"
+        "ladavid_season"
       ],
       "exclude_flags": [],
       "allowed_nusach": [
@@ -330,9 +328,7 @@
     },
     {
       "sub_template_id": "kaddish_yatom",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [],
       "optional": false,
       "allowed_nusach": [
@@ -356,8 +352,7 @@
     {
       "sub_template_id": "kaddish_yatom",
       "condition_flags": [
-        "ladavid_season",
-        "with_minyan"
+        "ladavid_season"
       ],
       "exclude_flags": [],
       "optional": false,

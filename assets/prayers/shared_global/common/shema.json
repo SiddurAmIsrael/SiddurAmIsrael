@@ -63,18 +63,14 @@
       "text": [
         "<label>החזן חוזר ואומר:</label>"
       ],
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": []
     },
     {
       "text": [
         "יְהֹוָה אֱלֹהֵיכֶם אֱמֶת:"
       ],
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": []
     }
   ]

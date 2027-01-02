@@ -169,10 +169,9 @@ class PrayerSearchIndexer {
       ...needs.where((f) => !walk.flags.contains(f)),
       ...bars.where(walk.flags.contains),
     };
-    if (failing.any((f) => f != DayFlag.withMinyan && !_choices.contains(f))) {
+    if (failing.any((f) => !_choices.contains(f))) {
       return PassageAbsence.notToday;
     }
-    if (failing.contains(DayFlag.withMinyan)) return PassageAbsence.withMinyan;
     // Something else stands in its place through a choice of the reader.
     return needs.any(_choices.contains) || bars.any(_choices.contains)
         ? PassageAbsence.byChoice

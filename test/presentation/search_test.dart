@@ -16,11 +16,7 @@ void main() {
   final weekday = DateTime(2026, 12, 23, 9);
   final roshChodesh = DateTime(2027, 2, 8, 9);
 
-  Future<PrayerSearch> searchOf(
-    String nusach,
-    DateTime now, {
-    bool isMinyan = true,
-  }) async {
+  Future<PrayerSearch> searchOf(String nusach, DateTime now) async {
     SharedPreferences.setMockInitialValues({'v1.settings.nusach': nusach});
     final container = ProviderContainer(
       overrides: [
@@ -31,7 +27,6 @@ void main() {
       ],
     );
     addTearDown(container.dispose);
-    container.read(withMinyanProvider.notifier).set(isMinyan);
     return container.read(prayerSearchProvider.future);
   }
 
@@ -65,7 +60,7 @@ void main() {
     });
 
     test('$nusach: what is not said today is found with the reason', () async {
-      final search = await searchOf(nusach, weekday, isMinyan: false);
+      final search = await searchOf(nusach, weekday);
       expect(
         hit(search.find('יעלה ויבוא'), 'mincha', 'amidah_retzeh')
             .passage
@@ -76,7 +71,7 @@ void main() {
         hit(search.find('קדוש קדוש קדוש'), 'mincha', 'kedushah')
             .passage
             .absence,
-        PassageAbsence.withMinyan,
+        isNull,
       );
       final zimmun = search
           .find('ברוך שאכלנו')

@@ -354,14 +354,6 @@ abstract final class DayFlag {
   // Birkat HaLulav + L'shem Yichud insertion in acharei_amidah.
   static const lulavDay = 'lulav_day';
 
-  // ── Minyan ───────────────────────────────────────────────────────────────
-  // with_minyan: user is davening with a minyan. Gates devarim shebikdushah:
-  // Kaddish (all forms), Chazarat HaShatz (and Kedushah / Birkat Kohanim /
-  // Modim deRabbanan inside it), Kriat HaTorah and Barchu, and Yud-Gimel
-  // Middot inside Tachanun / Selichot. Default true in UserContext —
-  // user toggles off when davening b'yechidut.
-  static const withMinyan = 'with_minyan';
-
   // ── Service identity ─────────────────────────────────────────────────────
   // Injected by the service-specific providers (shacharitProvider etc.) to
   // allow segments to condition on which tefila is being assembled.

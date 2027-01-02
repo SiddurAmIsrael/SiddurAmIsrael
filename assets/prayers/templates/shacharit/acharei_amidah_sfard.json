@@ -5,40 +5,35 @@
     {
       "sub_template_id": "selichot_gedalia_sfard",
       "condition_flags": [
-        "fast_gedalia",
-        "with_minyan"
+        "fast_gedalia"
       ],
       "exclude_flags": []
     },
     {
       "sub_template_id": "selichot_10_tevet",
       "condition_flags": [
-        "fast_10_tevet",
-        "with_minyan"
+        "fast_10_tevet"
       ],
       "exclude_flags": []
     },
     {
       "sub_template_id": "selichot_esther",
       "condition_flags": [
-        "fast_esther",
-        "with_minyan"
+        "fast_esther"
       ],
       "exclude_flags": []
     },
     {
       "sub_template_id": "selichot_17_tammuz",
       "condition_flags": [
-        "fast_17_tammuz",
-        "with_minyan"
+        "fast_17_tammuz"
       ],
       "exclude_flags": []
     },
     {
       "sub_template_id": "selichot_bahab_sheni_kama",
       "condition_flags": [
-        "bahab_sheni_kama",
-        "with_minyan"
+        "bahab_sheni_kama"
       ],
       "exclude_flags": [
         "skip_tachanun"
@@ -47,8 +42,7 @@
     {
       "sub_template_id": "selichot_bahab_chamishi",
       "condition_flags": [
-        "bahab_chamishi",
-        "with_minyan"
+        "bahab_chamishi"
       ],
       "exclude_flags": [
         "skip_tachanun"
@@ -57,8 +51,7 @@
     {
       "sub_template_id": "selichot_bahab_sheni_batra",
       "condition_flags": [
-        "bahab_sheni_batra",
-        "with_minyan"
+        "bahab_sheni_batra"
       ],
       "exclude_flags": [
         "skip_tachanun"
@@ -67,8 +60,7 @@
     {
       "segment_id": "avinu_malkeinu",
       "condition_flags": [
-        "avinu_malkeinu",
-        "with_minyan"
+        "avinu_malkeinu"
       ],
       "exclude_flags": [
         "avinu_malkeinu_after_tachanun"
@@ -87,9 +79,7 @@
     },
     {
       "sub_template_id": "chatzi_kaddish",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [
         "skip_tachanun"
       ]
@@ -98,7 +88,6 @@
       "segment_id": "avinu_malkeinu",
       "condition_flags": [
         "avinu_malkeinu",
-        "with_minyan",
         "avinu_malkeinu_after_tachanun"
       ],
       "exclude_flags": [],
@@ -154,8 +143,7 @@
       "segment_id": "hoshanot_day_2",
       "condition_flags": [
         "sukkot_day_2",
-        "hoshanot_day",
-        "with_minyan"
+        "hoshanot_day"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -165,8 +153,7 @@
       "segment_id": "hoshanot_day_3",
       "condition_flags": [
         "sukkot_day_3",
-        "hoshanot_day",
-        "with_minyan"
+        "hoshanot_day"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -176,8 +163,7 @@
       "segment_id": "hoshanot_day_4",
       "condition_flags": [
         "sukkot_day_4",
-        "hoshanot_day",
-        "with_minyan"
+        "hoshanot_day"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -187,8 +173,7 @@
       "segment_id": "hoshanot_day_5",
       "condition_flags": [
         "sukkot_day_5",
-        "hoshanot_day",
-        "with_minyan"
+        "hoshanot_day"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -198,8 +183,7 @@
       "segment_id": "hoshanot_day_6",
       "condition_flags": [
         "sukkot_day_6",
-        "hoshanot_day",
-        "with_minyan"
+        "hoshanot_day"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -209,8 +193,7 @@
       "segment_id": "hoshanot_hoshana_rabba",
       "condition_flags": [
         "sukkot_day_7",
-        "hoshanot_day",
-        "with_minyan"
+        "hoshanot_day"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -219,8 +202,7 @@
     {
       "sub_template_id": "kaddish_titkabal",
       "condition_flags": [
-        "hallel_with_musaf",
-        "with_minyan"
+        "hallel_with_musaf"
       ],
       "exclude_flags": []
     },
@@ -228,8 +210,7 @@
       "sub_template_id": "chatzi_kaddish",
       "condition_flags": [
         "full_hallel",
-        "kriat_hatorah",
-        "with_minyan"
+        "kriat_hatorah"
       ],
       "exclude_flags": [
         "musaf_content"
@@ -260,8 +241,7 @@
     {
       "sub_template_id": "kaddish_yatom",
       "condition_flags": [
-        "hallel_with_musaf",
-        "with_minyan"
+        "hallel_with_musaf"
       ],
       "exclude_flags": []
     },
@@ -279,8 +259,7 @@
     {
       "segment_id": "kriat_hatorah_hotzaah",
       "condition_flags": [
-        "kriat_hatorah",
-        "with_minyan"
+        "kriat_hatorah"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -289,8 +268,7 @@
     {
       "segment_id": "kriat_hatorah_shacharit",
       "condition_flags": [
-        "kriat_hatorah",
-        "with_minyan"
+        "kriat_hatorah"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -299,8 +277,7 @@
     {
       "segment_id": "kriat_hatorah_reading_text",
       "condition_flags": [
-        "kriat_hatorah_mon_thu",
-        "with_minyan"
+        "kriat_hatorah_mon_thu"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -309,8 +286,7 @@
     {
       "segment_id": "kriah_rc",
       "condition_flags": [
-        "kriat_hatorah_rc",
-        "with_minyan"
+        "kriat_hatorah_rc"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -320,8 +296,7 @@
       "segment_id": "kriah_chm_pesach_day_2",
       "condition_flags": [
         "pesach_day_2",
-        "chol_hamoed_pesach",
-        "with_minyan"
+        "chol_hamoed_pesach"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -331,8 +306,7 @@
       "segment_id": "kriah_chm_pesach_day_3",
       "condition_flags": [
         "pesach_day_3",
-        "chol_hamoed_pesach",
-        "with_minyan"
+        "chol_hamoed_pesach"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -343,7 +317,6 @@
       "condition_flags": [
         "pesach_day_4",
         "chol_hamoed_pesach",
-        "with_minyan",
         "pesach_yt1_thursday"
       ],
       "exclude_flags": [],
@@ -354,8 +327,7 @@
       "segment_id": "kriah_chm_pesach_day_4",
       "condition_flags": [
         "pesach_day_4",
-        "chol_hamoed_pesach",
-        "with_minyan"
+        "chol_hamoed_pesach"
       ],
       "exclude_flags": [
         "pesach_yt1_thursday"
@@ -368,7 +340,6 @@
       "condition_flags": [
         "pesach_day_5",
         "chol_hamoed_pesach",
-        "with_minyan",
         "pesach_yt1_thursday"
       ],
       "exclude_flags": [],
@@ -379,8 +350,7 @@
       "segment_id": "kriah_chm_pesach_day_5",
       "condition_flags": [
         "pesach_day_5",
-        "chol_hamoed_pesach",
-        "with_minyan"
+        "chol_hamoed_pesach"
       ],
       "exclude_flags": [
         "pesach_yt1_thursday"
@@ -392,8 +362,7 @@
       "segment_id": "kriah_chm_pesach_day_6",
       "condition_flags": [
         "pesach_day_6",
-        "chol_hamoed_pesach",
-        "with_minyan"
+        "chol_hamoed_pesach"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -403,8 +372,7 @@
       "segment_id": "kriah_chm_sukkot_day_2",
       "condition_flags": [
         "sukkot_day_2",
-        "chol_hamoed_sukkot",
-        "with_minyan"
+        "chol_hamoed_sukkot"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -414,8 +382,7 @@
       "segment_id": "kriah_chm_sukkot_day_3",
       "condition_flags": [
         "sukkot_day_3",
-        "chol_hamoed_sukkot",
-        "with_minyan"
+        "chol_hamoed_sukkot"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -425,8 +392,7 @@
       "segment_id": "kriah_chm_sukkot_day_4",
       "condition_flags": [
         "sukkot_day_4",
-        "chol_hamoed_sukkot",
-        "with_minyan"
+        "chol_hamoed_sukkot"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -436,8 +402,7 @@
       "segment_id": "kriah_chm_sukkot_day_5",
       "condition_flags": [
         "sukkot_day_5",
-        "chol_hamoed_sukkot",
-        "with_minyan"
+        "chol_hamoed_sukkot"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -447,8 +412,7 @@
       "segment_id": "kriah_chm_sukkot_day_6",
       "condition_flags": [
         "sukkot_day_6",
-        "chol_hamoed_sukkot",
-        "with_minyan"
+        "chol_hamoed_sukkot"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -458,8 +422,7 @@
       "segment_id": "kriah_chm_sukkot_day_7",
       "condition_flags": [
         "sukkot_day_7",
-        "chol_hamoed_sukkot",
-        "with_minyan"
+        "chol_hamoed_sukkot"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -468,8 +431,7 @@
     {
       "segment_id": "kriah_rc_tevet",
       "condition_flags": [
-        "rc_tevet",
-        "with_minyan"
+        "rc_tevet"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -479,8 +441,7 @@
       "segment_id": "kriah_chanukah_day_1",
       "condition_flags": [
         "chanukah_day_1",
-        "kriat_hatorah_chanukah",
-        "with_minyan"
+        "kriat_hatorah_chanukah"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -490,8 +451,7 @@
       "segment_id": "kriah_chanukah_day_2",
       "condition_flags": [
         "chanukah_day_2",
-        "kriat_hatorah_chanukah",
-        "with_minyan"
+        "kriat_hatorah_chanukah"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -501,8 +461,7 @@
       "segment_id": "kriah_chanukah_day_3",
       "condition_flags": [
         "chanukah_day_3",
-        "kriat_hatorah_chanukah",
-        "with_minyan"
+        "kriat_hatorah_chanukah"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -512,8 +471,7 @@
       "segment_id": "kriah_chanukah_day_4",
       "condition_flags": [
         "chanukah_day_4",
-        "kriat_hatorah_chanukah",
-        "with_minyan"
+        "kriat_hatorah_chanukah"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -523,8 +481,7 @@
       "segment_id": "kriah_chanukah_day_5",
       "condition_flags": [
         "chanukah_day_5",
-        "kriat_hatorah_chanukah",
-        "with_minyan"
+        "kriat_hatorah_chanukah"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -534,8 +491,7 @@
       "segment_id": "kriah_chanukah_day_6",
       "condition_flags": [
         "chanukah_day_6",
-        "kriat_hatorah_chanukah",
-        "with_minyan"
+        "kriat_hatorah_chanukah"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -545,8 +501,7 @@
       "segment_id": "kriah_chanukah_day_7",
       "condition_flags": [
         "chanukah_day_7",
-        "kriat_hatorah_chanukah",
-        "with_minyan"
+        "kriat_hatorah_chanukah"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -556,8 +511,7 @@
       "segment_id": "kriah_chanukah_day_8",
       "condition_flags": [
         "chanukah_day_8",
-        "kriat_hatorah_chanukah",
-        "with_minyan"
+        "kriat_hatorah_chanukah"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -566,8 +520,7 @@
     {
       "segment_id": "kriah_purim",
       "condition_flags": [
-        "kriat_hatorah_purim",
-        "with_minyan"
+        "kriat_hatorah_purim"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -576,8 +529,7 @@
     {
       "segment_id": "kriah_fast_day",
       "condition_flags": [
-        "fast_day",
-        "with_minyan"
+        "fast_day"
       ],
       "exclude_flags": [
         "tisha_beav"
@@ -588,16 +540,14 @@
     {
       "segment_id": "kriah_tisha_beav",
       "condition_flags": [
-        "tisha_beav",
-        "with_minyan"
+        "tisha_beav"
       ],
       "exclude_flags": []
     },
     {
       "sub_template_id": "chatzi_kaddish",
       "condition_flags": [
-        "kriat_hatorah",
-        "with_minyan"
+        "kriat_hatorah"
       ],
       "exclude_flags": []
     },
@@ -613,40 +563,35 @@
     {
       "segment_id": "haftarah_bracha_lifnei",
       "condition_flags": [
-        "tisha_beav",
-        "with_minyan"
+        "tisha_beav"
       ],
       "exclude_flags": []
     },
     {
       "segment_id": "haftarah_tisha_beav",
       "condition_flags": [
-        "tisha_beav",
-        "with_minyan"
+        "tisha_beav"
       ],
       "exclude_flags": []
     },
     {
       "segment_id": "haftarah_bracha_acharei_1",
       "condition_flags": [
-        "tisha_beav",
-        "with_minyan"
+        "tisha_beav"
       ],
       "exclude_flags": []
     },
     {
       "segment_id": "haftarah_bracha_acharei_2",
       "condition_flags": [
-        "tisha_beav",
-        "with_minyan"
+        "tisha_beav"
       ],
       "exclude_flags": []
     },
     {
       "segment_id": "haftarah_bracha_acharei_3",
       "condition_flags": [
-        "tisha_beav",
-        "with_minyan"
+        "tisha_beav"
       ],
       "exclude_flags": []
     },
@@ -661,8 +606,7 @@
       "segment_id": "kriat_hatorah_hachnasah",
       "condition_flags": [
         "purim",
-        "kriat_hatorah",
-        "with_minyan"
+        "kriat_hatorah"
       ],
       "exclude_flags": []
     },
@@ -688,8 +632,7 @@
       "segment_id": "megillah_bracha_acharei",
       "condition_flags": [
         "purim",
-        "service_shacharit",
-        "with_minyan"
+        "service_shacharit"
       ],
       "exclude_flags": [
         "purim_second_day"
@@ -707,8 +650,7 @@
       "segment_id": "yehi_ratzon_mon_thu",
       "condition_flags": [
         "monday_thursday",
-        "kriat_hatorah",
-        "with_minyan"
+        "kriat_hatorah"
       ],
       "exclude_flags": [
         "skip_tachanun"
@@ -765,16 +707,13 @@
       "segment_id": "kriat_hatorah_hachnasah",
       "condition_flags": [
         "kriat_hatorah",
-        "musaf_content",
-        "with_minyan"
+        "musaf_content"
       ],
       "exclude_flags": []
     },
     {
       "sub_template_id": "kaddish_titkabal",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [
         "musaf_content"
       ],
@@ -784,8 +723,7 @@
     {
       "sub_template_id": "chatzi_kaddish",
       "condition_flags": [
-        "musaf_content",
-        "with_minyan"
+        "musaf_content"
       ],
       "exclude_flags": []
     },

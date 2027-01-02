@@ -70,8 +70,7 @@
       "condition_flags": [
         "purim",
         "nusach_edot_mizrach",
-        "service_shacharit",
-        "with_minyan"
+        "service_shacharit"
       ],
       "exclude_flags": [
         "purim_second_day"

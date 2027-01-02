@@ -378,9 +378,7 @@
     },
     {
       "sub_template_id": "kaddish_derabanan",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [],
       "optional": false,
       "allowed_nusach": []

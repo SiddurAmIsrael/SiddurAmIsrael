@@ -29,7 +29,6 @@
     {
       "segment_id": "kedushah",
       "condition_flags": [
-        "with_minyan",
         "chazarat_hashatz"
       ],
       "exclude_flags": [
@@ -43,7 +42,6 @@
     {
       "segment_id": "kedushah_musaf",
       "condition_flags": [
-        "with_minyan",
         "chazarat_hashatz",
         "sukkot_day_7"
       ],
@@ -56,7 +54,6 @@
     {
       "segment_id": "kedushah_ledorvador",
       "condition_flags": [
-        "with_minyan",
         "chazarat_hashatz"
       ],
       "exclude_flags": [],
@@ -68,7 +65,6 @@
     {
       "segment_id": "kedushah_musaf",
       "condition_flags": [
-        "with_minyan",
         "chazarat_hashatz"
       ],
       "exclude_flags": [],
@@ -113,7 +109,6 @@
     {
       "segment_id": "modim_derabanan",
       "condition_flags": [
-        "with_minyan",
         "chazarat_hashatz"
       ],
       "exclude_flags": [],
@@ -127,7 +122,6 @@
     {
       "sub_template_id": "nesiat_kapayim",
       "condition_flags": [
-        "with_minyan",
         "chazarat_hashatz"
       ],
       "exclude_flags": [],

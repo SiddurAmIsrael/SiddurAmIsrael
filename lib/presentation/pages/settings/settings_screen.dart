@@ -87,7 +87,7 @@ class SettingsScreen extends ConsumerWidget {
   }
 }
 
-/// The nusach, the city and the minyan in use, each changed by a tap.
+/// The nusach and the city in use, each changed by a tap.
 class _InUse extends ConsumerWidget {
   const _InUse();
 
@@ -98,7 +98,6 @@ class _InUse extends ConsumerWidget {
     final nusach = ref.watch(nusachProvider);
     final city = ref.watch(selectedCityProvider);
     final isGps = ref.watch(locationModeProvider) == 'gps';
-    final withMinyan = ref.watch(withMinyanProvider);
 
     Widget part(String title, String value, VoidCallback onTap) => Expanded(
       child: InkWell(
@@ -158,12 +157,6 @@ class _InUse extends ConsumerWidget {
                 () => isGps
                     ? openSettingsPage(context, const PlaceSettingsPage())
                     : pickCity(context, ref, city.id),
-              ),
-              line,
-              part(
-                s.t('in_use_minyan'),
-                s.t(withMinyan ? 'yes' : 'no'),
-                () => ref.read(withMinyanProvider.notifier).set(!withMinyan),
               ),
             ],
           ),

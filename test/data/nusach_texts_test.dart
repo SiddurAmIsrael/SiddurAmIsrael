@@ -31,7 +31,7 @@ void main() {
       templateId: template,
       userContext: UserContext(
         nusach: nusach,
-        activeFlags: ['with_minyan', ...flags],
+        activeFlags: [...flags],
       ),
     );
     return letters(
@@ -89,6 +89,24 @@ void main() {
     expect(places, [...places]..sort());
   });
 
+  // The siddurim of Edot HaMizrach print אלו דברים between the Akeidah and
+  // לעולם יהא אדם; the others say it with the blessings of the Torah.
+  test('אלו דברים is said once, in the place of each nusach', () async {
+    for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad']) {
+      final text = await shacharit(nusach);
+      const mishnah = 'אלו דברים שאין להם שעור';
+      expect(mishnah.allMatches(text), hasLength(1), reason: nusach);
+      final afterAkeidah =
+          text.indexOf(mishnah) > text.indexOf('וישב אברהם בבאר שבע');
+      expect(afterAkeidah, nusach == 'edot_mizrach', reason: nusach);
+      expect(
+        text.indexOf(mishnah),
+        lessThan(text.indexOf('לעולם יהא אדם ירא שמים')),
+        reason: nusach,
+      );
+    }
+  });
+
   test('every nusach has the whole of Hodu and the closing verses', () async {
     for (final nusach in ['ashkenaz', 'sfard', 'edot_mizrach', 'chabad']) {
       final text = await shacharit(nusach);
@@ -140,7 +158,6 @@ void main() {
         final segments = await assembler.assemble(
           templateId: 'shacharit_$nusach',
           userContext: UserContext(nusach: nusach, activeFlags: [
-            'with_minyan',
             'service_shacharit',
             'day_monday',
             'kriat_hatorah',

@@ -77,7 +77,6 @@ void main() {
           devDateTimeOverrideProvider.overrideWith((ref) => day),
         ]);
         addTearDown(container.dispose);
-        container.read(withMinyanProvider.notifier).set(true);
         final ids = [
           for (final s in await container.read(minchaProvider.future)) s.id,
         ];
