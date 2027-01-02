@@ -129,6 +129,8 @@ def backup():
         print("INFO", a["locale"], "|", a["name"], "|", a["subtitle"], "|", a.get("privacyPolicyUrl"))
     for l in pages(f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations"):
         a = l["attributes"]
+        print("HEADER", a["locale"], [(p["attributes"]["state"], i and i["attributes"].get("fileName"))
+                                      for p, i in header_placements(l["id"])])
         print("TEXT", a["locale"], {k: len(v or "") for k, v in a.items() if k != "locale"}, a.get("supportUrl"))
         sets = pages(f"/v1/appStoreVersionLocalizations/{l['id']}/appScreenshotSets")
         for s in sets:
