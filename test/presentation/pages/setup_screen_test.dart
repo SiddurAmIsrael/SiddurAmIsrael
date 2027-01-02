@@ -71,11 +71,8 @@ void main() {
     await shot(tester, 'setup_2');
     await tap(tester, 'המשך');
 
+    expect(find.text('אישה'), findsNothing, reason: 'asked in Settings only');
     await shot(tester, 'setup_3');
-    await tap(tester, 'אישה');
-    await tap(tester, 'המשך');
-
-    await shot(tester, 'setup_4');
     await tap(tester, 'עוד ערים');
     await tester.scrollUntilVisible(
       find.text('לונדון'),
@@ -83,11 +80,13 @@ void main() {
       scrollable: find.byType(Scrollable).last,
     );
     await tap(tester, 'לונדון');
-    await shot(tester, 'setup_4_london');
+    await shot(tester, 'setup_3_london');
     await tap(tester, 'המשך');
 
+    await shot(tester, 'setup_4');
+    await tap(tester, 'דוד');
     await tap(tester, 'כמו סידור');
-    await shot(tester, 'setup_5');
+    await shot(tester, 'setup_4_david');
     expect(find.text('לתפילת שחרית'), findsOneWidget);
     await tester.tap(find.byType(FilledButton));
     await settle(tester);
@@ -98,7 +97,8 @@ void main() {
     expect(settings.getIsSetupDone(), isTrue);
     expect(settings.getHasSeenSettingsBanner(), isTrue);
     expect(settings.getNusach(), 'sfard');
-    expect(settings.getGender(), Gender.female);
+    expect(settings.getGender(), Gender.male);
+    expect(settings.getPrayerFont(), 'david');
     expect(settings.getLocationCityId(), 'london');
     expect(settings.getPageDesign(), PageDesign.siddur);
   });
@@ -159,7 +159,6 @@ void main() {
       await tap(tester, 'להתחיל');
       await tap(tester, 'ספרד');
       await tap(tester, 'המשך');
-      await tap(tester, 'המשך');
       expect(app.read(locationModeProvider), 'city', reason: 'not asked yet');
       await tap(tester, 'המיקום הנוכחי');
       return app;
@@ -191,11 +190,11 @@ void main() {
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       for (final size in const [Size(320, 568), Size(1032, 1376)]) {
         await start(tester, language: language.code, size: size);
-        for (var step = 0; step < 5; step++) {
+        for (var step = 0; step < 4; step++) {
           if (step == 1) await tap(tester, s.t('nusach_sfard'));
           expect(tester.takeException(), isNull, reason: '$size step $step');
           await shot(tester, 'setup_${language.code}_${size.width}_$step');
-          if (step < 4) {
+          if (step < 3) {
             await tester.tap(find.byType(FilledButton));
             await tester.pumpAndSettle();
           }

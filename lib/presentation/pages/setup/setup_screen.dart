@@ -11,8 +11,7 @@ import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.da
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_theme.dart';
 
-/// The short setup of a new installation: language, nusach, who prays, place
-/// and text. Every answer is saved at once, and can be changed in Settings.
+/// The short setup of a new installation: language, nusach, place and text. Every answer is saved at once, and can be changed in Settings.
 class SetupScreen extends ConsumerStatefulWidget {
   const SetupScreen({super.key});
 
@@ -22,7 +21,7 @@ class SetupScreen extends ConsumerStatefulWidget {
 
 class _SetupScreenState extends ConsumerState<SetupScreen>
     with WidgetsBindingObserver {
-  static const _count = 5;
+  static const _count = 4;
   static const _nusachStep = 1;
   static const _last = _count - 1;
   static const _tallest = 900.0;
@@ -94,8 +93,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
           setState(() => _nusach = nusach);
         },
       ),
-      2 => const PrayerStep(),
-      3 => const PlaceStep(),
+      2 => const PlaceStep(),
       _ => const ReadingStep(),
     };
     EdgeInsets margins(EdgeInsets padding) =>

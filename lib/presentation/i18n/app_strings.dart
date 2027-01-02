@@ -2237,27 +2237,6 @@ const Map<String, Map<String, String>> _table = {
     'fr': 'Toutes les prières et bénédictions suivront ce rite',
     'es': 'Todos los rezos y bendiciones se mostrarán según él',
   },
-  'setup_wording': {
-    'he': 'לשון התפילה',
-    'en': 'Who is praying',
-    'ru': 'Кто молится',
-    'fr': 'Qui prie',
-    'es': 'Quién reza',
-  },
-  'setup_man': {
-    'he': 'גבר',
-    'en': 'Man',
-    'ru': 'Мужчина',
-    'fr': 'Homme',
-    'es': 'Hombre',
-  },
-  'setup_woman': {
-    'he': 'אישה',
-    'en': 'Woman',
-    'ru': 'Женщина',
-    'fr': 'Femme',
-    'es': 'Mujer',
-  },
   'setup_place': {
     'he': 'לפי איזה מקום?',
     'en': 'For which place?',
