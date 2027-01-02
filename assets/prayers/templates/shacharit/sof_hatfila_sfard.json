@@ -5,8 +5,7 @@
     {
       "segment_id": "kriat_hatorah_hachnasah",
       "condition_flags": [
-        "kriat_hatorah",
-        "with_minyan"
+        "kriat_hatorah"
       ],
       "exclude_flags": [
         "purim",
@@ -53,9 +52,7 @@
     },
     {
       "sub_template_id": "kaddish_yatom",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [
         "hallel_with_musaf"
       ],
@@ -101,18 +98,14 @@
     },
     {
       "sub_template_id": "kaddish_derabanan",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [],
       "optional": false,
       "allowed_nusach": []
     },
     {
       "segment_id": "barchu",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [
         "kriat_hatorah"
       ],
@@ -144,9 +137,7 @@
     },
     {
       "sub_template_id": "kaddish_yatom",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [],
       "optional": false,
       "allowed_nusach": []
@@ -172,8 +163,7 @@
     {
       "sub_template_id": "kaddish_yatom",
       "condition_flags": [
-        "ladavid_season",
-        "with_minyan"
+        "ladavid_season"
       ],
       "exclude_flags": [],
       "optional": false,

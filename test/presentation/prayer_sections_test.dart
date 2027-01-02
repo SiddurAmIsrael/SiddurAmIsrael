@@ -20,7 +20,6 @@ void main() {
   }) async {
     SharedPreferences.setMockInitialValues({
       'v1.settings.nusach': nusach,
-      'v1.settings.with_minyan': true,
       'v1.settings.is_in_israel': true,
     });
     final prefs = await SharedPreferences.getInstance();

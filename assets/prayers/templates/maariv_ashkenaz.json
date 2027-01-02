@@ -11,9 +11,7 @@
     },
     {
       "segment_id": "barchu",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [],
       "optional": false,
       "allowed_nusach": []
@@ -77,9 +75,7 @@
     },
     {
       "sub_template_id": "chatzi_kaddish",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [],
       "optional": false,
       "allowed_nusach": []
@@ -93,9 +89,7 @@
     },
     {
       "sub_template_id": "kaddish_titkabal",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [
         "motzaei_shabbat"
       ],
@@ -106,8 +100,7 @@
       "sub_template_id": "kaddish_titkabal",
       "condition_flags": [
         "purim",
-        "motzaei_shabbat",
-        "with_minyan"
+        "motzaei_shabbat"
       ],
       "exclude_flags": []
     },
@@ -130,8 +123,7 @@
     {
       "segment_id": "megillah_bracha_acharei",
       "condition_flags": [
-        "purim",
-        "with_minyan"
+        "purim"
       ],
       "exclude_flags": [
         "purim_second_day"
@@ -183,16 +175,14 @@
     {
       "sub_template_id": "kaddish_yatom",
       "condition_flags": [
-        "purim",
-        "with_minyan"
+        "purim"
       ],
       "exclude_flags": []
     },
     {
       "sub_template_id": "chatzi_kaddish",
       "condition_flags": [
-        "motzaei_shabbat",
-        "with_minyan"
+        "motzaei_shabbat"
       ],
       "exclude_flags": [
         "yom_tov_next_week",
@@ -286,8 +276,7 @@
     {
       "sub_template_id": "kaddish_titkabal",
       "condition_flags": [
-        "motzaei_shabbat",
-        "with_minyan"
+        "motzaei_shabbat"
       ],
       "exclude_flags": [
         "yom_tov_next_week",
@@ -320,9 +309,7 @@
     },
     {
       "sub_template_id": "kaddish_yatom",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [],
       "optional": false,
       "allowed_nusach": []
@@ -339,8 +326,7 @@
     {
       "sub_template_id": "kaddish_yatom",
       "condition_flags": [
-        "ladavid_season",
-        "with_minyan"
+        "ladavid_season"
       ],
       "exclude_flags": [],
       "optional": false,

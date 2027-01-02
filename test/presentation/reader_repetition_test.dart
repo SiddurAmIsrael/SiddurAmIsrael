@@ -22,7 +22,6 @@ void main() {
     FutureProvider<List<AssembledSegment>> provider,
     String nusach,
     DateTime now, {
-    bool isMinyan = true,
     bool isWithoutKohanim = false,
     String city = 'jerusalem',
   }) async {
@@ -39,7 +38,6 @@ void main() {
       ],
     );
     addTearDown(container.dispose);
-    container.read(withMinyanProvider.notifier).set(isMinyan);
     container.listen(einKohanimProvider, (_, __) {});
     container.read(einKohanimProvider.notifier).state = isWithoutKohanim;
     return container.read(provider.future);
@@ -76,16 +74,12 @@ void main() {
       expect(mincha, isNot(contains('birkat_kohanim_bracha')));
     });
 
-    test('$nusach: nothing is added at Maariv or without a minyan', () async {
-      for (final segments in [
-        await prayer(maarivProvider, nusach, weekday),
-        await prayer(shacharitProvider, nusach, weekday, isMinyan: false),
-      ]) {
-        for (final g in ['kedushah', 'modim_derabanan', 'nesiat_kapayim']) {
-          expect(groupText(segments, g), isEmpty, reason: g);
-        }
-        expect(ids(segments), contains('amidah_kedushah_hashem'));
+    test('$nusach: nothing is added at Maariv', () async {
+      final segments = await prayer(maarivProvider, nusach, weekday);
+      for (final g in ['kedushah', 'modim_derabanan', 'nesiat_kapayim']) {
+        expect(groupText(segments, g), isEmpty, reason: g);
       }
+      expect(ids(segments), contains('amidah_kedushah_hashem'));
     });
 
     test('$nusach: Musaf has its own kedushah', () async {

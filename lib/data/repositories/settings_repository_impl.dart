@@ -15,7 +15,6 @@ class SettingsRepositoryImpl implements ISettingsRepository {
   static const _defaultNusach = 'edot_mizrach';
   static const _defaultGender = Gender.male;
   static const _defaultIsInIsrael = true;
-  static const _defaultWithMinyan = true;
   static const _defaultPurimDate = PurimDate.fourteenth;
   static const _defaultFontSize = 1.0;
 
@@ -51,12 +50,6 @@ class SettingsRepositoryImpl implements ISettingsRepository {
 
   @override
   Future<void> setIsInIsrael(bool value) => _ds.writeIsInIsrael(value);
-
-  @override
-  bool getWithMinyan() => _ds.readWithMinyan() ?? _defaultWithMinyan;
-
-  @override
-  Future<void> setWithMinyan(bool value) => _ds.writeWithMinyan(value);
 
   @override
   PurimDate getPurimDate() {

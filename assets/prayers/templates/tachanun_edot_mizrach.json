@@ -9,9 +9,7 @@
     },
     {
       "segment_id": "vidui_yud_gimel_midot",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [],
       "optional": false,
       "allowed_nusach": []
@@ -26,7 +24,8 @@
     {
       "segment_id": "tachanun_em_selichot_monday_thursday",
       "condition_flags": [
-        "monday_thursday"
+        "monday_thursday",
+        "service_shacharit"
       ],
       "exclude_flags": [],
       "optional": false,
@@ -35,7 +34,8 @@
     {
       "segment_id": "vehu_rachum",
       "condition_flags": [
-        "monday_thursday"
+        "monday_thursday",
+        "service_shacharit"
       ],
       "exclude_flags": [],
       "optional": false,

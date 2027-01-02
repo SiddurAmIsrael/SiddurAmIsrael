@@ -23,9 +23,6 @@ abstract class ISettingsRepository {
   bool getIsInIsrael();
   Future<void> setIsInIsrael(bool value);
 
-  bool getWithMinyan();
-  Future<void> setWithMinyan(bool value);
-
   PurimDate getPurimDate();
   Future<void> setPurimDate(PurimDate value);
 

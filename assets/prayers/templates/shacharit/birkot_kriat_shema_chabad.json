@@ -4,16 +4,12 @@
   "segments": [
     {
       "sub_template_id": "chatzi_kaddish",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": []
     },
     {
       "segment_id": "barchu",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": []
     },
     {

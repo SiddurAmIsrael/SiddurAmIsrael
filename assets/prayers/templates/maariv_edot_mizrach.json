@@ -18,9 +18,7 @@
     },
     {
       "sub_template_id": "chatzi_kaddish",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [],
       "optional": false,
       "allowed_nusach": []
@@ -34,9 +32,7 @@
     },
     {
       "segment_id": "barchu",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [],
       "optional": false,
       "allowed_nusach": []
@@ -78,15 +74,20 @@
     },
     {
       "sub_template_id": "chatzi_kaddish",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [],
       "optional": false,
       "allowed_nusach": []
     },
     {
       "sub_template_id": "amidah",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
+      "segment_id": "yehi_shem",
       "condition_flags": [],
       "exclude_flags": [],
       "optional": false,
@@ -111,8 +112,7 @@
     {
       "segment_id": "megillah_bracha_acharei",
       "condition_flags": [
-        "purim",
-        "with_minyan"
+        "purim"
       ],
       "exclude_flags": [
         "purim_second_day"
@@ -157,8 +157,7 @@
     {
       "sub_template_id": "kaddish_titkabal",
       "condition_flags": [
-        "purim",
-        "with_minyan"
+        "purim"
       ],
       "exclude_flags": [
         "motzaei_shabbat"
@@ -174,9 +173,7 @@
     },
     {
       "sub_template_id": "kaddish_titkabal",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [
         "motzaei_shabbat",
         "purim"
@@ -187,8 +184,7 @@
     {
       "sub_template_id": "chatzi_kaddish",
       "condition_flags": [
-        "motzaei_shabbat",
-        "with_minyan"
+        "motzaei_shabbat"
       ],
       "exclude_flags": [
         "tisha_beav",
@@ -236,22 +232,12 @@
     {
       "sub_template_id": "kaddish_titkabal",
       "condition_flags": [
-        "motzaei_shabbat",
-        "with_minyan"
+        "motzaei_shabbat"
       ],
       "exclude_flags": [
         "tisha_beav",
         "purim"
       ],
-      "optional": false,
-      "allowed_nusach": []
-    },
-    {
-      "segment_id": "yehi_shem",
-      "condition_flags": [
-        "skip_tachanun"
-      ],
-      "exclude_flags": [],
       "optional": false,
       "allowed_nusach": []
     },
@@ -264,18 +250,14 @@
     },
     {
       "sub_template_id": "kaddish_yatom",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [],
       "optional": true,
       "allowed_nusach": []
     },
     {
       "segment_id": "barchu",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [],
       "optional": true,
       "allowed_nusach": []
@@ -313,8 +295,7 @@
     {
       "sub_template_id": "kaddish_yatom",
       "condition_flags": [
-        "ladavid_season",
-        "with_minyan"
+        "ladavid_season"
       ],
       "exclude_flags": [],
       "optional": false,

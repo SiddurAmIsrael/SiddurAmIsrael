@@ -73,7 +73,6 @@ void main() {
 
     await shot(tester, 'setup_3');
     await tap(tester, 'אישה');
-    await tap(tester, 'ביחיד');
     await tap(tester, 'המשך');
 
     await shot(tester, 'setup_4');
@@ -100,7 +99,6 @@ void main() {
     expect(settings.getHasSeenSettingsBanner(), isTrue);
     expect(settings.getNusach(), 'sfard');
     expect(settings.getGender(), Gender.female);
-    expect(settings.getWithMinyan(), isFalse);
     expect(settings.getLocationCityId(), 'london');
     expect(settings.getPageDesign(), PageDesign.siddur);
   });
@@ -115,7 +113,6 @@ void main() {
 
     expect(find.byType(AppShell), findsOneWidget);
     expect(app.read(nusachProvider), 'chabad');
-    expect(app.read(withMinyanProvider), isTrue);
   });
 
   testWidgets('the way back leads to the step before', (tester) async {

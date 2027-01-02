@@ -189,13 +189,6 @@
       "allowed_nusach": []
     },
     {
-      "segment_id": "elu_devarim",
-      "condition_flags": [],
-      "exclude_flags": [],
-      "optional": false,
-      "allowed_nusach": []
-    },
-    {
       "segment_id": "petihat_eliyahu",
       "condition_flags": [],
       "exclude_flags": [],
@@ -280,6 +273,13 @@
       "allowed_nusach": []
     },
     {
+      "segment_id": "elu_devarim",
+      "condition_flags": [],
+      "exclude_flags": [],
+      "optional": false,
+      "allowed_nusach": []
+    },
+    {
       "segment_id": "leolam_yehe_adam",
       "condition_flags": [],
       "exclude_flags": [],
@@ -350,9 +350,7 @@
     },
     {
       "sub_template_id": "kaddish_derabanan",
-      "condition_flags": [
-        "with_minyan"
-      ],
+      "condition_flags": [],
       "exclude_flags": [],
       "optional": false,
       "allowed_nusach": []

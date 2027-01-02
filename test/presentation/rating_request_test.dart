@@ -140,11 +140,8 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('חב״ד').last);
     await settle(tester);
-    await tester.tap(find.text('מניין'));
-    await settle(tester);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('v1.settings.nusach'), 'chabad');
-    expect(prefs.getBool('v1.settings.with_minyan'), isNotNull);
     expect(find.text('חב״ד'), findsOneWidget);
   });
 }
