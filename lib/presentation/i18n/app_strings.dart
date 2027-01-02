@@ -796,6 +796,13 @@ const Map<String, Map<String, String>> _table = {
         'En letras hebreas, por ejemplo משה בן שרה. El nombre se guarda '
         'solo en este dispositivo.',
   },
+  'tehillim_customary': {
+    'he': 'עוד {count} פרקים שנוהגים לומר לפני כן',
+    'en': '{count} more psalms that many say first',
+    'ru': 'Ещё псалмы, которые принято читать вначале: {count}',
+    'fr': '{count} autres psaumes que l\'on a coutume de dire avant',
+    'es': 'Otros {count} salmos que se acostumbra decir antes',
+  },
   'tehillim_open': {
     'he': 'פתיחת הפרקים',
     'en': 'Open the chapters',

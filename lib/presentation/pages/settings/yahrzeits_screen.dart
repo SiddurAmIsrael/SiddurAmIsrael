@@ -30,6 +30,9 @@ void openYahrzeitTehillim(
                 kind: DedicationKind.iluiNeshama,
               ),
             ),
+        folded: ref
+            .read(tehillimSelectionsProvider)
+            .customaryFor(DedicationKind.iluiNeshama),
       ),
     ),
   );

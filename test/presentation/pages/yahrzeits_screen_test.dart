@@ -67,6 +67,9 @@ void main() {
     await tester.tap(find.text('משה בן שרה'));
     await settle(tester);
     await shot(tester, 'yz_4_tehillim');
+    expect(find.text('פרק קי״ט'), findsOneWidget);
+    await tester.tap(find.textContaining('7 פרקים'));
+    await settle(tester);
     expect(find.text('פרק ל״ג'), findsOneWidget);
   });
 
