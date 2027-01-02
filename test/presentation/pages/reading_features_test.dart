@@ -287,7 +287,25 @@ void main() {
     await tester.pump();
     await tester.tap(open);
     await settle(tester);
+    expect(find.text('פרק קי״ט'), findsOneWidget);
+    expect(find.text('מ'), findsWidgets);
+    expect(find.text('פרק כ׳'), findsNothing);
+    await shot(tester, 'tehillim_name_closed');
+
+    // The customary psalms open above the letters, and close again.
+    final more = find.textContaining('36 פרקים');
+    await tester.tap(more);
+    await settle(tester);
     expect(find.text('פרק כ׳'), findsOneWidget);
+    expect(
+      containerOf(tester).read(tehillimBookmarkProvider)!.portion.passages,
+      hasLength(36 + 8),
+    );
+    await shot(tester, 'tehillim_name_open');
+    await tester.tap(more);
+    await settle(tester);
+    expect(find.text('פרק כ׳'), findsNothing);
+    expect(find.text('פרק קי״ט'), findsOneWidget);
     await tester.tap(find.byType(BackButton));
     await settle(tester);
     expect(find.widgetWithText(MenuTile, 'משה בן שרה'), findsOneWidget);

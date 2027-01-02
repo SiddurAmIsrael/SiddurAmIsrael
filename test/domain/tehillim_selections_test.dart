@@ -24,20 +24,25 @@ void main() {
     expect(TehillimSelections.hasHebrewLetter('David'), isFalse);
   });
 
-  test('healing: 36 psalms, the name, then קרע שטן', () {
+  test('healing: only the letters of the name', () {
     final p = selections.forPerson(const TehillimDedication(
         name: 'משה בן שרה', kind: DedicationKind.refua));
-    expect(p.passages.takeWhile((x) => x.chapter != 119), hasLength(36));
-    expect(p.passages.where((x) => x.chapter == 119), hasLength(8 + 6));
-    expect(p.first.chapter, 20);
+    expect(p.passages, selections.lettersOf('משהבנשרה'));
+    expect(p.passages, hasLength(8));
   });
 
-  test('memorial: seven psalms, the name, then נשמה', () {
+  test('memorial: the letters of the name, then נשמה', () {
     final p = selections.forPerson(const TehillimDedication(
         name: 'שרה', kind: DedicationKind.iluiNeshama));
-    expect(p.passages.map((x) => x.chapter).take(7),
-        [33, 16, 17, 72, 91, 104, 130]);
-    expect(p.passages.skip(7), hasLength(3 + 4));
+    expect(p.passages, selections.lettersOf('שרהנשמה'));
     expect(p.last, const TehillimPassage(119, fromVerse: 33, toVerse: 40));
+  });
+
+  test('the psalms some say before the letters', () {
+    List<int> of(DedicationKind kind) =>
+        [for (final p in selections.customaryFor(kind)) p.chapter];
+    expect(of(DedicationKind.refua), hasLength(36));
+    expect(of(DedicationKind.refua).first, 20);
+    expect(of(DedicationKind.iluiNeshama), [33, 16, 17, 72, 91, 104, 130]);
   });
 }

@@ -29,6 +29,7 @@ class _TehillimNamesScreenState extends ConsumerState<TehillimNamesScreen> {
           builder: (_) => TehillimReaderScreen(
             title: d.name,
             portion: ref.read(tehillimSelectionsProvider).forPerson(d),
+            folded: ref.read(tehillimSelectionsProvider).customaryFor(d.kind),
           ),
         ),
       );

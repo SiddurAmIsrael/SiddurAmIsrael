@@ -45,7 +45,12 @@ String tehillimPortionLabel(TehillimPortion portion) {
   final first = portion.first;
   final last = portion.last;
   return first.chapter == last.chapter
-      ? tehillimPassageLabel(first)
+      // The stanzas of a name have no run of letters to tell.
+      ? tehillimPassageLabel(
+          portion.passages.length == 1
+              ? first
+              : TehillimPassage(first.chapter),
+        )
       : 'פרקים ${n(first.chapter)}–${n(last.chapter)}';
 }
 
@@ -58,6 +63,7 @@ class TehillimReaderScreen extends ConsumerStatefulWidget {
     required this.title,
     required this.portion,
     this.startAt = 0,
+    this.folded = const [],
     this.openingId,
     this.closingId,
     this.openAtWords = '',
@@ -71,6 +77,9 @@ class TehillimReaderScreen extends ConsumerStatefulWidget {
 
   /// The passage to open on.
   final int startAt;
+
+  /// Passages some say before the portion, shown only once they are opened.
+  final List<TehillimPassage> folded;
 
   /// Templates of prayers shown before and after the psalms.
   final String? openingId;
@@ -131,6 +140,19 @@ class _TehillimReaderScreenState extends ConsumerState<TehillimReaderScreen> {
   void _go(int chapter) {
     setState(() {
       _portion = TehillimPortion([TehillimPassage(chapter)]);
+      _start = _shown = 0;
+      _resetKeys();
+    });
+    _bookmark();
+  }
+
+  bool get _isUnfolded => _portion != widget.portion;
+
+  void _toggleFolded() {
+    setState(() {
+      _portion = _isUnfolded
+          ? widget.portion
+          : TehillimPortion([...widget.folded, ...widget.portion.passages]);
       _start = _shown = 0;
       _resetKeys();
     });
@@ -267,6 +289,14 @@ class _TehillimReaderScreenState extends ConsumerState<TehillimReaderScreen> {
     final closing = widget.closingId;
     final before = [
       if (opening != null) _Prayer(opening),
+      if (widget.folded.isNotEmpty)
+        _FoldedTile(
+          title: s
+              .t('tehillim_customary')
+              .replaceFirst('{count}', '${widget.folded.length}'),
+          isOpen: _isUnfolded,
+          onTap: _toggleFolded,
+        ),
       for (var i = 0; i < _start; i++) passage(i),
     ];
     final opensOnPrayer = _start == 0;
@@ -344,6 +374,64 @@ class _TehillimReaderScreenState extends ConsumerState<TehillimReaderScreen> {
               child: Text(s.t('tehillim_after')),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// Opens and closes the passages that are not shown at first.
+class _FoldedTile extends ConsumerWidget {
+  const _FoldedTile({
+    required this.title,
+    required this.isOpen,
+    required this.onTap,
+  });
+
+  final String title;
+  final bool isOpen;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = context.colors;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+      child: Semantics(
+        button: true,
+        expanded: isOpen,
+        child: Material(
+          color: colors.surface,
+          borderRadius: BorderRadius.circular(14),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Directionality(
+              textDirection: ref.watch(appLanguageEnumProvider).direction,
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w600,
+                          color: colors.primary,
+                        ),
+                      ),
+                    ),
+                    Icon(
+                      isOpen ? Icons.expand_less : Icons.expand_more,
+                      color: colors.primary,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
