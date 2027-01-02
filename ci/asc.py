@@ -366,4 +366,4 @@ def links():
 
 
 if __name__ == "__main__":
-    {"withdraw": withdraw, "backup": backup, "texts": texts, "screens": screens, "headers": headers, "links": links}[sys.argv[1]]()
+    {"create": create, "withdraw": withdraw, "backup": backup, "texts": texts, "screens": screens, "headers": headers, "links": links}[sys.argv[1]]()
