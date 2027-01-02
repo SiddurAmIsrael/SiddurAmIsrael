@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
+import 'package:siddur_am_israel_chai/presentation/theme/prayer_font.dart';
 
 const _corner = BorderRadius.all(Radius.circular(14));
 
@@ -159,6 +160,87 @@ class SetupPair extends StatelessWidget {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// The fonts beside each other: each a word written in it, and its name.
+class SetupFonts extends StatelessWidget {
+  const SetupFonts({super.key, required this.choices});
+
+  final List<(PrayerFont font, String name, bool isChosen, VoidCallback onTap)>
+  choices;
+
+  static const _word = 'שָׁלוֹם';
+  static const _gap = 8.0;
+  static const _narrowest = 78.0;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      // Large text needs wider frames, so fewer stand in a row.
+      final least = MediaQuery.textScalerOf(context).scale(_narrowest);
+      final count = ((box.maxWidth + _gap) ~/ (least + _gap)).clamp(
+        2,
+        choices.length,
+      );
+      return Column(
+        children: [
+          for (var start = 0; start < choices.length; start += count)
+            Padding(
+              padding: const EdgeInsets.only(bottom: _gap),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (var i = start; i < start + count; i++) ...[
+                      if (i > start) const SizedBox(width: _gap),
+                      Expanded(
+                        child: i < choices.length
+                            ? _font(context.colors, choices[i])
+                            : const SizedBox(),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+        ],
+      );
+    },
+  );
+
+  Widget _font(
+    AppColors colors,
+    (PrayerFont, String, bool, VoidCallback) choice,
+  ) {
+    final (font, name, isChosen, onTap) = choice;
+    return _ChoiceFrame(
+      isChosen: isChosen,
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 8),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            ExcludeSemantics(
+              child: FittedBox(
+                child: Text(
+                  font.write(_word),
+                  textDirection: TextDirection.rtl,
+                  style: TextStyle(
+                    fontFamily: font.family,
+                    fontSize: 24,
+                    height: 1.5,
+                    color: colors.prayerText,
+                  ),
+                ),
+              ),
+            ),
+            Text(name, textAlign: TextAlign.center, style: _noteStyle(colors)),
+          ],
+        ),
       ),
     );
   }

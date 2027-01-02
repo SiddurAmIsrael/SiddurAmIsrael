@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:siddur_am_israel_chai/core/data/cities.dart';
 import 'package:siddur_am_israel_chai/domain/entities/city.dart';
 import 'package:siddur_am_israel_chai/domain/entities/page_design.dart';
-import 'package:siddur_am_israel_chai/domain/entities/user_context.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_locale.dart';
 import 'package:siddur_am_israel_chai/presentation/i18n/app_strings.dart';
 import 'package:siddur_am_israel_chai/presentation/pages/settings/settings_pickers.dart';
@@ -13,6 +12,7 @@ import 'package:siddur_am_israel_chai/presentation/pages/setup/setup_choices.dar
 import 'package:siddur_am_israel_chai/presentation/providers/calendar_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/providers/prayer_providers.dart';
 import 'package:siddur_am_israel_chai/presentation/theme/app_colors.dart';
+import 'package:siddur_am_israel_chai/presentation/theme/prayer_font.dart';
 
 /// What a step asks, above its choices.
 class _Question extends StatelessWidget {
@@ -143,41 +143,6 @@ class NusachStep extends ConsumerWidget {
   }
 }
 
-class PrayerStep extends ConsumerWidget {
-  const PrayerStep({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final s = ref.watch(appStringsProvider);
-    final gender = ref.watch(userGenderProvider);
-    void setGender(Gender g) => ref.read(userGenderProvider.notifier).set(g);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _Question(s.t('section_my_prayer')),
-        _Group(s.t('setup_wording')),
-        // The wording of Modeh Ani shows what the choice changes.
-        SetupPair(
-          choices: [
-            (
-              s.t('setup_man'),
-              'מוֹדֶה אֲנִי',
-              gender == Gender.male,
-              () => setGender(Gender.male),
-            ),
-            (
-              s.t('setup_woman'),
-              'מוֹדָה אֲנִי',
-              gender == Gender.female,
-              () => setGender(Gender.female),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
 class PlaceStep extends ConsumerStatefulWidget {
   const PlaceStep({super.key});
 
@@ -284,6 +249,7 @@ class ReadingStep extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(appStringsProvider);
     final design = ref.watch(pageDesignProvider);
+    final font = ref.watch(prayerFontInUseProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -291,9 +257,20 @@ class ReadingStep extends ConsumerWidget {
         Material(
           color: context.colors.surface,
           borderRadius: BorderRadius.circular(14),
-          child: TextSizeSetting(
-            sampleFont: ref.watch(prayerFontInUseProvider),
-          ),
+          child: TextSizeSetting(sampleFont: font),
+        ),
+        const SizedBox(height: 8),
+        _Group(s.t('prayer_font')),
+        SetupFonts(
+          choices: [
+            for (final f in PrayerFont.values)
+              (
+                f,
+                s.t('font_${f.name}'),
+                f == font,
+                () => ref.read(prayerFontProvider.notifier).set(f.name),
+              ),
+          ],
         ),
         const SizedBox(height: 8),
         _Group(s.t('page_design')),
